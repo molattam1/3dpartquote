@@ -1,0 +1,29 @@
+{
+  "common": {
+    "navigation": {
+      "home": "Startseite",
+      "about": "Über",
+      "contact": "Kontakt"
+    },
+    "actions": {
+      "submit": "Absenden",
+      "cancel": "Abbrechen",
+      "close": "Schließen"
+    }
+  },
+  "home": {
+    "hero": {
+      "title": "3D-Druck Leicht Gemacht",
+      "subtitle": "Erhalten Sie sofortige Angebote für Ihre 3D-Modelle",
+      "description": "Laden Sie Ihre STL-Datei hoch, wählen Sie Ihre Präferenzen und erhalten Sie in Sekunden eine genaue Preisschätzung. Professionelle Druckqualität mit schnellen Lieferzeiten.",
+      "cta": {
+        "primary": "Angebot Erhalten",
+        "secondary": "Mehr Erfahren"
+      }
+    }
+  },
+  "about-us": {
+    "title": "Über Uns",
+    "description": "Wir sind bestrebt, qualitativ hochwertige 3D-Druckdienste anzubieten."
+  }
+}

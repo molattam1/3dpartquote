@@ -1,0 +1,29 @@
+{
+  "common": {
+    "navigation": {
+      "home": "Inicio",
+      "about": "Acerca de",
+      "contact": "Contacto"
+    },
+    "actions": {
+      "submit": "Enviar",
+      "cancel": "Cancelar",
+      "close": "Cerrar"
+    }
+  },
+  "home": {
+    "hero": {
+      "title": "Impresión 3D Fácil",
+      "subtitle": "Obtén cotizaciones instantáneas para tus modelos 3D",
+      "description": "Sube tu archivo STL, selecciona tus preferencias y recibe una estimación de precio precisa en segundos. Impresión de calidad profesional con tiempos de entrega rápidos.",
+      "cta": {
+        "primary": "Obtener Cotización",
+        "secondary": "Saber Más"
+      }
+    }
+  },
+  "about-us": {
+    "title": "Sobre Nosotros",
+    "description": "Estamos comprometidos a proporcionar servicios de impresión 3D de calidad."
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "hero": {
+    "title": "3D Printing Made Easy",
+    "subtitle": "Get instant quotes for your 3D models",
+    "description": "Upload your STL file, select your preferences, and receive an accurate price estimate in seconds. Professional quality printing with fast turnaround times.",
+    "cta": {
+      "primary": "Get a Quote",
+      "secondary": "Learn More"
+    }
+  }
+}

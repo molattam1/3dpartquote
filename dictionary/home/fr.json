@@ -1,0 +1,11 @@
+{
+  "hero": {
+    "title": "L'impression 3D Simplifiée",
+    "subtitle": "Obtenez des devis instantanés pour vos modèles 3D",
+    "description": "Téléchargez votre fichier STL, sélectionnez vos préférences et recevez une estimation de prix précise en quelques secondes. Impression de qualité professionnelle avec des délais rapides.",
+    "cta": {
+      "primary": "Obtenir un Devis",
+      "secondary": "En Savoir Plus"
+    }
+  }
+}

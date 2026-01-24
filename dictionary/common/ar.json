@@ -1,0 +1,12 @@
+{
+  "navigation": {
+    "home": "الرئيسية",
+    "about": "عن",
+    "contact": "اتصل"
+  },
+  "actions": {
+    "submit": "إرسال",
+    "cancel": "إلغاء",
+    "close": "إغلاق"
+  }
+}

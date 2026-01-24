@@ -1,0 +1,29 @@
+{
+  "common": {
+    "navigation": {
+      "home": "Accueil",
+      "about": "À propos",
+      "contact": "Contact"
+    },
+    "actions": {
+      "submit": "Soumettre",
+      "cancel": "Annuler",
+      "close": "Fermer"
+    }
+  },
+  "home": {
+    "hero": {
+      "title": "L'impression 3D Simplifiée",
+      "subtitle": "Obtenez des devis instantanés pour vos modèles 3D",
+      "description": "Téléchargez votre fichier STL, sélectionnez vos préférences et recevez une estimation de prix précise en quelques secondes. Impression de qualité professionnelle avec des délais rapides.",
+      "cta": {
+        "primary": "Obtenir un Devis",
+        "secondary": "En Savoir Plus"
+      }
+    }
+  },
+  "about-us": {
+    "title": "À Propos de Nous",
+    "description": "Nous nous engageons à fournir des services d'impression 3D de qualité."
+  }
+}

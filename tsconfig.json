@@ -20,7 +20,11 @@
       }
     ],
     "paths": {
-      "@/*": ["./*"]
+      "@/*": ["./src/*"],
+      "@components/*": ["./src/components/*"],
+      "@lib/*": ["./src/lib/*"],
+      "@i18n/*": ["./src/lib/i18n/*"],
+      "@dictionary/*": ["./dictionary/*"]
     }
   },
   "include": [

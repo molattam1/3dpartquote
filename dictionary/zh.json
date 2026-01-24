@@ -1,0 +1,29 @@
+{
+  "common": {
+    "navigation": {
+      "home": "首页",
+      "about": "关于",
+      "contact": "联系"
+    },
+    "actions": {
+      "submit": "提交",
+      "cancel": "取消",
+      "close": "关闭"
+    }
+  },
+  "home": {
+    "hero": {
+      "title": "轻松实现3D打印",
+      "subtitle": "即时获取您的3D模型报价",
+      "description": "上传您的STL文件，选择您的偏好，几秒钟内获得准确的价格估算。专业品质打印，快速交付时间。",
+      "cta": {
+        "primary": "获取报价",
+        "secondary": "了解更多"
+      }
+    }
+  },
+  "about-us": {
+    "title": "关于我们",
+    "description": "我们致力于提供优质的3D打印服务。"
+  }
+}

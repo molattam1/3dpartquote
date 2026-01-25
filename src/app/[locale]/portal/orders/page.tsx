@@ -1,0 +1,51 @@
+import { getServerSession } from "next-auth";
+import { authOptions } from "@/lib/auth";
+import { prisma } from "@/lib/prisma";
+import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
+import { OrdersTable } from "@/components/portal/OrdersTable";
+import type { Order } from "@prisma/client";
+
+export const metadata = {
+  title: "Orders - PrintQuote Portal",
+  description: "View your order history",
+};
+
+export default async function OrdersPage() {
+  const session = await getServerSession(authOptions);
+
+  if (!session?.user?.id) {
+    return null;
+  }
+
+  const orders = await prisma.order.findMany({
+    where: { userId: session.user.id },
+    orderBy: { createdAt: "desc" },
+    include: { _count: { select: { items: true } } },
+  });
+
+  return (
+    <div className="space-y-6">
+      {/* Page Title */}
+      <div>
+        <h1 className="text-2xl font-bold text-white">Orders</h1>
+        <p className="text-zinc-400">View and track all your orders</p>
+      </div>
+
+      {/* Orders Table */}
+      <Card>
+        <CardHeader>
+          <CardTitle>Order History</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <OrdersTable
+            orders={orders.map((order: Order & { _count: { items: number } }) => ({
+              ...order,
+              createdAt: order.createdAt.toISOString(),
+              itemCount: order._count.items,
+            }))}
+          />
+        </CardContent>
+      </Card>
+    </div>
+  );
+}

@@ -1,0 +1,83 @@
+"use client";
+
+import * as React from "react";
+import { useSession } from "next-auth/react";
+import { ProfileForm } from "@/components/portal/ProfileForm";
+
+export default function ProfilePage() {
+  const { data: session, update } = useSession();
+  const [userProfile, setUserProfile] = React.useState<{
+    phone?: string | null;
+    company?: string | null;
+    address?: string | null;
+  }>({});
+  const [isLoading, setIsLoading] = React.useState(true);
+
+  React.useEffect(() => {
+    const fetchProfile = async () => {
+      try {
+        const response = await fetch("/api/user/profile");
+        if (response.ok) {
+          const data = await response.json();
+          setUserProfile(data);
+        }
+      } catch (error) {
+        console.error("Failed to fetch profile:", error);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    if (session?.user) {
+      fetchProfile();
+    }
+  }, [session?.user]);
+
+  const handleSave = async (data: {
+    name: string;
+    phone: string;
+    company: string;
+    address: string;
+  }) => {
+    const response = await fetch("/api/user/profile", {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data),
+    });
+
+    if (!response.ok) {
+      const error = await response.json();
+      throw new Error(error.message || "Failed to update profile");
+    }
+
+    // Update session with new name
+    await update({ name: data.name });
+  };
+
+  if (isLoading || !session?.user) {
+    return (
+      <div className="flex items-center justify-center min-h-[400px]">
+        <div className="text-zinc-400">Loading profile...</div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="space-y-6 max-w-2xl">
+      {/* Page Title */}
+      <div>
+        <h1 className="text-2xl font-bold text-white">Profile Settings</h1>
+        <p className="text-zinc-400">Manage your account information</p>
+      </div>
+
+      {/* Profile Form */}
+      <ProfileForm
+        user={{
+          ...session.user,
+          ...userProfile,
+        }}
+        onSave={handleSave}
+      />
+    </div>
+  );
+}

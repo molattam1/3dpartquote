@@ -24,12 +24,12 @@ export const LocaleSwitcher: React.FC = () => {
   const locales = Object.values(localeInfo);
 
   return (
-    <div className="inline-flex items-center border border-gray-300 rounded-lg overflow-hidden">
+    <div className="inline-flex items-center border rounded-lg overflow-hidden">
       <select
         value={currentLocale}
         onChange={(e) => handleLocaleChange(e.target.value)}
         disabled={isPending}
-        className="p-1.5 text-sm bg-white text-gray-700 focus:outline-none focus:ring-0 appearance-none disabled:opacity-50"
+        className="p-1 text-xs bg-white text-gray-900 items-center"
         aria-label="Select language"
       >
         {locales.map((locale) => (

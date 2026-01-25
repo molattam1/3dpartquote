@@ -1,0 +1,232 @@
+// Prisma schema for PrintQuote application
+// NextAuth models + Business models
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ==========================================
+// NextAuth Required Models
+// ==========================================
+
+model User {
+  id            String    @id @default(cuid())
+  name          String?
+  email         String    @unique
+  emailVerified DateTime?
+  password      String?   // Hashed password for credentials auth
+  image         String?
+
+  // Extended profile fields
+  phone         String?
+  company       String?
+  address       String?
+  preferredLocale String?  @default("en")
+
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  // NextAuth relations
+  accounts      Account[]
+  sessions      Session[]
+
+  // Business relations
+  orders        Order[]
+  quotes        Quote[]
+  files         File[]
+}
+
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String? @db.Text
+  access_token      String? @db.Text
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String? @db.Text
+  session_state     String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model VerificationToken {
+  identifier String
+  token      String
+  expires    DateTime
+
+  @@unique([identifier, token])
+}
+
+// ==========================================
+// Business Models
+// ==========================================
+
+model Order {
+  id          String      @id @default(cuid())
+  orderNumber String      @unique
+  userId      String
+  status      OrderStatus @default(PENDING)
+  totalAmount Float
+  currency    String      @default("EGP")
+  notes       String?
+
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+
+  user        User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  items       OrderItem[]
+
+  @@index([userId])
+  @@index([status])
+}
+
+model OrderItem {
+  id         String   @id @default(cuid())
+  orderId    String
+  fileId     String?
+  fileName   String
+  material   String
+  color      String
+  quantity   Int      @default(1)
+  unitPrice  Float
+  totalPrice Float
+
+  // 3D printing specifications
+  infill     Int?     @default(20)
+  layerHeight Float?  @default(0.2)
+
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  order      Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  file       File?    @relation(fields: [fileId], references: [id])
+
+  @@index([orderId])
+}
+
+model Quote {
+  id          String      @id @default(cuid())
+  quoteNumber String      @unique
+  userId      String
+  status      QuoteStatus @default(DRAFT)
+  totalAmount Float
+  currency    String      @default("EGP")
+  validUntil  DateTime
+  notes       String?
+
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+
+  user        User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  items       QuoteItem[]
+
+  @@index([userId])
+  @@index([status])
+}
+
+model QuoteItem {
+  id         String   @id @default(cuid())
+  quoteId    String
+  fileId     String?
+  fileName   String
+  material   String
+  color      String
+  quantity   Int      @default(1)
+  unitPrice  Float
+  totalPrice Float
+
+  // 3D printing specifications
+  infill     Int?     @default(20)
+  layerHeight Float?  @default(0.2)
+
+  // Dimensions
+  width      Float?
+  height     Float?
+  depth      Float?
+  volume     Float?
+
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  quote      Quote    @relation(fields: [quoteId], references: [id], onDelete: Cascade)
+  file       File?    @relation(fields: [fileId], references: [id])
+
+  @@index([quoteId])
+}
+
+model File {
+  id           String   @id @default(cuid())
+  userId       String
+  originalName String
+  storagePath  String
+  mimeType     String
+  size         Int      // Size in bytes
+
+  // 3D file metadata
+  format       String?  // STL, OBJ, 3MF, etc.
+  width        Float?
+  height       Float?
+  depth        Float?
+  volume       Float?
+  triangleCount Int?
+  isManifold   Boolean? @default(true)
+
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  orderItems   OrderItem[]
+  quoteItems   QuoteItem[]
+
+  @@index([userId])
+}
+
+// ==========================================
+// Enums
+// ==========================================
+
+enum OrderStatus {
+  PENDING
+  CONFIRMED
+  PROCESSING
+  PRINTING
+  QUALITY_CHECK
+  SHIPPED
+  DELIVERED
+  CANCELLED
+}
+
+enum QuoteStatus {
+  DRAFT
+  SENT
+  ACCEPTED
+  REJECTED
+  EXPIRED
+  CONVERTED // Converted to order
+}

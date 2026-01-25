@@ -13,7 +13,7 @@ export default async function Home({ params }: PageProps) {
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-zinc-50 to-zinc-100 dark:from-zinc-900 dark:to-black">
-      <main className="flex w-full max-w-5xl flex-col gap-16 px-6 py-16 sm:px-12">
+      <main className="flex w-full max-w-5xl flex-col gap-16 px-6 py-40 sm:px-12">
         {/* Hero Section */}
         <section className="flex flex-col items-center gap-8 text-center">
           <div className="flex flex-col gap-4">

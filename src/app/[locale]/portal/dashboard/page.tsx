@@ -5,7 +5,6 @@ import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { StatsCard } from "@/components/portal/StatsCard";
 import { OrdersTable } from "@/components/portal/OrdersTable";
 import { QuotesTable } from "@/components/portal/QuotesTable";
-import { ShoppingCart, FileText, FolderOpen, DollarSign } from "lucide-react";
 import type { Order, Quote } from "@prisma/client";
 
 export const metadata = {
@@ -60,22 +59,22 @@ export default async function DashboardPage() {
         <StatsCard
           title="Total Orders"
           value={ordersCount}
-          icon={ShoppingCart}
+          icon="shopping-cart"
         />
         <StatsCard
           title="Active Quotes"
           value={quotesCount}
-          icon={FileText}
+          icon="file-text"
         />
         <StatsCard
           title="Uploaded Files"
           value={filesCount}
-          icon={FolderOpen}
+          icon="folder-open"
         />
         <StatsCard
           title="Total Spent"
           value={`${(totalSpent._sum.totalAmount || 0).toLocaleString()} EGP`}
-          icon={DollarSign}
+          icon="dollar-sign"
         />
       </div>
 

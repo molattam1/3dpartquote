@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import bcrypt from "bcryptjs";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
+import { sendWelcomeEmail } from "@/lib/email";
 
 const registerSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters"),
@@ -58,6 +59,11 @@ export async function POST(request: NextRequest) {
         createdAt: true,
       },
     });
+
+    // Send welcome email (non-blocking)
+    sendWelcomeEmail(email, { customerName: name }).catch((err) =>
+      console.error("Failed to send welcome email:", err)
+    );
 
     return NextResponse.json(
       { message: "Account created successfully", user },

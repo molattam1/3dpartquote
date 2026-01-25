@@ -98,7 +98,7 @@ export function SignUpForm() {
 
   const handleOAuthSignIn = async (provider: string) => {
     setIsLoading(true);
-    await signIn(provider, { callbackUrl: "/portal/dashboard" });
+    await signIn(provider, { callbackUrl: `/${locale}/portal/profile` });
   };
 
   return (
@@ -113,12 +113,6 @@ export function SignUpForm() {
       </CardHeader>
 
       <CardContent>
-        {formError && (
-          <div className="mb-4 p-3 rounded-lg bg-red-500/10 border border-red-500/20 text-red-400 text-sm">
-            {formError}
-          </div>
-        )}
-
         {/* OAuth Buttons */}
         <div className="space-y-3 mb-6">
           <button
@@ -172,6 +166,11 @@ export function SignUpForm() {
         </div>
 
         {/* Registration Form */}
+        {formError && (
+          <div className="mb-4 p-3 rounded-lg bg-red-500/10 border border-red-500/20 text-red-400 text-sm">
+            {formError}
+          </div>
+        )}
         <form onSubmit={handleSubmit} className="space-y-4">
           <Input
             label="Full Name"

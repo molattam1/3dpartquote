@@ -20,8 +20,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "3DPrintPro.EG - Instant Auto-Quoting Service",
-  description: "The fastest 3D printing service in Egypt with AI-Powered Printability Analysis and student benefits.",
+  title: "PrintQuote - Instant Auto-Quoting Service",
+  description:
+    "The fastest 3D printing service in Egypt with AI-Powered Printability Analysis and student benefits.",
 };
 
 export function generateStaticParams() {
@@ -47,7 +48,11 @@ export default async function RootLayout({
   const dir = getLocaleDir(locale as Locale);
 
   return (
-    <html lang={locale} dir={dir} className={`${geistSans.variable} ${geistMono.variable}`}>
+    <html
+      lang={locale}
+      dir={dir}
+      className={`${geistSans.variable} ${geistMono.variable}`}
+    >
       <body className="flex flex-col min-h-screen">
         <AuthProvider>
           <NextIntlClientProvider messages={messages} locale={locale}>

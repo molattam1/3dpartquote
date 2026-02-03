@@ -53,20 +53,47 @@ export const authOptions: NextAuthOptions = {
           throw new Error("Invalid email or password");
         }
 
+        // Check if email is verified for credentials users
+        if (!user.emailVerified) {
+          throw new Error("Please verify your email before signing in");
+        }
+
         return {
           id: user.id,
           email: user.email,
           name: user.name,
           image: user.image,
+          emailVerified: user.emailVerified,
+          hasPassword: !!user.password,
         };
       },
     }),
   ],
   callbacks: {
-    async jwt({ token, user }) {
+    async jwt({ token, user, account }) {
       if (user) {
         token.id = user.id;
+        // For credentials login, these come from authorize
+        if ("emailVerified" in user) {
+          token.emailVerified = user.emailVerified;
+        }
+        if ("hasPassword" in user) {
+          token.hasPassword = user.hasPassword;
+        }
       }
+
+      // For OAuth users, fetch from database on first sign-in
+      if (account && account.provider !== "credentials") {
+        const dbUser = await prisma.user.findUnique({
+          where: { id: token.id as string },
+          select: { emailVerified: true, password: true },
+        });
+        if (dbUser) {
+          token.emailVerified = dbUser.emailVerified;
+          token.hasPassword = !!dbUser.password;
+        }
+      }
+
       return token;
     },
     async session({ session, token }) {

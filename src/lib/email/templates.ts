@@ -216,3 +216,23 @@ export function passwordResetEmail(data: {
     <p style="font-size: 14px; color: #71717a;">This link will expire in 1 hour. If you didn't request this, you can safely ignore this email.</p>
   `);
 }
+
+// Email Verification Code
+export function verificationCodeEmail(data: {
+  customerName: string;
+  code: string;
+}): string {
+  return wrapTemplate(`
+    <h2>Verify Your Email</h2>
+    <p>Hi ${data.customerName},</p>
+    <p>Thank you for signing up! Please enter the following verification code to complete your registration:</p>
+
+    <div style="text-align: center; margin: 30px 0;">
+      <div style="display: inline-block; background: #f4f4f5; padding: 20px 40px; border-radius: 8px; font-size: 32px; letter-spacing: 8px; font-weight: bold; font-family: monospace;">
+        ${data.code}
+      </div>
+    </div>
+
+    <p style="font-size: 14px; color: #71717a;">This code will expire in 10 minutes. If you didn't create an account with PrintQuote, you can safely ignore this email.</p>
+  `);
+}

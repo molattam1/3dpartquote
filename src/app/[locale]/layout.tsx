@@ -7,6 +7,7 @@ import { locales, getLocaleDir, type Locale } from "@/lib/i18n/config";
 import { Header } from "@/components/sections/header";
 import { Footer } from "@/components/sections/footer";
 import { AuthProvider } from "@/components/providers/AuthProvider";
+import { CartProvider } from "@/components/providers/CartProvider";
 import "../globals.css";
 
 const geistSans = Geist({
@@ -55,11 +56,13 @@ export default async function RootLayout({
     >
       <body className="flex flex-col min-h-screen">
         <AuthProvider>
-          <NextIntlClientProvider messages={messages} locale={locale}>
-            <Header />
-            <main className="flex-grow">{children}</main>
-            <Footer />
-          </NextIntlClientProvider>
+          <CartProvider>
+            <NextIntlClientProvider messages={messages} locale={locale}>
+              <Header />
+              <main className="flex-grow">{children}</main>
+              <Footer />
+            </NextIntlClientProvider>
+          </CartProvider>
         </AuthProvider>
       </body>
     </html>

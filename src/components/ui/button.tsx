@@ -64,9 +64,9 @@ export const Button = ({
 }: ButtonProps) => {
   const isDisabled = isLoading || ("disabled" in props && props.disabled);
   const classes = `inline-flex items-center justify-center ${getVariantClasses(
-    variant
+    variant,
   )} ${getSizeClasses(size)} transition-colors duration-150 ease-in-out ${
-    isDisabled ? "opacity-60 cursor-not-allowed" : ""
+    isDisabled ? "opacity-60 cursor-not-allowed" : "cursor-pointer"
   } ${className}`;
 
   const content = isLoading ? (
@@ -91,11 +91,7 @@ export const Button = ({
   // Render as button
   const buttonProps = props as ButtonAsButton;
   return (
-    <button
-      className={classes}
-      disabled={isDisabled}
-      {...buttonProps}
-    >
+    <button className={classes} disabled={isDisabled} {...buttonProps}>
       {content}
     </button>
   );

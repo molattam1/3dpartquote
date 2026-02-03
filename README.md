@@ -11,3 +11,6 @@ npx prisma studio
 ```
 psql "DATABASE_URL"
 ```
+
+### Notes
+- Backup database regularly

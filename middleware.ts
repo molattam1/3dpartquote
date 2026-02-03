@@ -12,6 +12,9 @@ const protectedRoutes = ["/portal"];
 // Routes only accessible when NOT authenticated
 const authRoutes = ["/signin", "/signup"];
 
+// Routes accessible to unverified users
+const unverifiedAllowedRoutes = ["/verify-email"];
+
 export default async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
@@ -46,6 +49,12 @@ export default async function middleware(request: NextRequest) {
       pathnameWithoutLocale === route || pathnameWithoutLocale.startsWith(route)
   );
 
+  // Check if route is for unverified users (verify-email page)
+  const isUnverifiedAllowedRoute = unverifiedAllowedRoutes.some(
+    (route) =>
+      pathnameWithoutLocale === route || pathnameWithoutLocale.startsWith(route)
+  );
+
   // Redirect unauthenticated users from protected routes to signin
   if (isProtectedRoute && !token) {
     const signInUrl = new URL(`/${locale}/signin`, request.url);
@@ -53,9 +62,31 @@ export default async function middleware(request: NextRequest) {
     return NextResponse.redirect(signInUrl);
   }
 
+  // Block unverified credentials users from protected routes
+  // OAuth users (hasPassword=false) are always allowed since their email is provider-verified
+  if (isProtectedRoute && token) {
+    const hasPassword = token.hasPassword as boolean | undefined;
+    const emailVerified = token.emailVerified as string | null | undefined;
+
+    // Only block credentials users (those with passwords) who haven't verified email
+    if (hasPassword && !emailVerified) {
+      const verifyUrl = new URL(`/${locale}/verify-email`, request.url);
+      verifyUrl.searchParams.set("email", token.email as string);
+      return NextResponse.redirect(verifyUrl);
+    }
+  }
+
   // Redirect authenticated users from auth routes to portal
   if (isAuthRoute && token) {
     return NextResponse.redirect(new URL(`/${locale}/portal/dashboard`, request.url));
+  }
+
+  // Allow verified users to skip verify-email page
+  if (isUnverifiedAllowedRoute && token) {
+    const emailVerified = token.emailVerified as string | null | undefined;
+    if (emailVerified) {
+      return NextResponse.redirect(new URL(`/${locale}/portal/dashboard`, request.url));
+    }
   }
 
   // Apply next-intl middleware

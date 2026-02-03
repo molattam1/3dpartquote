@@ -6,19 +6,26 @@ import { signOut } from "next-auth/react";
 import {
   LayoutDashboard,
   ShoppingCart,
+  ShoppingBag,
   FileText,
   FolderOpen,
   User,
   LogOut,
 } from "lucide-react";
-
 import { useLocale } from "next-intl";
+import { useCart } from "@/components/providers/CartProvider";
 
 const navItems = [
   {
     href: "/portal/dashboard",
     label: "Dashboard",
     icon: LayoutDashboard,
+  },
+  {
+    href: "/portal/cart",
+    label: "Cart",
+    icon: ShoppingBag,
+    showBadge: true,
   },
   {
     href: "/portal/orders",
@@ -45,6 +52,7 @@ const navItems = [
 export function PortalSidebar() {
   const pathname = usePathname();
   const locale = useLocale();
+  const { totalItems } = useCart();
 
   const isActive = (href: string) => {
     // Remove locale prefix for comparison
@@ -66,6 +74,7 @@ export function PortalSidebar() {
           {navItems.map((item) => {
             const Icon = item.icon;
             const active = isActive(item.href);
+            const showBadge = "showBadge" in item && item.showBadge && totalItems > 0;
 
             return (
               <LocaleLink
@@ -83,6 +92,11 @@ export function PortalSidebar() {
               >
                 <Icon className="w-5 h-5" />
                 <span className="text-sm font-medium">{item.label}</span>
+                {showBadge && (
+                  <span className="ml-auto bg-blue-500 text-white text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center">
+                    {totalItems > 9 ? "9+" : totalItems}
+                  </span>
+                )}
               </LocaleLink>
             );
           })}

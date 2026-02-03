@@ -77,6 +77,10 @@ export default function FilesPage() {
     }
   };
 
+  const handleDownload = (id: string) => {
+    window.open(`/api/files/${id}/download`, "_blank");
+  };
+
   if (isLoading) {
     return (
       <div className="flex items-center justify-center min-h-[400px]">
@@ -109,7 +113,7 @@ export default function FilesPage() {
           <CardTitle>Your Files ({files.length})</CardTitle>
         </CardHeader>
         <CardContent>
-          <FilesGrid files={files} onDelete={handleDelete} />
+          <FilesGrid files={files} onDelete={handleDelete} onDownload={handleDownload} />
         </CardContent>
       </Card>
     </div>

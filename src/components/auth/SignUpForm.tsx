@@ -75,7 +75,16 @@ export function SignUpForm() {
         return;
       }
 
-      // Auto sign-in after registration
+      // Check if email verification is required
+      if (data.requiresVerification) {
+        // Redirect to verification page
+        router.push(
+          `/${locale}/verify-email?email=${encodeURIComponent(formData.email)}`
+        );
+        return;
+      }
+
+      // Auto sign-in after registration (for cases where verification is disabled)
       const result = await signIn("credentials", {
         email: formData.email,
         password: formData.password,

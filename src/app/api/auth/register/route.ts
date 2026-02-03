@@ -1,8 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
 import bcrypt from "bcryptjs";
+import crypto from "crypto";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
-import { sendWelcomeEmail } from "@/lib/email";
+import { sendVerificationEmail } from "@/lib/email/resend";
 
 const registerSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters"),
@@ -15,6 +16,27 @@ const registerSchema = z.object({
       "Password must contain at least one uppercase letter, one lowercase letter, and one number"
     ),
 });
+
+// Cleanup expired verification codes and unverified users whose codes have expired
+async function cleanupExpiredVerifications() {
+  const now = new Date();
+
+  // Find all expired verification codes
+  const expiredCodes = await prisma.emailVerificationCode.findMany({
+    where: { expiresAt: { lt: now } },
+    include: { user: { select: { id: true, emailVerified: true, password: true } } },
+  });
+
+  for (const code of expiredCodes) {
+    // If user hasn't verified and is a credentials user, delete the user entirely
+    if (!code.user.emailVerified && code.user.password) {
+      await prisma.user.delete({ where: { id: code.userId } });
+    } else {
+      // Just delete the expired verification code
+      await prisma.emailVerificationCode.delete({ where: { id: code.id } });
+    }
+  }
+}
 
 export async function POST(request: NextRequest) {
   try {
@@ -30,16 +52,33 @@ export async function POST(request: NextRequest) {
 
     const { name, email, password } = validation.data;
 
+    // Clean up expired verification codes and unverified users (non-blocking)
+    cleanupExpiredVerifications().catch((err) =>
+      console.error("Cleanup error:", err)
+    );
+
     // Check if user already exists
     const existingUser = await prisma.user.findUnique({
       where: { email },
+      include: { verificationCode: true },
     });
 
     if (existingUser) {
-      return NextResponse.json(
-        { error: "An account with this email already exists" },
-        { status: 400 }
-      );
+      // If user exists but hasn't verified and their code expired, delete them
+      if (
+        !existingUser.emailVerified &&
+        existingUser.password &&
+        existingUser.verificationCode &&
+        existingUser.verificationCode.expiresAt < new Date()
+      ) {
+        await prisma.user.delete({ where: { id: existingUser.id } });
+        // Continue with registration for this email
+      } else {
+        return NextResponse.json(
+          { error: "An account with this email already exists" },
+          { status: 400 }
+        );
+      }
     }
 
     // Hash password
@@ -60,13 +99,31 @@ export async function POST(request: NextRequest) {
       },
     });
 
-    // Send welcome email (non-blocking)
-    sendWelcomeEmail(email, { customerName: name }).catch((err) =>
-      console.error("Failed to send welcome email:", err)
-    );
+    // Generate 6-digit verification code
+    const verificationCode = crypto.randomInt(100000, 999999).toString();
+    const hashedCode = await bcrypt.hash(verificationCode, 10);
+
+    // Store verification code (expires in 10 minutes)
+    await prisma.emailVerificationCode.create({
+      data: {
+        userId: user.id,
+        code: hashedCode,
+        expiresAt: new Date(Date.now() + 10 * 60 * 1000), // 10 minutes
+      },
+    });
+
+    // Send verification email (non-blocking)
+    sendVerificationEmail(email, {
+      customerName: name,
+      code: verificationCode,
+    }).catch((err) => console.error("Failed to send verification email:", err));
 
     return NextResponse.json(
-      { message: "Account created successfully", user },
+      {
+        message: "Account created successfully. Please verify your email.",
+        user,
+        requiresVerification: true,
+      },
       { status: 201 }
     );
   } catch (error) {

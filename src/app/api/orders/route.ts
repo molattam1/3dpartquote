@@ -1,0 +1,175 @@
+import { NextRequest, NextResponse } from "next/server";
+import { getServerSession } from "next-auth";
+import { z } from "zod";
+import { authOptions } from "@/lib/auth";
+import { prisma } from "@/lib/prisma";
+import { sendOrderConfirmation } from "@/lib/email";
+
+const orderItemSchema = z.object({
+  fileId: z.string().optional(),
+  fileName: z.string().min(1),
+  material: z.string().min(1),
+  color: z.string().min(1),
+  quantity: z.number().int().positive(),
+  unitPrice: z.number().positive(),
+  infill: z.number().int().min(0).max(100).optional(),
+  layerHeight: z.number().positive().optional(),
+});
+
+const createOrderSchema = z.object({
+  items: z.array(orderItemSchema).min(1, "At least one item is required"),
+  paymentMethod: z.enum(["CASH", "VODAFONE_CASH", "XPAY"]),
+  shippingName: z.string().min(1, "Name is required"),
+  shippingPhone: z.string().min(1, "Phone is required"),
+  shippingAddress: z.string().min(1, "Address is required"),
+  notes: z.string().nullable().optional(),
+});
+
+// Generate unique order number
+function generateOrderNumber(): string {
+  const timestamp = Date.now().toString(36).toUpperCase();
+  const random = Math.random().toString(36).substring(2, 6).toUpperCase();
+  return `PQ-${timestamp}-${random}`;
+}
+
+export async function POST(request: NextRequest) {
+  try {
+    const session = await getServerSession(authOptions);
+
+    if (!session?.user?.id) {
+      return NextResponse.json(
+        { error: "Unauthorized" },
+        { status: 401 }
+      );
+    }
+
+    const body = await request.json();
+
+    const validation = createOrderSchema.safeParse(body);
+    if (!validation.success) {
+      return NextResponse.json(
+        { error: validation.error.issues[0].message },
+        { status: 400 }
+      );
+    }
+
+    const {
+      items,
+      paymentMethod,
+      shippingName,
+      shippingPhone,
+      shippingAddress,
+      notes,
+    } = validation.data;
+
+    // Calculate total
+    const totalAmount = items.reduce(
+      (sum, item) => sum + item.unitPrice * item.quantity,
+      0
+    );
+
+    // Create order with items in a transaction
+    const order = await prisma.order.create({
+      data: {
+        orderNumber: generateOrderNumber(),
+        userId: session.user.id,
+        status: "PENDING",
+        totalAmount,
+        currency: "EGP",
+        paymentMethod,
+        paymentStatus: paymentMethod === "CASH" ? "PENDING" : "PENDING",
+        shippingName,
+        shippingPhone,
+        shippingAddress,
+        notes,
+        items: {
+          create: items.map((item) => ({
+            fileId: item.fileId || null,
+            fileName: item.fileName,
+            material: item.material,
+            color: item.color,
+            quantity: item.quantity,
+            unitPrice: item.unitPrice,
+            totalPrice: item.unitPrice * item.quantity,
+            infill: item.infill ?? 20,
+            layerHeight: item.layerHeight ?? 0.2,
+          })),
+        },
+      },
+      include: {
+        items: true,
+        user: {
+          select: { email: true, name: true },
+        },
+      },
+    });
+
+    // Send order confirmation email (non-blocking)
+    sendOrderConfirmation(order.user.email, {
+      customerName: order.user.name || "Customer",
+      orderNumber: order.orderNumber,
+      items: order.items.map((item) => ({
+        name: item.fileName,
+        quantity: item.quantity,
+        price: item.totalPrice,
+      })),
+      totalAmount: order.totalAmount,
+      currency: order.currency,
+    }).catch((err) => console.error("Failed to send order confirmation:", err));
+
+    return NextResponse.json(
+      {
+        message: "Order created successfully",
+        order: {
+          id: order.id,
+          orderNumber: order.orderNumber,
+          totalAmount: order.totalAmount,
+          paymentMethod: order.paymentMethod,
+          status: order.status,
+        },
+      },
+      { status: 201 }
+    );
+  } catch (error) {
+    console.error("Order creation error:", error);
+    return NextResponse.json(
+      { error: "Failed to create order" },
+      { status: 500 }
+    );
+  }
+}
+
+export async function GET(request: NextRequest) {
+  try {
+    const session = await getServerSession(authOptions);
+
+    if (!session?.user?.id) {
+      return NextResponse.json(
+        { error: "Unauthorized" },
+        { status: 401 }
+      );
+    }
+
+    const { searchParams } = new URL(request.url);
+    const status = searchParams.get("status");
+
+    const orders = await prisma.order.findMany({
+      where: {
+        userId: session.user.id,
+        ...(status && { status: status as never }),
+      },
+      orderBy: { createdAt: "desc" },
+      include: {
+        items: true,
+      },
+    });
+
+    return NextResponse.json({ orders });
+  } catch (error) {
+    console.error("Get orders error:", error);
+    return NextResponse.json(
+      { error: "Failed to fetch orders" },
+      { status: 500 }
+    );
+  }
+}

@@ -19,26 +19,32 @@ model User {
   name          String?
   email         String    @unique
   emailVerified DateTime?
-  password      String?   // Hashed password for credentials auth
+  password      String? // Hashed password for credentials auth
   image         String?
 
   // Extended profile fields
-  phone         String?
-  company       String?
-  address       String?
-  preferredLocale String?  @default("en")
+  phone           String?
+  company         String?
+  address         String?
+  preferredLocale String? @default("en")
 
-  createdAt     DateTime  @default(now())
-  updatedAt     DateTime  @updatedAt
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
   // NextAuth relations
-  accounts      Account[]
-  sessions      Session[]
+  accounts Account[]
+  sessions Session[]
 
   // Business relations
   orders        Order[]
   quotes        Quote[]
   files         File[]
+
+  // Preferred payment method for quick checkout
+  preferredPaymentMethod String? @default("CASH")
+
+  // Email verification
+  verificationCode EmailVerificationCode?
 }
 
 model Account {
@@ -83,6 +89,17 @@ model VerificationToken {
   @@unique([identifier, token])
 }
 
+model EmailVerificationCode {
+  id        String   @id @default(cuid())
+  userId    String   @unique
+  code      String // Hashed 6-digit code
+  attempts  Int      @default(0)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
 // ==========================================
 // Business Models
 // ==========================================
@@ -96,36 +113,47 @@ model Order {
   currency    String      @default("EGP")
   notes       String?
 
-  createdAt   DateTime    @default(now())
-  updatedAt   DateTime    @updatedAt
+  // Payment fields
+  paymentMethod PaymentMethod @default(CASH)
+  paymentStatus PaymentStatus @default(PENDING)
+  paymentRef    String? // Reference number for Vodafone Cash or XPay transaction
 
-  user        User        @relation(fields: [userId], references: [id], onDelete: Cascade)
-  items       OrderItem[]
+  // Shipping/contact info snapshot at order time
+  shippingName    String?
+  shippingPhone   String?
+  shippingAddress String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user  User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  items OrderItem[]
 
   @@index([userId])
   @@index([status])
+  @@index([paymentStatus])
 }
 
 model OrderItem {
-  id         String   @id @default(cuid())
+  id         String  @id @default(cuid())
   orderId    String
   fileId     String?
   fileName   String
   material   String
   color      String
-  quantity   Int      @default(1)
+  quantity   Int     @default(1)
   unitPrice  Float
   totalPrice Float
 
   // 3D printing specifications
-  infill     Int?     @default(20)
-  layerHeight Float?  @default(0.2)
+  infill      Int?   @default(20)
+  layerHeight Float? @default(0.2)
 
-  createdAt  DateTime @default(now())
-  updatedAt  DateTime @updatedAt
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
-  order      Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
-  file       File?    @relation(fields: [fileId], references: [id])
+  order Order @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  file  File? @relation(fields: [fileId], references: [id])
 
   @@index([orderId])
 }
@@ -140,69 +168,69 @@ model Quote {
   validUntil  DateTime
   notes       String?
 
-  createdAt   DateTime    @default(now())
-  updatedAt   DateTime    @updatedAt
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
-  user        User        @relation(fields: [userId], references: [id], onDelete: Cascade)
-  items       QuoteItem[]
+  user  User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  items QuoteItem[]
 
   @@index([userId])
   @@index([status])
 }
 
 model QuoteItem {
-  id         String   @id @default(cuid())
+  id         String  @id @default(cuid())
   quoteId    String
   fileId     String?
   fileName   String
   material   String
   color      String
-  quantity   Int      @default(1)
+  quantity   Int     @default(1)
   unitPrice  Float
   totalPrice Float
 
   // 3D printing specifications
-  infill     Int?     @default(20)
-  layerHeight Float?  @default(0.2)
+  infill      Int?   @default(20)
+  layerHeight Float? @default(0.2)
 
   // Dimensions
-  width      Float?
-  height     Float?
-  depth      Float?
-  volume     Float?
+  width  Float?
+  height Float?
+  depth  Float?
+  volume Float?
 
-  createdAt  DateTime @default(now())
-  updatedAt  DateTime @updatedAt
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
-  quote      Quote    @relation(fields: [quoteId], references: [id], onDelete: Cascade)
-  file       File?    @relation(fields: [fileId], references: [id])
+  quote Quote @relation(fields: [quoteId], references: [id], onDelete: Cascade)
+  file  File? @relation(fields: [fileId], references: [id])
 
   @@index([quoteId])
 }
 
 model File {
-  id           String   @id @default(cuid())
+  id           String @id @default(cuid())
   userId       String
   originalName String
   storagePath  String
   mimeType     String
-  size         Int      // Size in bytes
+  size         Int // Size in bytes
 
   // 3D file metadata
-  format       String?  // STL, OBJ, 3MF, etc.
-  width        Float?
-  height       Float?
-  depth        Float?
-  volume       Float?
+  format        String? // STL, OBJ, 3MF, etc.
+  width         Float?
+  height        Float?
+  depth         Float?
+  volume        Float?
   triangleCount Int?
-  isManifold   Boolean? @default(true)
+  isManifold    Boolean? @default(true)
 
-  createdAt    DateTime @default(now())
-  updatedAt    DateTime @updatedAt
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
-  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  orderItems   OrderItem[]
-  quoteItems   QuoteItem[]
+  user       User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  orderItems OrderItem[]
+  quoteItems QuoteItem[]
 
   @@index([userId])
 }
@@ -229,4 +257,17 @@ enum QuoteStatus {
   REJECTED
   EXPIRED
   CONVERTED // Converted to order
+}
+
+enum PaymentMethod {
+  CASH
+  VODAFONE_CASH
+  XPAY
+}
+
+enum PaymentStatus {
+  PENDING
+  PAID
+  FAILED
+  REFUNDED
 }

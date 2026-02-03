@@ -3,7 +3,9 @@ import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { OrdersTable } from "@/components/portal/OrdersTable";
-import type { Order } from "@prisma/client";
+
+// Force dynamic rendering to always fetch fresh data
+export const dynamic = "force-dynamic";
 
 export const metadata = {
   title: "Orders - PrintQuote Portal",
@@ -38,8 +40,12 @@ export default async function OrdersPage() {
         </CardHeader>
         <CardContent>
           <OrdersTable
-            orders={orders.map((order: Order & { _count: { items: number } }) => ({
-              ...order,
+            orders={orders.map((order) => ({
+              id: order.id,
+              orderNumber: order.orderNumber,
+              status: order.status,
+              totalAmount: order.totalAmount,
+              currency: order.currency,
               createdAt: order.createdAt.toISOString(),
               itemCount: order._count.items,
             }))}

@@ -1,6 +1,25 @@
 "use client";
 
+import { motion } from "framer-motion";
+import { useTranslations } from "next-intl";
 import { LocaleLink } from "@/components/ui/LocaleLink";
+import {
+  Instagram,
+  Facebook,
+  Mail,
+  MapPin,
+  Sparkles,
+  CreditCard,
+  Smartphone,
+  Building2,
+  Banknote,
+  ArrowUpRight,
+} from "lucide-react";
+import {
+  FadeIn,
+  FadeInStagger,
+  FadeInStaggerItem,
+} from "@/components/animations/FadeIn";
 
 const FooterLink: React.FC<{ href: string; children: React.ReactNode }> = ({
   href,
@@ -9,178 +28,278 @@ const FooterLink: React.FC<{ href: string; children: React.ReactNode }> = ({
   return (
     <LocaleLink
       href={href}
-      className="relative text-zinc-500 hover:text-white transition-colors duration-300 py-1 group inline-block text-sm tracking-wide font-light"
+      className="group flex items-center gap-2 text-zinc-400 hover:text-white transition-all duration-300 py-1.5 text-sm tracking-wide font-light"
     >
-      {children}
-      <span className="absolute bottom-0 left-0 w-0 h-[1px] bg-white/50 transition-all duration-300 group-hover:w-full" />
+      <span className="relative">
+        {children}
+        <span className="absolute -bottom-0.5 left-0 w-0 h-px bg-gradient-to-r from-cyan-400 to-blue-400 transition-all duration-300 group-hover:w-full" />
+      </span>
+      <ArrowUpRight className="w-3 h-3 opacity-0 -translate-y-1 translate-x-1 group-hover:opacity-100 group-hover:translate-y-0 group-hover:translate-x-0 transition-all duration-300" />
     </LocaleLink>
   );
 };
 
+const SocialLink: React.FC<{
+  href: string;
+  label: string;
+  icon: React.ElementType;
+}> = ({ href, label, icon: Icon }) => {
+  return (
+    <motion.a
+      href={href}
+      aria-label={label}
+      target="_blank"
+      rel="noopener noreferrer"
+      whileHover={{ scale: 1.1, y: -2 }}
+      whileTap={{ scale: 0.95 }}
+      className="group relative flex h-11 w-11 items-center justify-center rounded-xl bg-white/5 border border-white/10 transition-all duration-300 hover:border-cyan-400/40 hover:bg-cyan-500/10 hover:shadow-[0_0_30px_rgba(6,182,212,0.3)]"
+    >
+      <Icon className="h-5 w-5 text-zinc-400 transition-colors duration-300 group-hover:text-cyan-300" />
+      {/* Glow effect */}
+      <div className="absolute inset-0 rounded-xl bg-cyan-400/20 opacity-0 blur-xl transition-opacity duration-300 group-hover:opacity-100" />
+    </motion.a>
+  );
+};
+
+const PaymentBadge: React.FC<{ icon: React.ElementType; label: string }> = ({
+  icon: Icon,
+  label,
+}) => {
+  return (
+    <motion.div
+      whileHover={{ scale: 1.05, y: -2 }}
+      className="group flex items-center gap-2 px-3 py-2 rounded-xl bg-white/[0.03] border border-white/5 hover:border-cyan-500/20 hover:bg-white/[0.05] transition-all duration-300"
+    >
+      <Icon className="w-4 h-4 text-zinc-500 group-hover:text-cyan-400 transition-colors" />
+      <span className="text-xs tracking-wide text-zinc-400 group-hover:text-zinc-300 transition-colors">
+        {label}
+      </span>
+    </motion.div>
+  );
+};
+
 export const Footer: React.FC = () => {
+  const t = useTranslations("common");
+  const navT = useTranslations("common.navigation");
+  const footerT = useTranslations("common.footer");
+
   const footerLinks = [
-    { href: "/quote", label: "Get Quote" },
-    { href: "/services", label: "Services" },
-    { href: "/about", label: "About" },
-    { href: "/contact", label: "Contact" },
+    { href: "/quote", label: navT("quote") },
+    { href: "/services", label: navT("services") },
+    { href: "/about", label: navT("about") },
+    { href: "/contact", label: navT("contact") },
+  ];
+
+  const socialLinks = [
+    {
+      label: "Facebook",
+      href: "https://facebook.com/thecybernav",
+      icon: Facebook,
+    },
+    {
+      label: "Instagram",
+      href: "https://instagram.com/thecybernav",
+      icon: Instagram,
+    },
+    {
+      label: "X",
+      href: "https://x.com/thecybernav",
+      icon: ({ className }: { className?: string }) => (
+        <svg className={className} viewBox="0 0 24 24" fill="currentColor">
+          <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+        </svg>
+      ),
+    },
+  ];
+
+  const paymentMethods = [
+    { icon: Smartphone, label: footerT("vodafoneCash") },
+    { icon: CreditCard, label: footerT("instapay") },
+    { icon: Building2, label: footerT("bankTransfer") },
+    { icon: Banknote, label: footerT("cash") },
   ];
 
   return (
-    <footer className="relative mt-16 bg-black/50 backdrop-blur-xl border-t border-white/5">
-      {/* Subtle top glow */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-1/3 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent" />
+    <footer className="relative mt-0 overflow-hidden bg-[#060910]">
+      {/* Top gradient line */}
+      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-cyan-500/50 to-transparent" />
 
-      <div className="max-w-7xl mx-auto px-6 py-16">
-        {/* Main Footer Content */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
-          {/* Brand Section */}
-          <div className="space-y-5">
-            <h3 className="text-xl font-extralight tracking-[0.2em] text-white uppercase">
-              PrintQuote
-            </h3>
-            <p className="text-zinc-500 text-sm leading-relaxed font-light tracking-wide">
-              Premium 3D printing services with instant quotes, transparent
-              pricing, and guaranteed quality. Fast turnaround times across
-              Egypt.
-            </p>
+      {/* Background effects */}
+      <div className="absolute inset-0 pointer-events-none overflow-hidden">
+        {/* Grid pattern */}
+        <div
+          className="absolute inset-0 opacity-[0.02]"
+          style={{
+            backgroundImage: `
+              linear-gradient(rgba(6,182,212,0.3) 1px, transparent 1px),
+              linear-gradient(90deg, rgba(6,182,212,0.3) 1px, transparent 1px)
+            `,
+            backgroundSize: "60px 60px",
+          }}
+        />
 
-            {/* Contact Info */}
-            <div className="space-y-3 pt-2">
-              <div className="flex items-center gap-3 text-sm text-zinc-500 font-light tracking-wide">
-                <svg
-                  className="w-4 h-4 text-zinc-600"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
+        {/* Ambient glows */}
+        <motion.div
+          className="absolute -top-40 left-1/4 w-96 h-96 bg-cyan-500/10 rounded-full blur-[120px]"
+          animate={{
+            opacity: [0.3, 0.5, 0.3],
+            scale: [1, 1.1, 1],
+          }}
+          transition={{
+            duration: 8,
+            repeat: Infinity,
+            ease: "easeInOut",
+          }}
+        />
+        <motion.div
+          className="absolute -bottom-40 right-1/4 w-96 h-96 bg-blue-500/10 rounded-full blur-[120px]"
+          animate={{
+            opacity: [0.3, 0.5, 0.3],
+            scale: [1, 1.1, 1],
+          }}
+          transition={{
+            duration: 8,
+            repeat: Infinity,
+            ease: "easeInOut",
+            delay: 4,
+          }}
+        />
+      </div>
+
+      <div className="relative max-w-7xl mx-auto px-6 pt-20 pb-12">
+        {/* Main content grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8">
+          {/* Brand Column */}
+          <FadeIn className="lg:col-span-1">
+            <div className="space-y-6">
+              {/* Logo */}
+              <LocaleLink
+                href="/"
+                className="group inline-flex items-center gap-3"
+              >
+                <span className="text-xl font-bold bg-gradient-to-r from-white via-cyan-200 to-white bg-clip-text text-transparent">
+                  thecybernav
+                </span>
+              </LocaleLink>
+
+              {/* Description */}
+              <p className="text-zinc-500 text-sm leading-relaxed max-w-xs">
+                {footerT("description")}
+              </p>
+
+              {/* Contact Info */}
+              <div className="space-y-3">
+                <motion.a
+                  href={`mailto:${footerT("email")}`}
+                  whileHover={{ x: 4 }}
+                  className="flex items-center gap-3 text-sm text-zinc-400 hover:text-cyan-400 transition-colors group"
                 >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={1.5}
-                    d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
-                  />
-                </svg>
-                <span>support@printquote.eg</span>
-              </div>
-              <div className="flex items-center gap-3 text-sm text-zinc-500 font-light tracking-wide">
-                <svg
-                  className="w-4 h-4 text-zinc-600"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
+                  <div className="w-8 h-8 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center group-hover:border-cyan-500/30 transition-colors">
+                    <Mail className="w-4 h-4" />
+                  </div>
+                  <span>{footerT("email")}</span>
+                </motion.a>
+
+                <motion.div
+                  whileHover={{ x: 4 }}
+                  className="flex items-center gap-3 text-sm text-zinc-400"
                 >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={1.5}
-                    d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
-                  />
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={1.5}
-                    d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
-                  />
-                </svg>
-                <span>Cairo, Egypt</span>
+                  <div className="w-8 h-8 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center">
+                    <MapPin className="w-4 h-4" />
+                  </div>
+                  <span>{footerT("location")}</span>
+                </motion.div>
               </div>
             </div>
-          </div>
+          </FadeIn>
 
           {/* Quick Links */}
-          <div className="space-y-5">
-            <h4 className="text-sm font-light tracking-[0.15em] text-zinc-300 uppercase">
-              Quick Links
-            </h4>
-            <nav className="flex flex-col gap-3">
-              {footerLinks.map((link) => (
-                <FooterLink key={link.href} href={link.href}>
-                  {link.label}
-                </FooterLink>
-              ))}
-            </nav>
-          </div>
-
-          {/* Payment & Social */}
-          <div className="space-y-8">
-            <div className="space-y-5">
-              <h4 className="text-sm font-light tracking-[0.15em] text-zinc-300 uppercase">
-                Payment Methods
-              </h4>
-              <div className="flex flex-wrap gap-2">
-                {["Vodafone Cash", "InstaPay", "Bank Transfer", "Cash"].map(
-                  (method) => (
-                    <span
-                      key={method}
-                      className="px-3 py-1.5 text-xs tracking-wide font-light rounded-full bg-white/5 border border-white/10 text-zinc-400"
-                    >
-                      {method}
-                    </span>
-                  )
-                )}
-              </div>
+          <FadeIn delay={0.1}>
+            <div className="space-y-6">
+              <h4 className="font-bold text-white">{footerT("quickLinks")}</h4>
+              <nav className="flex flex-col gap-1">
+                {footerLinks.map((link) => (
+                  <FooterLink key={link.href} href={link.href}>
+                    {link.label}
+                  </FooterLink>
+                ))}
+              </nav>
             </div>
+          </FadeIn>
 
-            {/* Social Icons */}
-            <div className="space-y-5">
-              <h4 className="text-sm font-light tracking-[0.15em] text-zinc-300 uppercase">
-                Follow Us
+          {/* Payment Methods */}
+          <FadeIn delay={0.2}>
+            <div className="space-y-6">
+              <h4 className="font-bold text-white">
+                {footerT("paymentMethods")}
               </h4>
+              <FadeInStagger
+                className="grid grid-cols-2 gap-2"
+                staggerDelay={0.05}
+              >
+                {paymentMethods.map((method) => (
+                  <FadeInStaggerItem key={method.label}>
+                    <PaymentBadge icon={method.icon} label={method.label} />
+                  </FadeInStaggerItem>
+                ))}
+              </FadeInStagger>
+            </div>
+          </FadeIn>
+
+          {/* Social Links */}
+          <FadeIn delay={0.3}>
+            <div className="space-y-6">
+              <h4 className="font-bold text-white">{footerT("followUs")}</h4>
               <div className="flex gap-3">
-                {/* Facebook */}
-                <a
-                  href="#"
-                  className="w-9 h-9 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-white/10 hover:border-white/20 transition-all duration-300 group"
-                >
-                  <svg
-                    className="w-4 h-4 text-zinc-500 group-hover:text-white transition-colors"
-                    fill="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
-                  </svg>
-                </a>
+                {socialLinks.map(({ href, label, icon }) => (
+                  <SocialLink
+                    key={label}
+                    href={href}
+                    label={label}
+                    icon={icon}
+                  />
+                ))}
+              </div>
 
-                {/* Instagram */}
-                <a
-                  href="#"
-                  className="w-9 h-9 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-white/10 hover:border-white/20 transition-all duration-300 group"
+              {/* Newsletter hint or CTA */}
+              <div className="pt-4">
+                <LocaleLink
+                  href="/quote"
+                  className="group inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-cyan-500/10 to-blue-500/10 border border-cyan-500/20 text-sm text-cyan-400 hover:border-cyan-400/40 hover:shadow-[0_0_30px_rgba(6,182,212,0.2)] transition-all duration-300"
                 >
-                  <svg
-                    className="w-4 h-4 text-zinc-500 group-hover:text-white transition-colors"
-                    fill="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z" />
-                  </svg>
-                </a>
+                  <Sparkles className="w-4 h-4" />
+                  <span>{footerT("instantQuote")}</span>
+                  <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </LocaleLink>
+              </div>
+            </div>
+          </FadeIn>
+        </div>
 
-                {/* Twitter/X */}
-                <a
-                  href="#"
-                  className="w-9 h-9 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-white/10 hover:border-white/20 transition-all duration-300 group"
-                >
-                  <svg
-                    className="w-4 h-4 text-zinc-500 group-hover:text-white transition-colors"
-                    fill="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-                  </svg>
-                </a>
+        {/* Bottom bar */}
+        <FadeIn delay={0.4}>
+          <div className="mt-16 pt-8 border-t border-white/5">
+            <div className="flex flex-col md:flex-row justify-between items-center gap-6">
+              {/* Copyright */}
+              <p className="text-sm text-zinc-600 font-light">
+                {footerT("rights")}
+              </p>
+
+              {/* Legal links */}
+              <div className="flex items-center gap-8">
+                <FooterLink href="/privacy">
+                  {footerT("privacyPolicy")}
+                </FooterLink>
+                <FooterLink href="/terms">
+                  {footerT("termsOfService")}
+                </FooterLink>
               </div>
             </div>
           </div>
-        </div>
+        </FadeIn>
 
-        {/* Bottom Bar */}
-        <div className="mt-16 pt-8 border-t border-white/5 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-zinc-600 tracking-wide font-light">
-          <p>&copy; {new Date().getFullYear()} PrintQuote. All rights reserved.</p>
-          <div className="flex items-center gap-6">
-            <FooterLink href="/privacy">Privacy Policy</FooterLink>
-            <FooterLink href="/terms">Terms of Service</FooterLink>
-          </div>
-        </div>
+        {/* Decorative bottom line */}
+        <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-1/2 h-px bg-gradient-to-r from-transparent via-cyan-500/30 to-transparent" />
       </div>
     </footer>
   );

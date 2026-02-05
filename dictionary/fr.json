@@ -2,13 +2,38 @@
   "common": {
     "navigation": {
       "home": "Accueil",
+      "quote": "Devis Instantané",
+      "services": "Services",
       "about": "À propos",
       "contact": "Contact"
+    },
+    "footer": {
+      "quickLinks": "Liens rapides",
+      "instantQuote": "Devis instantané",
+      "description": "Services d'impression 3D haut de gamme avec devis instantanés, prix transparents et qualité garantie.",
+      "location": "Le Caire, Égypte",
+      "paymentMethods": "Modes de Paiement",
+      "vodafoneCash": "Vodafone Cash",
+      "instapay": "Instapay",
+      "bankTransfer": "Virement",
+      "cash": "Espèces",
+      "followUs": "Suivez-nous",
+      "privacyPolicy": "Politique de Confidentialité",
+      "termsOfService": "Conditions d'Utilisation",
+      "email": "support@thecybernav.com",
+      "rights": "© 2026 thecybernav. Tous droits réservés."
     },
     "actions": {
       "submit": "Soumettre",
       "cancel": "Annuler",
       "close": "Fermer"
+    },
+    "header": {
+      "signIn": "Connexion",
+      "signUp": "Inscription",
+      "viewDashboard": "Voir le Tableau de Bord",
+      "user": "Utilisateur",
+      "language": "Langue"
     }
   },
   "home": {
@@ -18,12 +43,340 @@
       "description": "Téléchargez votre fichier STL, sélectionnez vos préférences et recevez une estimation de prix précise en quelques secondes. Impression de qualité professionnelle avec des délais rapides.",
       "cta": {
         "primary": "Obtenir un Devis",
-        "secondary": "En Savoir Plus"
-      }
+        "secondary": "Voir Comment Ça Marche"
+      },
+      "badge": "Devis instantanés en quelques secondes"
+    },
+    "howItWorks": {
+      "title": "Comment Ça Marche",
+      "subtitle": "De l'idée à la réalité imprimée en trois étapes simples",
+      "steps": [
+        {
+          "title": "Téléchargez Votre Fichier",
+          "description": "Glissez-déposez simplement votre fichier STL dans notre système. Nous prenons en charge tous les formats de fichiers 3D standard et les analysons instantanément."
+        },
+        {
+          "title": "Configurez les Paramètres",
+          "description": "Choisissez votre matériau préféré, la densité de remplissage, la hauteur de couche et la couleur. Notre système calcule les paramètres optimaux pour votre impression."
+        },
+        {
+          "title": "Recevez et Imprimez",
+          "description": "Obtenez votre devis instantané, passez votre commande et nous nous occupons du reste. Livraison rapide avec qualité professionnelle garantie."
+        }
+      ]
+    },
+    "features": {
+      "title": "Conçu pour l'Excellence",
+      "subtitle": "Tout ce dont vous avez besoin pour une impression 3D professionnelle",
+      "items": [
+        {
+          "title": "Devis Instantanés",
+          "description": "Obtenez des prix précis en quelques secondes grâce à notre algorithme avancé qui analyse la complexité, les dimensions et les exigences de votre modèle."
+        },
+        {
+          "title": "Qualité Premium",
+          "description": "Des imprimantes de qualité industrielle et des matériaux premium garantissent que chaque impression répond aux normes les plus élevées de qualité et de précision."
+        },
+        {
+          "title": "Délais Rapides",
+          "description": "Un flux de production optimisé signifie que vous obtenez vos impressions plus rapidement sans compromettre la qualité ou l'attention aux détails."
+        },
+        {
+          "title": "Matériaux Certifiés",
+          "description": "Tous nos matériaux sont certifiés et testés pour leur cohérence, garantissant des résultats fiables et reproductibles à chaque fois."
+        },
+        {
+          "title": "Multiples Matériaux",
+          "description": "Choisissez parmi PLA, ABS, PETG, TPU et plus encore. Chaque matériau est sélectionné pour des applications et caractéristiques de performance spécifiques."
+        },
+        {
+          "title": "Support Expert",
+          "description": "Notre équipe de spécialistes de l'impression 3D est là pour vous aider avec la sélection des matériaux, l'optimisation du design et les questions techniques."
+        }
+      ]
+    },
+    "materials": {
+      "title": "Matériaux Premium",
+      "subtitle": "Filaments de qualité professionnelle pour chaque application",
+      "items": [
+        {
+          "name": "PLA",
+          "description": "Polyvalent et écologique, parfait pour les prototypes et les objets décoratifs.",
+          "properties": [
+            "Biodégradable",
+            "Facile à imprimer",
+            "Couleurs vibrantes"
+          ]
+        },
+        {
+          "name": "ABS",
+          "description": "Durable et résistant à la chaleur, idéal pour les pièces fonctionnelles et les boîtiers.",
+          "properties": [
+            "Haute résistance",
+            "Résistant à la chaleur",
+            "Résistant aux chocs"
+          ]
+        },
+        {
+          "name": "PETG",
+          "description": "Le meilleur des deux mondes - solide, flexible et facile à imprimer.",
+          "properties": [
+            "Résistant aux produits chimiques",
+            "Alimentaire",
+            "Flexible"
+          ]
+        },
+        {
+          "name": "TPU",
+          "description": "Flexible et caoutchouteux, idéal pour les joints, les scellés et les wearables.",
+          "properties": [
+            "Très flexible",
+            "Résistant à l'usure",
+            "Absorbeur de chocs"
+          ]
+        }
+      ]
+    },
+    "stats": {
+      "items": [
+        { "value": 1000, "suffix": "+", "label": "Projets Réalisés" },
+        { "value": 500, "suffix": "+", "label": "Clients Satisfaits" },
+        { "value": 99, "suffix": "%", "label": "Taux de Qualité" },
+        { "value": 24, "suffix": "h", "label": "Délai Moyen" }
+      ]
+    },
+    "testimonials": {
+      "title": "Ce Que Disent Nos Clients",
+      "subtitle": "Rejoignez des centaines de clients satisfaits qui nous font confiance pour leurs besoins d'impression 3D",
+      "items": [
+        {
+          "name": "Ahmed Hassan",
+          "role": "Étudiant en Ingénierie",
+          "content": "La fonction de devis instantané m'a fait gagner beaucoup de temps. La qualité de mes prototypes de projet a dépassé mes attentes. Hautement recommandé pour les étudiants !",
+          "rating": 5
+        },
+        {
+          "name": "Sara Mohamed",
+          "role": "Designer Produit",
+          "content": "En tant que designer, j'ai besoin de services d'impression 3D fiables. La variété des matériaux et la qualité d'impression sont exceptionnelles. Mon service préféré pour tous mes besoins de prototypage.",
+          "rating": 5
+        },
+        {
+          "name": "Youssef Ibrahim",
+          "role": "Fondateur de Startup",
+          "content": "Délais rapides et qualité professionnelle. Ils nous ont aidés à itérer rapidement sur nos conceptions de produits. L'équipe comprend vraiment les exigences techniques.",
+          "rating": 5
+        }
+      ]
+    },
+    "faq": {
+      "title": "Questions Fréquentes",
+      "subtitle": "Tout ce que vous devez savoir sur nos services d'impression 3D",
+      "items": [
+        {
+          "question": "Quels formats de fichiers acceptez-vous ?",
+          "answer": "Nous acceptons principalement les fichiers STL, qui est le format standard pour l'impression 3D. La plupart des logiciels de modélisation 3D peuvent exporter en STL. Si vous avez des fichiers dans d'autres formats comme OBJ ou 3MF, contactez-nous et nous vous aiderons à les convertir."
+        },
+        {
+          "question": "Quelle est la précision des devis instantanés ?",
+          "answer": "Nos devis sont très précis car ils sont calculés en utilisant les mêmes algorithmes que nous utilisons pour l'impression réelle. Le prix final peut varier uniquement s'il y a des exigences spécifiques ou des problèmes détectés lors de l'inspection pré-impression."
+        },
+        {
+          "question": "Quel est votre délai de livraison ?",
+          "answer": "Le délai standard est de 24-48 heures pour la plupart des impressions. Les impressions plus grandes ou plus complexes peuvent prendre plus de temps. Nous offrons également des services express pour les projets urgents - contactez-nous pour discuter de votre calendrier."
+        },
+        {
+          "question": "Offrez-vous des réductions étudiantes ?",
+          "answer": "Oui ! Nous soutenons les étudiants et les projets académiques. Vérifiez votre statut d'étudiant lors de l'inscription pour débloquer des tarifs spéciaux sur toutes vos impressions. Nous croyons en rendant l'impression 3D accessible pour l'éducation."
+        },
+        {
+          "question": "Quels modes de paiement acceptez-vous ?",
+          "answer": "Nous acceptons Vodafone Cash, InstaPay, Virement Bancaire et Paiement à la Livraison. Choisissez votre méthode préférée lors du paiement pour une expérience fluide."
+        },
+        {
+          "question": "Puis-je suivre ma commande ?",
+          "answer": "Absolument ! Une fois votre commande passée, vous pouvez suivre son statut via votre tableau de bord. Nous vous enverrons également des mises à jour par email à chaque étape du processus."
+        }
+      ]
+    },
+    "cta": {
+      "title": "Prêt à Donner Vie à Vos Idées ?",
+      "description": "Téléchargez votre modèle 3D maintenant et obtenez un devis instantané. L'impression de qualité professionnelle n'est qu'à quelques clics.",
+      "button": "Obtenez Votre Devis Gratuit"
     }
   },
   "about-us": {
     "title": "À Propos de Nous",
     "description": "Nous nous engageons à fournir des services d'impression 3D de qualité."
+  },
+  "quote": {
+    "badge": "Calculateur de Devis Instantané",
+    "title": "Obtenez Votre Devis",
+    "subtitle": "Téléchargez votre fichier STL et configurez vos paramètres d'impression",
+    "sections": {
+      "file": "Télécharger le Fichier",
+      "settings": "Paramètres d'Impression"
+    },
+    "file": {
+      "dragDrop": "Glissez-déposez votre fichier STL",
+      "dropHere": "Déposez votre fichier ici",
+      "orBrowse": "ou cliquez pour parcourir",
+      "myFiles": "Mes Fichiers",
+      "fromLibrary": "De la bibliothèque",
+      "uploadToLibrary": "Télécharger des fichiers dans votre bibliothèque"
+    },
+    "settings": {
+      "material": "Matériau",
+      "infill": "Densité de Remplissage",
+      "layerHeight": "Hauteur de Couche",
+      "supports": "Activer les Supports",
+      "color": "Couleur",
+      "selected": "Sélectionné",
+      "unavailable": "Indisponible"
+    },
+    "materials": {
+      "pla": "PLA - Facile, idéal pour débutants",
+      "abs": "ABS - Robuste, résistant à la chaleur",
+      "petg": "PETG - Durable et polyvalent",
+      "tpu": "TPU - Flexible et caoutchouteux",
+      "nylon": "NYLON - Solide, faible friction",
+      "asa": "ASA - Résistant aux UV",
+      "pc": "PC - Résistance maximale aux chocs"
+    },
+    "colors": {
+      "white": "Blanc",
+      "black": "Noir",
+      "red": "Rouge",
+      "blue": "Bleu",
+      "green": "Vert",
+      "yellow": "Jaune",
+      "orange": "Orange",
+      "purple": "Violet",
+      "pink": "Rose",
+      "gray": "Gris"
+    },
+    "actions": {
+      "getQuote": "Obtenir un Devis",
+      "analyzing": "Analyse en cours...",
+      "wait": "Attendez {seconds}s",
+      "signIn": "Connexion",
+      "signInToContinue": "Connectez-vous pour continuer",
+      "save": "Enregistrer",
+      "saving": "Enregistrement...",
+      "saved": "Enregistré"
+    },
+    "status": {
+      "analyzing": "Analyse de votre modèle...",
+      "uploadToStart": "Téléchargez un fichier pour commencer",
+      "freeQuoteAvailable": "1 devis gratuit disponible.",
+      "forMore": "pour plus.",
+      "signInForMore": "Connectez-vous pour des devis illimités",
+      "quotesRemaining": "{count} devis restant(s) cette minute",
+      "pleaseWait": "Veuillez patienter {seconds}s",
+      "toSaveQuote": "pour enregistrer ce devis"
+    },
+    "results": {
+      "title": "Résumé du Devis",
+      "estimatedPrice": "Prix Estimé",
+      "printTime": "Temps d'Impression",
+      "material": "Matériau",
+      "layers": "Couches",
+      "dimensions": "Dimensions",
+      "breakdown": "Détail des Prix",
+      "minutes": "min"
+    },
+    "breakdown": {
+      "material": "Matériau",
+      "support": "Support",
+      "labor": "Main d'œuvre",
+      "complexity": "Complexité",
+      "setup": "Frais de mise en place",
+      "total": "Total"
+    },
+    "warnings": {
+      "nonManifold": "Le modèle peut avoir une géométrie non-manifold"
+    },
+    "errors": {
+      "stlOnly": "Veuillez télécharger un fichier STL",
+      "rateLimitWait": "Veuillez patienter {seconds} secondes avant de demander un autre devis.",
+      "freeQuoteUsed": "Vous avez utilisé votre devis gratuit. Veuillez vous connecter pour continuer.",
+      "fetchFailed": "Échec de la récupération du fichier de la bibliothèque",
+      "noFile": "Aucun fichier sélectionné",
+      "analysisFailed": "L'analyse a échoué",
+      "saveFailed": "Échec de l'enregistrement du devis"
+    }
+  },
+  "services": {
+    "badge": "Nos Services",
+    "title": "Services d'Impression 3D Professionnels",
+    "subtitle": "Du prototypage rapide aux séries de production, nous offrons précision et qualité pour tous vos besoins d'impression 3D.",
+    "comingSoon": "Bientôt Disponible",
+    "getQuote": "Obtenir un Devis",
+    "fdmPrinting": {
+      "title": "Impression 3D FDM",
+      "description": "Modélisation par dépôt de fil fondu de qualité professionnelle avec une large gamme de matériaux. Parfait pour les prototypes, pièces fonctionnelles et projets créatifs.",
+      "features": [
+        "PLA, ABS, PETG et plus",
+        "Hauteurs de couche de 0,1mm à 0,3mm",
+        "Taille de construction max 250×210×210mm",
+        "Délai rapide 24-48 heures"
+      ]
+    },
+    "resinPrinting": {
+      "title": "Impression Résine (SLA/DLP)",
+      "description": "Impression résine ultra-détaillée pour miniatures, bijoux, modèles dentaires et pièces de précision nécessitant une finition exceptionnelle.",
+      "features": [
+        "Résolution de couche 50 microns",
+        "Finition de surface lisse",
+        "Idéal pour petites pièces détaillées",
+        "Différents types de résine disponibles"
+      ]
+    },
+    "postProcessing": {
+      "title": "Post-Traitement",
+      "description": "Services de finition professionnels pour améliorer vos impressions. Du lissage à la vapeur d'acétone pour l'ABS à la finition manuelle et la peinture.",
+      "features": [
+        "Lissage vapeur acétone (ABS)",
+        "Ponçage et finition de surface",
+        "Peinture et revêtement",
+        "Assemblage et filetage"
+      ]
+    },
+    "customModeling": {
+      "title": "Modélisation 3D Personnalisée",
+      "description": "Pas de modèle 3D? Notre équipe de design peut créer des modèles personnalisés à partir de croquis, photos ou descriptions. Consultation complète incluse.",
+      "features": [
+        "Conception à partir de zéro",
+        "Réparation et optimisation de modèles",
+        "Consultation technique",
+        "Plusieurs tours de révision"
+      ]
+    },
+    "volumeProduction": {
+      "title": "Production en Volume",
+      "description": "Capacité de production dédiée pour entreprises et équipes de développement. Commandes régulières, planification prioritaire et remises sur volume.",
+      "features": [
+        "Remises sur commandes groupées",
+        "Créneaux de production dédiés",
+        "Planification prioritaire",
+        "Accords SLA personnalisés"
+      ]
+    },
+    "whyUs": {
+      "instant": "Devis Instantanés en Ligne",
+      "quality": "Qualité Garantie",
+      "delivery": "Livraison Rapide",
+      "support": "Support Expert"
+    },
+    "cta": {
+      "title": "Prêt à Démarrer Votre Projet?",
+      "description": "Obtenez un devis instantané pour vos besoins d'impression 3D ou contactez-nous pour des solutions personnalisées.",
+      "primary": "Obtenir un Devis Instantané",
+      "secondary": "Nous Contacter"
+    },
+    "notification": {
+      "text": "Vous voulez être notifié lors du lancement de nouveaux services?",
+      "link": "Contactez-nous"
+    }
   }
 }

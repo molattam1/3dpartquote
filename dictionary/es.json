@@ -2,13 +2,38 @@
   "common": {
     "navigation": {
       "home": "Inicio",
+      "quote": "Cotización Instantánea",
+      "services": "Servicios",
       "about": "Acerca de",
       "contact": "Contacto"
+    },
+    "footer": {
+      "quickLinks": "Enlaces rápidos",
+      "instantQuote": "Cotización instantánea",
+      "description": "Servicios de impresión 3D premium con cotizaciones instantáneas, precios transparentes y calidad garantizada.",
+      "location": "El Cairo, Egipto",
+      "paymentMethods": "Métodos de Pago",
+      "vodafoneCash": "Vodafone Cash",
+      "instapay": "Instapay",
+      "bankTransfer": "Transferencia",
+      "cash": "Efectivo",
+      "followUs": "Síguenos",
+      "privacyPolicy": "Política de Privacidad",
+      "termsOfService": "Términos de Servicio",
+      "email": "support@thecybernav.com",
+      "rights": "© 2026 thecybernav. Todos los derechos reservados."
     },
     "actions": {
       "submit": "Enviar",
       "cancel": "Cancelar",
       "close": "Cerrar"
+    },
+    "header": {
+      "signIn": "Iniciar Sesión",
+      "signUp": "Registrarse",
+      "viewDashboard": "Ver Panel de Control",
+      "user": "Usuario",
+      "language": "Idioma"
     }
   },
   "home": {
@@ -18,12 +43,340 @@
       "description": "Sube tu archivo STL, selecciona tus preferencias y recibe una estimación de precio precisa en segundos. Impresión de calidad profesional con tiempos de entrega rápidos.",
       "cta": {
         "primary": "Obtener Cotización",
-        "secondary": "Saber Más"
-      }
+        "secondary": "Ver Cómo Funciona"
+      },
+      "badge": "Cotizaciones instantáneas en segundos"
+    },
+    "howItWorks": {
+      "title": "Cómo Funciona",
+      "subtitle": "De la idea a la realidad impresa en tres simples pasos",
+      "steps": [
+        {
+          "title": "Sube Tu Archivo",
+          "description": "Simplemente arrastra y suelta tu archivo STL en nuestro sistema. Soportamos todos los formatos de archivo 3D estándar y los analizamos instantáneamente."
+        },
+        {
+          "title": "Configura los Ajustes",
+          "description": "Elige tu material preferido, densidad de relleno, altura de capa y color. Nuestro sistema calcula los parámetros óptimos para tu impresión."
+        },
+        {
+          "title": "Recibe e Imprime",
+          "description": "Obtén tu cotización instantánea, realiza tu pedido y nosotros nos encargamos del resto. Entrega rápida con calidad profesional garantizada."
+        }
+      ]
+    },
+    "features": {
+      "title": "Construido para la Excelencia",
+      "subtitle": "Todo lo que necesitas para impresión 3D profesional",
+      "items": [
+        {
+          "title": "Cotizaciones Instantáneas",
+          "description": "Obtén precios precisos en segundos con nuestro algoritmo avanzado que analiza la complejidad, dimensiones y requisitos de tu modelo."
+        },
+        {
+          "title": "Calidad Premium",
+          "description": "Impresoras de grado industrial y materiales premium aseguran que cada impresión cumpla los más altos estándares de calidad y precisión."
+        },
+        {
+          "title": "Entrega Rápida",
+          "description": "Un flujo de producción optimizado significa que obtienes tus impresiones más rápido sin comprometer la calidad o atención al detalle."
+        },
+        {
+          "title": "Materiales Verificados",
+          "description": "Todos nuestros materiales están certificados y probados para consistencia, asegurando resultados confiables y repetibles cada vez."
+        },
+        {
+          "title": "Múltiples Materiales",
+          "description": "Elige entre PLA, ABS, PETG, TPU y más. Cada material está seleccionado para aplicaciones específicas y características de rendimiento."
+        },
+        {
+          "title": "Soporte Experto",
+          "description": "Nuestro equipo de especialistas en impresión 3D está aquí para ayudar con selección de materiales, optimización de diseño y preguntas técnicas."
+        }
+      ]
+    },
+    "materials": {
+      "title": "Materiales Premium",
+      "subtitle": "Filamentos de grado profesional para cada aplicación",
+      "items": [
+        {
+          "name": "PLA",
+          "description": "Versátil y ecológico, perfecto para prototipos y artículos decorativos.",
+          "properties": [
+            "Biodegradable",
+            "Fácil de imprimir",
+            "Colores vibrantes"
+          ]
+        },
+        {
+          "name": "ABS",
+          "description": "Duradero y resistente al calor, ideal para piezas funcionales y carcasas.",
+          "properties": [
+            "Alta resistencia",
+            "Resistente al calor",
+            "Resistente a impactos"
+          ]
+        },
+        {
+          "name": "PETG",
+          "description": "Lo mejor de ambos mundos - fuerte, flexible y fácil de imprimir.",
+          "properties": [
+            "Resistente a químicos",
+            "Apto para alimentos",
+            "Flexible"
+          ]
+        },
+        {
+          "name": "TPU",
+          "description": "Flexible y similar al caucho, ideal para juntas, sellos y wearables.",
+          "properties": [
+            "Altamente flexible",
+            "Resistente al desgaste",
+            "Absorbe impactos"
+          ]
+        }
+      ]
+    },
+    "stats": {
+      "items": [
+        { "value": 1000, "suffix": "+", "label": "Proyectos Completados" },
+        { "value": 500, "suffix": "+", "label": "Clientes Felices" },
+        { "value": 99, "suffix": "%", "label": "Tasa de Calidad" },
+        { "value": 24, "suffix": "h", "label": "Tiempo Promedio" }
+      ]
+    },
+    "testimonials": {
+      "title": "Lo Que Dicen Nuestros Clientes",
+      "subtitle": "Únete a cientos de clientes satisfechos que confían en nosotros para sus necesidades de impresión 3D",
+      "items": [
+        {
+          "name": "Ahmed Hassan",
+          "role": "Estudiante de Ingeniería",
+          "content": "La función de cotización instantánea me ahorró mucho tiempo. La calidad de mis prototipos de proyecto superó mis expectativas. ¡Muy recomendado para estudiantes!",
+          "rating": 5
+        },
+        {
+          "name": "Sara Mohamed",
+          "role": "Diseñadora de Productos",
+          "content": "Como diseñadora, necesito servicios de impresión 3D confiables. La variedad de materiales y calidad de impresión son excepcionales. Mi servicio favorito para todas mis necesidades de prototipado.",
+          "rating": 5
+        },
+        {
+          "name": "Youssef Ibrahim",
+          "role": "Fundador de Startup",
+          "content": "Entrega rápida y calidad profesional. Nos ayudaron a iterar rápidamente en nuestros diseños de productos. El equipo realmente entiende los requisitos técnicos.",
+          "rating": 5
+        }
+      ]
+    },
+    "faq": {
+      "title": "Preguntas Frecuentes",
+      "subtitle": "Todo lo que necesitas saber sobre nuestros servicios de impresión 3D",
+      "items": [
+        {
+          "question": "¿Qué formatos de archivo aceptan?",
+          "answer": "Aceptamos principalmente archivos STL, que es el formato estándar para impresión 3D. La mayoría del software de modelado 3D puede exportar a STL. Si tienes archivos en otros formatos como OBJ o 3MF, contáctanos y te ayudaremos a convertirlos."
+        },
+        {
+          "question": "¿Qué tan precisas son las cotizaciones instantáneas?",
+          "answer": "Nuestras cotizaciones son muy precisas ya que se calculan usando los mismos algoritmos que usamos para la impresión real. El precio final solo puede variar si hay requisitos específicos o problemas detectados durante la inspección previa a la impresión."
+        },
+        {
+          "question": "¿Cuál es su tiempo de entrega?",
+          "answer": "El tiempo de entrega estándar es de 24-48 horas para la mayoría de las impresiones. Las impresiones más grandes o complejas pueden tardar más. También ofrecemos servicios express para proyectos urgentes - contáctanos para discutir tu cronograma."
+        },
+        {
+          "question": "¿Ofrecen descuentos para estudiantes?",
+          "answer": "¡Sí! Apoyamos a estudiantes y proyectos académicos. Verifica tu estado de estudiante durante el registro para desbloquear precios especiales en todas tus impresiones. Creemos en hacer la impresión 3D accesible para la educación."
+        },
+        {
+          "question": "¿Qué métodos de pago aceptan?",
+          "answer": "Aceptamos Vodafone Cash, InstaPay, Transferencia Bancaria y Pago contra Entrega. Elige tu método preferido al pagar para una experiencia fluida."
+        },
+        {
+          "question": "¿Puedo rastrear mi pedido?",
+          "answer": "¡Por supuesto! Una vez que se realiza tu pedido, puedes rastrear su estado a través de tu panel de control. También te enviaremos actualizaciones por correo electrónico en cada etapa del proceso."
+        }
+      ]
+    },
+    "cta": {
+      "title": "¿Listo para Dar Vida a Tus Ideas?",
+      "description": "Sube tu modelo 3D ahora y obtén una cotización instantánea. La impresión de calidad profesional está a solo unos clics.",
+      "button": "Obtén Tu Cotización Gratis"
     }
   },
   "about-us": {
     "title": "Sobre Nosotros",
     "description": "Estamos comprometidos a proporcionar servicios de impresión 3D de calidad."
+  },
+  "quote": {
+    "badge": "Calculadora de Cotización Instantánea",
+    "title": "Obtén Tu Cotización",
+    "subtitle": "Sube tu archivo STL y configura los ajustes de impresión",
+    "sections": {
+      "file": "Subir Archivo",
+      "settings": "Ajustes de Impresión"
+    },
+    "file": {
+      "dragDrop": "Arrastra y suelta tu archivo STL",
+      "dropHere": "Suelta tu archivo aquí",
+      "orBrowse": "o haz clic para explorar",
+      "myFiles": "Mis Archivos",
+      "fromLibrary": "De la biblioteca",
+      "uploadToLibrary": "Subir archivos a tu biblioteca"
+    },
+    "settings": {
+      "material": "Material",
+      "infill": "Densidad de Relleno",
+      "layerHeight": "Altura de Capa",
+      "supports": "Activar Soportes",
+      "color": "Color",
+      "selected": "Seleccionado",
+      "unavailable": "No disponible"
+    },
+    "materials": {
+      "pla": "PLA - Fácil, ideal para principiantes",
+      "abs": "ABS - Resistente al calor",
+      "petg": "PETG - Duradero y versátil",
+      "tpu": "TPU - Flexible y elástico",
+      "nylon": "NYLON - Fuerte, baja fricción",
+      "asa": "ASA - Resistente a UV",
+      "pc": "PC - Máxima resistencia al impacto"
+    },
+    "colors": {
+      "white": "Blanco",
+      "black": "Negro",
+      "red": "Rojo",
+      "blue": "Azul",
+      "green": "Verde",
+      "yellow": "Amarillo",
+      "orange": "Naranja",
+      "purple": "Morado",
+      "pink": "Rosa",
+      "gray": "Gris"
+    },
+    "actions": {
+      "getQuote": "Obtener Cotización",
+      "analyzing": "Analizando...",
+      "wait": "Espera {seconds}s",
+      "signIn": "Iniciar Sesión",
+      "signInToContinue": "Inicia sesión para continuar",
+      "save": "Guardar",
+      "saving": "Guardando...",
+      "saved": "Guardado"
+    },
+    "status": {
+      "analyzing": "Analizando tu modelo...",
+      "uploadToStart": "Sube un archivo para comenzar",
+      "freeQuoteAvailable": "1 cotización gratis disponible.",
+      "forMore": "para más.",
+      "signInForMore": "Inicia sesión para cotizaciones ilimitadas",
+      "quotesRemaining": "{count} cotización(es) restante(s) este minuto",
+      "pleaseWait": "Por favor espera {seconds}s",
+      "toSaveQuote": "para guardar esta cotización"
+    },
+    "results": {
+      "title": "Resumen de Cotización",
+      "estimatedPrice": "Precio Estimado",
+      "printTime": "Tiempo de Impresión",
+      "material": "Material",
+      "layers": "Capas",
+      "dimensions": "Dimensiones",
+      "breakdown": "Desglose de Precios",
+      "minutes": "min"
+    },
+    "breakdown": {
+      "material": "Material",
+      "support": "Soporte",
+      "labor": "Mano de obra",
+      "complexity": "Complejidad",
+      "setup": "Tarifa de configuración",
+      "total": "Total"
+    },
+    "warnings": {
+      "nonManifold": "El modelo puede tener geometría no manifold"
+    },
+    "errors": {
+      "stlOnly": "Por favor sube un archivo STL",
+      "rateLimitWait": "Por favor espera {seconds} segundos antes de solicitar otra cotización.",
+      "freeQuoteUsed": "Has usado tu cotización gratis. Por favor inicia sesión para continuar.",
+      "fetchFailed": "Error al obtener archivo de la biblioteca",
+      "noFile": "Ningún archivo seleccionado",
+      "analysisFailed": "El análisis falló",
+      "saveFailed": "Error al guardar la cotización"
+    }
+  },
+  "services": {
+    "badge": "Nuestros Servicios",
+    "title": "Servicios Profesionales de Impresión 3D",
+    "subtitle": "Desde prototipado rápido hasta producción en serie, ofrecemos precisión y calidad para todas tus necesidades de impresión 3D.",
+    "comingSoon": "Próximamente",
+    "getQuote": "Obtener Cotización",
+    "fdmPrinting": {
+      "title": "Impresión 3D FDM",
+      "description": "Modelado por deposición fundida de grado profesional con una amplia gama de materiales. Perfecto para prototipos, piezas funcionales y proyectos creativos.",
+      "features": [
+        "PLA, ABS, PETG y más",
+        "Alturas de capa de 0.1mm a 0.3mm",
+        "Tamaño máximo 250×210×210mm",
+        "Entrega rápida 24-48 horas"
+      ]
+    },
+    "resinPrinting": {
+      "title": "Impresión de Resina (SLA/DLP)",
+      "description": "Impresión de resina de ultra-alto detalle para miniaturas, joyería, modelos dentales y piezas de precisión que requieren acabado excepcional.",
+      "features": [
+        "Resolución de capa de 50 micras",
+        "Acabado de superficie suave",
+        "Ideal para piezas pequeñas detalladas",
+        "Varios tipos de resina disponibles"
+      ]
+    },
+    "postProcessing": {
+      "title": "Post-Procesamiento",
+      "description": "Servicios de acabado profesional para mejorar tus impresiones. Desde suavizado con vapor de acetona para ABS hasta acabado manual y pintura.",
+      "features": [
+        "Suavizado con vapor de acetona (ABS)",
+        "Lijado y acabado de superficie",
+        "Pintura y recubrimiento",
+        "Ensamblaje y roscado"
+      ]
+    },
+    "customModeling": {
+      "title": "Modelado 3D Personalizado",
+      "description": "¿No tienes un modelo 3D? Nuestro equipo de diseño puede crear modelos personalizados a partir de bocetos, fotos o descripciones. Consulta completa incluida.",
+      "features": [
+        "Diseño desde cero",
+        "Reparación y optimización de modelos",
+        "Consulta técnica",
+        "Múltiples rondas de revisión"
+      ]
+    },
+    "volumeProduction": {
+      "title": "Producción en Volumen",
+      "description": "Capacidad de producción dedicada para empresas y equipos de desarrollo. Pedidos regulares, programación prioritaria y descuentos por volumen.",
+      "features": [
+        "Descuentos por pedidos grandes",
+        "Espacios de producción dedicados",
+        "Programación prioritaria",
+        "Acuerdos SLA personalizados"
+      ]
+    },
+    "whyUs": {
+      "instant": "Cotizaciones Instantáneas Online",
+      "quality": "Calidad Garantizada",
+      "delivery": "Entrega Rápida",
+      "support": "Soporte Experto"
+    },
+    "cta": {
+      "title": "¿Listo para Iniciar Tu Proyecto?",
+      "description": "Obtén una cotización instantánea para tus necesidades de impresión 3D o contáctanos para soluciones personalizadas.",
+      "primary": "Obtener Cotización Instantánea",
+      "secondary": "Contáctanos"
+    },
+    "notification": {
+      "text": "¿Quieres ser notificado cuando se lancen nuevos servicios?",
+      "link": "Contáctanos"
+    }
   }
 }

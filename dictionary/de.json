@@ -2,13 +2,38 @@
   "common": {
     "navigation": {
       "home": "Startseite",
+      "quote": "Sofortangebot",
+      "services": "Dienstleistungen",
       "about": "Über",
       "contact": "Kontakt"
+    },
+    "footer": {
+      "quickLinks": "Schnellzugriff",
+      "instantQuote": "Sofortangebot",
+      "description": "Erstklassige 3D-Druckdienstleistungen mit sofortigen Angeboten, transparenter Preisgestaltung und garantierter Qualität.",
+      "location": "Kairo, Ägypten",
+      "paymentMethods": "Zahlungsmethoden",
+      "vodafoneCash": "Vodafone Cash",
+      "instapay": "Instapay",
+      "bankTransfer": "Überweisung",
+      "cash": "Bargeld",
+      "followUs": "Folgen Sie uns",
+      "privacyPolicy": "Datenschutzrichtlinie",
+      "termsOfService": "Nutzungsbedingungen",
+      "email": "support@thecybernav.com",
+      "rights": "© 2026 thecybernav. Alle Rechte vorbehalten."
     },
     "actions": {
       "submit": "Absenden",
       "cancel": "Abbrechen",
       "close": "Schließen"
+    },
+    "header": {
+      "signIn": "Anmelden",
+      "signUp": "Registrieren",
+      "viewDashboard": "Dashboard Anzeigen",
+      "user": "Benutzer",
+      "language": "Sprache"
     }
   },
   "home": {
@@ -18,12 +43,328 @@
       "description": "Laden Sie Ihre STL-Datei hoch, wählen Sie Ihre Präferenzen und erhalten Sie in Sekunden eine genaue Preisschätzung. Professionelle Druckqualität mit schnellen Lieferzeiten.",
       "cta": {
         "primary": "Angebot Erhalten",
-        "secondary": "Mehr Erfahren"
-      }
+        "secondary": "So Funktioniert's"
+      },
+      "badge": "Sofortangebote in Sekundenschnelle"
+    },
+    "howItWorks": {
+      "title": "So Funktioniert's",
+      "subtitle": "Von der Idee zur gedruckten Realität in drei einfachen Schritten",
+      "steps": [
+        {
+          "title": "Datei Hochladen",
+          "description": "Ziehen Sie Ihre STL-Datei einfach per Drag & Drop in unser System. Wir unterstützen alle Standard-3D-Dateiformate und analysieren sie sofort."
+        },
+        {
+          "title": "Einstellungen Konfigurieren",
+          "description": "Wählen Sie Ihr bevorzugtes Material, Fülldichte, Schichthöhe und Farbe. Unser System berechnet die optimalen Parameter für Ihren Druck."
+        },
+        {
+          "title": "Empfangen & Drucken",
+          "description": "Erhalten Sie Ihr sofortiges Angebot, geben Sie Ihre Bestellung auf und wir kümmern uns um den Rest. Schnelle Lieferung mit garantierter professioneller Qualität."
+        }
+      ]
+    },
+    "features": {
+      "title": "Für Exzellenz Gebaut",
+      "subtitle": "Alles was Sie für professionellen 3D-Druck benötigen",
+      "items": [
+        {
+          "title": "Sofortige Angebote",
+          "description": "Erhalten Sie genaue Preise in Sekunden mit unserem fortschrittlichen Algorithmus, der die Komplexität, Abmessungen und Anforderungen Ihres Modells analysiert."
+        },
+        {
+          "title": "Premium Qualität",
+          "description": "Industriequalitäts-Drucker und Premium-Materialien stellen sicher, dass jeder Druck die höchsten Qualitäts- und Präzisionsstandards erfüllt."
+        },
+        {
+          "title": "Schnelle Lieferung",
+          "description": "Optimierter Produktionsablauf bedeutet, dass Sie Ihre Drucke schneller erhalten, ohne Kompromisse bei Qualität oder Liebe zum Detail."
+        },
+        {
+          "title": "Zertifizierte Materialien",
+          "description": "Alle unsere Materialien sind zertifiziert und auf Konsistenz getestet, was zuverlässige und wiederholbare Ergebnisse jedes Mal gewährleistet."
+        },
+        {
+          "title": "Mehrere Materialien",
+          "description": "Wählen Sie aus PLA, ABS, PETG, TPU und mehr. Jedes Material ist für spezifische Anwendungen und Leistungsmerkmale ausgewählt."
+        },
+        {
+          "title": "Expertenunterstützung",
+          "description": "Unser Team von 3D-Druck-Spezialisten ist hier, um bei Materialauswahl, Designoptimierung und technischen Fragen zu helfen."
+        }
+      ]
+    },
+    "materials": {
+      "title": "Premium Materialien",
+      "subtitle": "Professionelle Filamente für jede Anwendung",
+      "items": [
+        {
+          "name": "PLA",
+          "description": "Vielseitig und umweltfreundlich, perfekt für Prototypen und dekorative Objekte.",
+          "properties": [
+            "Biologisch abbaubar",
+            "Einfach zu drucken",
+            "Lebendige Farben"
+          ]
+        },
+        {
+          "name": "ABS",
+          "description": "Langlebig und hitzebeständig, ideal für funktionale Teile und Gehäuse.",
+          "properties": ["Hohe Festigkeit", "Hitzebeständig", "Stoßfest"]
+        },
+        {
+          "name": "PETG",
+          "description": "Das Beste aus beiden Welten - stark, flexibel und einfach zu drucken.",
+          "properties": ["Chemikalienbeständig", "Lebensmittelecht", "Flexibel"]
+        },
+        {
+          "name": "TPU",
+          "description": "Flexibel und gummiartig, ideal für Dichtungen, Verschlüsse und Wearables.",
+          "properties": ["Hochflexibel", "Verschleißfest", "Stoßdämpfend"]
+        }
+      ]
+    },
+    "stats": {
+      "items": [
+        { "value": 1000, "suffix": "+", "label": "Projekte Abgeschlossen" },
+        { "value": 500, "suffix": "+", "label": "Zufriedene Kunden" },
+        { "value": 99, "suffix": "%", "label": "Qualitätsrate" },
+        { "value": 24, "suffix": "h", "label": "Durchschn. Lieferzeit" }
+      ]
+    },
+    "testimonials": {
+      "title": "Was Unsere Kunden Sagen",
+      "subtitle": "Schließen Sie sich Hunderten zufriedener Kunden an, die uns mit ihren 3D-Druckbedürfnissen vertrauen",
+      "items": [
+        {
+          "name": "Ahmed Hassan",
+          "role": "Ingenieurstudent",
+          "content": "Die Sofortangebots-Funktion hat mir viel Zeit gespart. Die Qualität meiner Projektprototypen hat meine Erwartungen übertroffen. Sehr empfehlenswert für Studenten!",
+          "rating": 5
+        },
+        {
+          "name": "Sara Mohamed",
+          "role": "Produktdesignerin",
+          "content": "Als Designerin brauche ich zuverlässige 3D-Druckdienste. Die Materialvielfalt und Druckqualität sind außergewöhnlich. Mein Go-to-Service für alle Prototyping-Bedürfnisse.",
+          "rating": 5
+        },
+        {
+          "name": "Youssef Ibrahim",
+          "role": "Startup-Gründer",
+          "content": "Schnelle Lieferung und professionelle Qualität. Sie haben uns geholfen, schnell an unseren Produktdesigns zu iterieren. Das Team versteht wirklich technische Anforderungen.",
+          "rating": 5
+        }
+      ]
+    },
+    "faq": {
+      "title": "Häufig Gestellte Fragen",
+      "subtitle": "Alles was Sie über unsere 3D-Druckdienste wissen müssen",
+      "items": [
+        {
+          "question": "Welche Dateiformate akzeptieren Sie?",
+          "answer": "Wir akzeptieren hauptsächlich STL-Dateien, das Standardformat für 3D-Druck. Die meisten 3D-Modellierungssoftware können nach STL exportieren. Wenn Sie Dateien in anderen Formaten wie OBJ oder 3MF haben, kontaktieren Sie uns und wir helfen Ihnen bei der Konvertierung."
+        },
+        {
+          "question": "Wie genau sind die Sofortangebote?",
+          "answer": "Unsere Angebote sind sehr genau, da sie mit denselben Algorithmen berechnet werden, die wir für den tatsächlichen Druck verwenden. Der Endpreis kann nur variieren, wenn spezifische Anforderungen oder Probleme bei der Vordruckinspektion festgestellt werden."
+        },
+        {
+          "question": "Was ist Ihre Lieferzeit?",
+          "answer": "Die Standardlieferzeit beträgt 24-48 Stunden für die meisten Drucke. Größere oder komplexere Drucke können länger dauern. Wir bieten auch Express-Services für zeitkritische Projekte an - kontaktieren Sie uns, um Ihren Zeitplan zu besprechen."
+        },
+        {
+          "question": "Bieten Sie Studentenrabatte an?",
+          "answer": "Ja! Wir unterstützen Studenten und akademische Projekte. Verifizieren Sie Ihren Studentenstatus bei der Anmeldung, um Sonderpreise für alle Ihre Drucke freizuschalten. Wir glauben daran, 3D-Druck für Bildung zugänglich zu machen."
+        },
+        {
+          "question": "Welche Zahlungsmethoden akzeptieren Sie?",
+          "answer": "Wir akzeptieren Vodafone Cash, InstaPay, Banküberweisung und Nachnahme. Wählen Sie Ihre bevorzugte Methode an der Kasse für ein nahtloses Zahlungserlebnis."
+        },
+        {
+          "question": "Kann ich meine Bestellung verfolgen?",
+          "answer": "Absolut! Sobald Ihre Bestellung aufgegeben wurde, können Sie deren Status über Ihr Dashboard verfolgen. Wir senden Ihnen auch Updates per E-Mail in jeder Phase des Prozesses."
+        }
+      ]
+    },
+    "cta": {
+      "title": "Bereit, Ihre Ideen zum Leben zu Erwecken?",
+      "description": "Laden Sie Ihr 3D-Modell jetzt hoch und erhalten Sie ein sofortiges Angebot. Professioneller Qualitätsdruck ist nur wenige Klicks entfernt.",
+      "button": "Kostenloses Angebot Erhalten"
     }
   },
   "about-us": {
     "title": "Über Uns",
     "description": "Wir sind bestrebt, qualitativ hochwertige 3D-Druckdienste anzubieten."
+  },
+  "quote": {
+    "badge": "Sofortangebot-Rechner",
+    "title": "Erhalten Sie Ihr Angebot",
+    "subtitle": "Laden Sie Ihre STL-Datei hoch und konfigurieren Sie Ihre Druckeinstellungen",
+    "sections": {
+      "file": "Datei Hochladen",
+      "settings": "Druckeinstellungen"
+    },
+    "file": {
+      "dragDrop": "STL-Datei per Drag & Drop",
+      "dropHere": "Datei hier ablegen",
+      "orBrowse": "oder klicken zum Durchsuchen",
+      "myFiles": "Meine Dateien",
+      "fromLibrary": "Aus Bibliothek",
+      "uploadToLibrary": "Dateien in Ihre Bibliothek hochladen"
+    },
+    "settings": {
+      "material": "Material",
+      "infill": "Fülldichte",
+      "layerHeight": "Schichthöhe",
+      "supports": "Stützstrukturen aktivieren",
+      "color": "Farbe",
+      "selected": "Ausgewählt",
+      "unavailable": "Nicht verfügbar"
+    },
+    "materials": {
+      "pla": "PLA - Einfach, anfängerfreundlich",
+      "abs": "ABS - Robust, hitzebeständig",
+      "petg": "PETG - Langlebiger Allrounder",
+      "tpu": "TPU - Flexibel und gummiartig",
+      "nylon": "NYLON - Stark, reibungsarm",
+      "asa": "ASA - UV-, witterungsbeständig",
+      "pc": "PC - Maximale Schlagfestigkeit"
+    },
+    "colors": {
+      "white": "Weiß",
+      "black": "Schwarz",
+      "red": "Rot",
+      "blue": "Blau",
+      "green": "Grün",
+      "yellow": "Gelb",
+      "orange": "Orange",
+      "purple": "Lila",
+      "pink": "Rosa",
+      "gray": "Grau"
+    },
+    "actions": {
+      "getQuote": "Angebot Erhalten",
+      "analyzing": "Analysiere...",
+      "wait": "Warten Sie {seconds}s",
+      "signIn": "Anmelden",
+      "signInToContinue": "Anmelden zum Fortfahren",
+      "save": "Speichern",
+      "saving": "Speichern...",
+      "saved": "Gespeichert"
+    },
+    "status": {
+      "analyzing": "Modell wird analysiert...",
+      "uploadToStart": "Datei hochladen zum Starten",
+      "freeQuoteAvailable": "1 kostenloses Angebot verfügbar.",
+      "forMore": "für mehr.",
+      "signInForMore": "Anmelden für unbegrenzte Angebote",
+      "quotesRemaining": "{count} Angebot(e) verbleibend diese Minute",
+      "pleaseWait": "Bitte warten Sie {seconds}s",
+      "toSaveQuote": "um dieses Angebot zu speichern"
+    },
+    "results": {
+      "title": "Angebotsübersicht",
+      "estimatedPrice": "Geschätzter Preis",
+      "printTime": "Druckzeit",
+      "material": "Material",
+      "layers": "Schichten",
+      "dimensions": "Abmessungen",
+      "breakdown": "Preisaufschlüsselung",
+      "minutes": "Min"
+    },
+    "breakdown": {
+      "material": "Material",
+      "support": "Stützstruktur",
+      "labor": "Arbeitsaufwand",
+      "complexity": "Komplexität",
+      "setup": "Einrichtungsgebühr",
+      "total": "Gesamt"
+    },
+    "warnings": {
+      "nonManifold": "Modell hat möglicherweise nicht-manifolde Geometrie"
+    },
+    "errors": {
+      "stlOnly": "Bitte laden Sie eine STL-Datei hoch",
+      "rateLimitWait": "Bitte warten Sie {seconds} Sekunden vor der nächsten Angebotsanfrage.",
+      "freeQuoteUsed": "Sie haben Ihr kostenloses Angebot verwendet. Bitte melden Sie sich an, um fortzufahren.",
+      "fetchFailed": "Fehler beim Abrufen der Datei aus der Bibliothek",
+      "noFile": "Keine Datei ausgewählt",
+      "analysisFailed": "Analyse fehlgeschlagen",
+      "saveFailed": "Fehler beim Speichern des Angebots"
+    }
+  },
+  "services": {
+    "badge": "Unsere Dienste",
+    "title": "Professionelle 3D-Druckdienste",
+    "subtitle": "Von schnellem Prototyping bis zur Serienfertigung liefern wir Präzision und Qualität für alle Ihre 3D-Druckbedürfnisse.",
+    "comingSoon": "Demnächst Verfügbar",
+    "getQuote": "Angebot Erhalten",
+    "fdmPrinting": {
+      "title": "FDM 3D-Druck",
+      "description": "Professionelles Schmelzschichtverfahren mit einer breiten Materialpalette. Perfekt für Prototypen, Funktionsteile und kreative Projekte.",
+      "features": [
+        "PLA, ABS, PETG und mehr",
+        "Schichthöhen von 0,1mm bis 0,3mm",
+        "Max. Baugröße 250×210×210mm",
+        "Schnelle Lieferung 24-48 Stunden"
+      ]
+    },
+    "resinPrinting": {
+      "title": "Resin-Druck (SLA/DLP)",
+      "description": "Ultra-hochdetaillierter Resin-Druck für Miniaturen, Schmuck, Dentalmodelle und Präzisionsteile mit außergewöhnlicher Oberflächenqualität.",
+      "features": [
+        "50 Mikron Schichtauflösung",
+        "Glatte Oberflächenqualität",
+        "Ideal für kleine detaillierte Teile",
+        "Verschiedene Resin-Typen verfügbar"
+      ]
+    },
+    "postProcessing": {
+      "title": "Nachbearbeitung",
+      "description": "Professionelle Finishing-Services zur Verbesserung Ihrer Drucke. Von Aceton-Dampfglättung für ABS bis zu Handfinishing und Lackierung.",
+      "features": [
+        "Aceton-Dampfglättung (ABS)",
+        "Schleifen und Oberflächenfinishing",
+        "Lackierung und Beschichtung",
+        "Montage und Gewindeschneiden"
+      ]
+    },
+    "customModeling": {
+      "title": "Individuelle 3D-Modellierung",
+      "description": "Kein 3D-Modell? Unser Design-Team erstellt individuelle Modelle aus Skizzen, Fotos oder Beschreibungen. Volle Beratung inklusive.",
+      "features": [
+        "Design von Grund auf",
+        "Modellreparatur und -optimierung",
+        "Technische Beratung",
+        "Mehrere Überarbeitungsrunden"
+      ]
+    },
+    "volumeProduction": {
+      "title": "Volumenproduktion",
+      "description": "Dedizierte Produktionskapazität für Unternehmen und Entwicklungsteams. Regelmäßige Bestellungen, Prioritätsplanung und Mengenrabatte.",
+      "features": [
+        "Mengenrabatte",
+        "Dedizierte Produktionsslots",
+        "Prioritätsplanung",
+        "Individuelle SLA-Vereinbarungen"
+      ]
+    },
+    "whyUs": {
+      "instant": "Sofortige Online-Angebote",
+      "quality": "Qualität Garantiert",
+      "delivery": "Schnelle Lieferung",
+      "support": "Experten-Support"
+    },
+    "cta": {
+      "title": "Bereit, Ihr Projekt zu Starten?",
+      "description": "Erhalten Sie ein sofortiges Angebot für Ihre 3D-Druckbedürfnisse oder kontaktieren Sie uns für individuelle Lösungen.",
+      "primary": "Sofortangebot Erhalten",
+      "secondary": "Kontaktieren Sie Uns"
+    },
+    "notification": {
+      "text": "Möchten Sie benachrichtigt werden, wenn neue Dienste starten?",
+      "link": "Kontaktieren Sie uns"
+    }
   }
 }

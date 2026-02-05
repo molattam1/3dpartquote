@@ -2,13 +2,38 @@
   "common": {
     "navigation": {
       "home": "首页",
+      "quote": "即时报价",
+      "services": "服务",
       "about": "关于",
       "contact": "联系"
+    },
+    "footer": {
+      "quickLinks": "快速链接",
+      "instantQuote": "立即报价",
+      "description": "提供优质3D打印服务，即时报价，价格透明，质量保证。",
+      "location": "开罗，埃及",
+      "paymentMethods": "支付方式",
+      "vodafoneCash": "Vodafone Cash",
+      "instapay": "Instapay",
+      "bankTransfer": "银行转账",
+      "cash": "现金",
+      "followUs": "关注我们",
+      "privacyPolicy": "隐私政策",
+      "termsOfService": "服务条款",
+      "email": "support@thecybernav.com",
+      "rights": "© 2026 thecybernav. 版权所有。"
     },
     "actions": {
       "submit": "提交",
       "cancel": "取消",
       "close": "关闭"
+    },
+    "header": {
+      "signIn": "登录",
+      "signUp": "注册",
+      "viewDashboard": "查看控制面板",
+      "user": "用户",
+      "language": "语言"
     }
   },
   "home": {
@@ -18,12 +43,324 @@
       "description": "上传您的STL文件，选择您的偏好，几秒钟内获得准确的价格估算。专业品质打印，快速交付时间。",
       "cta": {
         "primary": "获取报价",
-        "secondary": "了解更多"
-      }
+        "secondary": "了解流程"
+      },
+      "badge": "秒内获取即时报价"
+    },
+    "howItWorks": {
+      "title": "工作流程",
+      "subtitle": "三个简单步骤，从创意到打印成品",
+      "steps": [
+        {
+          "title": "上传文件",
+          "description": "只需将您的STL文件拖放到我们的系统中。我们支持所有标准3D文件格式，并即时分析它们。"
+        },
+        {
+          "title": "配置设置",
+          "description": "选择您喜欢的材料、填充密度、层高和颜色。我们的系统会计算出最佳的打印参数。"
+        },
+        {
+          "title": "接收打印",
+          "description": "获取即时报价，下单后我们将处理其余事项。快速交付，保证专业品质。"
+        }
+      ]
+    },
+    "features": {
+      "title": "追求卓越",
+      "subtitle": "专业级3D打印所需的一切",
+      "items": [
+        {
+          "title": "即时报价",
+          "description": "借助我们的先进算法，在几秒钟内获得准确的价格，该算法会分析您模型的复杂性、尺寸和要求。"
+        },
+        {
+          "title": "优质品质",
+          "description": "工业级打印机和优质材料确保每次打印都达到最高的质量和精度标准。"
+        },
+        {
+          "title": "快速交付",
+          "description": "优化的生产流程意味着您可以更快地获得打印品，同时不影响质量或细节关注度。"
+        },
+        {
+          "title": "认证材料",
+          "description": "我们所有的材料都经过认证和测试，确保每次都能获得可靠且可重复的结果。"
+        },
+        {
+          "title": "多种材料",
+          "description": "从PLA、ABS、PETG、TPU等中选择。每种材料都是针对特定应用和性能特性精选的。"
+        },
+        {
+          "title": "专家支持",
+          "description": "我们的3D打印专家团队随时帮助您进行材料选择、设计优化和技术问题解答。"
+        }
+      ]
+    },
+    "materials": {
+      "title": "优质材料",
+      "subtitle": "适用于各种应用的专业级耗材",
+      "items": [
+        {
+          "name": "PLA",
+          "description": "多功能且环保，非常适合原型和装饰物品。",
+          "properties": ["可生物降解", "易于打印", "色彩鲜艳"]
+        },
+        {
+          "name": "ABS",
+          "description": "耐用且耐热，非常适合功能性零件和外壳。",
+          "properties": ["高强度", "耐热", "抗冲击"]
+        },
+        {
+          "name": "PETG",
+          "description": "两全其美 - 坚固、柔韧且易于打印。",
+          "properties": ["耐化学品", "食品安全", "柔韧"]
+        },
+        {
+          "name": "TPU",
+          "description": "柔韧且类似橡胶，非常适合垫片、密封件和可穿戴设备。",
+          "properties": ["高度柔韧", "耐磨", "减震"]
+        }
+      ]
+    },
+    "stats": {
+      "items": [
+        { "value": 1000, "suffix": "+", "label": "已完成项目" },
+        { "value": 500, "suffix": "+", "label": "满意客户" },
+        { "value": 99, "suffix": "%", "label": "质量率" },
+        { "value": 24, "suffix": "小时", "label": "平均交付" }
+      ]
+    },
+    "testimonials": {
+      "title": "客户评价",
+      "subtitle": "加入数百位信任我们3D打印服务的满意客户",
+      "items": [
+        {
+          "name": "艾哈迈德·哈桑",
+          "role": "工程学生",
+          "content": "即时报价功能为我节省了很多时间。我项目原型的质量超出了我的预期。强烈推荐给学生！",
+          "rating": 5
+        },
+        {
+          "name": "萨拉·穆罕默德",
+          "role": "产品设计师",
+          "content": "作为设计师，我需要可靠的3D打印服务。材料种类和打印质量都非常出色。我所有原型需求的首选服务。",
+          "rating": 5
+        },
+        {
+          "name": "优素福·易卜拉欣",
+          "role": "创业公司创始人",
+          "content": "交付快速，质量专业。他们帮助我们快速迭代产品设计。团队真正理解技术要求。",
+          "rating": 5
+        }
+      ]
+    },
+    "faq": {
+      "title": "常见问题",
+      "subtitle": "关于我们3D打印服务您需要了解的一切",
+      "items": [
+        {
+          "question": "您接受哪些文件格式？",
+          "answer": "我们主要接受STL文件，这是3D打印的标准格式。大多数3D建模软件都可以导出为STL。如果您有其他格式的文件，如OBJ或3MF，请联系我们，我们将帮助您转换。"
+        },
+        {
+          "question": "即时报价有多准确？",
+          "answer": "我们的报价非常准确，因为它们是使用与实际打印相同的算法计算的。最终价格只有在预打印检查中发现特定要求或问题时才会有所变化。"
+        },
+        {
+          "question": "您的交付时间是多少？",
+          "answer": "大多数打印的标准交付时间为24-48小时。更大或更复杂的打印可能需要更长时间。我们还为时间敏感的项目提供加急服务 - 请联系我们讨论您的时间表。"
+        },
+        {
+          "question": "您提供学生折扣吗？",
+          "answer": "是的！我们支持学生和学术项目。在注册时验证您的学生身份，即可解锁所有打印的特别价格。我们相信让3D打印对教育更加可及。"
+        },
+        {
+          "question": "您接受哪些付款方式？",
+          "answer": "我们接受Vodafone Cash、InstaPay、银行转账和货到付款。在结账时选择您喜欢的方式，享受顺畅的支付体验。"
+        },
+        {
+          "question": "我可以跟踪我的订单吗？",
+          "answer": "当然可以！订单下达后，您可以通过仪表板跟踪订单状态。我们还会在流程的每个阶段通过电子邮件向您发送更新。"
+        }
+      ]
+    },
+    "cta": {
+      "title": "准备好将您的创意变为现实了吗？",
+      "description": "立即上传您的3D模型并获取即时报价。专业品质打印只需几次点击。",
+      "button": "获取免费报价"
     }
   },
   "about-us": {
     "title": "关于我们",
     "description": "我们致力于提供优质的3D打印服务。"
+  },
+  "quote": {
+    "badge": "即时报价计算器",
+    "title": "获取您的报价",
+    "subtitle": "上传您的STL文件并配置打印设置",
+    "sections": {
+      "file": "上传文件",
+      "settings": "打印设置"
+    },
+    "file": {
+      "dragDrop": "拖放您的STL文件",
+      "dropHere": "将文件放在此处",
+      "orBrowse": "或点击浏览",
+      "myFiles": "我的文件",
+      "fromLibrary": "从库中",
+      "uploadToLibrary": "将文件上传到您的库"
+    },
+    "settings": {
+      "material": "材料",
+      "infill": "填充密度",
+      "layerHeight": "层高",
+      "supports": "启用支撑",
+      "color": "颜色",
+      "selected": "已选择",
+      "unavailable": "不可用"
+    },
+    "materials": {
+      "pla": "PLA - 简单，适合初学者",
+      "abs": "ABS - 坚韧，耐热",
+      "petg": "PETG - 耐用全能",
+      "tpu": "TPU - 柔性橡胶状",
+      "nylon": "NYLON - 强度高，低摩擦",
+      "asa": "ASA - 耐紫外线，耐候",
+      "pc": "PC - 最大冲击强度"
+    },
+    "colors": {
+      "white": "白色",
+      "black": "黑色",
+      "red": "红色",
+      "blue": "蓝色",
+      "green": "绿色",
+      "yellow": "黄色",
+      "orange": "橙色",
+      "purple": "紫色",
+      "pink": "粉色",
+      "gray": "灰色"
+    },
+    "actions": {
+      "getQuote": "获取报价",
+      "analyzing": "分析中...",
+      "wait": "等待 {seconds}秒",
+      "signIn": "登录",
+      "signInToContinue": "登录以继续",
+      "save": "保存",
+      "saving": "保存中...",
+      "saved": "已保存"
+    },
+    "status": {
+      "analyzing": "正在分析您的模型...",
+      "uploadToStart": "上传文件以开始",
+      "freeQuoteAvailable": "1次免费报价可用。",
+      "forMore": "获取更多。",
+      "signInForMore": "登录获取无限报价",
+      "quotesRemaining": "本分钟剩余{count}次报价",
+      "pleaseWait": "请等待 {seconds}秒",
+      "toSaveQuote": "以保存此报价"
+    },
+    "results": {
+      "title": "报价摘要",
+      "estimatedPrice": "预估价格",
+      "printTime": "打印时间",
+      "material": "材料",
+      "layers": "层数",
+      "dimensions": "尺寸",
+      "breakdown": "价格明细",
+      "minutes": "分钟"
+    },
+    "breakdown": {
+      "material": "材料",
+      "support": "支撑",
+      "labor": "人工",
+      "complexity": "复杂度",
+      "setup": "设置费",
+      "total": "总计"
+    },
+    "warnings": {
+      "nonManifold": "模型可能存在非流形几何体"
+    },
+    "errors": {
+      "stlOnly": "请上传STL文件",
+      "rateLimitWait": "请等待{seconds}秒后再请求新报价。",
+      "freeQuoteUsed": "您已使用免费报价。请登录以继续。",
+      "fetchFailed": "从库中获取文件失败",
+      "noFile": "未选择文件",
+      "analysisFailed": "分析失败",
+      "saveFailed": "保存报价失败"
+    }
+  },
+  "services": {
+    "badge": "我们的服务",
+    "title": "专业3D打印服务",
+    "subtitle": "从快速原型制作到批量生产，我们为您的所有3D打印需求提供精准和高质量服务。",
+    "comingSoon": "即将推出",
+    "getQuote": "获取报价",
+    "fdmPrinting": {
+      "title": "FDM 3D打印",
+      "description": "专业级熔融沉积成型技术，提供多种材料选择。非常适合原型、功能零件和创意项目。",
+      "features": [
+        "PLA、ABS、PETG等多种材料",
+        "层高从0.1mm到0.3mm",
+        "最大打印尺寸250×210×210mm",
+        "24-48小时快速交付"
+      ]
+    },
+    "resinPrinting": {
+      "title": "树脂打印 (SLA/DLP)",
+      "description": "超高精度树脂打印，适用于微缩模型、珠宝、牙科模型以及需要卓越表面质量的精密零件。",
+      "features": [
+        "50微米层分辨率",
+        "光滑表面质量",
+        "适合小型精细零件",
+        "多种树脂类型可选"
+      ]
+    },
+    "postProcessing": {
+      "title": "后处理",
+      "description": "专业的表面处理服务，提升您的打印品质量。从ABS的丙酮蒸汽抛光到手工精修和喷漆。",
+      "features": [
+        "丙酮蒸汽抛光（ABS）",
+        "打磨和表面处理",
+        "喷漆和涂层",
+        "组装和攻丝"
+      ]
+    },
+    "customModeling": {
+      "title": "定制3D建模",
+      "description": "没有3D模型？我们的设计团队可以根据草图、照片或描述创建定制模型。包含完整的咨询服务。",
+      "features": [
+        "从零开始设计",
+        "模型修复和优化",
+        "技术咨询",
+        "多轮修改"
+      ]
+    },
+    "volumeProduction": {
+      "title": "批量生产",
+      "description": "为企业和开发团队提供专用产能。定期订单、优先排程和批量折扣。",
+      "features": [
+        "批量订单折扣",
+        "专用生产时段",
+        "优先排程",
+        "定制SLA协议"
+      ]
+    },
+    "whyUs": {
+      "instant": "即时在线报价",
+      "quality": "质量保证",
+      "delivery": "快速交付",
+      "support": "专家支持"
+    },
+    "cta": {
+      "title": "准备好开始您的项目了吗？",
+      "description": "获取3D打印需求的即时报价，或联系我们获取定制解决方案。",
+      "primary": "获取即时报价",
+      "secondary": "联系我们"
+    },
+    "notification": {
+      "text": "想在新服务上线时收到通知吗？",
+      "link": "联系我们"
+    }
   }
 }

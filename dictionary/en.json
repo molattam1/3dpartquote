@@ -2,13 +2,38 @@
   "common": {
     "navigation": {
       "home": "Home",
+      "quote": "Instant Quote",
+      "services": "Services",
       "about": "About",
       "contact": "Contact"
+    },
+    "footer": {
+      "quickLinks": "Quick Links",
+      "instantQuote": "Instant Quote",
+      "description": "Premium 3D printing services with instant quotes, transparent pricing, and guaranteed quality.",
+      "location": "New Cairo, Cairo, Egypt",
+      "paymentMethods": "Payment Methods",
+      "vodafoneCash": "Vodafone Cash",
+      "instapay": "Instapay",
+      "bankTransfer": "Bank Transfer",
+      "cash": "Cash",
+      "followUs": "Follow Us",
+      "privacyPolicy": "Privacy Policy",
+      "termsOfService": "Terms of Service",
+      "email": "support@thecybernav.com",
+      "rights": "© 2026 thecybernav. All rights reserved."
     },
     "actions": {
       "submit": "Submit",
       "cancel": "Cancel",
       "close": "Close"
+    },
+    "header": {
+      "signIn": "Sign In",
+      "signUp": "Sign Up",
+      "viewDashboard": "View Dashboard",
+      "user": "User",
+      "language": "Language"
     }
   },
   "home": {
@@ -18,12 +43,324 @@
       "description": "Upload your STL file, select your preferences, and receive an accurate price estimate in seconds. Professional quality printing with fast turnaround times.",
       "cta": {
         "primary": "Get a Quote",
-        "secondary": "Learn More"
-      }
+        "secondary": "See How It Works"
+      },
+      "badge": "Instant Quotes in Seconds"
+    },
+    "howItWorks": {
+      "title": "How It Works",
+      "subtitle": "Get from idea to printed reality in three simple steps",
+      "steps": [
+        {
+          "title": "Upload Your File",
+          "description": "Simply drag and drop your STL file into our system. We support all standard 3D file formats and analyze them instantly."
+        },
+        {
+          "title": "Configure Settings",
+          "description": "Choose your preferred material, infill density, layer height, and color. Our system calculates the optimal parameters for your print."
+        },
+        {
+          "title": "Receive & Print",
+          "description": "Get your instant quote, place your order, and we'll handle the rest. Fast turnaround with professional quality guaranteed."
+        }
+      ]
+    },
+    "features": {
+      "title": "Built for Excellence",
+      "subtitle": "Everything you need for professional-grade 3D printing",
+      "items": [
+        {
+          "title": "Instant Quotes",
+          "description": "Get accurate pricing in seconds with our advanced algorithm that analyzes your model's complexity, dimensions, and requirements."
+        },
+        {
+          "title": "Premium Quality",
+          "description": "Industrial-grade printers and premium materials ensure every print meets the highest standards of quality and precision."
+        },
+        {
+          "title": "Fast Turnaround",
+          "description": "Optimized production workflow means you get your prints faster without compromising on quality or attention to detail."
+        },
+        {
+          "title": "Verified Materials",
+          "description": "All our materials are certified and tested for consistency, ensuring reliable and repeatable results every time."
+        },
+        {
+          "title": "Multiple Materials",
+          "description": "Choose from PLA, ABS, PETG, TPU, and more. Each material is selected for specific applications and performance characteristics."
+        },
+        {
+          "title": "Expert Support",
+          "description": "Our team of 3D printing specialists is here to help with material selection, design optimization, and technical questions."
+        }
+      ]
+    },
+    "materials": {
+      "title": "Premium Materials",
+      "subtitle": "Professional-grade filaments for every application",
+      "items": [
+        {
+          "name": "PLA",
+          "description": "Versatile and eco-friendly, perfect for prototypes and decorative items.",
+          "properties": ["Biodegradable", "Easy to print", "Vibrant colors"]
+        },
+        {
+          "name": "ABS",
+          "description": "Durable and heat-resistant, ideal for functional parts and enclosures.",
+          "properties": ["High strength", "Heat resistant", "Impact resistant"]
+        },
+        {
+          "name": "PETG",
+          "description": "The best of both worlds - strong, flexible, and easy to print.",
+          "properties": ["Chemical resistant", "Food safe", "Flexible"]
+        },
+        {
+          "name": "TPU",
+          "description": "Flexible and rubber-like, great for gaskets, seals, and wearables.",
+          "properties": ["Highly flexible", "Wear resistant", "Shock absorbing"]
+        }
+      ]
+    },
+    "stats": {
+      "items": [
+        { "value": 1000, "suffix": "+", "label": "Projects Completed" },
+        { "value": 500, "suffix": "+", "label": "Happy Customers" },
+        { "value": 99, "suffix": "%", "label": "Quality Rate" },
+        { "value": 24, "suffix": "h", "label": "Avg. Turnaround" }
+      ]
+    },
+    "testimonials": {
+      "title": "What Our Clients Say",
+      "subtitle": "Join hundreds of satisfied customers who trust us with their 3D printing needs",
+      "items": [
+        {
+          "name": "Ahmed Hassan",
+          "role": "Engineering Student",
+          "content": "The instant quote feature saved me so much time. The quality of my project prototypes exceeded my expectations. Highly recommended for students!",
+          "rating": 5
+        },
+        {
+          "name": "Sara Mohamed",
+          "role": "Product Designer",
+          "content": "As a designer, I need reliable 3D printing services. The material variety and print quality are exceptional. My go-to service for all prototyping needs.",
+          "rating": 5
+        },
+        {
+          "name": "Youssef Ibrahim",
+          "role": "Startup Founder",
+          "content": "Fast turnaround and professional quality. They helped us iterate quickly on our product designs. The team really understands technical requirements.",
+          "rating": 5
+        }
+      ]
+    },
+    "faq": {
+      "title": "Frequently Asked Questions",
+      "subtitle": "Everything you need to know about our 3D printing services",
+      "items": [
+        {
+          "question": "What file formats do you accept?",
+          "answer": "We primarily accept STL files, which is the standard format for 3D printing. Most 3D modeling software can export to STL. If you have files in other formats like OBJ or 3MF, contact us and we'll help you convert them."
+        },
+        {
+          "question": "How accurate are the instant quotes?",
+          "answer": "Our quotes are highly accurate as they're calculated using the same algorithms we use for actual printing. The final price may only vary if there are specific requirements or issues detected during pre-print inspection."
+        },
+        {
+          "question": "What's your turnaround time?",
+          "answer": "Standard turnaround is 24-48 hours for most prints. Larger or more complex prints may take longer. We also offer rush services for time-sensitive projects - just reach out to discuss your timeline."
+        },
+        {
+          "question": "Do you offer student discounts?",
+          "answer": "Yes! We support students and academic projects. Verify your student status during signup to unlock special pricing on all your prints. We believe in making 3D printing accessible for education."
+        },
+        {
+          "question": "What payment methods do you accept?",
+          "answer": "We accept Vodafone Cash, InstaPay, Bank Transfer, and Cash on delivery. Choose your preferred method at checkout for a seamless payment experience."
+        },
+        {
+          "question": "Can I track my order?",
+          "answer": "Absolutely! Once your order is placed, you can track its status through your dashboard. We'll also send you updates via email at each stage of the process."
+        }
+      ]
+    },
+    "cta": {
+      "title": "Ready to Bring Your Ideas to Life?",
+      "description": "Upload your 3D model now and get an instant quote. Professional quality printing is just a few clicks away.",
+      "button": "Get Your Free Quote"
     }
   },
   "about-us": {
     "title": "About Us",
     "description": "We are committed to providing quality 3D printing services."
+  },
+  "quote": {
+    "badge": "Instant Quote Calculator",
+    "title": "Get Your Quote",
+    "subtitle": "Upload your STL file and configure your print settings",
+    "sections": {
+      "file": "Upload File",
+      "settings": "Print Settings"
+    },
+    "file": {
+      "dragDrop": "Drag & drop your STL file",
+      "dropHere": "Drop your file here",
+      "orBrowse": "or click to browse",
+      "myFiles": "My Files",
+      "fromLibrary": "From library",
+      "uploadToLibrary": "Upload files to your library"
+    },
+    "settings": {
+      "material": "Material",
+      "infill": "Infill Density",
+      "layerHeight": "Layer Height",
+      "supports": "Enable Supports",
+      "color": "Color",
+      "selected": "Selected",
+      "unavailable": "Unavailable"
+    },
+    "materials": {
+      "pla": "PLA - Easy, beginner friendly",
+      "abs": "ABS - Tough, heat resistant",
+      "petg": "PETG - Durable all-rounder",
+      "tpu": "TPU - Flexible and rubbery",
+      "nylon": "NYLON - Strong, low friction",
+      "asa": "ASA - UV, weather resistant",
+      "pc": "PC - Maximum impact strength"
+    },
+    "colors": {
+      "white": "White",
+      "black": "Black",
+      "red": "Red",
+      "blue": "Blue",
+      "green": "Green",
+      "yellow": "Yellow",
+      "orange": "Orange",
+      "purple": "Purple",
+      "pink": "Pink",
+      "gray": "Gray"
+    },
+    "actions": {
+      "getQuote": "Get Quote",
+      "analyzing": "Analyzing...",
+      "wait": "Wait {seconds}s",
+      "signIn": "Sign In",
+      "signInToContinue": "Sign in to continue",
+      "save": "Save",
+      "saving": "Saving...",
+      "saved": "Saved"
+    },
+    "status": {
+      "analyzing": "Analyzing your model...",
+      "uploadToStart": "Upload a file to get started",
+      "freeQuoteAvailable": "1 free quote available.",
+      "forMore": "for more.",
+      "signInForMore": "Sign in for unlimited quotes",
+      "quotesRemaining": "{count} quote(s) remaining this minute",
+      "pleaseWait": "Please wait {seconds}s",
+      "toSaveQuote": "to save this quote"
+    },
+    "results": {
+      "title": "Quote Summary",
+      "estimatedPrice": "Estimated Price",
+      "printTime": "Print Time",
+      "material": "Material",
+      "layers": "Layers",
+      "dimensions": "Dimensions",
+      "breakdown": "Price Breakdown",
+      "minutes": "min"
+    },
+    "breakdown": {
+      "material": "Material",
+      "support": "Support",
+      "labor": "Labor",
+      "complexity": "Complexity",
+      "setup": "Setup Fee",
+      "total": "Total"
+    },
+    "warnings": {
+      "nonManifold": "Model may have non-manifold geometry"
+    },
+    "errors": {
+      "stlOnly": "Please upload an STL file",
+      "rateLimitWait": "Please wait {seconds} seconds before requesting another quote.",
+      "freeQuoteUsed": "You've used your free quote. Please sign in to continue.",
+      "fetchFailed": "Failed to fetch file from library",
+      "noFile": "No file selected",
+      "analysisFailed": "Analysis failed",
+      "saveFailed": "Failed to save quote"
+    }
+  },
+  "services": {
+    "badge": "Our Services",
+    "title": "Professional 3D Printing Services",
+    "subtitle": "From rapid prototyping to production runs, we deliver precision and quality for all your 3D printing needs.",
+    "comingSoon": "Coming Soon",
+    "getQuote": "Get a Quote",
+    "fdmPrinting": {
+      "title": "FDM 3D Printing",
+      "description": "Professional-grade fused deposition modeling with a wide range of materials. Perfect for prototypes, functional parts, and creative projects.",
+      "features": [
+        "PLA, ABS, PETG, and more materials",
+        "Layer heights from 0.1mm to 0.3mm",
+        "Maximum build size 250×210×210mm",
+        "Fast turnaround 24-48 hours"
+      ]
+    },
+    "resinPrinting": {
+      "title": "Resin Printing (SLA/DLP)",
+      "description": "Ultra-high detail resin printing for miniatures, jewelry, dental models, and precision parts requiring exceptional surface finish.",
+      "features": [
+        "50 micron layer resolution",
+        "Smooth surface finish",
+        "Ideal for small detailed parts",
+        "Various resin types available"
+      ]
+    },
+    "postProcessing": {
+      "title": "Post-Processing",
+      "description": "Professional finishing services to enhance your prints. From acetone vapor smoothing for ABS to hand-finishing and painting.",
+      "features": [
+        "Acetone vapor smoothing (ABS)",
+        "Sanding and surface finishing",
+        "Painting and coating",
+        "Assembly and threading"
+      ]
+    },
+    "customModeling": {
+      "title": "Custom 3D Modeling",
+      "description": "Don't have a 3D model? Our design team can create custom models from sketches, photos, or descriptions. Full consultation included.",
+      "features": [
+        "Design from scratch",
+        "Model repair and optimization",
+        "Technical consultation",
+        "Multiple revision rounds"
+      ]
+    },
+    "volumeProduction": {
+      "title": "Volume Production",
+      "description": "Dedicated production capacity for businesses and development teams. Regular orders, priority scheduling, and volume discounts.",
+      "features": [
+        "Bulk order discounts",
+        "Dedicated production slots",
+        "Priority scheduling",
+        "Custom SLA agreements"
+      ]
+    },
+    "whyUs": {
+      "instant": "Instant Online Quotes",
+      "quality": "Quality Guaranteed",
+      "delivery": "Fast Delivery",
+      "support": "Expert Support"
+    },
+    "cta": {
+      "title": "Ready to Start Your Project?",
+      "description": "Get an instant quote for your 3D printing needs or contact us for custom solutions.",
+      "primary": "Get Instant Quote",
+      "secondary": "Contact Us"
+    },
+    "notification": {
+      "text": "Want to be notified when new services launch?",
+      "link": "Contact us"
+    }
   }
 }

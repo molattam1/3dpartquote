@@ -1,0 +1,172 @@
+import { NextRequest, NextResponse } from "next/server";
+import { getServerSession } from "next-auth";
+import { authOptions } from "@/lib/auth";
+
+// In-memory rate limiter for authenticated users
+// Format: { [userId]: { count: number, windowStart: number } }
+const userRateLimits = new Map<
+  string,
+  { count: number; windowStart: number }
+>();
+
+// Rate limit configuration
+const RATE_LIMIT_WINDOW_MS = 60 * 1000; // 1 minute
+const RATE_LIMIT_MAX_REQUESTS = 5; // 5 requests per minute for authenticated users
+
+// Cookie name for tracking anonymous quotes
+const ANON_QUOTE_COOKIE = "pq_free_quote_used";
+
+function checkRateLimit(userId: string): {
+  allowed: boolean;
+  remaining: number;
+  resetIn: number;
+} {
+  const now = Date.now();
+  const userLimit = userRateLimits.get(userId);
+
+  if (!userLimit || now - userLimit.windowStart > RATE_LIMIT_WINDOW_MS) {
+    // New window or expired window
+    userRateLimits.set(userId, { count: 1, windowStart: now });
+    return {
+      allowed: true,
+      remaining: RATE_LIMIT_MAX_REQUESTS - 1,
+      resetIn: RATE_LIMIT_WINDOW_MS,
+    };
+  }
+
+  if (userLimit.count >= RATE_LIMIT_MAX_REQUESTS) {
+    // Rate limit exceeded
+    const resetIn = RATE_LIMIT_WINDOW_MS - (now - userLimit.windowStart);
+    return { allowed: false, remaining: 0, resetIn };
+  }
+
+  // Increment count
+  userLimit.count++;
+  return {
+    allowed: true,
+    remaining: RATE_LIMIT_MAX_REQUESTS - userLimit.count,
+    resetIn: RATE_LIMIT_WINDOW_MS - (now - userLimit.windowStart),
+  };
+}
+
+export async function POST(request: NextRequest) {
+  try {
+    const session = await getServerSession(authOptions);
+
+    // Check rate limits based on authentication status
+    if (session?.user?.id) {
+      // Authenticated user: check rate limit (5 per minute)
+      const rateLimitResult = checkRateLimit(session.user.id);
+
+      if (!rateLimitResult.allowed) {
+        const resetInSeconds = Math.ceil(rateLimitResult.resetIn / 1000);
+        return NextResponse.json(
+          {
+            success: false,
+            error: "rate_limit_exceeded",
+            message: `You've reached the limit of ${RATE_LIMIT_MAX_REQUESTS} quotes per minute. Please wait ${resetInSeconds} seconds.`,
+            resetIn: rateLimitResult.resetIn,
+          },
+          {
+            status: 429,
+            headers: {
+              "X-RateLimit-Limit": RATE_LIMIT_MAX_REQUESTS.toString(),
+              "X-RateLimit-Remaining": "0",
+              "X-RateLimit-Reset": Math.ceil(
+                (Date.now() + rateLimitResult.resetIn) / 1000
+              ).toString(),
+            },
+          }
+        );
+      }
+    } else {
+      // Non-authenticated user: check if they've used their free quote
+      const freeQuoteUsed = request.cookies.get(ANON_QUOTE_COOKIE);
+
+      if (freeQuoteUsed) {
+        return NextResponse.json(
+          {
+            success: false,
+            error: "free_quote_used",
+            message:
+              "You've used your free quote. Please sign in to continue getting quotes.",
+          },
+          { status: 403 }
+        );
+      }
+    }
+
+    // Parse the form data from the request
+    const formData = await request.formData();
+
+    // Forward the request to the analysis backend
+    const backendUrl =
+      process.env.ANALYSIS_BACKEND_URL || "http://localhost:8000";
+    const response = await fetch(`${backendUrl}/analyze`, {
+      method: "POST",
+      body: formData,
+    });
+
+    if (!response.ok) {
+      const errorData = await response.json().catch(() => ({}));
+      return NextResponse.json(
+        {
+          success: false,
+          error: "analysis_failed",
+          message: errorData.detail || "Analysis failed",
+        },
+        { status: response.status }
+      );
+    }
+
+    const data = await response.json();
+
+    // Create the response
+    const jsonResponse = NextResponse.json(data);
+
+    // For non-authenticated users, set the cookie to mark their free quote as used
+    if (!session?.user?.id) {
+      // Set cookie that expires in 1 year
+      jsonResponse.cookies.set(ANON_QUOTE_COOKIE, "true", {
+        httpOnly: true,
+        secure: process.env.NODE_ENV === "production",
+        sameSite: "lax",
+        maxAge: 365 * 24 * 60 * 60, // 1 year
+        path: "/",
+      });
+    }
+
+    // Add rate limit headers for authenticated users
+    if (session?.user?.id) {
+      const userLimit = userRateLimits.get(session.user.id);
+      if (userLimit) {
+        jsonResponse.headers.set(
+          "X-RateLimit-Limit",
+          RATE_LIMIT_MAX_REQUESTS.toString()
+        );
+        jsonResponse.headers.set(
+          "X-RateLimit-Remaining",
+          (RATE_LIMIT_MAX_REQUESTS - userLimit.count).toString()
+        );
+        jsonResponse.headers.set(
+          "X-RateLimit-Reset",
+          Math.ceil(
+            (userLimit.windowStart + RATE_LIMIT_WINDOW_MS) / 1000
+          ).toString()
+        );
+      }
+    }
+
+    return jsonResponse;
+  } catch (error) {
+    console.error("Quote analysis error:", error);
+    return NextResponse.json(
+      {
+        success: false,
+        error: "server_error",
+        message: "Failed to analyze file",
+      },
+      { status: 500 }
+    );
+  }
+}

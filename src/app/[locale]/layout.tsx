@@ -21,7 +21,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "PrintQuote - Instant Auto-Quoting Service",
+  title: "thecybernav - Instant Auto-Quoting Service",
   description:
     "The fastest 3D printing service in Egypt with AI-Powered Printability Analysis and student benefits.",
 };

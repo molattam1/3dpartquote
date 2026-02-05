@@ -2,25 +2,26 @@
 
 import * as React from "react";
 import { useSession } from "next-auth/react";
+import { useTranslations } from "next-intl";
+import { motion, AnimatePresence } from "framer-motion";
 import {
   Upload,
   FileText,
   X,
-  Clock,
-  DollarSign,
-  Box,
-  Layers,
   AlertCircle,
   Save,
   Check,
   FolderOpen,
+  Timer,
+  Sparkles,
+  Box,
+  Clock,
+  Layers,
+  Ruler,
+  ChevronDown,
 } from "lucide-react";
-import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Select } from "@/components/ui/select";
-import { Slider } from "@/components/ui/slider";
-import { Toggle } from "@/components/ui/toggle";
 import { LocaleLink } from "@/components/ui/LocaleLink";
+import { FadeIn } from "@/components/animations/FadeIn";
 
 interface UserFile {
   id: string;
@@ -32,17 +33,6 @@ interface UserFile {
   depth?: number;
   createdAt: string;
 }
-
-const MATERIALS = [
-  { value: "PLA", label: "PLA - Polylactic Acid" },
-  { value: "ABS", label: "ABS - Acrylonitrile Butadiene Styrene" },
-  { value: "PETG", label: "PETG - Polyethylene Terephthalate Glycol" },
-  { value: "TPU", label: "TPU - Thermoplastic Polyurethane" },
-  { value: "NYLON", label: "NYLON - Polyamide" },
-  { value: "ASA", label: "ASA - Acrylonitrile Styrene Acrylate" },
-  { value: "PC", label: "PC - Polycarbonate" },
-  { value: "PVA", label: "PVA - Polyvinyl Alcohol" },
-];
 
 interface AnalysisResponse {
   success: boolean;
@@ -65,7 +55,6 @@ interface AnalysisResponse {
     support_weight_g: number;
     support_percentage: number;
     support_cost_egp: number;
-    // Customer pricing
     material_charge_egp: number;
     support_charge_egp: number;
     labor_charge_egp: number;
@@ -101,8 +90,175 @@ interface AnalysisResponse {
   errors: string[];
 }
 
+// Color Selection Component
+const ColorSelector = ({
+  colors,
+  selectedColor,
+  onSelect,
+  label,
+  selectedLabel,
+}: {
+  colors: { value: string; label: string; hex: string }[];
+  selectedColor: string;
+  onSelect: (value: string) => void;
+  label: string;
+  selectedLabel: string;
+}) => (
+  <div>
+    <label className="block text-sm font-medium text-zinc-300 mb-2">
+      {label}
+    </label>
+    <div className="flex flex-wrap gap-2">
+      {colors.map((color) => (
+        <motion.button
+          key={color.value}
+          type="button"
+          onClick={() => onSelect(color.value)}
+          whileHover={{ scale: 1.1 }}
+          whileTap={{ scale: 0.95 }}
+          className={`
+            w-10 h-10 rounded-xl flex items-center justify-center
+            border-2 transition-all duration-200
+            ${
+              selectedColor === color.value
+                ? "border-cyan-400 shadow-[0_0_15px_rgba(6,182,212,0.4)]"
+                : "border-transparent hover:border-white/30"
+            }
+          `}
+          title={color.label}
+        >
+          <span
+            className="w-6 h-6 rounded-full border border-white/20 shadow-inner"
+            style={{ backgroundColor: color.hex }}
+          />
+        </motion.button>
+      ))}
+    </div>
+    <p className="text-xs text-zinc-500 mt-1.5">
+      {selectedLabel}: {colors.find((c) => c.value === selectedColor)?.label}
+    </p>
+  </div>
+);
+
+// Custom Select Component
+const QuoteSelect = ({
+  label,
+  value,
+  onChange,
+  options,
+  unavailableText,
+}: {
+  label: string;
+  value: string;
+  onChange: (value: string) => void;
+  options: { value: string; label: string; available?: boolean }[];
+  unavailableText: string;
+}) => (
+  <div>
+    <label className="block text-sm font-medium text-zinc-300 mb-1.5">
+      {label}
+    </label>
+    <div className="relative">
+      <select
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white appearance-none cursor-pointer focus:outline-none focus:ring-2 focus:ring-cyan-500/50 focus:border-cyan-500/50 transition-all duration-200"
+      >
+        {options.map((option) => (
+          <option
+            key={option.value}
+            value={option.value}
+            disabled={option.available === false}
+            className="bg-zinc-900"
+          >
+            {option.label}
+            {option.available === false ? ` (${unavailableText})` : ""}
+          </option>
+        ))}
+      </select>
+      <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-400 pointer-events-none" />
+    </div>
+  </div>
+);
+
+// Custom Slider Component
+const QuoteSlider = ({
+  label,
+  value,
+  onChange,
+  min,
+  max,
+  step,
+  unit,
+}: {
+  label: string;
+  value: number;
+  onChange: (value: number) => void;
+  min: number;
+  max: number;
+  step: number;
+  unit: string;
+}) => (
+  <div>
+    <div className="flex items-center justify-between mb-1.5">
+      <label className="block text-sm font-medium text-zinc-300">{label}</label>
+      <span className="text-sm font-medium text-cyan-400">
+        {value}
+        {unit}
+      </span>
+    </div>
+    <input
+      type="range"
+      value={value}
+      onChange={(e) => onChange(Number(e.target.value))}
+      min={min}
+      max={max}
+      step={step}
+      className="w-full h-2 rounded-lg appearance-none cursor-pointer bg-white/10 accent-cyan-500"
+    />
+  </div>
+);
+
+// Custom Toggle Component
+const QuoteToggle = ({
+  label,
+  checked,
+  onChange,
+}: {
+  label: string;
+  checked: boolean;
+  onChange: (checked: boolean) => void;
+}) => (
+  <div className="flex items-center justify-between">
+    <label className="text-sm font-medium text-zinc-300 cursor-pointer">
+      {label}
+    </label>
+    <button
+      type="button"
+      role="switch"
+      aria-checked={checked}
+      onClick={() => onChange(!checked)}
+      className={`
+        relative inline-flex h-6 w-11 items-center rounded-full
+        transition-colors duration-200 ease-in-out
+        focus:outline-none focus:ring-2 focus:ring-cyan-500/50 focus:ring-offset-2 focus:ring-offset-zinc-900
+        ${checked ? "bg-gradient-to-r from-cyan-500 to-blue-500" : "bg-white/20"}
+      `}
+    >
+      <motion.span
+        layout
+        className="inline-block h-4 w-4 rounded-full bg-white shadow-lg"
+        animate={{ x: checked ? 24 : 4 }}
+        transition={{ type: "spring", stiffness: 500, damping: 30 }}
+      />
+    </button>
+  </div>
+);
+
 export default function QuotePage() {
   const { data: session } = useSession();
+  const t = useTranslations("quote");
+
   const [file, setFile] = React.useState<File | null>(null);
   const [selectedFileId, setSelectedFileId] = React.useState<string | null>(
     null,
@@ -117,6 +273,14 @@ export default function QuotePage() {
   const [error, setError] = React.useState<string | null>(null);
   const [result, setResult] = React.useState<AnalysisResponse | null>(null);
 
+  // Rate limiting state
+  const [rateLimitInfo, setRateLimitInfo] = React.useState<{
+    remaining: number;
+    resetIn: number;
+  } | null>(null);
+  const [freeQuoteUsed, setFreeQuoteUsed] = React.useState(false);
+  const [rateLimitCountdown, setRateLimitCountdown] = React.useState(0);
+
   // User's uploaded files
   const [userFiles, setUserFiles] = React.useState<UserFile[]>([]);
   const [isLoadingFiles, setIsLoadingFiles] = React.useState(false);
@@ -127,6 +291,32 @@ export default function QuotePage() {
   const [infillDensity, setInfillDensity] = React.useState(20);
   const [layerHeight, setLayerHeight] = React.useState(0.2);
   const [enableSupports, setEnableSupports] = React.useState(true);
+  const [selectedColor, setSelectedColor] = React.useState("white");
+
+  // Materials with translations
+  const MATERIALS = [
+    { value: "PLA", label: t("materials.pla"), available: true },
+    { value: "ABS", label: t("materials.abs"), available: true },
+    { value: "PETG", label: t("materials.petg"), available: true },
+    { value: "TPU", label: t("materials.tpu"), available: false },
+    { value: "NYLON", label: t("materials.nylon"), available: false },
+    { value: "ASA", label: t("materials.asa"), available: false },
+    { value: "PC", label: t("materials.pc"), available: false },
+  ];
+
+  // Colors with translations
+  const COLORS = [
+    { value: "white", label: t("colors.white"), hex: "#FFFFFF" },
+    { value: "black", label: t("colors.black"), hex: "#1a1a1a" },
+    { value: "red", label: t("colors.red"), hex: "#DC2626" },
+    { value: "blue", label: t("colors.blue"), hex: "#2563EB" },
+    { value: "green", label: t("colors.green"), hex: "#16A34A" },
+    { value: "yellow", label: t("colors.yellow"), hex: "#EAB308" },
+    { value: "orange", label: t("colors.orange"), hex: "#EA580C" },
+    { value: "purple", label: t("colors.purple"), hex: "#9333EA" },
+    { value: "pink", label: t("colors.pink"), hex: "#EC4899" },
+    { value: "gray", label: t("colors.gray"), hex: "#6B7280" },
+  ];
 
   // Fetch user's files when logged in
   React.useEffect(() => {
@@ -135,6 +325,16 @@ export default function QuotePage() {
     }
   }, [session]);
 
+  // Countdown timer for rate limit
+  React.useEffect(() => {
+    if (rateLimitCountdown > 0) {
+      const timer = setTimeout(() => {
+        setRateLimitCountdown((prev) => prev - 1);
+      }, 1000);
+      return () => clearTimeout(timer);
+    }
+  }, [rateLimitCountdown]);
+
   const fetchUserFiles = async () => {
     setIsLoadingFiles(true);
     try {
@@ -142,8 +342,6 @@ export default function QuotePage() {
       if (!response.ok) return;
 
       const json = await response.json();
-
-      // IMPORTANT: access the array
       const files = json.files;
 
       setUserFiles(
@@ -163,21 +361,9 @@ export default function QuotePage() {
     setError(null);
     setResult(null);
     setIsSaved(false);
-
-    // Clear any previously uploaded file
     setFile(null);
-
-    // Set the selected file info
     setSelectedFileId(userFile.id);
     setSelectedFileName(userFile.originalName);
-  };
-
-  const clearSelectedFile = () => {
-    setFile(null);
-    setSelectedFileId(null);
-    setSelectedFileName(null);
-    setResult(null);
-    setIsSaved(false);
   };
 
   const inputRef = React.useRef<HTMLInputElement>(null);
@@ -204,7 +390,7 @@ export default function QuotePage() {
       setResult(null);
       setIsSaved(false);
     } else {
-      setError("Please upload an STL file");
+      setError(t("errors.stlOnly"));
     }
   };
 
@@ -219,7 +405,7 @@ export default function QuotePage() {
         setResult(null);
         setIsSaved(false);
       } else {
-        setError("Please upload an STL file");
+        setError(t("errors.stlOnly"));
       }
     }
   };
@@ -243,7 +429,7 @@ export default function QuotePage() {
 
   const formatTime = (hours: number) => {
     if (hours < 1) {
-      return `${Math.round(hours * 60)} min`;
+      return `${Math.round(hours * 60)} ${t("results.minutes")}`;
     }
     const h = Math.floor(hours);
     const m = Math.round((hours - h) * 60);
@@ -251,8 +437,17 @@ export default function QuotePage() {
   };
 
   const handleAnalyze = async () => {
-    // Need either an uploaded file or a selected file from library
     if (!file && !selectedFileId) return;
+
+    if (rateLimitCountdown > 0) {
+      setError(t("errors.rateLimitWait", { seconds: rateLimitCountdown }));
+      return;
+    }
+
+    if (!session?.user && freeQuoteUsed) {
+      setError(t("errors.freeQuoteUsed"));
+      return;
+    }
 
     setIsAnalyzing(true);
     setError(null);
@@ -264,21 +459,19 @@ export default function QuotePage() {
       let fileName: string;
 
       if (file) {
-        // Use the directly uploaded file
         fileToAnalyze = file;
         fileName = file.name;
       } else if (selectedFileId) {
-        // Fetch the file from user's library
         const downloadResponse = await fetch(
           `/api/files/${selectedFileId}/download`,
         );
         if (!downloadResponse.ok) {
-          throw new Error("Failed to fetch file from library");
+          throw new Error(t("errors.fetchFailed"));
         }
         fileToAnalyze = await downloadResponse.blob();
         fileName = selectedFileName || "model.stl";
       } else {
-        throw new Error("No file selected");
+        throw new Error(t("errors.noFile"));
       }
 
       const formData = new FormData();
@@ -288,20 +481,46 @@ export default function QuotePage() {
       formData.append("layer_height", layerHeight.toString());
       formData.append("enable_supports", enableSupports.toString());
 
-      const response = await fetch("http://localhost:8000/analyze", {
+      const response = await fetch("/api/quote/analyze", {
         method: "POST",
         body: formData,
       });
 
+      const rateLimitRemaining = response.headers.get("X-RateLimit-Remaining");
+      if (rateLimitRemaining !== null) {
+        setRateLimitInfo({
+          remaining: parseInt(rateLimitRemaining, 10),
+          resetIn: 60,
+        });
+      }
+
       if (!response.ok) {
         const errorData = await response.json();
-        throw new Error(errorData.detail || "Analysis failed");
+
+        if (errorData.error === "rate_limit_exceeded") {
+          const resetInSeconds = Math.ceil((errorData.resetIn || 60000) / 1000);
+          setRateLimitCountdown(resetInSeconds);
+          throw new Error(errorData.message);
+        }
+
+        if (errorData.error === "free_quote_used") {
+          setFreeQuoteUsed(true);
+          throw new Error(errorData.message);
+        }
+
+        throw new Error(
+          errorData.message || errorData.detail || t("errors.analysisFailed"),
+        );
       }
 
       const data = await response.json();
       setResult(data);
+
+      if (!session?.user) {
+        setFreeQuoteUsed(true);
+      }
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Failed to analyze file");
+      setError(err instanceof Error ? err.message : t("errors.analysisFailed"));
     } finally {
       setIsAnalyzing(false);
     }
@@ -341,12 +560,12 @@ export default function QuotePage() {
 
       if (!response.ok) {
         const errorData = await response.json();
-        throw new Error(errorData.message || "Failed to save quote");
+        throw new Error(errorData.message || t("errors.saveFailed"));
       }
 
       setIsSaved(true);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Failed to save quote");
+      setError(err instanceof Error ? err.message : t("errors.saveFailed"));
     } finally {
       setIsSaving(false);
     }
@@ -355,466 +574,605 @@ export default function QuotePage() {
   const data = result?.data;
 
   return (
-    <div className="min-h-screen py-32 px-4">
-      <div className="max-w-4xl mx-auto space-y-6">
-        {/* Header */}
-        <div className="text-center mb-8">
-          <h1 className="text-3xl font-bold text-white mb-2">3D Print Quote</h1>
-          <p className="text-zinc-400">
-            Upload your STL file and configure print settings to get an instant
-            quote
-          </p>
-        </div>
+    <div className="min-h-screen pt-28 pb-16 px-4 relative overflow-hidden">
+      {/* Background Effects */}
+      <div className="fixed inset-0 pointer-events-none">
+        <div className="absolute top-1/4 -left-32 w-96 h-96 bg-cyan-500/10 rounded-full blur-[120px]" />
+        <div className="absolute bottom-1/4 -right-32 w-96 h-96 bg-blue-500/10 rounded-full blur-[120px]" />
+      </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {/* File Upload */}
-          <Card className="w-full">
-            <CardHeader>
-              <CardTitle>Select STL File</CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              {/* Show selected file info */}
-              {file || selectedFileId ? (
-                <div className="flex items-center justify-between p-4 rounded-lg bg-white/5 border border-white/10">
-                  <div className="flex items-center gap-3">
-                    <div className="p-2 rounded-lg bg-blue-500/10">
-                      <FileText className="w-6 h-6 text-blue-400" />
+      <div className="max-w-6xl mx-auto relative z-10">
+        {/* Header */}
+        <FadeIn className="mb-8 text-center md:text-start">
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-cyan-500/10 to-blue-500/10 border border-cyan-500/20 mb-4">
+            <Sparkles className="w-4 h-4 text-cyan-400" />
+            <span className="text-sm text-cyan-400 font-medium">
+              {t("badge")}
+            </span>
+          </div>
+          <h1 className="text-3xl md:text-4xl font-bold text-white mb-2">
+            {t("title")}
+          </h1>
+          <p className="text-zinc-400 text-base md:text-lg max-w-xl">
+            {t("subtitle")}
+          </p>
+        </FadeIn>
+
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
+          {/* Left Column - File & Settings */}
+          <div className="space-y-6">
+            {/* File Selection */}
+            <FadeIn delay={0.1}>
+              <div className="rounded-2xl border border-white/10 bg-white/[0.02] backdrop-blur-sm p-5 md:p-6">
+                <h2 className="text-sm font-semibold text-white mb-4 flex items-center gap-2">
+                  <FileText className="w-4 h-4 text-cyan-400" />
+                  {t("sections.file")}
+                </h2>
+
+                {file || selectedFileId ? (
+                  <motion.div
+                    initial={{ opacity: 0, scale: 0.95 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    className="flex items-center justify-between p-4 rounded-xl border border-cyan-500/20 bg-gradient-to-r from-cyan-500/5 to-blue-500/5"
+                  >
+                    <div className="flex items-center gap-3 min-w-0">
+                      <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-cyan-500/20 to-blue-500/20 flex items-center justify-center">
+                        <FileText className="w-5 h-5 text-cyan-400" />
+                      </div>
+                      <div className="min-w-0">
+                        <p className="text-white text-sm font-medium truncate">
+                          {file?.name ?? selectedFileName}
+                        </p>
+                        <p className="text-xs text-zinc-500">
+                          {file
+                            ? formatFileSize(file.size)
+                            : t("file.fromLibrary")}
+                        </p>
+                      </div>
                     </div>
-                    <div>
-                      <p className="text-white font-medium">
-                        {file?.name ?? selectedFileName}
+                    <motion.button
+                      whileHover={{ scale: 1.1 }}
+                      whileTap={{ scale: 0.9 }}
+                      onClick={removeFile}
+                      className="p-2 rounded-lg text-zinc-400 hover:text-white hover:bg-white/10 transition-colors"
+                    >
+                      <X className="w-4 h-4" />
+                    </motion.button>
+                  </motion.div>
+                ) : (
+                  <div className="space-y-3">
+                    <motion.div
+                      onDragOver={handleDragOver}
+                      onDragLeave={handleDragLeave}
+                      onDrop={handleDrop}
+                      onClick={() => inputRef.current?.click()}
+                      whileHover={{ scale: 1.01 }}
+                      className={`
+                        relative border-2 border-dashed rounded-xl p-8 text-center cursor-pointer transition-all duration-300
+                        ${
+                          isDragging
+                            ? "border-cyan-400 bg-cyan-500/10"
+                            : "border-white/10 hover:border-cyan-500/50 hover:bg-white/[0.02]"
+                        }
+                      `}
+                    >
+                      <input
+                        ref={inputRef}
+                        type="file"
+                        accept=".stl"
+                        onChange={handleFileChange}
+                        className="hidden"
+                      />
+                      <motion.div
+                        animate={isDragging ? { scale: 1.1, y: -5 } : {}}
+                        className="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-cyan-500/20 to-blue-500/20 flex items-center justify-center"
+                      >
+                        <Upload className="w-8 h-8 text-cyan-400" />
+                      </motion.div>
+                      <p className="text-white font-medium mb-1">
+                        {isDragging ? t("file.dropHere") : t("file.dragDrop")}
                       </p>
                       <p className="text-sm text-zinc-500">
-                        {file ? formatFileSize(file.size) : "From your library"}
+                        {t("file.orBrowse")}
                       </p>
-                    </div>
-                  </div>
-                  <button
-                    onClick={removeFile}
-                    className="p-2 rounded-lg text-zinc-400 hover:text-red-400 hover:bg-red-500/10 transition-colors"
-                  >
-                    <X className="w-5 h-5" />
-                  </button>
-                </div>
-              ) : (
-                <>
-                  {/* Upload area */}
-                  <div
-                    onDragOver={handleDragOver}
-                    onDragLeave={handleDragLeave}
-                    onDrop={handleDrop}
-                    onClick={() => inputRef.current?.click()}
-                    className={`
-                    relative border-2 border-dashed rounded-xl p-8 text-center cursor-pointer
-                    transition-all duration-200
-                    ${
-                      isDragging
-                        ? "border-blue-500 bg-blue-500/10"
-                        : "border-white/20 hover:border-white/40 hover:bg-white/5"
-                    }
-                  `}
-                  >
-                    <input
-                      ref={inputRef}
-                      type="file"
-                      accept=".stl"
-                      onChange={handleFileChange}
-                      className="hidden"
-                    />
-                    <Upload
-                      className={`w-12 h-12 mx-auto mb-4 ${isDragging ? "text-blue-400" : "text-zinc-500"}`}
-                    />
-                    <p className="text-white font-medium mb-1">
-                      {isDragging
-                        ? "Drop file here"
-                        : "Drag & drop your STL file here"}
-                    </p>
-                    <p className="text-sm text-zinc-500">or click to browse</p>
-                  </div>
+                    </motion.div>
 
-                  {/* Select from library button (only for logged in users) */}
-                  {session?.user && userFiles.length > 0 && (
-                    <div className="relative">
-                      <button
-                        onClick={() => setShowFileSelector(!showFileSelector)}
-                        className="w-full flex items-center justify-center gap-2 p-3 rounded-lg border border-white/20 text-zinc-400 hover:text-white hover:border-white/40 hover:bg-white/5 transition-colors"
-                      >
-                        <FolderOpen className="w-5 h-5" />
-                        <span>Select from My Files ({userFiles.length})</span>
-                      </button>
-
-                      {/* File selector dropdown */}
-                      {showFileSelector && (
-                        <div className="absolute top-full left-0 right-0 mt-2 max-h-64 overflow-y-auto rounded-lg bg-zinc-800 border border-white/10 shadow-xl z-10">
-                          {userFiles.map((userFile) => (
-                            <button
-                              key={userFile.id}
-                              onClick={() => handleSelectUserFile(userFile)}
-                              className="w-full flex items-center gap-3 p-3 hover:bg-white/5 transition-colors text-left"
-                            >
-                              <FileText className="w-5 h-5 text-blue-400 flex-shrink-0" />
-                              <div className="min-w-0 flex-1">
-                                <p className="text-white text-sm font-medium truncate">
-                                  {userFile.originalName}
-                                </p>
-                                <p className="text-xs text-zinc-500">
-                                  {formatFileSize(userFile.size)} •{" "}
-                                  {new Date(
-                                    userFile.createdAt,
-                                  ).toLocaleDateString()}
-                                </p>
-                              </div>
-                            </button>
-                          ))}
-                        </div>
-                      )}
-                    </div>
-                  )}
-
-                  {/* Prompt to upload files if user is logged in but has no files */}
-                  {session?.user &&
-                    userFiles.length === 0 &&
-                    !isLoadingFiles && (
-                      <p className="text-center text-sm text-zinc-500">
-                        <LocaleLink
-                          href="/portal/files"
-                          className="text-blue-400 hover:underline"
+                    {session?.user && userFiles.length > 0 && (
+                      <div className="relative">
+                        <motion.button
+                          whileHover={{ scale: 1.01 }}
+                          whileTap={{ scale: 0.99 }}
+                          onClick={() => setShowFileSelector(!showFileSelector)}
+                          className="w-full flex items-center justify-center gap-2 p-3 rounded-xl border border-white/10 text-zinc-400 hover:text-white hover:border-cyan-500/30 hover:bg-white/[0.02] transition-all text-sm"
                         >
-                          Upload files to your library
-                        </LocaleLink>{" "}
-                        to quickly reuse them for quotes
-                      </p>
+                          <FolderOpen className="w-4 h-4" />
+                          <span>
+                            {t("file.myFiles")} ({userFiles.length})
+                          </span>
+                        </motion.button>
+
+                        <AnimatePresence>
+                          {showFileSelector && (
+                            <motion.div
+                              initial={{ opacity: 0, y: -10 }}
+                              animate={{ opacity: 1, y: 0 }}
+                              exit={{ opacity: 0, y: -10 }}
+                              className="absolute top-full left-0 right-0 mt-2 max-h-48 overflow-y-auto rounded-xl bg-zinc-900/95 backdrop-blur-xl border border-white/10 shadow-2xl z-20"
+                            >
+                              {userFiles.map((userFile) => (
+                                <motion.button
+                                  key={userFile.id}
+                                  whileHover={{
+                                    backgroundColor: "rgba(255,255,255,0.05)",
+                                  }}
+                                  onClick={() => handleSelectUserFile(userFile)}
+                                  className="w-full flex items-center gap-3 p-3 transition-colors text-left"
+                                >
+                                  <FileText className="w-4 h-4 text-zinc-500 shrink-0" />
+                                  <div className="min-w-0 flex-1">
+                                    <p className="text-white text-sm truncate">
+                                      {userFile.originalName}
+                                    </p>
+                                    <p className="text-xs text-zinc-500">
+                                      {formatFileSize(userFile.size)}
+                                    </p>
+                                  </div>
+                                </motion.button>
+                              ))}
+                            </motion.div>
+                          )}
+                        </AnimatePresence>
+                      </div>
                     )}
-                </>
+
+                    {session?.user &&
+                      userFiles.length === 0 &&
+                      !isLoadingFiles && (
+                        <p className="text-center text-xs text-zinc-500">
+                          <LocaleLink
+                            href="/portal/files"
+                            className="text-cyan-400 hover:text-cyan-300 underline underline-offset-2"
+                          >
+                            {t("file.uploadToLibrary")}
+                          </LocaleLink>
+                        </p>
+                      )}
+                  </div>
+                )}
+              </div>
+            </FadeIn>
+
+            {/* Print Settings */}
+            <FadeIn delay={0.2}>
+              <div className="rounded-2xl border border-white/10 bg-white/[0.02] backdrop-blur-sm p-5 md:p-6">
+                <h2 className="text-sm font-semibold text-white mb-4 flex items-center gap-2">
+                  <Layers className="w-4 h-4 text-cyan-400" />
+                  {t("sections.settings")}
+                </h2>
+
+                <div className="space-y-5">
+                  <QuoteSelect
+                    label={t("settings.material")}
+                    value={materialType}
+                    onChange={setMaterialType}
+                    options={MATERIALS}
+                    unavailableText={t("settings.unavailable")}
+                  />
+
+                  <QuoteSlider
+                    label={t("settings.infill")}
+                    value={infillDensity}
+                    onChange={setInfillDensity}
+                    min={0}
+                    max={100}
+                    step={5}
+                    unit="%"
+                  />
+
+                  <QuoteSlider
+                    label={t("settings.layerHeight")}
+                    value={layerHeight}
+                    onChange={setLayerHeight}
+                    min={0.05}
+                    max={0.6}
+                    step={0.05}
+                    unit="mm"
+                  />
+
+                  <QuoteToggle
+                    label={t("settings.supports")}
+                    checked={enableSupports}
+                    onChange={setEnableSupports}
+                  />
+
+                  <ColorSelector
+                    colors={COLORS}
+                    selectedColor={selectedColor}
+                    onSelect={setSelectedColor}
+                    label={t("settings.color")}
+                    selectedLabel={t("settings.selected")}
+                  />
+                </div>
+              </div>
+            </FadeIn>
+
+            {/* Status Messages */}
+            <AnimatePresence>
+              {error && (
+                <motion.div
+                  initial={{ opacity: 0, y: -10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -10 }}
+                  className="p-4 rounded-xl border border-red-500/20 bg-red-500/10 flex items-start gap-3"
+                >
+                  <AlertCircle className="w-5 h-5 text-red-400 shrink-0 mt-0.5" />
+                  <p className="text-sm text-red-300">{error}</p>
+                </motion.div>
               )}
-            </CardContent>
-          </Card>
+            </AnimatePresence>
 
-          {/* Print Settings */}
-          <Card className="w-full">
-            <CardHeader>
-              <CardTitle>Print Settings</CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-6">
-              {/* Material */}
-              <Select
-                label="Material"
-                value={materialType}
-                onChange={(e) => setMaterialType(e.target.value)}
-                options={MATERIALS}
-              />
+            {session?.user &&
+              rateLimitInfo &&
+              rateLimitInfo.remaining <= 2 &&
+              rateLimitInfo.remaining > 0 && (
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  className="p-3 rounded-xl border border-yellow-500/20 bg-yellow-500/10 flex items-center gap-2"
+                >
+                  <Timer className="w-4 h-4 text-yellow-400" />
+                  <span className="text-sm text-yellow-300">
+                    {t("status.quotesRemaining", {
+                      count: rateLimitInfo.remaining,
+                    })}
+                  </span>
+                </motion.div>
+              )}
 
-              {/* Infill Density */}
-              <Slider
-                label="Infill Density"
-                value={infillDensity}
-                onChange={(e) => setInfillDensity(Number(e.target.value))}
-                min={0}
-                max={100}
-                step={5}
-                unit="%"
-                helperText="Higher infill = stronger but more material"
-              />
-
-              {/* Layer Height */}
-              <Slider
-                label="Layer Height"
-                value={layerHeight}
-                onChange={(e) => setLayerHeight(Number(e.target.value))}
-                min={0.05}
-                max={0.6}
-                step={0.05}
-                unit="mm"
-                helperText="Smaller layers = finer detail but longer print time"
-              />
-
-              {/* Enable Supports */}
-              <Toggle
-                label="Enable Supports"
-                description="Include support material in estimate"
-                checked={enableSupports}
-                onChange={(e) => setEnableSupports(e.target.checked)}
-              />
-
-              {/* Analyze Button */}
-              <Button
-                onClick={handleAnalyze}
-                disabled={!file && !selectedFileId}
-                isLoading={isAnalyzing}
-                size="lg"
-                className="w-full"
+            {rateLimitCountdown > 0 && (
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                className="p-3 rounded-xl border border-white/10 bg-white/[0.02] flex items-center gap-2"
               >
-                {isAnalyzing ? "Analyzing..." : "Get Quote"}
-              </Button>
-            </CardContent>
-          </Card>
+                <Timer className="w-4 h-4 text-zinc-400" />
+                <span className="text-sm text-zinc-400">
+                  {t("status.pleaseWait", { seconds: rateLimitCountdown })}
+                </span>
+              </motion.div>
+            )}
 
-          {/* Error Message */}
-          {error && (
-            <div className="p-4 rounded-xl bg-red-500/10 border border-red-500/20 flex items-center gap-3">
-              <AlertCircle className="w-5 h-5 text-red-400 flex-shrink-0" />
-              <p className="text-red-400">{error}</p>
-            </div>
-          )}
+            {!session?.user && freeQuoteUsed && (
+              <motion.div
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="p-5 rounded-xl border border-cyan-500/20 bg-gradient-to-r from-cyan-500/10 to-blue-500/10 text-center"
+              >
+                <p className="text-sm text-zinc-300 mb-3">
+                  {t("status.signInForMore")}
+                </p>
+                <LocaleLink
+                  href="/signin"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-500 text-white text-sm font-medium hover:shadow-lg hover:shadow-cyan-500/25 transition-all"
+                >
+                  {t("actions.signIn")}
+                </LocaleLink>
+              </motion.div>
+            )}
 
-          {/* Results */}
-          {data && (
-            <Card>
-              <CardHeader className="flex flex-row items-center justify-between">
-                <CardTitle>Quote Results</CardTitle>
-                {session?.user && (
-                  <Button
+            {/* Get Quote Button */}
+            <FadeIn delay={0.3}>
+              <motion.button
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
+                onClick={handleAnalyze}
+                disabled={
+                  (!file && !selectedFileId) ||
+                  rateLimitCountdown > 0 ||
+                  (!session?.user && freeQuoteUsed) ||
+                  isAnalyzing
+                }
+                className={`
+                  w-full py-4 rounded-xl font-semibold text-white transition-all duration-300
+                  flex items-center justify-center gap-2
+                  ${
+                    (!file && !selectedFileId) ||
+                    rateLimitCountdown > 0 ||
+                    (!session?.user && freeQuoteUsed) ||
+                    isAnalyzing
+                      ? "bg-zinc-800 cursor-not-allowed opacity-50"
+                      : "bg-gradient-to-r from-cyan-500 to-blue-500 hover:shadow-lg hover:shadow-cyan-500/25"
+                  }
+                `}
+              >
+                {isAnalyzing ? (
+                  <>
+                    <motion.div
+                      animate={{ rotate: 360 }}
+                      transition={{
+                        duration: 1,
+                        repeat: Infinity,
+                        ease: "linear",
+                      }}
+                      className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full"
+                    />
+                    {t("actions.analyzing")}
+                  </>
+                ) : rateLimitCountdown > 0 ? (
+                  t("actions.wait", { seconds: rateLimitCountdown })
+                ) : !session?.user && freeQuoteUsed ? (
+                  t("actions.signInToContinue")
+                ) : (
+                  <>
+                    <Sparkles className="w-5 h-5" />
+                    {t("actions.getQuote")}
+                  </>
+                )}
+              </motion.button>
+            </FadeIn>
+
+            {!session?.user && !freeQuoteUsed && !result && (
+              <p className="text-center text-xs text-zinc-500">
+                {t("status.freeQuoteAvailable")}{" "}
+                <LocaleLink
+                  href="/signin"
+                  className="text-cyan-400 hover:text-cyan-300 underline underline-offset-2"
+                >
+                  {t("actions.signIn")}
+                </LocaleLink>{" "}
+                {t("status.forMore")}
+              </p>
+            )}
+          </div>
+
+          {/* Right Column - Quote Results */}
+          <FadeIn delay={0.2} className="lg:sticky lg:top-28 lg:self-start">
+            <div className="rounded-2xl border border-white/10 bg-white/[0.02] backdrop-blur-sm overflow-hidden">
+              {/* Header */}
+              <div className="p-4 md:p-5 border-b border-white/10 flex items-center justify-between bg-gradient-to-r from-cyan-500/5 to-blue-500/5">
+                <h2 className="text-sm font-semibold text-white flex items-center gap-2">
+                  <Box className="w-4 h-4 text-cyan-400" />
+                  {t("results.title")}
+                </h2>
+                {session?.user && data && (
+                  <motion.button
+                    whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.95 }}
                     onClick={handleSaveQuote}
-                    disabled={isSaved}
-                    isLoading={isSaving}
-                    variant={isSaved ? "secondary" : "primary"}
-                    size="sm"
+                    disabled={isSaved || isSaving}
+                    className="text-xs text-zinc-400 hover:text-cyan-400 transition-colors disabled:opacity-50 flex items-center gap-1.5 px-3 py-1.5 rounded-lg hover:bg-white/5"
                   >
                     {isSaved ? (
                       <>
-                        <Check className="w-4 h-4 mr-1" />
-                        Saved
+                        <Check className="w-3.5 h-3.5 text-green-400" />
+                        <span className="text-green-400">
+                          {t("actions.saved")}
+                        </span>
                       </>
+                    ) : isSaving ? (
+                      t("actions.saving")
                     ) : (
                       <>
-                        <Save className="w-4 h-4 mr-1" />
-                        Save Quote
+                        <Save className="w-3.5 h-3.5" />
+                        {t("actions.save")}
                       </>
                     )}
-                  </Button>
+                  </motion.button>
                 )}
-              </CardHeader>
-              <CardContent className="space-y-6">
-                {/* Quoted Price - Prominent Display */}
-                <div className="p-6 rounded-xl bg-gradient-to-r from-green-500/20 to-emerald-500/20 border border-green-500/30">
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <p className="text-green-400 text-sm font-medium mb-1">
-                        Your Quote
-                      </p>
-                      <p className="text-4xl font-bold text-white">
-                        {data.quoted_price_egp.toFixed(2)}{" "}
-                        <span className="text-2xl">EGP</span>
-                      </p>
-                    </div>
-                    <div className="text-right text-sm text-zinc-400">
-                      <p>Print time: {data.estimated_print_time_formatted}</p>
-                      <p>
-                        Material: {data.estimated_filament_weight_g.toFixed(1)}g{" "}
-                        {data.print_settings.material}
-                      </p>
-                    </div>
-                  </div>
-                </div>
+              </div>
 
-                {/* Main Estimates */}
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                  <div className="p-4 rounded-lg bg-blue-500/10 border border-blue-500/20">
-                    <div className="flex items-center gap-2 text-blue-400 mb-1">
-                      <Clock className="w-4 h-4" />
-                      <span className="text-sm">Print Time</span>
-                    </div>
-                    <p className="text-2xl font-bold text-white">
-                      {data.estimated_print_time_formatted ||
-                        formatTime(data.estimated_print_time_hours)}
-                    </p>
-                  </div>
-
-                  <div className="p-4 rounded-lg bg-green-500/10 border border-green-500/20">
-                    <div className="flex items-center gap-2 text-green-400 mb-1">
-                      <DollarSign className="w-4 h-4" />
-                      <span className="text-sm">Material Cost</span>
-                    </div>
-                    <p className="text-2xl font-bold text-white">
-                      {data.material_charge_egp.toFixed(2)} EGP
-                    </p>
-                  </div>
-
-                  <div className="p-4 rounded-lg bg-purple-500/10 border border-purple-500/20">
-                    <div className="flex items-center gap-2 text-purple-400 mb-1">
-                      <Box className="w-4 h-4" />
-                      <span className="text-sm">Material</span>
-                    </div>
-                    <p className="text-2xl font-bold text-white">
-                      {data.estimated_filament_weight_g.toFixed(1)}g
-                    </p>
-                  </div>
-
-                  <div className="p-4 rounded-lg bg-orange-500/10 border border-orange-500/20">
-                    <div className="flex items-center gap-2 text-orange-400 mb-1">
-                      <Layers className="w-4 h-4" />
-                      <span className="text-sm">Layers</span>
-                    </div>
-                    <p className="text-2xl font-bold text-white">
-                      {data.estimated_layer_count}
-                    </p>
-                  </div>
-                </div>
-
-                {/* Price Breakdown */}
-                <div className="p-4 rounded-lg bg-white/5 border border-white/10">
-                  <h4 className="text-sm font-medium text-zinc-400 mb-3">
-                    Price Breakdown
-                  </h4>
-                  <div className="space-y-2 text-sm">
-                    <div className="flex justify-between">
-                      <span className="text-zinc-500">Material</span>
-                      <span className="text-white">
-                        {data.material_charge_egp.toFixed(2)} EGP
-                      </span>
-                    </div>
-                    {data.support_charge_egp > 0 && (
-                      <div className="flex justify-between">
-                        <span className="text-zinc-500">Support Material</span>
-                        <span className="text-white">
-                          {data.support_charge_egp.toFixed(2)} EGP
-                        </span>
-                      </div>
-                    )}
-                    <div className="flex justify-between">
-                      <span className="text-zinc-500">
-                        Labor ({data.estimated_print_time_formatted})
-                      </span>
-                      <span className="text-white">
-                        {data.labor_charge_egp.toFixed(2)} EGP
-                      </span>
-                    </div>
-                    {data.complexity_charge_egp > 0 && (
-                      <div className="flex justify-between">
-                        <span className="text-zinc-500">
-                          Complexity Surcharge
-                        </span>
-                        <span className="text-white">
-                          {data.complexity_charge_egp.toFixed(2)} EGP
-                        </span>
-                      </div>
-                    )}
-                    <div className="flex justify-between">
-                      <span className="text-zinc-500">Setup Fee</span>
-                      <span className="text-white">
-                        {data.setup_fee_egp.toFixed(2)} EGP
-                      </span>
-                    </div>
-                    <div className="flex justify-between pt-2 border-t border-white/10 font-medium">
-                      <span className="text-white">Total</span>
-                      <span className="text-green-400">
-                        {data.quoted_price_egp.toFixed(2)} EGP
-                      </span>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Model Info */}
-                <div className="p-4 rounded-lg bg-white/5 border border-white/10">
-                  <h4 className="text-sm font-medium text-zinc-400 mb-3">
-                    Model Information
-                  </h4>
-                  <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
-                    <div>
-                      <p className="text-zinc-500">Dimensions</p>
-                      <p className="text-white">
-                        {data.bounding_box_mm.x.toFixed(1)} x{" "}
-                        {data.bounding_box_mm.y.toFixed(1)} x{" "}
-                        {data.bounding_box_mm.z.toFixed(1)} mm
+              {/* Content */}
+              <div className="p-4 md:p-5">
+                {data ? (
+                  <motion.div
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    className="space-y-6"
+                  >
+                    {/* Price */}
+                    <div className="text-center py-6 rounded-xl bg-gradient-to-br from-cyan-500/10 to-blue-500/10 border border-cyan-500/20">
+                      <p className="text-xs text-zinc-400 mb-1 uppercase tracking-wider">
+                        {t("results.estimatedPrice")}
                       </p>
-                    </div>
-                    <div>
-                      <p className="text-zinc-500">Volume</p>
-                      <p className="text-white">
-                        {data.volume_cm3.toFixed(2)} cm³
-                      </p>
-                    </div>
-                    <div>
-                      <p className="text-zinc-500">Surface Area</p>
-                      <p className="text-white">
-                        {data.surface_area_cm2.toFixed(2)} cm²
-                      </p>
-                    </div>
-                    <div>
-                      <p className="text-zinc-500">Complexity</p>
-                      <p className="text-white">{data.complexity_score}/10</p>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Print Settings Used */}
-                <div className="p-4 rounded-lg bg-white/5 border border-white/10">
-                  <h4 className="text-sm font-medium text-zinc-400 mb-3">
-                    Print Settings
-                  </h4>
-                  <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
-                    <div>
-                      <p className="text-zinc-500">Material</p>
-                      <p className="text-white">
-                        {data.print_settings.material}
-                      </p>
-                    </div>
-                    <div>
-                      <p className="text-zinc-500">Infill</p>
-                      <p className="text-white">
-                        {data.print_settings.infill_percentage}%
-                      </p>
-                    </div>
-                    <div>
-                      <p className="text-zinc-500">Layer Height</p>
-                      <p className="text-white">
-                        {data.print_settings.layer_height_mm}mm
-                      </p>
-                    </div>
-                    <div>
-                      <p className="text-zinc-500">Supports</p>
-                      <p className="text-white">
-                        {data.print_settings.enable_supports
-                          ? "Enabled"
-                          : "Disabled"}
-                      </p>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Manifold Warning */}
-                {!data.is_manifold && (
-                  <div className="p-4 rounded-lg bg-yellow-500/10 border border-yellow-500/20 flex items-center gap-3">
-                    <AlertCircle className="w-5 h-5 text-yellow-400 flex-shrink-0" />
-                    <p className="text-yellow-400 text-sm">
-                      This model is not manifold. It may have holes or
-                      non-manifold geometry that could affect printing.
-                    </p>
-                  </div>
-                )}
-
-                {/* Error Messages from Analysis */}
-                {data.has_errors && data.error_messages.length > 0 && (
-                  <div className="p-4 rounded-lg bg-red-500/10 border border-red-500/20">
-                    <div className="flex items-center gap-2 text-red-400 mb-2">
-                      <AlertCircle className="w-5 h-5" />
-                      <span className="font-medium">Analysis Warnings</span>
-                    </div>
-                    <ul className="list-disc list-inside text-red-400 text-sm space-y-1">
-                      {data.error_messages.map((msg, i) => (
-                        <li key={i}>{msg}</li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
-
-                {/* Sign in prompt for non-authenticated users */}
-                {!session?.user && (
-                  <div className="p-4 rounded-lg bg-blue-500/10 border border-blue-500/20 text-center">
-                    <p className="text-blue-400 text-sm">
-                      <LocaleLink
-                        href="/signin"
-                        className="underline hover:text-blue-300"
+                      <motion.p
+                        initial={{ scale: 0.5 }}
+                        animate={{ scale: 1 }}
+                        className="text-5xl font-bold bg-gradient-to-r from-white to-cyan-200 bg-clip-text text-transparent"
                       >
-                        Sign in
-                      </LocaleLink>{" "}
-                      to save this quote to your account
+                        {data.quoted_price_egp.toFixed(0)}
+                        <span className="text-xl text-zinc-400 ml-1 font-normal">
+                          EGP
+                        </span>
+                      </motion.p>
+                    </div>
+
+                    {/* Key Stats */}
+                    <div className="grid grid-cols-2 gap-3">
+                      <motion.div
+                        whileHover={{ scale: 1.02 }}
+                        className="p-4 rounded-xl bg-white/[0.03] border border-white/5"
+                      >
+                        <div className="flex items-center gap-2 mb-1">
+                          <Clock className="w-3.5 h-3.5 text-cyan-400" />
+                          <p className="text-xs text-zinc-500">
+                            {t("results.printTime")}
+                          </p>
+                        </div>
+                        <p className="text-sm font-semibold text-white">
+                          {data.estimated_print_time_formatted ||
+                            formatTime(data.estimated_print_time_hours)}
+                        </p>
+                      </motion.div>
+                      <motion.div
+                        whileHover={{ scale: 1.02 }}
+                        className="p-4 rounded-xl bg-white/[0.03] border border-white/5"
+                      >
+                        <div className="flex items-center gap-2 mb-1">
+                          <Box className="w-3.5 h-3.5 text-cyan-400" />
+                          <p className="text-xs text-zinc-500">
+                            {t("results.material")}
+                          </p>
+                        </div>
+                        <p className="text-sm font-semibold text-white">
+                          {data.estimated_filament_weight_g.toFixed(0)}g{" "}
+                          {data.print_settings.material}
+                        </p>
+                      </motion.div>
+                      <motion.div
+                        whileHover={{ scale: 1.02 }}
+                        className="p-4 rounded-xl bg-white/[0.03] border border-white/5"
+                      >
+                        <div className="flex items-center gap-2 mb-1">
+                          <Layers className="w-3.5 h-3.5 text-cyan-400" />
+                          <p className="text-xs text-zinc-500">
+                            {t("results.layers")}
+                          </p>
+                        </div>
+                        <p className="text-sm font-semibold text-white">
+                          {data.estimated_layer_count.toLocaleString()}
+                        </p>
+                      </motion.div>
+                      <motion.div
+                        whileHover={{ scale: 1.02 }}
+                        className="p-4 rounded-xl bg-white/[0.03] border border-white/5"
+                      >
+                        <div className="flex items-center gap-2 mb-1">
+                          <Ruler className="w-3.5 h-3.5 text-cyan-400" />
+                          <p className="text-xs text-zinc-500">
+                            {t("results.dimensions")}
+                          </p>
+                        </div>
+                        <p className="text-sm font-semibold text-white">
+                          {data.bounding_box_mm.x.toFixed(0)} ×{" "}
+                          {data.bounding_box_mm.y.toFixed(0)} ×{" "}
+                          {data.bounding_box_mm.z.toFixed(0)}mm
+                        </p>
+                      </motion.div>
+                    </div>
+
+                    {/* Price Breakdown */}
+                    <div>
+                      <p className="text-xs text-zinc-500 mb-3 uppercase tracking-wider">
+                        {t("results.breakdown")}
+                      </p>
+                      <div className="space-y-2 text-sm">
+                        <div className="flex justify-between">
+                          <span className="text-zinc-500">
+                            {t("breakdown.material")}
+                          </span>
+                          <span className="text-zinc-300">
+                            {data.material_charge_egp.toFixed(2)} EGP
+                          </span>
+                        </div>
+                        {data.support_charge_egp > 0 && (
+                          <div className="flex justify-between">
+                            <span className="text-zinc-500">
+                              {t("breakdown.support")}
+                            </span>
+                            <span className="text-zinc-300">
+                              {data.support_charge_egp.toFixed(2)} EGP
+                            </span>
+                          </div>
+                        )}
+                        <div className="flex justify-between">
+                          <span className="text-zinc-500">
+                            {t("breakdown.labor")}
+                          </span>
+                          <span className="text-zinc-300">
+                            {data.labor_charge_egp.toFixed(2)} EGP
+                          </span>
+                        </div>
+                        {data.complexity_charge_egp > 0 && (
+                          <div className="flex justify-between">
+                            <span className="text-zinc-500">
+                              {t("breakdown.complexity")}
+                            </span>
+                            <span className="text-zinc-300">
+                              {data.complexity_charge_egp.toFixed(2)} EGP
+                            </span>
+                          </div>
+                        )}
+                        <div className="flex justify-between">
+                          <span className="text-zinc-500">
+                            {t("breakdown.setup")}
+                          </span>
+                          <span className="text-zinc-300">
+                            {data.setup_fee_egp.toFixed(2)} EGP
+                          </span>
+                        </div>
+                        <div className="flex justify-between pt-3 border-t border-white/10 font-semibold">
+                          <span className="text-white">
+                            {t("breakdown.total")}
+                          </span>
+                          <span className="text-cyan-400">
+                            {data.quoted_price_egp.toFixed(2)} EGP
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Warnings */}
+                    {(!data.is_manifold ||
+                      (data.has_errors && data.error_messages.length > 0)) && (
+                      <div className="space-y-2">
+                        {!data.is_manifold && (
+                          <div className="p-3 rounded-xl text-xs text-yellow-300 bg-yellow-500/10 border border-yellow-500/20 flex items-start gap-2">
+                            <AlertCircle className="w-4 h-4 mt-0.5 shrink-0" />
+                            <span>{t("warnings.nonManifold")}</span>
+                          </div>
+                        )}
+                        {data.has_errors &&
+                          data.error_messages.map((msg, i) => (
+                            <div
+                              key={i}
+                              className="p-3 rounded-xl text-xs text-yellow-300 bg-yellow-500/10 border border-yellow-500/20 flex items-start gap-2"
+                            >
+                              <AlertCircle className="w-4 h-4 mt-0.5 shrink-0" />
+                              <span>{msg}</span>
+                            </div>
+                          ))}
+                      </div>
+                    )}
+
+                    {/* Sign in prompt */}
+                    {!session?.user && (
+                      <p className="text-xs text-zinc-500 text-center">
+                        <LocaleLink
+                          href="/signin"
+                          className="text-cyan-400 hover:text-cyan-300 underline underline-offset-2"
+                        >
+                          {t("actions.signIn")}
+                        </LocaleLink>{" "}
+                        {t("status.toSaveQuote")}
+                      </p>
+                    )}
+                  </motion.div>
+                ) : (
+                  <div className="py-16 text-center">
+                    <motion.div
+                      animate={{
+                        scale: [1, 1.05, 1],
+                        opacity: [0.5, 0.7, 0.5],
+                      }}
+                      transition={{
+                        duration: 2,
+                        repeat: Infinity,
+                        ease: "easeInOut",
+                      }}
+                      className="w-20 h-20 rounded-2xl bg-gradient-to-br from-cyan-500/10 to-blue-500/10 mx-auto mb-4 flex items-center justify-center"
+                    >
+                      <Box className="w-8 h-8 text-zinc-600" />
+                    </motion.div>
+                    <p className="text-sm text-zinc-500">
+                      {isAnalyzing
+                        ? t("status.analyzing")
+                        : t("status.uploadToStart")}
                     </p>
                   </div>
                 )}
-              </CardContent>
-            </Card>
-          )}
+              </div>
+            </div>
+          </FadeIn>
         </div>
       </div>
     </div>

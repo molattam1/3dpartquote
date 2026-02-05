@@ -1,5 +1,14 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { Button } from "@/components/ui/button";
+import {
+  HeroSection,
+  HowItWorksSection,
+  FeaturesSection,
+  MaterialsSection,
+  StatsSection,
+  TestimonialsSection,
+  FAQSection,
+  CTASection,
+} from "@/components/home";
 
 type PageProps = {
   params: Promise<{ locale: string }>;
@@ -9,36 +18,212 @@ export default async function Home({ params }: PageProps) {
   const { locale } = await params;
   setRequestLocale(locale);
 
-  const t = await getTranslations("home.hero");
+  const t = await getTranslations("home");
+
+  // Get translations for all sections
+  const heroData = {
+    title: t("hero.title"),
+    subtitle: t("hero.subtitle"),
+    description: t("hero.description"),
+    ctaPrimary: t("hero.cta.primary"),
+    ctaSecondary: t("hero.cta.secondary"),
+    badge: t("hero.badge"),
+  };
+
+  const howItWorksData = {
+    title: t("howItWorks.title"),
+    subtitle: t("howItWorks.subtitle"),
+    steps: [
+      {
+        title: t("howItWorks.steps.0.title"),
+        description: t("howItWorks.steps.0.description"),
+      },
+      {
+        title: t("howItWorks.steps.1.title"),
+        description: t("howItWorks.steps.1.description"),
+      },
+      {
+        title: t("howItWorks.steps.2.title"),
+        description: t("howItWorks.steps.2.description"),
+      },
+    ],
+  };
+
+  const featuresData = {
+    title: t("features.title"),
+    subtitle: t("features.subtitle"),
+    features: [
+      {
+        title: t("features.items.0.title"),
+        description: t("features.items.0.description"),
+      },
+      {
+        title: t("features.items.1.title"),
+        description: t("features.items.1.description"),
+      },
+      {
+        title: t("features.items.2.title"),
+        description: t("features.items.2.description"),
+      },
+      {
+        title: t("features.items.3.title"),
+        description: t("features.items.3.description"),
+      },
+      {
+        title: t("features.items.4.title"),
+        description: t("features.items.4.description"),
+      },
+      {
+        title: t("features.items.5.title"),
+        description: t("features.items.5.description"),
+      },
+    ],
+  };
+
+  const materialsData = {
+    title: t("materials.title"),
+    subtitle: t("materials.subtitle"),
+    materials: [
+      {
+        name: t("materials.items.0.name"),
+        description: t("materials.items.0.description"),
+        properties: [
+          t("materials.items.0.properties.0"),
+          t("materials.items.0.properties.1"),
+          t("materials.items.0.properties.2"),
+        ],
+        color: "#22c55e",
+      },
+      {
+        name: t("materials.items.1.name"),
+        description: t("materials.items.1.description"),
+        properties: [
+          t("materials.items.1.properties.0"),
+          t("materials.items.1.properties.1"),
+          t("materials.items.1.properties.2"),
+        ],
+        color: "#3b82f6",
+      },
+      {
+        name: t("materials.items.2.name"),
+        description: t("materials.items.2.description"),
+        properties: [
+          t("materials.items.2.properties.0"),
+          t("materials.items.2.properties.1"),
+          t("materials.items.2.properties.2"),
+        ],
+        color: "#8b5cf6",
+      },
+      {
+        name: t("materials.items.3.name"),
+        description: t("materials.items.3.description"),
+        properties: [
+          t("materials.items.3.properties.0"),
+          t("materials.items.3.properties.1"),
+          t("materials.items.3.properties.2"),
+        ],
+        color: "#f59e0b",
+      },
+    ],
+  };
+
+  const statsData = {
+    stats: [
+      {
+        value: 1000,
+        suffix: "+",
+        label: t("stats.items.0.label"),
+      },
+      {
+        value: 500,
+        suffix: "+",
+        label: t("stats.items.1.label"),
+      },
+      {
+        value: 99,
+        suffix: "%",
+        label: t("stats.items.2.label"),
+      },
+      {
+        value: 24,
+        suffix: "h",
+        label: t("stats.items.3.label"),
+      },
+    ],
+  };
+
+  const testimonialsData = {
+    title: t("testimonials.title"),
+    subtitle: t("testimonials.subtitle"),
+    testimonials: [
+      {
+        name: t("testimonials.items.0.name"),
+        role: t("testimonials.items.0.role"),
+        content: t("testimonials.items.0.content"),
+        rating: 5,
+      },
+      {
+        name: t("testimonials.items.1.name"),
+        role: t("testimonials.items.1.role"),
+        content: t("testimonials.items.1.content"),
+        rating: 5,
+      },
+      {
+        name: t("testimonials.items.2.name"),
+        role: t("testimonials.items.2.role"),
+        content: t("testimonials.items.2.content"),
+        rating: 5,
+      },
+    ],
+  };
+
+  const faqData = {
+    title: t("faq.title"),
+    subtitle: t("faq.subtitle"),
+    faqs: [
+      {
+        question: t("faq.items.0.question"),
+        answer: t("faq.items.0.answer"),
+      },
+      {
+        question: t("faq.items.1.question"),
+        answer: t("faq.items.1.answer"),
+      },
+      {
+        question: t("faq.items.2.question"),
+        answer: t("faq.items.2.answer"),
+      },
+      {
+        question: t("faq.items.3.question"),
+        answer: t("faq.items.3.answer"),
+      },
+      {
+        question: t("faq.items.4.question"),
+        answer: t("faq.items.4.answer"),
+      },
+      {
+        question: t("faq.items.5.question"),
+        answer: t("faq.items.5.answer"),
+      },
+    ],
+  };
+
+  const ctaData = {
+    title: t("cta.title"),
+    description: t("cta.description"),
+    buttonText: t("cta.button"),
+  };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-zinc-50 to-zinc-100 dark:from-zinc-900 dark:to-black">
-      <main className="flex w-full max-w-5xl flex-col gap-16 px-6 py-40 sm:px-12">
-        {/* Hero Section */}
-        <section className="flex flex-col items-center gap-8 text-center">
-          <div className="flex flex-col gap-4">
-            <h1 className="text-5xl font-bold leading-tight tracking-tight text-zinc-900 dark:text-zinc-50 sm:text-6xl">
-              {t("title")}
-            </h1>
-            <p className="text-xl text-zinc-600 dark:text-zinc-400 sm:text-2xl">
-              {t("subtitle")}
-            </p>
-          </div>
-
-          <p className="max-w-2xl text-lg leading-relaxed text-zinc-600 dark:text-zinc-400">
-            {t("description")}
-          </p>
-
-          <div className="flex flex-col gap-4 sm:flex-row">
-            <Button href="/quote" variant="primary" size="lg">
-              {t("cta.primary")}
-            </Button>
-            <Button href="/about" variant="secondary" size="lg">
-              {t("cta.secondary")}
-            </Button>
-          </div>
-        </section>
-      </main>
+    <div className="relative overflow-hidden bg-gradient-to-br from-[#0B0F14] via-[#0E1422] to-black">
+      <HeroSection {...heroData} />
+      <HowItWorksSection {...howItWorksData} />
+      <FeaturesSection {...featuresData} />
+      <MaterialsSection {...materialsData} />
+      <StatsSection {...statsData} />
+      <TestimonialsSection {...testimonialsData} />
+      <FAQSection {...faqData} />
+      <CTASection {...ctaData} />
     </div>
   );
 }

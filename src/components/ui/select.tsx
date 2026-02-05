@@ -2,15 +2,24 @@
 
 import * as React from "react";
 
+interface SelectOption {
+  value: string;
+  label: string;
+  available?: boolean;
+}
+
 interface SelectProps extends React.SelectHTMLAttributes<HTMLSelectElement> {
-  label?: string;
+  label?: React.ReactNode;
   error?: string;
   helperText?: string;
-  options: { value: string; label: string }[];
+  options: SelectOption[];
 }
 
 export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
-  ({ label, error, helperText, options, className = "", id, ...props }, ref) => {
+  (
+    { label, error, helperText, options, className = "", id, ...props },
+    ref,
+  ) => {
     const generatedId = React.useId();
     const selectId = id || generatedId;
 
@@ -40,21 +49,28 @@ export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
           `}
           {...props}
         >
-          {options.map((option) => (
-            <option key={option.value} value={option.value} className="bg-zinc-900">
-              {option.label}
-            </option>
-          ))}
+          {options.map((option) => {
+            const isAvailable = option.available !== false;
+            return (
+              <option
+                key={option.value}
+                value={option.value}
+                disabled={!isAvailable}
+                className={`bg-zinc-900 ${!isAvailable ? "text-zinc-500" : ""}`}
+              >
+                {option.label}
+                {!isAvailable ? " (Unavailable)" : ""}
+              </option>
+            );
+          })}
         </select>
-        {error && (
-          <p className="mt-1.5 text-sm text-red-400">{error}</p>
-        )}
+        {error && <p className="mt-1.5 text-sm text-red-400">{error}</p>}
         {helperText && !error && (
           <p className="mt-1.5 text-sm text-zinc-500">{helperText}</p>
         )}
       </div>
     );
-  }
+  },
 );
 
 Select.displayName = "Select";

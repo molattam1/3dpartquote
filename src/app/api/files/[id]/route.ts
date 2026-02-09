@@ -1,11 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
-import { unlink } from "fs/promises";
-import { join } from "path";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
-
-const UPLOADS_DIR = join(process.cwd(), "uploads");
+import { deleteFromS3 } from "@/lib/s3";
 
 export async function DELETE(
   request: NextRequest,
@@ -47,13 +44,12 @@ export async function DELETE(
       );
     }
 
-    // Delete file from disk
-    const fullPath = join(UPLOADS_DIR, file.storagePath);
+    // Delete file from S3
     try {
-      await unlink(fullPath);
-    } catch (fsError) {
-      // Log but don't fail if file doesn't exist on disk
-      console.warn("Could not delete file from disk:", fsError);
+      await deleteFromS3(file.storagePath);
+    } catch (s3Error) {
+      // Log but don't fail if file doesn't exist in S3
+      console.warn("Could not delete file from S3:", s3Error);
     }
 
     // Delete database record

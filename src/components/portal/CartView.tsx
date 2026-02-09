@@ -2,17 +2,34 @@
 
 import * as React from "react";
 import { useRouter } from "next/navigation";
-import { useLocale } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Trash2, Minus, Plus, ShoppingBag } from "lucide-react";
 import { useCart } from "@/components/providers/CartProvider";
 import { Button } from "@/components/ui/button";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { LocaleLink } from "@/components/ui/LocaleLink";
+import { trackViewCart, trackBeginCheckout } from "@/lib/analytics";
 
 export function CartView() {
   const router = useRouter();
   const locale = useLocale();
+  const t = useTranslations("portal.cart");
   const { items, removeItem, updateQuantity, totalPrice, clearCart } = useCart();
+
+  // Track cart view when items are present
+  React.useEffect(() => {
+    if (items.length > 0) {
+      trackViewCart(
+        items.map((item) => ({
+          item_id: item.fileId || item.id,
+          item_name: item.fileName,
+          price: item.unitPrice,
+          quantity: item.quantity,
+        })),
+        totalPrice
+      );
+    }
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (items.length === 0) {
     return (
@@ -21,13 +38,13 @@ export function CartView() {
           <div className="text-center">
             <ShoppingBag className="w-16 h-16 mx-auto mb-4 text-zinc-600" />
             <h2 className="text-xl font-semibold text-white mb-2">
-              Your cart is empty
+              {t("empty")}
             </h2>
             <p className="text-zinc-400 mb-6">
-              Add items from your quotes to get started
+              {t("emptyDescription")}
             </p>
             <LocaleLink href="/portal/quotes">
-              <Button>Browse Quotes</Button>
+              <Button>{t("browseQuotes")}</Button>
             </LocaleLink>
           </div>
         </CardContent>
@@ -36,6 +53,15 @@ export function CartView() {
   }
 
   const handleCheckout = () => {
+    trackBeginCheckout(
+      items.map((item) => ({
+        item_id: item.fileId || item.id,
+        item_name: item.fileName,
+        price: item.unitPrice,
+        quantity: item.quantity,
+      })),
+      totalPrice
+    );
     router.push(`/${locale}/portal/checkout`);
   };
 
@@ -44,12 +70,12 @@ export function CartView() {
       {/* Cart Items */}
       <Card>
         <CardHeader className="flex flex-row items-center justify-between">
-          <CardTitle>Cart Items ({items.length})</CardTitle>
+          <CardTitle>{t("cartItems", { count: items.length })}</CardTitle>
           <button
             onClick={clearCart}
             className="text-sm text-red-400 hover:text-red-300 transition-colors"
           >
-            Clear all
+            {t("clearAll")}
           </button>
         </CardHeader>
         <CardContent className="space-y-4">
@@ -66,13 +92,7 @@ export function CartView() {
                 </p>
                 {item.infill && item.layerHeight && (
                   <p className="text-sm text-zinc-500">
-                    {item.infill}% infill | {item.layerHeight}mm layer
-                  </p>
-                )}
-                {item.width && item.height && item.depth && (
-                  <p className="text-sm text-zinc-500">
-                    {item.width.toFixed(1)} x {item.height.toFixed(1)} x{" "}
-                    {item.depth.toFixed(1)} mm
+                    {item.infill}% {t("infill")} | {item.layerHeight}mm {t("layer")}
                   </p>
                 )}
               </div>
@@ -98,12 +118,12 @@ export function CartView() {
               </div>
 
               {/* Price */}
-              <div className="text-right">
+              <div className="text-end">
                 <p className="text-lg font-bold text-green-400">
                   {(item.unitPrice * item.quantity).toFixed(2)} EGP
                 </p>
                 <p className="text-sm text-zinc-500">
-                  {item.unitPrice.toFixed(2)} each
+                  {item.unitPrice.toFixed(2)} {t("each")}
                 </p>
               </div>
 
@@ -122,28 +142,28 @@ export function CartView() {
       {/* Order Summary */}
       <Card>
         <CardHeader>
-          <CardTitle>Order Summary</CardTitle>
+          <CardTitle>{t("orderSummary")}</CardTitle>
         </CardHeader>
         <CardContent>
           <div className="space-y-3">
             <div className="flex justify-between text-zinc-400">
-              <span>Subtotal</span>
+              <span>{t("subtotal")}</span>
               <span>{totalPrice.toFixed(2)} EGP</span>
             </div>
             <div className="flex justify-between text-zinc-400">
-              <span>Shipping</span>
-              <span>Calculated at checkout</span>
+              <span>{t("shipping")}</span>
+              <span>{t("shippingNote")}</span>
             </div>
             <div className="border-t border-white/10 pt-3">
               <div className="flex justify-between text-white text-lg font-bold">
-                <span>Total</span>
+                <span>{t("total")}</span>
                 <span className="text-green-400">{totalPrice.toFixed(2)} EGP</span>
               </div>
             </div>
           </div>
 
           <Button onClick={handleCheckout} className="w-full mt-6">
-            Proceed to Checkout
+            {t("checkout")}
           </Button>
         </CardContent>
       </Card>

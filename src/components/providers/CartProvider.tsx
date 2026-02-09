@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { trackAddToCart, trackRemoveFromCart } from "@/lib/analytics";
 
 export interface CartItem {
   id: string;
@@ -12,10 +13,6 @@ export interface CartItem {
   unitPrice: number;
   infill?: number;
   layerHeight?: number;
-  width?: number;
-  height?: number;
-  depth?: number;
-  volume?: number;
 }
 
 interface CartContextType {
@@ -66,10 +63,32 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   const addItem = React.useCallback((item: Omit<CartItem, "id">) => {
     const id = crypto.randomUUID();
     setItems((prev) => [...prev, { ...item, id }]);
+
+    // Track add to cart event
+    trackAddToCart({
+      item_id: item.fileId || id,
+      item_name: item.fileName,
+      price: item.unitPrice,
+      quantity: item.quantity,
+      item_category: "3D Print",
+      item_variant: `${item.material} - ${item.color}`,
+    });
   }, []);
 
   const removeItem = React.useCallback((id: string) => {
-    setItems((prev) => prev.filter((item) => item.id !== id));
+    setItems((prev) => {
+      const itemToRemove = prev.find((item) => item.id === id);
+      if (itemToRemove) {
+        // Track remove from cart event
+        trackRemoveFromCart({
+          item_id: itemToRemove.fileId || itemToRemove.id,
+          item_name: itemToRemove.fileName,
+          price: itemToRemove.unitPrice,
+          quantity: itemToRemove.quantity,
+        });
+      }
+      return prev.filter((item) => item.id !== id);
+    });
   }, []);
 
   const updateQuantity = React.useCallback((id: string, quantity: number) => {

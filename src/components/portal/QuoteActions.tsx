@@ -17,10 +17,6 @@ interface QuoteItem {
   totalPrice: number;
   infill: number | null;
   layerHeight: number | null;
-  width: number | null;
-  height: number | null;
-  depth: number | null;
-  volume: number | null;
   fileId: string | null;
 }
 
@@ -55,10 +51,6 @@ export function QuoteActions({
         unitPrice: item.unitPrice,
         infill: item.infill || undefined,
         layerHeight: item.layerHeight || undefined,
-        width: item.width || undefined,
-        height: item.height || undefined,
-        depth: item.depth || undefined,
-        volume: item.volume || undefined,
       };
       addItem(cartItem);
     });

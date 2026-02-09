@@ -193,9 +193,116 @@
       "button": "Kostenloses Angebot Erhalten"
     }
   },
-  "about-us": {
-    "title": "Über Uns",
-    "description": "Wir sind bestrebt, qualitativ hochwertige 3D-Druckdienste anzubieten."
+  "about": {
+    "badge": "Unsere Geschichte",
+    "hero": {
+      "title": "Ideen zum Leben Erwecken",
+      "subtitle": "Unsere Mission ist es, professionellen 3D-Druck für jeden in Ägypten zugänglich zu machen.",
+      "description": "Gegründet mit Leidenschaft für Innovation und Technologie, kombinieren wir modernste 3D-Druckkapazitäten mit außergewöhnlichem Kundenservice, um Kreativen, Ingenieuren und Unternehmen zu helfen, ihre digitalen Designs in die Realität umzusetzen."
+    },
+    "mission": {
+      "badge": "Unsere Mission",
+      "title": "Fertigung Demokratisieren",
+      "description": "Wir glauben, dass jeder Zugang zu professioneller Fertigung haben sollte. Unsere Mission ist es, die Barrieren zwischen Vorstellung und Schöpfung abzubauen und Einzelpersonen sowie Unternehmen zu ermöglichen, ihre Ideen ohne die traditionellen Fertigungsbeschränkungen zu verwirklichen.",
+      "vision": {
+        "title": "Unsere Vision",
+        "description": "Der führende 3D-Druckservice in der MENA-Region zu werden, bekannt für Qualität, Geschwindigkeit und Kundenzufriedenheit."
+      }
+    },
+    "values": {
+      "badge": "Wofür Wir Stehen",
+      "title": "Unsere Kernwerte",
+      "subtitle": "Die Prinzipien, die alles was wir tun, leiten",
+      "items": [
+        {
+          "title": "Qualität Zuerst",
+          "description": "Wir kompromittieren niemals bei der Qualität. Jeder Druck wird inspiziert und muss unsere strengen Standards erfüllen, bevor er Sie erreicht."
+        },
+        {
+          "title": "Transparenz",
+          "description": "Keine versteckten Gebühren, keine Überraschungen. Unser Sofortangebotssystem zeigt Ihnen genau, was Sie zahlen werden."
+        },
+        {
+          "title": "Innovation",
+          "description": "Wir investieren kontinuierlich in die neueste Technologie und Techniken, um Ihnen die bestmöglichen Ergebnisse zu bieten."
+        },
+        {
+          "title": "Kundenorientierung",
+          "description": "Ihr Erfolg ist unser Erfolg. Wir sind hier, um Sie vom ersten Angebot bis zur endgültigen Lieferung zu unterstützen."
+        }
+      ]
+    },
+    "whyUs": {
+      "badge": "Warum Uns Wählen",
+      "title": "Was Uns Unterscheidet",
+      "subtitle": "Wir sind nicht nur ein Druckservice — wir sind Ihr Fertigungspartner",
+      "items": [
+        {
+          "title": "Sofortige Online-Angebote",
+          "description": "Erhalten Sie genaue Preise in Sekunden mit unserem fortschrittlichen Algorithmus. Kein Warten auf Rückrufe oder E-Mail-Antworten."
+        },
+        {
+          "title": "Schnelle Lieferung",
+          "description": "Die meisten Bestellungen werden innerhalb von 24-48 Stunden versandt. Schneller benötigt? Wir bieten Express-Services an."
+        },
+        {
+          "title": "Premium Materialien",
+          "description": "Wir verwenden nur zertifizierte, hochwertige Filamente von vertrauenswürdigen Herstellern für zuverlässige Ergebnisse."
+        },
+        {
+          "title": "Experten-Support",
+          "description": "Unser Spezialistenteam ist hier, um bei Materialauswahl, Designoptimierung und technischen Fragen zu helfen."
+        },
+        {
+          "title": "Sicher und Privat",
+          "description": "Ihre Designs sind Ihr geistiges Eigentum. Wir wahren strenge Vertraulichkeit und sichere Dateiverarbeitung."
+        },
+        {
+          "title": "Zufriedenheitsgarantie",
+          "description": "Nicht zufrieden mit Ihrem Druck? Wir arbeiten mit Ihnen, um es richtig zu machen. Ihre Zufriedenheit ist unsere Priorität."
+        }
+      ]
+    },
+    "technology": {
+      "badge": "Unsere Technologie",
+      "title": "Modernste Ausrüstung",
+      "subtitle": "Wir investieren in das Beste, um das Beste zu liefern",
+      "description": "Unsere Einrichtung ist mit industriellen FDM- und Resin-Druckern ausgestattet, die alles von kleinen Prototypen bis hin zu großen Produktionsläufen bewältigen können. Wir halten strenge Kalibrierungspläne ein und verwenden fortschrittliche Slicing-Software.",
+      "specs": [
+        {
+          "label": "Bauvolumen",
+          "value": "Bis zu 250×210×210mm"
+        },
+        {
+          "label": "Schichtauflösung",
+          "value": "Bis zu 0.05mm"
+        },
+        {
+          "label": "Materialien",
+          "value": "PLA, ABS, PETG, TPU & mehr"
+        },
+        {
+          "label": "Genauigkeit",
+          "value": "±0.1mm Toleranz"
+        }
+      ]
+    },
+    "trust": {
+      "title": "Vertrauen von Hunderten",
+      "subtitle": "Von Studenten über Startups bis zu etablierten Unternehmen",
+      "stats": [
+        { "value": "1000+", "label": "Abgeschlossene Projekte" },
+        { "value": "500+", "label": "Zufriedene Kunden" },
+        { "value": "99%", "label": "Zufriedenheitsrate" },
+        { "value": "24h", "label": "Durchschn. Lieferzeit" }
+      ]
+    },
+    "cta": {
+      "title": "Bereit, Ihr Projekt zu Starten?",
+      "description": "Laden Sie Ihr 3D-Modell hoch und erhalten Sie ein sofortiges Angebot. Keine Verpflichtungen, keine versteckten Gebühren.",
+      "primary": "Sofortangebot Erhalten",
+      "secondary": "Kontaktieren Sie Uns"
+    }
   },
   "quote": {
     "badge": "Sofortangebot-Rechner",
@@ -365,6 +472,111 @@
     "notification": {
       "text": "Möchten Sie benachrichtigt werden, wenn neue Dienste starten?",
       "link": "Kontaktieren Sie uns"
+    }
+  },
+  "portal": {
+    "sidebar": {
+      "dashboard": "Dashboard",
+      "cart": "Warenkorb",
+      "orders": "Bestellungen",
+      "quotes": "Angebote",
+      "files": "Dateien",
+      "profile": "Profil",
+      "signOut": "Abmelden"
+    },
+    "common": {
+      "loading": "Laden...",
+      "noData": "Keine Daten verfügbar"
+    },
+    "dashboard": {
+      "title": "Dashboard",
+      "welcome": "Willkommen zurück, {name}!",
+      "totalOrders": "Gesamtbestellungen",
+      "activeQuotes": "Aktive Angebote",
+      "uploadedFiles": "Hochgeladene Dateien",
+      "totalSpent": "Gesamtausgaben",
+      "recentOrders": "Letzte Bestellungen",
+      "recentQuotes": "Letzte Angebote"
+    },
+    "cart": {
+      "title": "Warenkorb",
+      "subtitle": "Überprüfen Sie Ihre Artikel vor dem Checkout",
+      "empty": "Ihr Warenkorb ist leer",
+      "emptyDescription": "Fügen Sie Artikel aus Ihren Angeboten hinzu",
+      "browseQuotes": "Angebote Durchsuchen",
+      "cartItems": "Warenkorb ({count})",
+      "clearAll": "Alle löschen",
+      "infill": "Füllung",
+      "layer": "Schicht",
+      "each": "je",
+      "orderSummary": "Bestellübersicht",
+      "subtotal": "Zwischensumme",
+      "shipping": "Versand",
+      "shippingNote": "Wird an der Kasse berechnet",
+      "total": "Gesamt",
+      "checkout": "Zur Kasse"
+    },
+    "orders": {
+      "title": "Bestellungen",
+      "subtitle": "Alle Ihre Bestellungen anzeigen und verfolgen",
+      "history": "Bestellverlauf",
+      "orderNumber": "Bestellung #",
+      "date": "Datum",
+      "status": "Status",
+      "items": "Artikel",
+      "total": "Gesamt",
+      "noOrders": "Keine Bestellungen gefunden. Holen Sie sich zuerst ein Angebot!",
+      "viewAll": "Alle Bestellungen anzeigen"
+    },
+    "quotes": {
+      "title": "Angebote",
+      "subtitle": "Ihre gespeicherten Angebote anzeigen und verwalten",
+      "allQuotes": "Alle Angebote",
+      "quoteNumber": "Angebot #",
+      "created": "Erstellt",
+      "validUntil": "Gültig Bis",
+      "status": "Status",
+      "items": "Artikel",
+      "total": "Gesamt",
+      "noQuotes": "Keine Angebote gefunden. Laden Sie eine 3D-Datei hoch!",
+      "viewAll": "Alle Angebote anzeigen"
+    },
+    "profile": {
+      "title": "Profileinstellungen",
+      "subtitle": "Verwalten Sie Ihre Kontoinformationen",
+      "loading": "Profil wird geladen...",
+      "accountInfo": "Kontoinformationen",
+      "fullName": "Vollständiger Name",
+      "fullNamePlaceholder": "Ihr vollständiger Name",
+      "email": "E-Mail",
+      "emailNote": "E-Mail kann nicht geändert werden",
+      "phone": "Telefonnummer",
+      "phonePlaceholder": "+20 123 456 7890",
+      "businessInfo": "Geschäftsinformationen",
+      "company": "Firmenname",
+      "companyPlaceholder": "Ihr Unternehmen oder Organisation",
+      "address": "Adresse",
+      "addressPlaceholder": "Ihre Lieferadresse",
+      "success": "Profil erfolgreich aktualisiert!",
+      "saveChanges": "Änderungen Speichern"
+    },
+    "files": {
+      "title": "Dateien",
+      "subtitle": "Verwalten Sie Ihre hochgeladenen 3D-Dateien",
+      "loading": "Dateien werden geladen...",
+      "upload": "Dateien Hochladen",
+      "yourFiles": "Ihre Dateien ({count})",
+      "noFiles": "Noch keine Dateien hochgeladen.",
+      "noFilesDescription": "Laden Sie Ihre 3D-Modelle hoch!",
+      "view": "Ansehen",
+      "download": "Herunterladen",
+      "delete": "Löschen",
+      "confirmDelete": "Sind Sie sicher, dass Sie diese Datei löschen möchten?",
+      "dragDrop": "Dateien hierher ziehen",
+      "dropHere": "Dateien hier ablegen",
+      "orBrowse": "oder klicken zum Durchsuchen (STL, OBJ, 3MF, STEP)",
+      "maxSize": "Max. Dateigröße: {size}MB",
+      "uploadCount": "{count} Datei(en) hochladen"
     }
   }
 }

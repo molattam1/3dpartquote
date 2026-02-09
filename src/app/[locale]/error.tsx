@@ -9,7 +9,7 @@ export default function Error({
 }) {
   return (
     <div className="p-10 text-center">
-      <h2>Something went wrong with the printer!</h2>
+      <h2>Something went wrong with the server!</h2>
       <button onClick={() => reset()} className="mt-4 bg-black text-white p-2">
         Try again
       </button>

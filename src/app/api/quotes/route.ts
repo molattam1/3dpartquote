@@ -13,12 +13,6 @@ const quoteCreateSchema = z.object({
   printTimeHours: z.number().min(0),
   materialGrams: z.number().min(0),
   estimatedCost: z.number().min(0),
-  modelInfo: z.object({
-    width: z.number(),
-    height: z.number(),
-    depth: z.number(),
-    volume: z.number(),
-  }),
 });
 
 function generateQuoteNumber(): string {
@@ -55,10 +49,6 @@ export async function GET() {
             totalPrice: true,
             infill: true,
             layerHeight: true,
-            width: true,
-            height: true,
-            depth: true,
-            volume: true,
           },
         },
       },
@@ -119,10 +109,6 @@ export async function POST(request: NextRequest) {
             totalPrice: data.estimatedCost,
             infill: Math.round(data.infill),
             layerHeight: data.layerHeight,
-            width: data.modelInfo.width,
-            height: data.modelInfo.height,
-            depth: data.modelInfo.depth,
-            volume: data.modelInfo.volume,
           },
         },
       },

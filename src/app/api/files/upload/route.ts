@@ -1,14 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
-import { writeFile, mkdir } from "fs/promises";
-import { join } from "path";
 import { randomUUID } from "crypto";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import { uploadToS3 } from "@/lib/s3";
 
 const ALLOWED_EXTENSIONS = [".stl", ".obj", ".3mf", ".step", ".stp"];
 const MAX_FILE_SIZE = 50 * 1024 * 1024; // 50MB
-const UPLOADS_DIR = join(process.cwd(), "uploads");
 
 function getFileExtension(filename: string): string {
   const lastDot = filename.lastIndexOf(".");
@@ -47,10 +45,6 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Ensure uploads directory exists
-    const userUploadsDir = join(UPLOADS_DIR, session.user.id);
-    await mkdir(userUploadsDir, { recursive: true });
-
     const uploadedFiles = [];
     const errors = [];
 
@@ -80,24 +74,25 @@ export async function POST(request: NextRequest) {
         continue;
       }
 
-      // Generate unique filename
+      // Generate unique filename and S3 key
       const uniqueId = randomUUID();
       const storageName = `${uniqueId}${extension}`;
-      const storagePath = join(userUploadsDir, storageName);
+      const s3Key = `uploads/${session.user.id}/${storageName}`;
+      const mimeType = getMimeType(extension);
 
-      // Write file to disk
+      // Upload to S3
       const bytes = await file.arrayBuffer();
       const buffer = Buffer.from(bytes);
-      await writeFile(storagePath, buffer);
+      await uploadToS3(s3Key, buffer, mimeType);
 
       // Create database record
       const dbFile = await prisma.file.create({
         data: {
           userId: session.user.id,
           originalName: file.name,
-          storagePath: join(session.user.id, storageName),
-          mimeType: getMimeType(extension),
-          size: file.size,
+          storagePath: s3Key,
+          mimeType,
+          size: BigInt(file.size),
           format: extension.replace(".", "").toUpperCase(),
         },
         select: {
@@ -105,14 +100,14 @@ export async function POST(request: NextRequest) {
           originalName: true,
           format: true,
           size: true,
-          width: true,
-          height: true,
-          depth: true,
           createdAt: true,
         },
       });
 
-      uploadedFiles.push(dbFile);
+      uploadedFiles.push({
+        ...dbFile,
+        size: Number(dbFile.size), // Convert BigInt to number for JSON serialization
+      });
     }
 
     if (uploadedFiles.length === 0 && errors.length > 0) {

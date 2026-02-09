@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { useTranslations } from "next-intl";
 import { Upload, X, FileText } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
@@ -17,6 +18,7 @@ export function FileUploader({
   maxSize = 50,
   multiple = true,
 }: FileUploaderProps) {
+  const t = useTranslations("portal.files");
   const [isDragging, setIsDragging] = React.useState(false);
   const [isUploading, setIsUploading] = React.useState(false);
   const [selectedFiles, setSelectedFiles] = React.useState<File[]>([]);
@@ -135,12 +137,12 @@ export function FileUploader({
           }`}
         />
         <p className="text-white font-medium mb-1">
-          {isDragging ? "Drop files here" : "Drag & drop files here"}
+          {isDragging ? t("dropHere") : t("dragDrop")}
         </p>
         <p className="text-sm text-zinc-500">
-          or click to browse (STL, OBJ, 3MF, STEP)
+          {t("orBrowse")}
         </p>
-        <p className="text-xs text-zinc-600 mt-2">Max file size: {maxSize}MB</p>
+        <p className="text-xs text-zinc-600 mt-2">{t("maxSize", { size: maxSize })}</p>
       </div>
 
       {/* Error Message */}
@@ -179,7 +181,7 @@ export function FileUploader({
             isLoading={isUploading}
             className="w-full"
           >
-            Upload {selectedFiles.length} file{selectedFiles.length > 1 ? "s" : ""}
+            {t("uploadCount", { count: selectedFiles.length })}
           </Button>
         </div>
       )}

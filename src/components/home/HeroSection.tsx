@@ -10,6 +10,7 @@ import {
   FloatingSphere,
 } from "@/components/animations/FloatingElements";
 import { ArrowRight, Sparkles } from "lucide-react";
+import { trackCTAClick } from "@/lib/analytics";
 
 interface HeroSectionProps {
   title: string;
@@ -114,6 +115,7 @@ export function HeroSection({
             variant="primary"
             size="lg"
             className="group relative bg-cyan-400 text-black font-semibold shadow-[0_0_30px_rgba(61,242,255,0.35)] transition-all duration-300 hover:bg-cyan-300 hover:shadow-[0_0_50px_rgba(61,242,255,0.55)] hover:scale-105"
+            onClick={() => trackCTAClick("get_quote", "hero")}
           >
             {ctaPrimary}
             <ArrowRight className="w-5 h-5 ml-2 transition-transform group-hover:translate-x-1" />
@@ -124,6 +126,7 @@ export function HeroSection({
             variant="secondary"
             size="lg"
             className="border border-white/10 bg-white/5 text-zinc-200 backdrop-blur transition-all duration-300 hover:bg-white/10 hover:border-white/20"
+            onClick={() => trackCTAClick("learn_more", "hero")}
           >
             {ctaSecondary}
           </Button>

@@ -5,6 +5,7 @@ import {
   quoteReadyEmail,
   welcomeEmail,
   passwordResetEmail,
+  adminNewOrderEmail,
 } from "./templates";
 
 // Re-export for direct access
@@ -85,5 +86,40 @@ export async function sendPasswordReset(
     to,
     subject: "Reset Your Password - PrintQuote",
     html: passwordResetEmail(data),
+  });
+}
+
+export async function sendAdminOrderNotification(data: {
+  orderNumber: string;
+  customerName: string;
+  customerEmail: string;
+  customerPhone: string;
+  shippingAddress: string;
+  paymentMethod: string;
+  items: Array<{
+    name: string;
+    material: string;
+    color: string;
+    quantity: number;
+    price: number;
+    infill?: number;
+    layerHeight?: number;
+  }>;
+  totalAmount: number;
+  currency: string;
+  notes?: string;
+  createdAt: string;
+}) {
+  const adminEmail = process.env.ADMIN_EMAIL;
+
+  if (!adminEmail) {
+    console.warn("ADMIN_EMAIL not configured, skipping admin notification");
+    return { success: false, error: "Admin email not configured" };
+  }
+
+  return sendEmail({
+    to: adminEmail,
+    subject: `New Order Received - ${data.orderNumber} (${data.totalAmount.toLocaleString()} ${data.currency})`,
+    html: adminNewOrderEmail(data),
   });
 }

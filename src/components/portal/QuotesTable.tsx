@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { useLocale, useTranslations } from "next-intl";
 import { LocaleLink } from "@/components/ui/LocaleLink";
 import {
   Table,
@@ -29,8 +30,11 @@ interface QuotesTableProps {
 }
 
 export function QuotesTable({ quotes, showViewAll = false }: QuotesTableProps) {
+  const locale = useLocale();
+  const t = useTranslations("portal.quotes");
+
   const formatDate = (dateString: string) => {
-    return new Date(dateString).toLocaleDateString("en-US", {
+    return new Date(dateString).toLocaleDateString(locale, {
       year: "numeric",
       month: "short",
       day: "numeric",
@@ -38,7 +42,7 @@ export function QuotesTable({ quotes, showViewAll = false }: QuotesTableProps) {
   };
 
   const formatAmount = (amount: number, currency: string) => {
-    return new Intl.NumberFormat("en-US", {
+    return new Intl.NumberFormat(locale, {
       style: "currency",
       currency: currency,
     }).format(amount);
@@ -55,7 +59,7 @@ export function QuotesTable({ quotes, showViewAll = false }: QuotesTableProps) {
   if (quotes.length === 0) {
     return (
       <div className="text-center py-8 text-zinc-500">
-        No quotes found. Upload a 3D file to get started!
+        {t("noQuotes")}
       </div>
     );
   }
@@ -65,12 +69,12 @@ export function QuotesTable({ quotes, showViewAll = false }: QuotesTableProps) {
       <Table>
         <TableHeader>
           <TableRow>
-            <TableHead>Quote #</TableHead>
-            <TableHead>Created</TableHead>
-            <TableHead>Valid Until</TableHead>
-            <TableHead>Status</TableHead>
-            <TableHead>Items</TableHead>
-            <TableHead className="text-right">Total</TableHead>
+            <TableHead>{t("quoteNumber")}</TableHead>
+            <TableHead>{t("created")}</TableHead>
+            <TableHead>{t("validUntil")}</TableHead>
+            <TableHead>{t("status")}</TableHead>
+            <TableHead>{t("items")}</TableHead>
+            <TableHead className="text-end">{t("total")}</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
@@ -96,7 +100,7 @@ export function QuotesTable({ quotes, showViewAll = false }: QuotesTableProps) {
                 </Badge>
               </TableCell>
               <TableCell>{quote.itemCount || "-"}</TableCell>
-              <TableCell className="text-right font-medium">
+              <TableCell className="text-end font-medium">
                 {formatAmount(quote.totalAmount, quote.currency)}
               </TableCell>
             </TableRow>
@@ -110,7 +114,7 @@ export function QuotesTable({ quotes, showViewAll = false }: QuotesTableProps) {
             href="/portal/quotes"
             className="text-sm text-blue-400 hover:text-blue-300 transition-colors"
           >
-            View all quotes
+            {t("viewAll")}
           </LocaleLink>
         </div>
       )}

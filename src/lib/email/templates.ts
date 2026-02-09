@@ -236,3 +236,102 @@ export function verificationCodeEmail(data: {
     <p style="font-size: 14px; color: #71717a;">This code will expire in 10 minutes. If you didn't create an account with PrintQuote, you can safely ignore this email.</p>
   `);
 }
+
+// Admin New Order Notification
+export function adminNewOrderEmail(data: {
+  orderNumber: string;
+  customerName: string;
+  customerEmail: string;
+  customerPhone: string;
+  shippingAddress: string;
+  paymentMethod: string;
+  items: Array<{
+    name: string;
+    material: string;
+    color: string;
+    quantity: number;
+    price: number;
+    infill?: number;
+    layerHeight?: number;
+  }>;
+  totalAmount: number;
+  currency: string;
+  notes?: string;
+  createdAt: string;
+}): string {
+  const itemsHtml = data.items
+    .map(
+      (item) => `
+    <tr>
+      <td>${item.name}</td>
+      <td>${item.material} / ${item.color}</td>
+      <td>${item.infill ?? 20}% / ${item.layerHeight ?? 0.2}mm</td>
+      <td>${item.quantity}</td>
+      <td>${item.price.toLocaleString()} ${data.currency}</td>
+    </tr>
+  `
+    )
+    .join("");
+
+  return wrapTemplate(`
+    <h2 style="color: #16a34a;">New Order Received!</h2>
+
+    <div style="background: #f0fdf4; border: 1px solid #bbf7d0; padding: 15px; border-radius: 8px; margin-bottom: 20px;">
+      <p style="margin: 0; font-size: 18px;"><strong>Order Number:</strong> ${data.orderNumber}</p>
+      <p style="margin: 5px 0 0 0; color: #71717a;">Placed on ${data.createdAt}</p>
+    </div>
+
+    <h3>Customer Details</h3>
+    <table style="margin-bottom: 20px;">
+      <tr>
+        <td style="width: 120px; font-weight: 600;">Name:</td>
+        <td>${data.customerName}</td>
+      </tr>
+      <tr>
+        <td style="font-weight: 600;">Email:</td>
+        <td><a href="mailto:${data.customerEmail}">${data.customerEmail}</a></td>
+      </tr>
+      <tr>
+        <td style="font-weight: 600;">Phone:</td>
+        <td><a href="tel:${data.customerPhone}">${data.customerPhone}</a></td>
+      </tr>
+      <tr>
+        <td style="font-weight: 600;">Address:</td>
+        <td>${data.shippingAddress}</td>
+      </tr>
+      <tr>
+        <td style="font-weight: 600;">Payment:</td>
+        <td><span class="status status-pending">${data.paymentMethod.replace("_", " ")}</span></td>
+      </tr>
+    </table>
+
+    <h3>Order Items</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>File</th>
+          <th>Material/Color</th>
+          <th>Infill/Layer</th>
+          <th>Qty</th>
+          <th>Price</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${itemsHtml}
+        <tr style="background: #f4f4f5;">
+          <td colspan="4"><strong>Total</strong></td>
+          <td><strong style="color: #16a34a;">${data.totalAmount.toLocaleString()} ${data.currency}</strong></td>
+        </tr>
+      </tbody>
+    </table>
+
+    ${data.notes ? `
+    <h3>Customer Notes</h3>
+    <div style="background: #fef3c7; border: 1px solid #fcd34d; padding: 15px; border-radius: 8px;">
+      <p style="margin: 0;">${data.notes}</p>
+    </div>
+    ` : ""}
+
+    <a href="${process.env.NEXT_PUBLIC_APP_URL}/admin/orders" class="button" style="background: #16a34a;">View in Admin Panel</a>
+  `);
+}

@@ -189,9 +189,116 @@
       "button": "Get Your Free Quote"
     }
   },
-  "about-us": {
-    "title": "About Us",
-    "description": "We are committed to providing quality 3D printing services."
+  "about": {
+    "badge": "Our Story",
+    "hero": {
+      "title": "Bringing Ideas to Life",
+      "subtitle": "We're on a mission to make professional 3D printing accessible to everyone in Egypt.",
+      "description": "Founded with a passion for innovation and technology, we combine cutting-edge 3D printing capabilities with exceptional customer service to help creators, engineers, and businesses transform their digital designs into physical reality."
+    },
+    "mission": {
+      "badge": "Our Mission",
+      "title": "Democratizing Manufacturing",
+      "description": "We believe everyone should have access to professional-grade manufacturing. Our mission is to break down the barriers between imagination and creation, empowering individuals and businesses to bring their ideas to life without the traditional constraints of manufacturing.",
+      "vision": {
+        "title": "Our Vision",
+        "description": "To become the leading 3D printing service in the MENA region, known for quality, speed, and customer satisfaction."
+      }
+    },
+    "values": {
+      "badge": "What We Stand For",
+      "title": "Our Core Values",
+      "subtitle": "The principles that guide everything we do",
+      "items": [
+        {
+          "title": "Quality First",
+          "description": "We never compromise on quality. Every print is inspected and must meet our strict standards before it reaches you."
+        },
+        {
+          "title": "Transparency",
+          "description": "No hidden fees, no surprises. Our instant quote system shows you exactly what you'll pay before you commit."
+        },
+        {
+          "title": "Innovation",
+          "description": "We continuously invest in the latest technology and techniques to offer you the best possible results."
+        },
+        {
+          "title": "Customer Focus",
+          "description": "Your success is our success. We're here to support you from the first quote to the final delivery."
+        }
+      ]
+    },
+    "whyUs": {
+      "badge": "Why Choose Us",
+      "title": "What Makes Us Different",
+      "subtitle": "We're not just a printing service—we're your manufacturing partner",
+      "items": [
+        {
+          "title": "Instant Online Quotes",
+          "description": "Get accurate pricing in seconds with our advanced algorithm. No waiting for callbacks or email responses."
+        },
+        {
+          "title": "Fast Turnaround",
+          "description": "Most orders ship within 24-48 hours. Need it faster? We offer rush services for time-sensitive projects."
+        },
+        {
+          "title": "Premium Materials",
+          "description": "We use only certified, high-quality filaments from trusted manufacturers to ensure consistent, reliable results."
+        },
+        {
+          "title": "Expert Support",
+          "description": "Our team of 3D printing specialists is here to help with material selection, design optimization, and technical questions."
+        },
+        {
+          "title": "Secure & Private",
+          "description": "Your designs are your intellectual property. We maintain strict confidentiality and secure file handling."
+        },
+        {
+          "title": "Satisfaction Guaranteed",
+          "description": "Not happy with your print? We'll work with you to make it right. Your satisfaction is our priority."
+        }
+      ]
+    },
+    "technology": {
+      "badge": "Our Technology",
+      "title": "State-of-the-Art Equipment",
+      "subtitle": "We invest in the best to deliver the best",
+      "description": "Our facility is equipped with industrial-grade FDM and resin printers, capable of handling everything from small prototypes to large-scale production runs. We maintain strict calibration schedules and use advanced slicing software to optimize every print.",
+      "specs": [
+        {
+          "label": "Build Volume",
+          "value": "Up to 250×210×210mm"
+        },
+        {
+          "label": "Layer Resolution",
+          "value": "Down to 0.05mm"
+        },
+        {
+          "label": "Materials",
+          "value": "PLA, ABS, PETG, TPU & more"
+        },
+        {
+          "label": "Accuracy",
+          "value": "±0.1mm tolerance"
+        }
+      ]
+    },
+    "trust": {
+      "title": "Trusted by Hundreds",
+      "subtitle": "From students to startups to established businesses",
+      "stats": [
+        { "value": "1000+", "label": "Projects Completed" },
+        { "value": "500+", "label": "Happy Customers" },
+        { "value": "99%", "label": "Satisfaction Rate" },
+        { "value": "24h", "label": "Average Turnaround" }
+      ]
+    },
+    "cta": {
+      "title": "Ready to Start Your Project?",
+      "description": "Upload your 3D model and get an instant quote. No obligations, no hidden fees.",
+      "primary": "Get Instant Quote",
+      "secondary": "Contact Us"
+    }
   },
   "quote": {
     "badge": "Instant Quote Calculator",
@@ -287,7 +394,16 @@
       "fetchFailed": "Failed to fetch file from library",
       "noFile": "No file selected",
       "analysisFailed": "Analysis failed",
-      "saveFailed": "Failed to save quote"
+      "saveFailed": "Failed to save quote",
+      "uploadFailed": "Failed to upload file"
+    },
+    "progress": {
+      "preparing": "Preparing your file...",
+      "uploading": "Uploading to secure storage...",
+      "fetching": "Loading file for analysis...",
+      "analyzing": "Analyzing 3D model...",
+      "calculating": "Calculating pricing...",
+      "complete": "Complete!"
     }
   },
   "services": {
@@ -361,6 +477,111 @@
     "notification": {
       "text": "Want to be notified when new services launch?",
       "link": "Contact us"
+    }
+  },
+  "portal": {
+    "sidebar": {
+      "dashboard": "Dashboard",
+      "cart": "Cart",
+      "orders": "Orders",
+      "quotes": "Quotes",
+      "files": "Files",
+      "profile": "Profile",
+      "signOut": "Sign Out"
+    },
+    "common": {
+      "loading": "Loading...",
+      "noData": "No data available"
+    },
+    "dashboard": {
+      "title": "Dashboard",
+      "welcome": "Welcome back, {name}!",
+      "totalOrders": "Total Orders",
+      "activeQuotes": "Active Quotes",
+      "uploadedFiles": "Uploaded Files",
+      "totalSpent": "Total Spent",
+      "recentOrders": "Recent Orders",
+      "recentQuotes": "Recent Quotes"
+    },
+    "cart": {
+      "title": "Shopping Cart",
+      "subtitle": "Review your items before checkout",
+      "empty": "Your cart is empty",
+      "emptyDescription": "Add items from your quotes to get started",
+      "browseQuotes": "Browse Quotes",
+      "cartItems": "Cart Items ({count})",
+      "clearAll": "Clear all",
+      "infill": "infill",
+      "layer": "layer",
+      "each": "each",
+      "orderSummary": "Order Summary",
+      "subtotal": "Subtotal",
+      "shipping": "Shipping",
+      "shippingNote": "Calculated at checkout",
+      "total": "Total",
+      "checkout": "Proceed to Checkout"
+    },
+    "orders": {
+      "title": "Orders",
+      "subtitle": "View and track all your orders",
+      "history": "Order History",
+      "orderNumber": "Order #",
+      "date": "Date",
+      "status": "Status",
+      "items": "Items",
+      "total": "Total",
+      "noOrders": "No orders found. Start by getting a quote!",
+      "viewAll": "View all orders"
+    },
+    "quotes": {
+      "title": "Quotes",
+      "subtitle": "View and manage your saved quotes",
+      "allQuotes": "All Quotes",
+      "quoteNumber": "Quote #",
+      "created": "Created",
+      "validUntil": "Valid Until",
+      "status": "Status",
+      "items": "Items",
+      "total": "Total",
+      "noQuotes": "No quotes found. Upload a 3D file to get started!",
+      "viewAll": "View all quotes"
+    },
+    "profile": {
+      "title": "Profile Settings",
+      "subtitle": "Manage your account information",
+      "loading": "Loading profile...",
+      "accountInfo": "Account Information",
+      "fullName": "Full Name",
+      "fullNamePlaceholder": "Your full name",
+      "email": "Email",
+      "emailNote": "Email cannot be changed",
+      "phone": "Phone Number",
+      "phonePlaceholder": "+20 123 456 7890",
+      "businessInfo": "Business Information",
+      "company": "Company Name",
+      "companyPlaceholder": "Your company or organization",
+      "address": "Address",
+      "addressPlaceholder": "Your shipping address",
+      "success": "Profile updated successfully!",
+      "saveChanges": "Save Changes"
+    },
+    "files": {
+      "title": "Files",
+      "subtitle": "Manage your uploaded 3D files",
+      "loading": "Loading files...",
+      "upload": "Upload Files",
+      "yourFiles": "Your Files ({count})",
+      "noFiles": "No files uploaded yet.",
+      "noFilesDescription": "Upload your 3D models to get started!",
+      "view": "View",
+      "download": "Download",
+      "delete": "Delete",
+      "confirmDelete": "Are you sure you want to delete this file?",
+      "dragDrop": "Drag & drop files here",
+      "dropHere": "Drop files here",
+      "orBrowse": "or click to browse (STL, OBJ, 3MF, STEP)",
+      "maxSize": "Max file size: {size}MB",
+      "uploadCount": "Upload {count} file(s)"
     }
   }
 }

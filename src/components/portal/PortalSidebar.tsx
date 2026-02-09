@@ -12,39 +12,40 @@ import {
   User,
   LogOut,
 } from "lucide-react";
-import { useLocale } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useCart } from "@/components/providers/CartProvider";
+import { trackLogout } from "@/lib/analytics";
 
 const navItems = [
   {
     href: "/portal/dashboard",
-    label: "Dashboard",
+    labelKey: "dashboard",
     icon: LayoutDashboard,
   },
   {
     href: "/portal/cart",
-    label: "Cart",
+    labelKey: "cart",
     icon: ShoppingBag,
     showBadge: true,
   },
   {
     href: "/portal/orders",
-    label: "Orders",
+    labelKey: "orders",
     icon: ShoppingCart,
   },
   {
     href: "/portal/quotes",
-    label: "Quotes",
+    labelKey: "quotes",
     icon: FileText,
   },
   {
     href: "/portal/files",
-    label: "Files",
+    labelKey: "files",
     icon: FolderOpen,
   },
   {
     href: "/portal/profile",
-    label: "Profile",
+    labelKey: "profile",
     icon: User,
   },
 ];
@@ -52,6 +53,7 @@ const navItems = [
 export function PortalSidebar() {
   const pathname = usePathname();
   const locale = useLocale();
+  const t = useTranslations("portal.sidebar");
   const { totalItems } = useCart();
 
   const isActive = (href: string) => {
@@ -63,11 +65,12 @@ export function PortalSidebar() {
   };
 
   const handleSignOut = async () => {
+    trackLogout();
     await signOut({ callbackUrl: `/${locale}` });
   };
 
   return (
-    <aside className="fixed left-0 top-20 bottom-0 w-64 bg-white/5 backdrop-blur-xl border-r border-white/10">
+    <aside className="w-64 min-h-full bg-white/5 backdrop-blur-xl border-e border-white/10">
       <div className="flex flex-col h-full">
         {/* Navigation */}
         <nav className="flex-1 px-4 py-6 space-y-1">
@@ -91,9 +94,9 @@ export function PortalSidebar() {
                 `}
               >
                 <Icon className="w-5 h-5" />
-                <span className="text-sm font-medium">{item.label}</span>
+                <span className="text-sm font-medium">{t(item.labelKey)}</span>
                 {showBadge && (
-                  <span className="ml-auto bg-blue-500 text-white text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center">
+                  <span className="ms-auto bg-blue-500 text-white text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center">
                     {totalItems > 9 ? "9+" : totalItems}
                   </span>
                 )}
@@ -106,10 +109,10 @@ export function PortalSidebar() {
         <div className="px-4 py-4 border-t border-white/10">
           <button
             onClick={handleSignOut}
-            className="flex items-center gap-3 w-full px-4 py-2.5 rounded-lg text-zinc-400 hover:text-red-400 hover:bg-red-500/10 transition-all duration-200"
+            className="flex items-center gap-3 w-full px-4 py-2.5 rounded-lg text-zinc-400 hover:text-red-400 hover:bg-red-500/10 transition-all duration-200 cursor-pointer"
           >
             <LogOut className="w-5 h-5" />
-            <span className="text-sm font-medium">Sign Out</span>
+            <span className="text-sm font-medium">{t("signOut")}</span>
           </button>
         </div>
       </div>

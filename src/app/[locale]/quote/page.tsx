@@ -22,15 +22,20 @@ import {
 } from "lucide-react";
 import { LocaleLink } from "@/components/ui/LocaleLink";
 import { FadeIn } from "@/components/animations/FadeIn";
+import {
+  trackQuoteGenerated,
+  trackQuoteSaved,
+  trackFileUpload,
+  trackMaterialSelect,
+  trackColorSelect,
+  trackSettingsChange,
+} from "@/lib/analytics";
 
 interface UserFile {
   id: string;
   originalName: string;
   format: string;
   size: number;
-  width?: number;
-  height?: number;
-  depth?: number;
   createdAt: string;
 }
 
@@ -268,6 +273,8 @@ export default function QuotePage() {
   );
   const [isDragging, setIsDragging] = React.useState(false);
   const [isAnalyzing, setIsAnalyzing] = React.useState(false);
+  const [analysisProgress, setAnalysisProgress] = React.useState(0);
+  const [analysisStage, setAnalysisStage] = React.useState<string>("");
   const [isSaving, setIsSaving] = React.useState(false);
   const [isSaved, setIsSaved] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
@@ -389,6 +396,12 @@ export default function QuotePage() {
       setError(null);
       setResult(null);
       setIsSaved(false);
+      trackFileUpload({
+        file_name: droppedFile.name,
+        file_size_mb: droppedFile.size / (1024 * 1024),
+        file_format: "stl",
+        upload_source: "quote_page",
+      });
     } else {
       setError(t("errors.stlOnly"));
     }
@@ -404,6 +417,12 @@ export default function QuotePage() {
         setError(null);
         setResult(null);
         setIsSaved(false);
+        trackFileUpload({
+          file_name: selectedFile.name,
+          file_size_mb: selectedFile.size / (1024 * 1024),
+          file_format: "stl",
+          upload_source: "quote_page",
+        });
       } else {
         setError(t("errors.stlOnly"));
       }
@@ -450,6 +469,8 @@ export default function QuotePage() {
     }
 
     setIsAnalyzing(true);
+    setAnalysisProgress(0);
+    setAnalysisStage(t("progress.preparing"));
     setError(null);
     setResult(null);
     setIsSaved(false);
@@ -458,21 +479,61 @@ export default function QuotePage() {
       let fileToAnalyze: File | Blob;
       let fileName: string;
 
+      // Case 1: User has a file in memory (new upload or anonymous user)
       if (file) {
         fileToAnalyze = file;
         fileName = file.name;
-      } else if (selectedFileId) {
+
+        // If logged in, also save to library (non-blocking for the analysis)
+        if (session?.user) {
+          setAnalysisStage(t("progress.uploading"));
+          setAnalysisProgress(10);
+
+          const uploadFormData = new FormData();
+          uploadFormData.append("files", file);
+
+          // Upload in background - don't wait for it to complete for analysis
+          fetch("/api/files/upload", {
+            method: "POST",
+            body: uploadFormData,
+          })
+            .then(async (uploadResponse) => {
+              if (uploadResponse.ok) {
+                const uploadResult = await uploadResponse.json();
+                if (uploadResult.files && uploadResult.files.length > 0) {
+                  // Refresh user files list after upload completes
+                  fetchUserFiles();
+                }
+              }
+            })
+            .catch((err) => console.error("Background upload failed:", err));
+
+          setAnalysisProgress(20);
+        }
+      }
+      // Case 2: User selected a file from their library
+      else if (selectedFileId) {
+        setAnalysisStage(t("progress.fetching"));
+        setAnalysisProgress(20);
+
+        fileName = selectedFileName || "model.stl";
+
+        // Fetch from S3 via our API (using stream endpoint)
         const downloadResponse = await fetch(
-          `/api/files/${selectedFileId}/download`,
+          `/api/files/${selectedFileId}/stream`,
         );
         if (!downloadResponse.ok) {
           throw new Error(t("errors.fetchFailed"));
         }
         fileToAnalyze = await downloadResponse.blob();
-        fileName = selectedFileName || "model.stl";
       } else {
         throw new Error(t("errors.noFile"));
       }
+
+      setAnalysisProgress(40);
+
+      setAnalysisStage(t("progress.analyzing"));
+      setAnalysisProgress(60);
 
       const formData = new FormData();
       formData.append("stl_file", fileToAnalyze, fileName);
@@ -485,6 +546,8 @@ export default function QuotePage() {
         method: "POST",
         body: formData,
       });
+
+      setAnalysisProgress(85);
 
       const rateLimitRemaining = response.headers.get("X-RateLimit-Remaining");
       if (rateLimitRemaining !== null) {
@@ -513,8 +576,30 @@ export default function QuotePage() {
         );
       }
 
+      setAnalysisStage(t("progress.calculating"));
+      setAnalysisProgress(95);
+
       const data = await response.json();
+
+      setAnalysisProgress(100);
+      setAnalysisStage(t("progress.complete"));
+
+      // Small delay to show completion
+      await new Promise((resolve) => setTimeout(resolve, 300));
+
       setResult(data);
+
+      // Track quote generated event
+      trackQuoteGenerated({
+        file_name: file?.name ?? selectedFileName ?? "Unknown",
+        material: materialType,
+        color: selectedColor,
+        infill: infillDensity,
+        layer_height: layerHeight,
+        price: data.data.quoted_price_egp,
+        print_time_hours: data.data.estimated_print_time_hours,
+        has_supports: enableSupports,
+      });
 
       if (!session?.user) {
         setFreeQuoteUsed(true);
@@ -523,6 +608,8 @@ export default function QuotePage() {
       setError(err instanceof Error ? err.message : t("errors.analysisFailed"));
     } finally {
       setIsAnalyzing(false);
+      setAnalysisProgress(0);
+      setAnalysisStage("");
     }
   };
 
@@ -564,6 +651,12 @@ export default function QuotePage() {
       }
 
       setIsSaved(true);
+
+      // Track quote saved event
+      trackQuoteSaved({
+        file_name: file?.name ?? selectedFileName ?? "Unknown",
+        price: data.quoted_price_egp,
+      });
     } catch (err) {
       setError(err instanceof Error ? err.message : t("errors.saveFailed"));
     } finally {
@@ -583,7 +676,7 @@ export default function QuotePage() {
 
       <div className="max-w-6xl mx-auto relative z-10">
         {/* Header */}
-        <FadeIn className="mb-8 text-center md:text-start">
+        <FadeIn className="mb-8 text-center">
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-cyan-500/10 to-blue-500/10 border border-cyan-500/20 mb-4">
             <Sparkles className="w-4 h-4 text-cyan-400" />
             <span className="text-sm text-cyan-400 font-medium">
@@ -593,7 +686,7 @@ export default function QuotePage() {
           <h1 className="text-3xl md:text-4xl font-bold text-white mb-2">
             {t("title")}
           </h1>
-          <p className="text-zinc-400 text-base md:text-lg max-w-xl">
+          <p className="text-zinc-400 text-base md:text-lg max-w-xl mx-auto">
             {t("subtitle")}
           </p>
         </FadeIn>
@@ -603,7 +696,9 @@ export default function QuotePage() {
           <div className="space-y-6">
             {/* File Selection */}
             <FadeIn delay={0.1}>
-              <div className="rounded-2xl border border-white/10 bg-white/[0.02] backdrop-blur-sm p-5 md:p-6">
+              <div
+                className={`rounded-2xl border border-white/10 bg-white/[0.02] backdrop-blur-sm p-5 md:p-6 ${showFileSelector ? "relative z-20 overflow-visible" : ""}`}
+              >
                 <h2 className="text-sm font-semibold text-white mb-4 flex items-center gap-2">
                   <FileText className="w-4 h-4 text-cyan-400" />
                   {t("sections.file")}
@@ -697,7 +792,7 @@ export default function QuotePage() {
                               initial={{ opacity: 0, y: -10 }}
                               animate={{ opacity: 1, y: 0 }}
                               exit={{ opacity: 0, y: -10 }}
-                              className="absolute top-full left-0 right-0 mt-2 max-h-48 overflow-y-auto rounded-xl bg-zinc-900/95 backdrop-blur-xl border border-white/10 shadow-2xl z-20"
+                              className="absolute top-full left-0 right-0 mt-2 max-h-48 overflow-y-auto rounded-xl bg-zinc-900/95 backdrop-blur-xl border border-white/10 shadow-2xl z-50"
                             >
                               {userFiles.map((userFile) => (
                                 <motion.button
@@ -754,7 +849,10 @@ export default function QuotePage() {
                   <QuoteSelect
                     label={t("settings.material")}
                     value={materialType}
-                    onChange={setMaterialType}
+                    onChange={(value) => {
+                      setMaterialType(value);
+                      trackMaterialSelect(value);
+                    }}
                     options={MATERIALS}
                     unavailableText={t("settings.unavailable")}
                   />
@@ -762,7 +860,10 @@ export default function QuotePage() {
                   <QuoteSlider
                     label={t("settings.infill")}
                     value={infillDensity}
-                    onChange={setInfillDensity}
+                    onChange={(value) => {
+                      setInfillDensity(value);
+                      trackSettingsChange("infill", value);
+                    }}
                     min={0}
                     max={100}
                     step={5}
@@ -772,7 +873,10 @@ export default function QuotePage() {
                   <QuoteSlider
                     label={t("settings.layerHeight")}
                     value={layerHeight}
-                    onChange={setLayerHeight}
+                    onChange={(value) => {
+                      setLayerHeight(value);
+                      trackSettingsChange("layer_height", value);
+                    }}
                     min={0.05}
                     max={0.6}
                     step={0.05}
@@ -782,13 +886,19 @@ export default function QuotePage() {
                   <QuoteToggle
                     label={t("settings.supports")}
                     checked={enableSupports}
-                    onChange={setEnableSupports}
+                    onChange={(value) => {
+                      setEnableSupports(value);
+                      trackSettingsChange("supports", value);
+                    }}
                   />
 
                   <ColorSelector
                     colors={COLORS}
                     selectedColor={selectedColor}
-                    onSelect={setSelectedColor}
+                    onSelect={(value) => {
+                      setSelectedColor(value);
+                      trackColorSelect(value);
+                    }}
                     label={t("settings.color")}
                     selectedLabel={t("settings.selected")}
                   />
@@ -862,53 +972,86 @@ export default function QuotePage() {
 
             {/* Get Quote Button */}
             <FadeIn delay={0.3}>
-              <motion.button
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-                onClick={handleAnalyze}
-                disabled={
-                  (!file && !selectedFileId) ||
-                  rateLimitCountdown > 0 ||
-                  (!session?.user && freeQuoteUsed) ||
-                  isAnalyzing
-                }
-                className={`
-                  w-full py-4 rounded-xl font-semibold text-white transition-all duration-300
-                  flex items-center justify-center gap-2
-                  ${
-                    (!file && !selectedFileId) ||
-                    rateLimitCountdown > 0 ||
-                    (!session?.user && freeQuoteUsed) ||
-                    isAnalyzing
-                      ? "bg-zinc-800 cursor-not-allowed opacity-50"
-                      : "bg-gradient-to-r from-cyan-500 to-blue-500 hover:shadow-lg hover:shadow-cyan-500/25"
-                  }
-                `}
-              >
-                {isAnalyzing ? (
-                  <>
+              {isAnalyzing ? (
+                <motion.div
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  className="w-full p-4 rounded-xl bg-gradient-to-r from-cyan-500/10 to-blue-500/10 border border-cyan-500/20"
+                >
+                  {/* Progress bar */}
+                  <div className="relative h-2 bg-white/10 rounded-full overflow-hidden mb-3">
                     <motion.div
-                      animate={{ rotate: 360 }}
+                      className="absolute inset-y-0 left-0 bg-gradient-to-r from-cyan-500 to-blue-500 rounded-full"
+                      initial={{ width: 0 }}
+                      animate={{ width: `${analysisProgress}%` }}
+                      transition={{ duration: 0.3, ease: "easeOut" }}
+                    />
+                    {/* Shimmer effect */}
+                    <motion.div
+                      className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent"
+                      animate={{ x: ["-100%", "100%"] }}
                       transition={{
-                        duration: 1,
+                        duration: 1.5,
                         repeat: Infinity,
                         ease: "linear",
                       }}
-                      className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full"
                     />
-                    {t("actions.analyzing")}
-                  </>
-                ) : rateLimitCountdown > 0 ? (
-                  t("actions.wait", { seconds: rateLimitCountdown })
-                ) : !session?.user && freeQuoteUsed ? (
-                  t("actions.signInToContinue")
-                ) : (
-                  <>
-                    <Sparkles className="w-5 h-5" />
-                    {t("actions.getQuote")}
-                  </>
-                )}
-              </motion.button>
+                  </div>
+                  {/* Stage text */}
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-2">
+                      <motion.div
+                        animate={{ rotate: 360 }}
+                        transition={{
+                          duration: 1,
+                          repeat: Infinity,
+                          ease: "linear",
+                        }}
+                        className="w-4 h-4 border-2 border-cyan-400/30 border-t-cyan-400 rounded-full"
+                      />
+                      <span className="text-sm text-zinc-300">
+                        {analysisStage}
+                      </span>
+                    </div>
+                    <span className="text-sm font-medium text-cyan-400">
+                      {analysisProgress}%
+                    </span>
+                  </div>
+                </motion.div>
+              ) : (
+                <motion.button
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
+                  onClick={handleAnalyze}
+                  disabled={
+                    (!file && !selectedFileId) ||
+                    rateLimitCountdown > 0 ||
+                    (!session?.user && freeQuoteUsed)
+                  }
+                  className={`
+                    w-full py-4 rounded-xl font-semibold text-white transition-all duration-300
+                    flex items-center justify-center gap-2
+                    ${
+                      (!file && !selectedFileId) ||
+                      rateLimitCountdown > 0 ||
+                      (!session?.user && freeQuoteUsed)
+                        ? "bg-zinc-800 cursor-not-allowed opacity-50"
+                        : "bg-gradient-to-r from-cyan-500 to-blue-500 hover:shadow-lg hover:shadow-cyan-500/25"
+                    }
+                  `}
+                >
+                  {rateLimitCountdown > 0 ? (
+                    t("actions.wait", { seconds: rateLimitCountdown })
+                  ) : !session?.user && freeQuoteUsed ? (
+                    t("actions.signInToContinue")
+                  ) : (
+                    <>
+                      <Sparkles className="w-5 h-5" />
+                      {t("actions.getQuote")}
+                    </>
+                  )}
+                </motion.button>
+              )}
             </FadeIn>
 
             {!session?.user && !freeQuoteUsed && !result && (

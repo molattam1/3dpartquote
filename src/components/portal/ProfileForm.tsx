@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { useTranslations } from "next-intl";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
@@ -25,6 +26,7 @@ interface ProfileData {
 }
 
 export function ProfileForm({ user, onSave }: ProfileFormProps) {
+  const t = useTranslations("portal.profile");
   const [isLoading, setIsLoading] = React.useState(false);
   const [success, setSuccess] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
@@ -65,34 +67,34 @@ export function ProfileForm({ user, onSave }: ProfileFormProps) {
       {/* Account Info */}
       <Card>
         <CardHeader>
-          <CardTitle>Account Information</CardTitle>
+          <CardTitle>{t("accountInfo")}</CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
           <Input
-            label="Full Name"
+            label={t("fullName")}
             type="text"
             name="name"
             value={formData.name}
             onChange={handleChange}
-            placeholder="Your full name"
+            placeholder={t("fullNamePlaceholder")}
             disabled={isLoading}
           />
 
           <Input
-            label="Email"
+            label={t("email")}
             type="email"
             value={user.email || ""}
             disabled
-            helperText="Email cannot be changed"
+            helperText={t("emailNote")}
           />
 
           <Input
-            label="Phone Number"
+            label={t("phone")}
             type="tel"
             name="phone"
             value={formData.phone}
             onChange={handleChange}
-            placeholder="+20 123 456 7890"
+            placeholder={t("phonePlaceholder")}
             disabled={isLoading}
           />
         </CardContent>
@@ -101,26 +103,26 @@ export function ProfileForm({ user, onSave }: ProfileFormProps) {
       {/* Business Info */}
       <Card>
         <CardHeader>
-          <CardTitle>Business Information</CardTitle>
+          <CardTitle>{t("businessInfo")}</CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
           <Input
-            label="Company Name"
+            label={t("company")}
             type="text"
             name="company"
             value={formData.company}
             onChange={handleChange}
-            placeholder="Your company or organization"
+            placeholder={t("companyPlaceholder")}
             disabled={isLoading}
           />
 
           <Input
-            label="Address"
+            label={t("address")}
             type="text"
             name="address"
             value={formData.address}
             onChange={handleChange}
-            placeholder="Your shipping address"
+            placeholder={t("addressPlaceholder")}
             disabled={isLoading}
           />
         </CardContent>
@@ -129,7 +131,7 @@ export function ProfileForm({ user, onSave }: ProfileFormProps) {
       {/* Messages */}
       {success && (
         <div className="p-3 rounded-lg bg-green-500/10 border border-green-500/20 text-green-400 text-sm">
-          Profile updated successfully!
+          {t("success")}
         </div>
       )}
 
@@ -142,7 +144,7 @@ export function ProfileForm({ user, onSave }: ProfileFormProps) {
       {/* Submit Button */}
       <div className="flex justify-end">
         <Button type="submit" isLoading={isLoading}>
-          Save Changes
+          {t("saveChanges")}
         </Button>
       </div>
     </form>

@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { useLocale, useTranslations } from "next-intl";
 import { LocaleLink } from "@/components/ui/LocaleLink";
 import {
   Table,
@@ -28,8 +29,11 @@ interface OrdersTableProps {
 }
 
 export function OrdersTable({ orders, showViewAll = false }: OrdersTableProps) {
+  const locale = useLocale();
+  const t = useTranslations("portal.orders");
+
   const formatDate = (dateString: string) => {
-    return new Date(dateString).toLocaleDateString("en-US", {
+    return new Date(dateString).toLocaleDateString(locale, {
       year: "numeric",
       month: "short",
       day: "numeric",
@@ -37,7 +41,7 @@ export function OrdersTable({ orders, showViewAll = false }: OrdersTableProps) {
   };
 
   const formatAmount = (amount: number, currency: string) => {
-    return new Intl.NumberFormat("en-US", {
+    return new Intl.NumberFormat(locale, {
       style: "currency",
       currency: currency,
     }).format(amount);
@@ -50,7 +54,7 @@ export function OrdersTable({ orders, showViewAll = false }: OrdersTableProps) {
   if (orders.length === 0) {
     return (
       <div className="text-center py-8 text-zinc-500">
-        No orders found. Start by getting a quote!
+        {t("noOrders")}
       </div>
     );
   }
@@ -60,11 +64,11 @@ export function OrdersTable({ orders, showViewAll = false }: OrdersTableProps) {
       <Table>
         <TableHeader>
           <TableRow>
-            <TableHead>Order #</TableHead>
-            <TableHead>Date</TableHead>
-            <TableHead>Status</TableHead>
-            <TableHead>Items</TableHead>
-            <TableHead className="text-right">Total</TableHead>
+            <TableHead>{t("orderNumber")}</TableHead>
+            <TableHead>{t("date")}</TableHead>
+            <TableHead>{t("status")}</TableHead>
+            <TableHead>{t("items")}</TableHead>
+            <TableHead className="text-end">{t("total")}</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
@@ -85,7 +89,7 @@ export function OrdersTable({ orders, showViewAll = false }: OrdersTableProps) {
                 </Badge>
               </TableCell>
               <TableCell>{order.itemCount || "-"}</TableCell>
-              <TableCell className="text-right font-medium">
+              <TableCell className="text-end font-medium">
                 {formatAmount(order.totalAmount, order.currency)}
               </TableCell>
             </TableRow>
@@ -99,7 +103,7 @@ export function OrdersTable({ orders, showViewAll = false }: OrdersTableProps) {
             href="/portal/orders"
             className="text-sm text-blue-400 hover:text-blue-300 transition-colors"
           >
-            View all orders
+            {t("viewAll")}
           </LocaleLink>
         </div>
       )}

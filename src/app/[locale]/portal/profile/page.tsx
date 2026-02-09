@@ -2,10 +2,12 @@
 
 import * as React from "react";
 import { useSession } from "next-auth/react";
+import { useTranslations } from "next-intl";
 import { ProfileForm } from "@/components/portal/ProfileForm";
 
 export default function ProfilePage() {
   const { data: session, update } = useSession();
+  const t = useTranslations("portal.profile");
   const [userProfile, setUserProfile] = React.useState<{
     phone?: string | null;
     company?: string | null;
@@ -57,7 +59,7 @@ export default function ProfilePage() {
   if (isLoading || !session?.user) {
     return (
       <div className="flex items-center justify-center min-h-[400px]">
-        <div className="text-zinc-400">Loading profile...</div>
+        <div className="text-zinc-400">{t("loading")}</div>
       </div>
     );
   }
@@ -66,8 +68,8 @@ export default function ProfilePage() {
     <div className="space-y-6 max-w-2xl">
       {/* Page Title */}
       <div>
-        <h1 className="text-2xl font-bold text-white">Profile Settings</h1>
-        <p className="text-zinc-400">Manage your account information</p>
+        <h1 className="text-2xl font-bold text-white">{t("title")}</h1>
+        <p className="text-zinc-400">{t("subtitle")}</p>
       </div>
 
       {/* Profile Form */}

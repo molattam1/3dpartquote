@@ -205,9 +205,116 @@
       "button": "Obtén Tu Cotización Gratis"
     }
   },
-  "about-us": {
-    "title": "Sobre Nosotros",
-    "description": "Estamos comprometidos a proporcionar servicios de impresión 3D de calidad."
+  "about": {
+    "badge": "Nuestra Historia",
+    "hero": {
+      "title": "Dando Vida a las Ideas",
+      "subtitle": "Nuestra misión es hacer que la impresión 3D profesional sea accesible para todos en Egipto.",
+      "description": "Fundados con pasión por la innovación y la tecnología, combinamos capacidades de impresión 3D de vanguardia con un servicio al cliente excepcional para ayudar a creadores, ingenieros y empresas a transformar sus diseños digitales en realidad física."
+    },
+    "mission": {
+      "badge": "Nuestra Misión",
+      "title": "Democratizando la Manufactura",
+      "description": "Creemos que todos deberían tener acceso a manufactura de grado profesional. Nuestra misión es romper las barreras entre la imaginación y la creación, empoderando a individuos y empresas para dar vida a sus ideas sin las restricciones tradicionales de manufactura.",
+      "vision": {
+        "title": "Nuestra Visión",
+        "description": "Convertirnos en el servicio de impresión 3D líder en la región MENA, conocidos por calidad, velocidad y satisfacción del cliente."
+      }
+    },
+    "values": {
+      "badge": "Lo Que Defendemos",
+      "title": "Nuestros Valores Fundamentales",
+      "subtitle": "Los principios que guían todo lo que hacemos",
+      "items": [
+        {
+          "title": "Calidad Primero",
+          "description": "Nunca comprometemos la calidad. Cada impresión es inspeccionada y debe cumplir nuestros estrictos estándares antes de llegar a ti."
+        },
+        {
+          "title": "Transparencia",
+          "description": "Sin cargos ocultos, sin sorpresas. Nuestro sistema de cotización instantánea te muestra exactamente lo que pagarás."
+        },
+        {
+          "title": "Innovación",
+          "description": "Invertimos continuamente en la última tecnología y técnicas para ofrecerte los mejores resultados posibles."
+        },
+        {
+          "title": "Enfoque en el Cliente",
+          "description": "Tu éxito es nuestro éxito. Estamos aquí para apoyarte desde la primera cotización hasta la entrega final."
+        }
+      ]
+    },
+    "whyUs": {
+      "badge": "Por Qué Elegirnos",
+      "title": "Lo Que Nos Hace Diferentes",
+      "subtitle": "No somos solo un servicio de impresión — somos tu socio de manufactura",
+      "items": [
+        {
+          "title": "Cotizaciones Instantáneas Online",
+          "description": "Obtén precios precisos en segundos con nuestro algoritmo avanzado. Sin esperar llamadas o respuestas por email."
+        },
+        {
+          "title": "Entrega Rápida",
+          "description": "La mayoría de los pedidos se envían en 24-48 horas. ¿Lo necesitas más rápido? Ofrecemos servicios express."
+        },
+        {
+          "title": "Materiales Premium",
+          "description": "Usamos solo filamentos certificados y de alta calidad de fabricantes confiables para resultados consistentes."
+        },
+        {
+          "title": "Soporte Experto",
+          "description": "Nuestro equipo de especialistas está aquí para ayudar con selección de materiales, optimización de diseño y preguntas técnicas."
+        },
+        {
+          "title": "Seguro y Privado",
+          "description": "Tus diseños son tu propiedad intelectual. Mantenemos estricta confidencialidad y manejo seguro de archivos."
+        },
+        {
+          "title": "Satisfacción Garantizada",
+          "description": "¿No estás satisfecho con tu impresión? Trabajaremos contigo para solucionarlo. Tu satisfacción es nuestra prioridad."
+        }
+      ]
+    },
+    "technology": {
+      "badge": "Nuestra Tecnología",
+      "title": "Equipamiento de Última Generación",
+      "subtitle": "Invertimos en lo mejor para entregar lo mejor",
+      "description": "Nuestra instalación está equipada con impresoras FDM y resina de grado industrial, capaces de manejar desde pequeños prototipos hasta producciones a gran escala. Mantenemos calendarios de calibración estrictos y usamos software de corte avanzado.",
+      "specs": [
+        {
+          "label": "Volumen de Construcción",
+          "value": "Hasta 250×210×210mm"
+        },
+        {
+          "label": "Resolución de Capa",
+          "value": "Hasta 0.05mm"
+        },
+        {
+          "label": "Materiales",
+          "value": "PLA, ABS, PETG, TPU y más"
+        },
+        {
+          "label": "Precisión",
+          "value": "±0.1mm de tolerancia"
+        }
+      ]
+    },
+    "trust": {
+      "title": "Confianza de Cientos",
+      "subtitle": "Desde estudiantes hasta startups y empresas establecidas",
+      "stats": [
+        { "value": "1000+", "label": "Proyectos Completados" },
+        { "value": "500+", "label": "Clientes Felices" },
+        { "value": "99%", "label": "Tasa de Satisfacción" },
+        { "value": "24h", "label": "Tiempo Promedio" }
+      ]
+    },
+    "cta": {
+      "title": "¿Listo para Iniciar Tu Proyecto?",
+      "description": "Sube tu modelo 3D y obtén una cotización instantánea. Sin compromisos, sin cargos ocultos.",
+      "primary": "Obtener Cotización Instantánea",
+      "secondary": "Contáctanos"
+    }
   },
   "quote": {
     "badge": "Calculadora de Cotización Instantánea",
@@ -377,6 +484,111 @@
     "notification": {
       "text": "¿Quieres ser notificado cuando se lancen nuevos servicios?",
       "link": "Contáctanos"
+    }
+  },
+  "portal": {
+    "sidebar": {
+      "dashboard": "Panel",
+      "cart": "Carrito",
+      "orders": "Pedidos",
+      "quotes": "Cotizaciones",
+      "files": "Archivos",
+      "profile": "Perfil",
+      "signOut": "Cerrar Sesión"
+    },
+    "common": {
+      "loading": "Cargando...",
+      "noData": "No hay datos disponibles"
+    },
+    "dashboard": {
+      "title": "Panel de Control",
+      "welcome": "¡Bienvenido, {name}!",
+      "totalOrders": "Total de Pedidos",
+      "activeQuotes": "Cotizaciones Activas",
+      "uploadedFiles": "Archivos Subidos",
+      "totalSpent": "Total Gastado",
+      "recentOrders": "Pedidos Recientes",
+      "recentQuotes": "Cotizaciones Recientes"
+    },
+    "cart": {
+      "title": "Carrito de Compras",
+      "subtitle": "Revisa tus artículos antes de pagar",
+      "empty": "Tu carrito está vacío",
+      "emptyDescription": "Agrega artículos de tus cotizaciones para comenzar",
+      "browseQuotes": "Ver Cotizaciones",
+      "cartItems": "Artículos del Carrito ({count})",
+      "clearAll": "Limpiar todo",
+      "infill": "relleno",
+      "layer": "capa",
+      "each": "c/u",
+      "orderSummary": "Resumen del Pedido",
+      "subtotal": "Subtotal",
+      "shipping": "Envío",
+      "shippingNote": "Calculado al pagar",
+      "total": "Total",
+      "checkout": "Proceder al Pago"
+    },
+    "orders": {
+      "title": "Pedidos",
+      "subtitle": "Ver y rastrear todos tus pedidos",
+      "history": "Historial de Pedidos",
+      "orderNumber": "Pedido #",
+      "date": "Fecha",
+      "status": "Estado",
+      "items": "Artículos",
+      "total": "Total",
+      "noOrders": "No se encontraron pedidos. ¡Comienza obteniendo una cotización!",
+      "viewAll": "Ver todos los pedidos"
+    },
+    "quotes": {
+      "title": "Cotizaciones",
+      "subtitle": "Ver y gestionar tus cotizaciones guardadas",
+      "allQuotes": "Todas las Cotizaciones",
+      "quoteNumber": "Cotización #",
+      "created": "Creada",
+      "validUntil": "Válida Hasta",
+      "status": "Estado",
+      "items": "Artículos",
+      "total": "Total",
+      "noQuotes": "No se encontraron cotizaciones. ¡Sube un archivo 3D para comenzar!",
+      "viewAll": "Ver todas las cotizaciones"
+    },
+    "profile": {
+      "title": "Configuración del Perfil",
+      "subtitle": "Administra la información de tu cuenta",
+      "loading": "Cargando perfil...",
+      "accountInfo": "Información de la Cuenta",
+      "fullName": "Nombre Completo",
+      "fullNamePlaceholder": "Tu nombre completo",
+      "email": "Correo Electrónico",
+      "emailNote": "El correo no puede ser cambiado",
+      "phone": "Número de Teléfono",
+      "phonePlaceholder": "+20 123 456 7890",
+      "businessInfo": "Información del Negocio",
+      "company": "Nombre de la Empresa",
+      "companyPlaceholder": "Tu empresa u organización",
+      "address": "Dirección",
+      "addressPlaceholder": "Tu dirección de envío",
+      "success": "¡Perfil actualizado correctamente!",
+      "saveChanges": "Guardar Cambios"
+    },
+    "files": {
+      "title": "Archivos",
+      "subtitle": "Administra tus archivos 3D subidos",
+      "loading": "Cargando archivos...",
+      "upload": "Subir Archivos",
+      "yourFiles": "Tus Archivos ({count})",
+      "noFiles": "No hay archivos subidos aún.",
+      "noFilesDescription": "¡Sube tus modelos 3D para comenzar!",
+      "view": "Ver",
+      "download": "Descargar",
+      "delete": "Eliminar",
+      "confirmDelete": "¿Estás seguro de que quieres eliminar este archivo?",
+      "dragDrop": "Arrastra y suelta archivos aquí",
+      "dropHere": "Suelta los archivos aquí",
+      "orBrowse": "o haz clic para explorar (STL, OBJ, 3MF, STEP)",
+      "maxSize": "Tamaño máximo: {size}MB",
+      "uploadCount": "Subir {count} archivo(s)"
     }
   }
 }

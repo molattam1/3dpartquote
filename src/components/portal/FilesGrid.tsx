@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { useLocale, useTranslations } from "next-intl";
 import { Card, CardContent } from "@/components/ui/card";
 import { FileText, Trash2, Download, Eye } from "lucide-react";
 
@@ -23,6 +24,9 @@ interface FilesGridProps {
 }
 
 export function FilesGrid({ files, onDelete, onView, onDownload }: FilesGridProps) {
+  const locale = useLocale();
+  const t = useTranslations("portal.files");
+
   const formatSize = (bytes: number) => {
     if (bytes < 1024) return `${bytes} B`;
     if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
@@ -30,7 +34,7 @@ export function FilesGrid({ files, onDelete, onView, onDownload }: FilesGridProp
   };
 
   const formatDate = (dateString: string) => {
-    return new Date(dateString).toLocaleDateString("en-US", {
+    return new Date(dateString).toLocaleDateString(locale, {
       year: "numeric",
       month: "short",
       day: "numeric",
@@ -48,8 +52,8 @@ export function FilesGrid({ files, onDelete, onView, onDownload }: FilesGridProp
     return (
       <div className="text-center py-12 text-zinc-500">
         <FileText className="w-12 h-12 mx-auto mb-4 opacity-50" />
-        <p>No files uploaded yet.</p>
-        <p className="text-sm mt-1">Upload your 3D models to get started!</p>
+        <p>{t("noFiles")}</p>
+        <p className="text-sm mt-1">{t("noFilesDescription")}</p>
       </div>
     );
   }
@@ -89,7 +93,7 @@ export function FilesGrid({ files, onDelete, onView, onDownload }: FilesGridProp
                 <button
                   onClick={() => onView(file.id)}
                   className="p-2 rounded-lg text-zinc-400 hover:text-white hover:bg-white/5 transition-colors"
-                  title="View"
+                  title={t("view")}
                 >
                   <Eye className="w-4 h-4" />
                 </button>
@@ -98,7 +102,7 @@ export function FilesGrid({ files, onDelete, onView, onDownload }: FilesGridProp
                 <button
                   onClick={() => onDownload(file.id)}
                   className="p-2 rounded-lg text-zinc-400 hover:text-white hover:bg-white/5 transition-colors"
-                  title="Download"
+                  title={t("download")}
                 >
                   <Download className="w-4 h-4" />
                 </button>
@@ -107,7 +111,7 @@ export function FilesGrid({ files, onDelete, onView, onDownload }: FilesGridProp
                 <button
                   onClick={() => onDelete(file.id)}
                   className="p-2 rounded-lg text-zinc-400 hover:text-red-400 hover:bg-red-500/10 transition-colors"
-                  title="Delete"
+                  title={t("delete")}
                 >
                   <Trash2 className="w-4 h-4" />
                 </button>

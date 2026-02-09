@@ -189,9 +189,116 @@
       "button": "获取免费报价"
     }
   },
-  "about-us": {
-    "title": "关于我们",
-    "description": "我们致力于提供优质的3D打印服务。"
+  "about": {
+    "badge": "我们的故事",
+    "hero": {
+      "title": "让创意变为现实",
+      "subtitle": "我们的使命是让埃及每个人都能获得专业的3D打印服务。",
+      "description": "怀着对创新和技术的热情，我们将尖端的3D打印能力与卓越的客户服务相结合，帮助创作者、工程师和企业将数字设计转化为实物。"
+    },
+    "mission": {
+      "badge": "我们的使命",
+      "title": "让制造业民主化",
+      "description": "我们相信每个人都应该能够获得专业级制造服务。我们的使命是打破想象与创造之间的障碍，使个人和企业能够在没有传统制造限制的情况下实现他们的想法。",
+      "vision": {
+        "title": "我们的愿景",
+        "description": "成为中东北非地区领先的3D打印服务商，以质量、速度和客户满意度著称。"
+      }
+    },
+    "values": {
+      "badge": "我们的信念",
+      "title": "核心价值观",
+      "subtitle": "指导我们一切行动的原则",
+      "items": [
+        {
+          "title": "质量第一",
+          "description": "我们从不在质量上妥协。每次打印都经过检查，必须符合我们的严格标准才能交付给您。"
+        },
+        {
+          "title": "透明度",
+          "description": "没有隐藏费用，没有意外。我们的即时报价系统会准确显示您需要支付的金额。"
+        },
+        {
+          "title": "创新",
+          "description": "我们不断投资最新的技术和方法，为您提供最佳的结果。"
+        },
+        {
+          "title": "以客户为中心",
+          "description": "您的成功就是我们的成功。我们从第一次报价到最终交付全程支持您。"
+        }
+      ]
+    },
+    "whyUs": {
+      "badge": "为什么选择我们",
+      "title": "我们的与众不同之处",
+      "subtitle": "我们不仅仅是打印服务商——我们是您的制造合作伙伴",
+      "items": [
+        {
+          "title": "即时在线报价",
+          "description": "通过我们先进的算法在几秒钟内获得准确的价格。无需等待回电或邮件回复。"
+        },
+        {
+          "title": "快速交付",
+          "description": "大多数订单在24-48小时内发货。需要更快？我们提供加急服务。"
+        },
+        {
+          "title": "优质材料",
+          "description": "我们只使用来自可靠制造商的认证高品质耗材，确保一致可靠的结果。"
+        },
+        {
+          "title": "专家支持",
+          "description": "我们的专家团队随时帮助您进行材料选择、设计优化和技术问题解答。"
+        },
+        {
+          "title": "安全私密",
+          "description": "您的设计是您的知识产权。我们严格保密并安全处理文件。"
+        },
+        {
+          "title": "满意保证",
+          "description": "对打印不满意？我们会与您合作解决。您的满意是我们的首要任务。"
+        }
+      ]
+    },
+    "technology": {
+      "badge": "我们的技术",
+      "title": "先进设备",
+      "subtitle": "我们投资最好的，以提供最好的",
+      "description": "我们的设施配备了工业级FDM和树脂打印机，能够处理从小型原型到大规模生产的一切。我们保持严格的校准计划，并使用先进的切片软件来优化每次打印。",
+      "specs": [
+        {
+          "label": "打印体积",
+          "value": "最大250×210×210mm"
+        },
+        {
+          "label": "层分辨率",
+          "value": "低至0.05mm"
+        },
+        {
+          "label": "材料",
+          "value": "PLA、ABS、PETG、TPU等"
+        },
+        {
+          "label": "精度",
+          "value": "±0.1mm公差"
+        }
+      ]
+    },
+    "trust": {
+      "title": "数百人的信任",
+      "subtitle": "从学生到创业公司到成熟企业",
+      "stats": [
+        { "value": "1000+", "label": "已完成项目" },
+        { "value": "500+", "label": "满意客户" },
+        { "value": "99%", "label": "满意率" },
+        { "value": "24小时", "label": "平均交付" }
+      ]
+    },
+    "cta": {
+      "title": "准备开始您的项目了吗？",
+      "description": "上传您的3D模型并获取即时报价。无需承诺，无隐藏费用。",
+      "primary": "获取即时报价",
+      "secondary": "联系我们"
+    }
   },
   "quote": {
     "badge": "即时报价计算器",
@@ -361,6 +468,111 @@
     "notification": {
       "text": "想在新服务上线时收到通知吗？",
       "link": "联系我们"
+    }
+  },
+  "portal": {
+    "sidebar": {
+      "dashboard": "仪表板",
+      "cart": "购物车",
+      "orders": "订单",
+      "quotes": "报价",
+      "files": "文件",
+      "profile": "个人资料",
+      "signOut": "退出登录"
+    },
+    "common": {
+      "loading": "加载中...",
+      "noData": "暂无数据"
+    },
+    "dashboard": {
+      "title": "仪表板",
+      "welcome": "欢迎回来，{name}！",
+      "totalOrders": "总订单数",
+      "activeQuotes": "活跃报价",
+      "uploadedFiles": "已上传文件",
+      "totalSpent": "总消费",
+      "recentOrders": "最近订单",
+      "recentQuotes": "最近报价"
+    },
+    "cart": {
+      "title": "购物车",
+      "subtitle": "结账前请检查您的商品",
+      "empty": "您的购物车是空的",
+      "emptyDescription": "从您的报价中添加商品开始",
+      "browseQuotes": "浏览报价",
+      "cartItems": "购物车商品 ({count})",
+      "clearAll": "清空全部",
+      "infill": "填充",
+      "layer": "层",
+      "each": "每个",
+      "orderSummary": "订单摘要",
+      "subtotal": "小计",
+      "shipping": "运费",
+      "shippingNote": "结账时计算",
+      "total": "总计",
+      "checkout": "前往结账"
+    },
+    "orders": {
+      "title": "订单",
+      "subtitle": "查看和跟踪您的所有订单",
+      "history": "订单历史",
+      "orderNumber": "订单号",
+      "date": "日期",
+      "status": "状态",
+      "items": "商品",
+      "total": "总计",
+      "noOrders": "未找到订单。先获取报价吧！",
+      "viewAll": "查看所有订单"
+    },
+    "quotes": {
+      "title": "报价",
+      "subtitle": "查看和管理您保存的报价",
+      "allQuotes": "所有报价",
+      "quoteNumber": "报价号",
+      "created": "创建时间",
+      "validUntil": "有效期至",
+      "status": "状态",
+      "items": "商品",
+      "total": "总计",
+      "noQuotes": "未找到报价。上传3D文件开始吧！",
+      "viewAll": "查看所有报价"
+    },
+    "profile": {
+      "title": "个人资料设置",
+      "subtitle": "管理您的账户信息",
+      "loading": "加载个人资料中...",
+      "accountInfo": "账户信息",
+      "fullName": "全名",
+      "fullNamePlaceholder": "您的全名",
+      "email": "电子邮箱",
+      "emailNote": "电子邮箱无法更改",
+      "phone": "电话号码",
+      "phonePlaceholder": "+20 123 456 7890",
+      "businessInfo": "商业信息",
+      "company": "公司名称",
+      "companyPlaceholder": "您的公司或组织",
+      "address": "地址",
+      "addressPlaceholder": "您的收货地址",
+      "success": "个人资料更新成功！",
+      "saveChanges": "保存更改"
+    },
+    "files": {
+      "title": "文件",
+      "subtitle": "管理您上传的3D文件",
+      "loading": "加载文件中...",
+      "upload": "上传文件",
+      "yourFiles": "您的文件 ({count})",
+      "noFiles": "还没有上传文件。",
+      "noFilesDescription": "上传您的3D模型开始吧！",
+      "view": "查看",
+      "download": "下载",
+      "delete": "删除",
+      "confirmDelete": "确定要删除此文件吗？",
+      "dragDrop": "拖放文件到此处",
+      "dropHere": "将文件放在这里",
+      "orBrowse": "或点击浏览 (STL, OBJ, 3MF, STEP)",
+      "maxSize": "最大文件大小：{size}MB",
+      "uploadCount": "上传 {count} 个文件"
     }
   }
 }

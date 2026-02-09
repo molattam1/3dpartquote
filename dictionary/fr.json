@@ -205,9 +205,116 @@
       "button": "Obtenez Votre Devis Gratuit"
     }
   },
-  "about-us": {
-    "title": "À Propos de Nous",
-    "description": "Nous nous engageons à fournir des services d'impression 3D de qualité."
+  "about": {
+    "badge": "Notre Histoire",
+    "hero": {
+      "title": "Donner Vie aux Idées",
+      "subtitle": "Notre mission est de rendre l'impression 3D professionnelle accessible à tous en Égypte.",
+      "description": "Fondée avec une passion pour l'innovation et la technologie, nous combinons des capacités d'impression 3D de pointe avec un service client exceptionnel pour aider les créateurs, ingénieurs et entreprises à transformer leurs designs numériques en réalité physique."
+    },
+    "mission": {
+      "badge": "Notre Mission",
+      "title": "Démocratiser la Fabrication",
+      "description": "Nous croyons que tout le monde devrait avoir accès à une fabrication de qualité professionnelle. Notre mission est de briser les barrières entre l'imagination et la création, permettant aux individus et entreprises de concrétiser leurs idées sans les contraintes traditionnelles de fabrication.",
+      "vision": {
+        "title": "Notre Vision",
+        "description": "Devenir le service d'impression 3D leader dans la région MENA, reconnu pour la qualité, la rapidité et la satisfaction client."
+      }
+    },
+    "values": {
+      "badge": "Ce Que Nous Défendons",
+      "title": "Nos Valeurs Fondamentales",
+      "subtitle": "Les principes qui guident tout ce que nous faisons",
+      "items": [
+        {
+          "title": "Qualité d'Abord",
+          "description": "Nous ne compromettons jamais la qualité. Chaque impression est inspectée et doit répondre à nos normes strictes avant de vous parvenir."
+        },
+        {
+          "title": "Transparence",
+          "description": "Pas de frais cachés, pas de surprises. Notre système de devis instantané vous montre exactement ce que vous paierez."
+        },
+        {
+          "title": "Innovation",
+          "description": "Nous investissons continuellement dans les dernières technologies et techniques pour vous offrir les meilleurs résultats possibles."
+        },
+        {
+          "title": "Focus Client",
+          "description": "Votre succès est notre succès. Nous sommes là pour vous accompagner du premier devis à la livraison finale."
+        }
+      ]
+    },
+    "whyUs": {
+      "badge": "Pourquoi Nous Choisir",
+      "title": "Ce Qui Nous Différencie",
+      "subtitle": "Nous ne sommes pas qu'un service d'impression — nous sommes votre partenaire de fabrication",
+      "items": [
+        {
+          "title": "Devis Instantanés en Ligne",
+          "description": "Obtenez des prix précis en quelques secondes avec notre algorithme avancé. Pas d'attente pour des rappels ou des emails."
+        },
+        {
+          "title": "Délais Rapides",
+          "description": "La plupart des commandes sont expédiées sous 24-48 heures. Besoin plus rapide? Nous offrons des services express."
+        },
+        {
+          "title": "Matériaux Premium",
+          "description": "Nous utilisons uniquement des filaments certifiés et de haute qualité de fabricants de confiance pour des résultats fiables."
+        },
+        {
+          "title": "Support Expert",
+          "description": "Notre équipe de spécialistes est là pour vous aider avec la sélection des matériaux, l'optimisation du design et les questions techniques."
+        },
+        {
+          "title": "Sécurisé et Privé",
+          "description": "Vos designs sont votre propriété intellectuelle. Nous maintenons une confidentialité stricte et un traitement sécurisé des fichiers."
+        },
+        {
+          "title": "Satisfaction Garantie",
+          "description": "Pas satisfait de votre impression? Nous travaillerons avec vous pour arranger cela. Votre satisfaction est notre priorité."
+        }
+      ]
+    },
+    "technology": {
+      "badge": "Notre Technologie",
+      "title": "Équipement de Pointe",
+      "subtitle": "Nous investissons dans le meilleur pour offrir le meilleur",
+      "description": "Notre installation est équipée d'imprimantes FDM et résine de qualité industrielle, capables de gérer des prototypes aux productions à grande échelle. Nous maintenons des calendriers d'étalonnage stricts et utilisons des logiciels de découpe avancés.",
+      "specs": [
+        {
+          "label": "Volume de Construction",
+          "value": "Jusqu'à 250×210×210mm"
+        },
+        {
+          "label": "Résolution de Couche",
+          "value": "Jusqu'à 0.05mm"
+        },
+        {
+          "label": "Matériaux",
+          "value": "PLA, ABS, PETG, TPU et plus"
+        },
+        {
+          "label": "Précision",
+          "value": "±0.1mm de tolérance"
+        }
+      ]
+    },
+    "trust": {
+      "title": "La Confiance de Centaines de Clients",
+      "subtitle": "Des étudiants aux startups aux entreprises établies",
+      "stats": [
+        { "value": "1000+", "label": "Projets Réalisés" },
+        { "value": "500+", "label": "Clients Satisfaits" },
+        { "value": "99%", "label": "Taux de Satisfaction" },
+        { "value": "24h", "label": "Délai Moyen" }
+      ]
+    },
+    "cta": {
+      "title": "Prêt à Démarrer Votre Projet?",
+      "description": "Téléchargez votre modèle 3D et obtenez un devis instantané. Sans engagement, sans frais cachés.",
+      "primary": "Obtenir un Devis Instantané",
+      "secondary": "Nous Contacter"
+    }
   },
   "quote": {
     "badge": "Calculateur de Devis Instantané",
@@ -303,7 +410,16 @@
       "fetchFailed": "Échec de la récupération du fichier de la bibliothèque",
       "noFile": "Aucun fichier sélectionné",
       "analysisFailed": "L'analyse a échoué",
-      "saveFailed": "Échec de l'enregistrement du devis"
+      "saveFailed": "Échec de l'enregistrement du devis",
+      "uploadFailed": "Échec du téléchargement du fichier"
+    },
+    "progress": {
+      "preparing": "Préparation de votre fichier...",
+      "uploading": "Téléchargement vers le stockage sécurisé...",
+      "fetching": "Chargement du fichier pour analyse...",
+      "analyzing": "Analyse du modèle 3D...",
+      "calculating": "Calcul du prix...",
+      "complete": "Terminé !"
     }
   },
   "services": {
@@ -377,6 +493,111 @@
     "notification": {
       "text": "Vous voulez être notifié lors du lancement de nouveaux services?",
       "link": "Contactez-nous"
+    }
+  },
+  "portal": {
+    "sidebar": {
+      "dashboard": "Tableau de bord",
+      "cart": "Panier",
+      "orders": "Commandes",
+      "quotes": "Devis",
+      "files": "Fichiers",
+      "profile": "Profil",
+      "signOut": "Déconnexion"
+    },
+    "common": {
+      "loading": "Chargement...",
+      "noData": "Aucune donnée disponible"
+    },
+    "dashboard": {
+      "title": "Tableau de bord",
+      "welcome": "Bienvenue, {name} !",
+      "totalOrders": "Total des Commandes",
+      "activeQuotes": "Devis Actifs",
+      "uploadedFiles": "Fichiers Téléchargés",
+      "totalSpent": "Total Dépensé",
+      "recentOrders": "Commandes Récentes",
+      "recentQuotes": "Devis Récents"
+    },
+    "cart": {
+      "title": "Panier",
+      "subtitle": "Vérifiez vos articles avant de payer",
+      "empty": "Votre panier est vide",
+      "emptyDescription": "Ajoutez des articles de vos devis pour commencer",
+      "browseQuotes": "Parcourir les Devis",
+      "cartItems": "Articles du Panier ({count})",
+      "clearAll": "Tout effacer",
+      "infill": "remplissage",
+      "layer": "couche",
+      "each": "chacun",
+      "orderSummary": "Résumé de la Commande",
+      "subtotal": "Sous-total",
+      "shipping": "Livraison",
+      "shippingNote": "Calculé à la caisse",
+      "total": "Total",
+      "checkout": "Procéder au Paiement"
+    },
+    "orders": {
+      "title": "Commandes",
+      "subtitle": "Voir et suivre toutes vos commandes",
+      "history": "Historique des Commandes",
+      "orderNumber": "Commande #",
+      "date": "Date",
+      "status": "Statut",
+      "items": "Articles",
+      "total": "Total",
+      "noOrders": "Aucune commande trouvée. Commencez par obtenir un devis !",
+      "viewAll": "Voir toutes les commandes"
+    },
+    "quotes": {
+      "title": "Devis",
+      "subtitle": "Voir et gérer vos devis enregistrés",
+      "allQuotes": "Tous les Devis",
+      "quoteNumber": "Devis #",
+      "created": "Créé",
+      "validUntil": "Valable Jusqu'au",
+      "status": "Statut",
+      "items": "Articles",
+      "total": "Total",
+      "noQuotes": "Aucun devis trouvé. Téléchargez un fichier 3D pour commencer !",
+      "viewAll": "Voir tous les devis"
+    },
+    "profile": {
+      "title": "Paramètres du Profil",
+      "subtitle": "Gérez les informations de votre compte",
+      "loading": "Chargement du profil...",
+      "accountInfo": "Informations du Compte",
+      "fullName": "Nom Complet",
+      "fullNamePlaceholder": "Votre nom complet",
+      "email": "Email",
+      "emailNote": "L'email ne peut pas être modifié",
+      "phone": "Numéro de Téléphone",
+      "phonePlaceholder": "+20 123 456 7890",
+      "businessInfo": "Informations Professionnelles",
+      "company": "Nom de l'Entreprise",
+      "companyPlaceholder": "Votre entreprise ou organisation",
+      "address": "Adresse",
+      "addressPlaceholder": "Votre adresse de livraison",
+      "success": "Profil mis à jour avec succès !",
+      "saveChanges": "Enregistrer les Modifications"
+    },
+    "files": {
+      "title": "Fichiers",
+      "subtitle": "Gérez vos fichiers 3D téléchargés",
+      "loading": "Chargement des fichiers...",
+      "upload": "Télécharger des Fichiers",
+      "yourFiles": "Vos Fichiers ({count})",
+      "noFiles": "Aucun fichier téléchargé.",
+      "noFilesDescription": "Téléchargez vos modèles 3D pour commencer !",
+      "view": "Voir",
+      "download": "Télécharger",
+      "delete": "Supprimer",
+      "confirmDelete": "Êtes-vous sûr de vouloir supprimer ce fichier ?",
+      "dragDrop": "Glissez-déposez vos fichiers ici",
+      "dropHere": "Déposez les fichiers ici",
+      "orBrowse": "ou cliquez pour parcourir (STL, OBJ, 3MF, STEP)",
+      "maxSize": "Taille max : {size} Mo",
+      "uploadCount": "Télécharger {count} fichier(s)"
     }
   }
 }

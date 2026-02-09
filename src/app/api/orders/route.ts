@@ -3,7 +3,7 @@ import { getServerSession } from "next-auth";
 import { z } from "zod";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
-import { sendOrderConfirmation } from "@/lib/email";
+import { sendOrderConfirmation, sendAdminOrderNotification } from "@/lib/email";
 
 const orderItemSchema = z.object({
   fileId: z.string().optional(),
@@ -104,7 +104,7 @@ export async function POST(request: NextRequest) {
       },
     });
 
-    // Send order confirmation email (non-blocking)
+    // Send order confirmation email to customer (non-blocking)
     sendOrderConfirmation(order.user.email, {
       customerName: order.user.name || "Customer",
       orderNumber: order.orderNumber,
@@ -116,6 +116,32 @@ export async function POST(request: NextRequest) {
       totalAmount: order.totalAmount,
       currency: order.currency,
     }).catch((err) => console.error("Failed to send order confirmation:", err));
+
+    // Send notification to admin (non-blocking)
+    sendAdminOrderNotification({
+      orderNumber: order.orderNumber,
+      customerName: order.user.name || "Customer",
+      customerEmail: order.user.email,
+      customerPhone: shippingPhone,
+      shippingAddress,
+      paymentMethod,
+      items: order.items.map((item) => ({
+        name: item.fileName,
+        material: item.material,
+        color: item.color,
+        quantity: item.quantity,
+        price: item.totalPrice,
+        infill: item.infill ?? undefined,
+        layerHeight: item.layerHeight ?? undefined,
+      })),
+      totalAmount: order.totalAmount,
+      currency: order.currency,
+      notes: notes ?? undefined,
+      createdAt: order.createdAt.toLocaleString("en-US", {
+        dateStyle: "medium",
+        timeStyle: "short",
+      }),
+    }).catch((err) => console.error("Failed to send admin notification:", err));
 
     return NextResponse.json(
       {

@@ -1,4 +1,5 @@
 import { getServerSession } from "next-auth";
+import { getTranslations } from "next-intl/server";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
@@ -14,6 +15,7 @@ export const metadata = {
 
 export default async function OrdersPage() {
   const session = await getServerSession(authOptions);
+  const t = await getTranslations("portal.orders");
 
   if (!session?.user?.id) {
     return null;
@@ -29,14 +31,14 @@ export default async function OrdersPage() {
     <div className="space-y-6">
       {/* Page Title */}
       <div>
-        <h1 className="text-2xl font-bold text-white">Orders</h1>
-        <p className="text-zinc-400">View and track all your orders</p>
+        <h1 className="text-2xl font-bold text-white">{t("title")}</h1>
+        <p className="text-zinc-400">{t("subtitle")}</p>
       </div>
 
       {/* Orders Table */}
       <Card>
         <CardHeader>
-          <CardTitle>Order History</CardTitle>
+          <CardTitle>{t("history")}</CardTitle>
         </CardHeader>
         <CardContent>
           <OrdersTable

@@ -22,14 +22,17 @@ export async function GET() {
         originalName: true,
         format: true,
         size: true,
-        width: true,
-        height: true,
-        depth: true,
         createdAt: true,
       },
     });
 
-    return NextResponse.json({ files });
+    // Convert BigInt to number for JSON serialization
+    const serializedFiles = files.map((file) => ({
+      ...file,
+      size: Number(file.size),
+    }));
+
+    return NextResponse.json({ files: serializedFiles });
   } catch (error) {
     console.error("Files fetch error:", error);
     return NextResponse.json(

@@ -20,14 +20,12 @@ export default async function PortalLayout({
   }
 
   return (
-    <div className="min-h-screen flex pt-20">
+    <div className="min-h-screen pt-24 flex">
       {/* Sidebar */}
       <PortalSidebar />
 
       {/* Main Content */}
-      <div className="flex-1 ml-64">
-        <main className="p-6">{children}</main>
-      </div>
+      <main className="flex-1 p-6">{children}</main>
     </div>
   );
 }

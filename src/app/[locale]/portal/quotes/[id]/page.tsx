@@ -4,7 +4,7 @@ import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { Badge, getQuoteStatusVariant } from "@/components/ui/badge";
-import { Box, Layers, ArrowLeft } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { LocaleLink } from "@/components/ui/LocaleLink";
 import { QuoteActions } from "@/components/portal/QuoteActions";
 
@@ -93,10 +93,6 @@ export default async function QuoteDetailPage({
           totalPrice: item.totalPrice,
           infill: item.infill,
           layerHeight: item.layerHeight,
-          width: item.width,
-          height: item.height,
-          depth: item.depth,
-          volume: item.volume,
           fileId: item.fileId,
         }))}
         isExpired={isExpired}
@@ -168,32 +164,6 @@ export default async function QuoteDetailPage({
                 </div>
               </div>
 
-              {/* Item Details */}
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                {item.width && item.height && item.depth && (
-                  <div className="flex items-center gap-2">
-                    <Box className="w-4 h-4 text-blue-400" />
-                    <div>
-                      <p className="text-xs text-zinc-500">Dimensions</p>
-                      <p className="text-sm text-white">
-                        {item.width.toFixed(1)} x {item.height.toFixed(1)} x{" "}
-                        {item.depth.toFixed(1)} mm
-                      </p>
-                    </div>
-                  </div>
-                )}
-                {item.volume && (
-                  <div className="flex items-center gap-2">
-                    <Layers className="w-4 h-4 text-purple-400" />
-                    <div>
-                      <p className="text-xs text-zinc-500">Volume</p>
-                      <p className="text-sm text-white">
-                        {item.volume.toFixed(2)} cm³
-                      </p>
-                    </div>
-                  </div>
-                )}
-              </div>
             </div>
           ))}
         </CardContent>

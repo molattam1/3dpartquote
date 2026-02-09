@@ -1,4 +1,5 @@
 import { getServerSession } from "next-auth";
+import { getTranslations } from "next-intl/server";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
@@ -12,6 +13,7 @@ export const metadata = {
 
 export default async function QuotesPage() {
   const session = await getServerSession(authOptions);
+  const t = await getTranslations("portal.quotes");
 
   if (!session?.user?.id) {
     return null;
@@ -27,14 +29,14 @@ export default async function QuotesPage() {
     <div className="space-y-6">
       {/* Page Title */}
       <div>
-        <h1 className="text-2xl font-bold text-white">Quotes</h1>
-        <p className="text-zinc-400">View and manage your saved quotes</p>
+        <h1 className="text-2xl font-bold text-white">{t("title")}</h1>
+        <p className="text-zinc-400">{t("subtitle")}</p>
       </div>
 
       {/* Quotes Table */}
       <Card>
         <CardHeader>
-          <CardTitle>All Quotes</CardTitle>
+          <CardTitle>{t("allQuotes")}</CardTitle>
         </CardHeader>
         <CardContent>
           <QuotesTable

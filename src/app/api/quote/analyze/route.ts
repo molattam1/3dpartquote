@@ -102,10 +102,25 @@ export async function POST(request: NextRequest) {
     // Forward the request to the analysis backend
     const backendUrl =
       process.env.ANALYSIS_BACKEND_URL || "http://localhost:8000";
-    const response = await fetch(`${backendUrl}/analyze`, {
-      method: "POST",
-      body: formData,
-    });
+
+    let response: Response;
+    try {
+      response = await fetch(`${backendUrl}/analyze`, {
+        method: "POST",
+        body: formData,
+      });
+    } catch (fetchError) {
+      console.error("Failed to connect to analysis backend:", fetchError);
+      return NextResponse.json(
+        {
+          success: false,
+          error: "backend_unavailable",
+          message:
+            "Analysis service is temporarily unavailable. Please try again later.",
+        },
+        { status: 503 }
+      );
+    }
 
     if (!response.ok) {
       const errorData = await response.json().catch(() => ({}));

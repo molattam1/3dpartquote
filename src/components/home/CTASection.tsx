@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { FadeIn } from "@/components/animations/FadeIn";
 import { ArrowRight, Sparkles } from "lucide-react";
+import { trackCTAClick } from "@/lib/analytics";
 
 interface CTASectionProps {
   title: string;
@@ -83,6 +84,7 @@ export function CTASection({ title, description, buttonText }: CTASectionProps) 
                   variant="primary"
                   size="lg"
                   className="group relative bg-cyan-400 text-black font-semibold shadow-[0_0_40px_rgba(61,242,255,0.4)] transition-all duration-300 hover:bg-cyan-300 hover:shadow-[0_0_60px_rgba(61,242,255,0.6)]"
+                  onClick={() => trackCTAClick("get_quote", "bottom_cta")}
                 >
                   {buttonText}
                   <ArrowRight className="w-5 h-5 ml-2 transition-transform group-hover:translate-x-1" />

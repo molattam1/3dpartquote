@@ -1,4 +1,5 @@
 import { getServerSession } from "next-auth";
+import { getTranslations } from "next-intl/server";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
@@ -14,6 +15,7 @@ export const metadata = {
 
 export default async function DashboardPage() {
   const session = await getServerSession(authOptions);
+  const t = await getTranslations("portal.dashboard");
 
   if (!session?.user?.id) {
     return null;
@@ -48,31 +50,31 @@ export default async function DashboardPage() {
     <div className="space-y-6">
       {/* Page Title */}
       <div>
-        <h1 className="text-2xl font-bold text-white">Dashboard</h1>
+        <h1 className="text-2xl font-bold text-white">{t("title")}</h1>
         <p className="text-zinc-400">
-          Welcome back, {session.user.name || "User"}!
+          {t("welcome", { name: session.user.name || "User" })}
         </p>
       </div>
 
       {/* Stats Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <StatsCard
-          title="Total Orders"
+          title={t("totalOrders")}
           value={ordersCount}
           icon="shopping-cart"
         />
         <StatsCard
-          title="Active Quotes"
+          title={t("activeQuotes")}
           value={quotesCount}
           icon="file-text"
         />
         <StatsCard
-          title="Uploaded Files"
+          title={t("uploadedFiles")}
           value={filesCount}
           icon="folder-open"
         />
         <StatsCard
-          title="Total Spent"
+          title={t("totalSpent")}
           value={`${(totalSpent._sum.totalAmount || 0).toLocaleString()} EGP`}
           icon="dollar-sign"
         />
@@ -83,7 +85,7 @@ export default async function DashboardPage() {
         {/* Recent Orders */}
         <Card>
           <CardHeader>
-            <CardTitle>Recent Orders</CardTitle>
+            <CardTitle>{t("recentOrders")}</CardTitle>
           </CardHeader>
           <CardContent>
             <OrdersTable
@@ -100,7 +102,7 @@ export default async function DashboardPage() {
         {/* Recent Quotes */}
         <Card>
           <CardHeader>
-            <CardTitle>Recent Quotes</CardTitle>
+            <CardTitle>{t("recentQuotes")}</CardTitle>
           </CardHeader>
           <CardContent>
             <QuotesTable

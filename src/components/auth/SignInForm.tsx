@@ -14,8 +14,8 @@ import {
 } from "@/components/ui/card";
 import { LocaleLink } from "@/components/ui/LocaleLink";
 import { Github } from "lucide-react";
-
 import { useLocale } from "next-intl";
+import { trackLogin } from "@/lib/analytics";
 
 export function SignInForm() {
   const locale = useLocale(); // Get the current locale dynamically
@@ -56,6 +56,7 @@ export function SignInForm() {
       if (result?.error) {
         setFormError("Invalid email or password");
       } else {
+        trackLogin("email");
         router.push(callbackUrl);
         router.refresh();
       }
@@ -68,6 +69,7 @@ export function SignInForm() {
 
   const handleOAuthSignIn = async (provider: string) => {
     setIsLoading(true);
+    trackLogin(provider);
     await signIn(provider, { callbackUrl });
   };
 

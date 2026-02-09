@@ -14,8 +14,8 @@ import {
 } from "@/components/ui/card";
 import { LocaleLink } from "@/components/ui/LocaleLink";
 import { Github } from "lucide-react";
-
 import { useLocale } from "next-intl";
+import { trackSignUp, trackLogin } from "@/lib/analytics";
 
 export function SignUpForm() {
   const router = useRouter();
@@ -75,6 +75,9 @@ export function SignUpForm() {
         return;
       }
 
+      // Track successful sign up
+      trackSignUp("email");
+
       // Check if email verification is required
       if (data.requiresVerification) {
         // Redirect to verification page
@@ -107,6 +110,7 @@ export function SignUpForm() {
 
   const handleOAuthSignIn = async (provider: string) => {
     setIsLoading(true);
+    trackLogin(provider);
     await signIn(provider, { callbackUrl: `/${locale}/portal/profile` });
   };
 

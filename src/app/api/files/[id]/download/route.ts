@@ -1,11 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
-import { readFile } from "fs/promises";
-import { join } from "path";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
-
-const UPLOADS_DIR = join(process.cwd(), "uploads");
+import { getSignedDownloadUrl } from "@/lib/s3";
 
 export async function GET(
   request: NextRequest,
@@ -49,18 +46,11 @@ export async function GET(
       );
     }
 
-    // Read file from disk
-    const fullPath = join(UPLOADS_DIR, file.storagePath);
-    const fileBuffer = await readFile(fullPath);
+    // Generate signed URL for S3 download
+    const signedUrl = await getSignedDownloadUrl(file.storagePath);
 
-    // Return file with appropriate headers
-    return new NextResponse(fileBuffer, {
-      headers: {
-        "Content-Type": file.mimeType,
-        "Content-Disposition": `attachment; filename="${encodeURIComponent(file.originalName)}"`,
-        "Content-Length": fileBuffer.length.toString(),
-      },
-    });
+    // Redirect to the signed S3 URL
+    return NextResponse.redirect(signedUrl);
   } catch (error) {
     console.error("File download error:", error);
     return NextResponse.json(

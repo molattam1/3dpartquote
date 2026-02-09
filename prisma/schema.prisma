@@ -129,6 +129,9 @@ model Order {
   user  User        @relation(fields: [userId], references: [id], onDelete: Cascade)
   items OrderItem[]
 
+  // Reverse relation for quote conversion tracking
+  sourceQuote Quote? @relation("QuoteToOrder")
+
   @@index([userId])
   @@index([status])
   @@index([paymentStatus])
@@ -153,9 +156,10 @@ model OrderItem {
   updatedAt DateTime @updatedAt
 
   order Order @relation(fields: [orderId], references: [id], onDelete: Cascade)
-  file  File? @relation(fields: [fileId], references: [id])
+  file  File? @relation(fields: [fileId], references: [id], onDelete: SetNull)
 
   @@index([orderId])
+  @@index([fileId])
 }
 
 model Quote {
@@ -168,11 +172,16 @@ model Quote {
   validUntil  DateTime
   notes       String?
 
+  // Track conversion to order
+  convertedToOrderId String? @unique
+  convertedAt        DateTime?
+
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  user  User        @relation(fields: [userId], references: [id], onDelete: Cascade)
-  items QuoteItem[]
+  user           User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  items          QuoteItem[]
+  convertedOrder Order?      @relation("QuoteToOrder", fields: [convertedToOrderId], references: [id], onDelete: SetNull)
 
   @@index([userId])
   @@index([status])
@@ -193,37 +202,24 @@ model QuoteItem {
   infill      Int?   @default(20)
   layerHeight Float? @default(0.2)
 
-  // Dimensions
-  width  Float?
-  height Float?
-  depth  Float?
-  volume Float?
-
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
   quote Quote @relation(fields: [quoteId], references: [id], onDelete: Cascade)
-  file  File? @relation(fields: [fileId], references: [id])
+  file  File? @relation(fields: [fileId], references: [id], onDelete: SetNull)
 
   @@index([quoteId])
+  @@index([fileId])
 }
 
 model File {
   id           String @id @default(cuid())
   userId       String
   originalName String
-  storagePath  String
+  storagePath  String // S3 key path
   mimeType     String
-  size         Int // Size in bytes
-
-  // 3D file metadata
-  format        String? // STL, OBJ, 3MF, etc.
-  width         Float?
-  height        Float?
-  depth         Float?
-  volume        Float?
-  triangleCount Int?
-  isManifold    Boolean? @default(true)
+  size         BigInt // Size in bytes
+  format       String // STL, OBJ, 3MF, STEP, STP
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt

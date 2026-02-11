@@ -7,8 +7,9 @@ import { useTranslations } from "next-intl";
 import { motion, AnimatePresence } from "framer-motion";
 import { LocaleSwitcher } from "@/components/ui/localeSwitcher";
 import { LocaleLink } from "@/components/ui/LocaleLink";
-import { UserRound, Menu, X, Sparkles } from "lucide-react";
+import { UserRound, Menu, X, Sparkles, ShoppingBag } from "lucide-react";
 import Image from "next/image";
+import { useCart } from "@/components/providers/CartProvider";
 
 const NavLink: React.FC<{
   href: string;
@@ -56,6 +57,7 @@ export const Header: React.FC = () => {
   const isAuthenticated = status === "authenticated";
   const navT = useTranslations("common.navigation");
   const headerT = useTranslations("common.header");
+  const { totalItems } = useCart();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
 
@@ -185,6 +187,23 @@ export const Header: React.FC = () => {
           <div className="hidden md:flex items-center gap-6">
             {/* Account Section */}
             <div className="flex items-center gap-3">
+              {/* Cart Icon */}
+              <LocaleLink
+                href="/portal/cart"
+                className="relative flex items-center justify-center w-9 h-9 rounded-xl bg-white/5 border border-white/10 text-zinc-400 hover:text-white hover:border-cyan-500/30 hover:bg-white/10 transition-all duration-300"
+              >
+                <ShoppingBag className="w-4.5 h-4.5" />
+                {totalItems > 0 && (
+                  <motion.span
+                    initial={{ scale: 0 }}
+                    animate={{ scale: 1 }}
+                    className="absolute -top-1.5 -end-1.5 bg-gradient-to-r from-cyan-500 to-blue-500 text-white text-[10px] font-bold rounded-full min-w-[18px] h-[18px] flex items-center justify-center px-1 shadow-lg shadow-cyan-500/30"
+                  >
+                    {totalItems > 9 ? "9+" : totalItems}
+                  </motion.span>
+                )}
+              </LocaleLink>
+
               {isAuthenticated ? (
                 <LocaleLink
                   href="/portal/dashboard"
@@ -270,6 +289,30 @@ export const Header: React.FC = () => {
                     </MobileNavLink>
                   ))}
                 </nav>
+
+                {/* Cart Link - Mobile */}
+                <motion.div
+                  initial={{ opacity: 0, x: -20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.3, delay: navLinks.length * 0.05 }}
+                  className="px-4 pb-1"
+                >
+                  <LocaleLink
+                    href="/portal/cart"
+                    onClick={() => setIsMenuOpen(false)}
+                    className="flex items-center justify-between px-4 py-3 text-zinc-300 hover:text-white hover:bg-white/5 rounded-lg transition-all duration-300"
+                  >
+                    <span className="flex items-center gap-3 text-base font-light tracking-wide">
+                      <ShoppingBag className="w-5 h-5" />
+                      {headerT("cart")}
+                    </span>
+                    {totalItems > 0 && (
+                      <span className="bg-gradient-to-r from-cyan-500 to-blue-500 text-white text-xs font-bold rounded-full min-w-[20px] h-5 flex items-center justify-center px-1.5">
+                        {totalItems}
+                      </span>
+                    )}
+                  </LocaleLink>
+                </motion.div>
 
                 {/* Divider */}
                 <div className="mx-4 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />

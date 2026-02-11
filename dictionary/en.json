@@ -33,7 +33,8 @@
       "signUp": "Sign Up",
       "viewDashboard": "View Dashboard",
       "user": "User",
-      "language": "Language"
+      "language": "Language",
+      "cart": "Cart"
     }
   },
   "home": {
@@ -87,7 +88,7 @@
         },
         {
           "title": "Multiple Materials",
-          "description": "Choose from PLA, ABS, PETG, TPU, and more. Each material is selected for specific applications and performance characteristics."
+          "description": "Choose from PLA+, ABS, PETG, PETG-CF, and more. Each material is selected for specific applications and performance characteristics."
         },
         {
           "title": "Expert Support",
@@ -100,9 +101,9 @@
       "subtitle": "Professional-grade filaments for every application",
       "items": [
         {
-          "name": "PLA",
+          "name": "PLA+",
           "description": "Versatile and eco-friendly, perfect for prototypes and decorative items.",
-          "properties": ["Biodegradable", "Easy to print", "Vibrant colors"]
+          "properties": ["Biodegradable", "Easy to print", "Cheap"]
         },
         {
           "name": "ABS",
@@ -115,9 +116,14 @@
           "properties": ["Chemical resistant", "Food safe", "Flexible"]
         },
         {
-          "name": "TPU",
-          "description": "Flexible and rubber-like, great for gaskets, seals, and wearables.",
-          "properties": ["Highly flexible", "Wear resistant", "Shock absorbing"]
+          "name": "PETG-CF",
+          "description": "Carbon fiber–reinforced PETG for strong, dimensionally stable functional parts.",
+          "properties": [
+            "High strength and stiffness",
+            "Low warping and shrinkage",
+            "Heat and chemical resistant",
+            "Lightweight with matte finish"
+          ]
         }
       ]
     },
@@ -275,7 +281,7 @@
         },
         {
           "label": "Materials",
-          "value": "PLA, ABS, PETG, TPU & more"
+          "value": "PLA+, ABS, PETG, PETG-CF & more"
         },
         {
           "label": "Accuracy",
@@ -326,13 +332,15 @@
       "unavailable": "Unavailable"
     },
     "materials": {
-      "pla": "PLA - Easy, beginner friendly",
-      "abs": "ABS - Tough, heat resistant",
+      "pla+": "PLA+ - Easy, beginner friendly",
+      "abs+": "ABS+ - Tough, heat resistant",
       "petg": "PETG - Durable all-rounder",
-      "tpu": "TPU - Flexible and rubbery",
-      "nylon": "NYLON - Strong, low friction",
-      "asa": "ASA - UV, weather resistant",
-      "pc": "PC - Maximum impact strength"
+      "petg-cf": "PETG-CF - High-performance engineering grade material",
+      "nylon": "Nylon - Strong, wear-resistant, great for functional parts",
+      "asa": "ASA - UV resistant, ideal for outdoor use",
+      "pc": "PC - Extremely tough, high heat resistance",
+      "tpu": "TPU - Flexible, rubber-like material",
+      "peek": "PEEK - Ultra high-performance, extreme heat and chemical resistance"
     },
     "colors": {
       "white": "White",
@@ -352,9 +360,11 @@
       "wait": "Wait {seconds}s",
       "signIn": "Sign In",
       "signInToContinue": "Sign in to continue",
-      "save": "Save",
+      "save": "Save for Later",
       "saving": "Saving...",
-      "saved": "Saved"
+      "saved": "Saved!",
+      "addToCart": "Add to Cart",
+      "addedToCart": "Added to Cart!"
     },
     "status": {
       "analyzing": "Analyzing your model...",
@@ -371,10 +381,15 @@
       "estimatedPrice": "Estimated Price",
       "printTime": "Print Time",
       "material": "Material",
-      "layers": "Layers",
-      "dimensions": "Dimensions",
-      "breakdown": "Price Breakdown",
-      "minutes": "min"
+      "minutes": "min",
+      "qualityGuarantee": "Quality guaranteed or we reprint for free",
+      "delivery": "Fast Delivery",
+      "deliveryNote": "Ships within 2-5 business days",
+      "includes": "What's Included",
+      "includesPrint": "Professional 3D printing",
+      "includesFinish": "Post-processing & cleanup",
+      "includesPackaging": "Secure packaging & shipping",
+      "includesSupport": "Dedicated customer support"
     },
     "breakdown": {
       "material": "Material",
@@ -479,6 +494,105 @@
       "link": "Contact us"
     }
   },
+  "auth": {
+    "signIn": {
+      "title": "Sign In",
+      "subtitle": "Welcome back! Sign in to your account",
+      "continueWithGoogle": "Continue with Google",
+      "continueWithGitHub": "Continue with GitHub",
+      "orContinueWithEmail": "or continue with email",
+      "email": "Email",
+      "emailPlaceholder": "you@example.com",
+      "password": "Password",
+      "passwordPlaceholder": "Enter your password",
+      "submit": "Sign In",
+      "noAccount": "Don't have an account?",
+      "signUpLink": "Sign Up",
+      "errorInvalid": "Invalid email or password",
+      "errorGeneric": "An error occurred. Please try again.",
+      "errorAuth": "Authentication failed. Please try again.",
+      "termsAgreement": {
+        "prefix": "By signing in, you agree to our",
+        "terms": "Terms of Service",
+        "and": "and",
+        "privacy": "Privacy Policy"
+      }
+    },
+    "signUp": {
+      "title": "Create Account",
+      "subtitle": "Get started with your free account",
+      "continueWithGoogle": "Continue with Google",
+      "continueWithGitHub": "Continue with GitHub",
+      "orContinueWithEmail": "or continue with email",
+      "fullName": "Full Name",
+      "fullNamePlaceholder": "John Doe",
+      "email": "Email",
+      "emailPlaceholder": "you@example.com",
+      "password": "Password",
+      "passwordPlaceholder": "At least 8 characters",
+      "passwordHelper": "Must contain uppercase, lowercase, and a number",
+      "confirmPassword": "Confirm Password",
+      "confirmPasswordPlaceholder": "Confirm your password",
+      "submit": "Create Account",
+      "hasAccount": "Already have an account?",
+      "signInLink": "Sign In",
+      "errorPasswordsMismatch": "Passwords do not match",
+      "errorPasswordLength": "Password must be at least 8 characters",
+      "errorRegistration": "Registration failed",
+      "errorGeneric": "An error occurred. Please try again.",
+      "errorRecaptcha": "reCAPTCHA verification failed. Please try again.",
+      "termsAgreement": {
+        "prefix": "By creating an account, you agree to our",
+        "terms": "Terms of Service",
+        "and": "and",
+        "privacy": "Privacy Policy"
+      }
+    }
+  },
+  "contact": {
+    "badge": "Get in Touch",
+    "hero": {
+      "title": "Contact Us",
+      "subtitle": "We'd love to hear from you. Whether you have a question about our services, pricing, or anything else, our team is ready to answer."
+    },
+    "info": {
+      "emailLabel": "Email Us",
+      "email": "support@thecybernav.com",
+      "phoneLabel": "Call Us",
+      "phone": "01200000000",
+      "hoursLabel": "Working Hours",
+      "hours": "Sun - Thu: 9AM - 6PM"
+    },
+    "form": {
+      "title": "Send Us a Message",
+      "subtitle": "Fill out the form and we'll get back to you within 24 hours.",
+      "name": "Full Name",
+      "namePlaceholder": "Your full name",
+      "email": "Email Address",
+      "emailPlaceholder": "you@example.com",
+      "phone": "Phone Number (Optional)",
+      "phonePlaceholder": "+20 xxx xxx xxxx",
+      "subject": "Subject",
+      "subjectPlaceholder": "How can we help?",
+      "message": "Message",
+      "messagePlaceholder": "Tell us about your project...",
+      "send": "Send Message",
+      "sending": "Sending...",
+      "success": "Message sent successfully!",
+      "successDescription": "We'll get back to you within 24 hours.",
+      "error": "Failed to send message. Please try again.",
+      "validationName": "Name must be at least 2 characters",
+      "validationEmail": "Please enter a valid email",
+      "validationSubject": "Subject must be at least 3 characters",
+      "validationMessage": "Message must be at least 10 characters"
+    },
+    "cta": {
+      "title": "Ready to Start Your Project?",
+      "description": "Get an instant quote for your 3D printing needs. No obligations, no hidden fees.",
+      "primary": "Get Instant Quote",
+      "secondary": "View Our Services"
+    }
+  },
   "portal": {
     "sidebar": {
       "dashboard": "Dashboard",
@@ -531,7 +645,17 @@
       "items": "Items",
       "total": "Total",
       "noOrders": "No orders found. Start by getting a quote!",
-      "viewAll": "View all orders"
+      "viewAll": "View all orders",
+      "statuses": {
+        "PENDING": "Pending",
+        "CONFIRMED": "Confirmed",
+        "PROCESSING": "Processing",
+        "PRINTING": "Printing",
+        "QUALITY_CHECK": "Quality Check",
+        "SHIPPED": "Shipped",
+        "DELIVERED": "Delivered",
+        "CANCELLED": "Cancelled"
+      }
     },
     "quotes": {
       "title": "Quotes",
@@ -544,7 +668,29 @@
       "items": "Items",
       "total": "Total",
       "noQuotes": "No quotes found. Upload a 3D file to get started!",
-      "viewAll": "View all quotes"
+      "viewAll": "View all quotes",
+      "statuses": {
+        "DRAFT": "Draft",
+        "SENT": "Sent",
+        "ACCEPTED": "Accepted",
+        "EXPIRED": "Expired",
+        "REJECTED": "Rejected"
+      }
+    },
+    "quoteDetail": {
+      "backToQuotes": "Back to Quotes",
+      "createdOn": "Created on {date}",
+      "expired": "Expired",
+      "summary": "Quote Summary",
+      "totalAmount": "Total Amount",
+      "items": "Items",
+      "validUntil": "Valid Until",
+      "status": "Status",
+      "itemsTitle": "Items",
+      "qty": "Qty: {count}",
+      "infill": "infill",
+      "layer": "layer",
+      "notes": "Notes"
     },
     "profile": {
       "title": "Profile Settings",
@@ -560,10 +706,131 @@
       "businessInfo": "Business Information",
       "company": "Company Name",
       "companyPlaceholder": "Your company or organization",
-      "address": "Address",
-      "addressPlaceholder": "Your shipping address",
+      "addressInfo": "Shipping Address",
+      "addressCity": "City",
+      "addressCityPlaceholder": "e.g. Cairo",
+      "addressArea": "Area / District",
+      "addressAreaPlaceholder": "e.g. Nasr City",
+      "addressStreet": "Street",
+      "addressStreetPlaceholder": "Street name and number",
+      "addressBuilding": "Building",
+      "addressBuildingPlaceholder": "Building name/no.",
+      "addressFloor": "Floor",
+      "addressFloorPlaceholder": "e.g. 3",
+      "addressApartment": "Apartment",
+      "addressApartmentPlaceholder": "e.g. 5A",
       "success": "Profile updated successfully!",
       "saveChanges": "Save Changes"
+    },
+    "orderDetail": {
+      "backToOrders": "Back to Orders",
+      "successTitle": "Order placed successfully!",
+      "successDescription": "We'll send you email updates as your order progresses through each stage.",
+      "placedOn": "Placed on {date}",
+      "orderProgress": "Order Progress",
+      "orderSummary": "Order Summary",
+      "totalAmount": "Total Amount",
+      "items": "Items",
+      "payment": "Payment",
+      "paymentStatus": "Payment Status",
+      "infill": "infill",
+      "layer": "layer",
+      "qty": "Qty",
+      "unitPrice": "Unit Price",
+      "quantity": "Quantity",
+      "orderNotes": "Order Notes",
+      "shippingDetails": "Shipping Details",
+      "name": "Name",
+      "phone": "Phone",
+      "address": "Address",
+      "paymentInfo": "Payment Info",
+      "method": "Method",
+      "status": "Status",
+      "reference": "Reference",
+      "paymentMethods": {
+        "CASH": "Cash on Delivery",
+        "VODAFONE_CASH": "Vodafone Cash",
+        "INSTAPAY": "InstaPay"
+      },
+      "paymentStatuses": {
+        "PENDING": "Pending",
+        "PAID": "Paid",
+        "FAILED": "Failed",
+        "REFUNDED": "Refunded"
+      },
+      "timeline": {
+        "PENDING": "Received",
+        "CONFIRMED": "Confirmed",
+        "PROCESSING": "Processing",
+        "PRINTING": "Printing",
+        "QUALITY_CHECK": "Quality Check",
+        "SHIPPED": "Shipped",
+        "DELIVERED": "Delivered",
+        "cancelled": "Order Cancelled",
+        "cancelledNote": "This order has been cancelled. Contact support if you need help."
+      }
+    },
+    "checkout": {
+      "title": "Checkout",
+      "subtitle": "Complete your order details",
+      "backToCart": "Back to Cart",
+      "shippingInfo": "Shipping Information",
+      "fullName": "Full Name *",
+      "fullNamePlaceholder": "Enter your full name",
+      "phone": "Phone Number *",
+      "phonePlaceholder": "Enter your phone number",
+      "deliveryAddress": "Delivery Address *",
+      "useSavedAddress": "Use saved address",
+      "addressCity": "City *",
+      "addressCityPlaceholder": "e.g. Cairo",
+      "addressArea": "Area / District",
+      "addressAreaPlaceholder": "e.g. Nasr City",
+      "addressStreet": "Street *",
+      "addressStreetPlaceholder": "Street name and number",
+      "addressBuilding": "Building",
+      "addressBuildingPlaceholder": "Building name/no.",
+      "addressFloor": "Floor",
+      "addressFloorPlaceholder": "e.g. 3",
+      "addressApartment": "Apartment",
+      "addressApartmentPlaceholder": "e.g. 5A",
+      "orderNotes": "Order Notes (Optional)",
+      "orderNotesPlaceholder": "Any special instructions for your order",
+      "paymentMethod": "Payment Method",
+      "comingSoon": "Coming Soon",
+      "paymentMethods": {
+        "CASH": "Cash on Delivery",
+        "CASH_DESC": "Pay when your order arrives",
+        "VODAFONE_CASH": "Vodafone Cash",
+        "VODAFONE_CASH_DESC": "Pay via Vodafone Cash mobile wallet",
+        "INSTAPAY": "InstaPay",
+        "INSTAPAY_DESC": "Pay via InstaPay bank transfer"
+      },
+      "paymentDisclaimer": "Our team will contact you to complete the payment process.",
+      "deliveryMethodTitle": "Delivery Method",
+      "deliveryMethods": {
+        "BOSTA": "Bosta",
+        "BOSTA_DESC": "Standard delivery (2-5 business days)",
+        "EXPRESS": "Express",
+        "EXPRESS_DESC": "Same-day delivery via WhatsApp",
+        "EXPRESS_NOTE": "Via WhatsApp"
+      },
+      "orderSummary": "Order Summary",
+      "subtotal": "Subtotal",
+      "delivery": "Delivery",
+      "deliveryFree": "Free",
+      "total": "Total",
+      "placeOrder": "Place Order",
+      "termsPrefix": "By placing this order, you agree to our",
+      "termsLink": "Terms of Service",
+      "termsAnd": "and",
+      "privacyLink": "Privacy Policy",
+      "emptyCart": "Your cart is empty",
+      "emptyCartDescription": "Add items to your cart before checkout",
+      "goToCart": "Go to Cart",
+      "errorEmptyCart": "Your cart is empty",
+      "errorRequiredFields": "Please fill in all required fields",
+      "errorCreateOrder": "Failed to create order",
+      "errorGeneric": "An error occurred. Please try again."
     },
     "files": {
       "title": "Files",
@@ -581,7 +848,200 @@
       "dropHere": "Drop files here",
       "orBrowse": "or click to browse (STL, OBJ, 3MF, STEP)",
       "maxSize": "Max file size: {size}MB",
-      "uploadCount": "Upload {count} file(s)"
+      "uploadCount": "Upload {count} file(s)",
+      "errorUnsupportedType": "File type {extension} is not supported. Accepted: {accepted}",
+      "errorFileTooLarge": "File {fileName} is too large. Maximum size is {maxSize}MB.",
+      "errorUploadFailed": "Upload failed"
+    },
+    "quoteActions": {
+      "addedToCart": "Added to Cart",
+      "addToCart": "Add to Cart",
+      "goToCart": "Go to Cart"
+    },
+    "orderActions": {
+      "confirmMessage": "Are you sure you want to cancel this order? This action cannot be undone.",
+      "confirmYes": "Yes, Cancel Order",
+      "confirmNo": "No, Keep Order",
+      "cancelOrder": "Cancel Order",
+      "cancellationAvailable": "Cancellation available for {time}",
+      "cancelFailed": "Failed to cancel order",
+      "errorGeneric": "An error occurred. Please try again."
+    },
+    "header": {
+      "searchPlaceholder": "Search orders, quotes, files...",
+      "userFallback": "User"
     }
+  },
+  "emails": {
+    "orderStatusUpdate": {
+      "subject": "Order Update - {orderNumber}",
+      "heading": "Order Update",
+      "greeting": "Hi {name},",
+      "message": "Your order {orderNumber} has been updated.",
+      "statusLabel": "Status:",
+      "trackingLabel": "Tracking Number:",
+      "trackShipment": "Track Shipment",
+      "viewOrder": "View Order Details",
+      "footer": "© {year} TheCyberNav. All rights reserved. If you have questions, reply to this email or contact support.",
+      "statuses": {
+        "PENDING": "Your order has been received and is awaiting confirmation.",
+        "CONFIRMED": "Your order has been confirmed! We're preparing it for production.",
+        "PROCESSING": "Your order is now being processed and prepared for printing.",
+        "PRINTING": "Your order is currently being printed!",
+        "QUALITY_CHECK": "Your order has been printed and is undergoing quality inspection.",
+        "SHIPPED": "Your order has been shipped! It's on its way to you.",
+        "DELIVERED": "Your order has been delivered. We hope you love it!",
+        "CANCELLED": "Your order has been cancelled."
+      },
+      "statusNames": {
+        "PENDING": "Pending",
+        "CONFIRMED": "Confirmed",
+        "PROCESSING": "Processing",
+        "PRINTING": "Printing",
+        "QUALITY_CHECK": "Quality Check",
+        "SHIPPED": "Shipped",
+        "DELIVERED": "Delivered",
+        "CANCELLED": "Cancelled"
+      }
+    }
+  },
+  "privacy": {
+    "badge": "Privacy Policy",
+    "title": "Privacy Policy",
+    "subtitle": "How we collect, use, and protect your personal information",
+    "lastUpdated": "Last Updated: February 2026",
+    "sections": [
+      {
+        "title": "Introduction",
+        "body": "Welcome to TheCyberNav (\"we\", \"us\", \"our\"). We are committed to protecting your privacy and ensuring the security of your personal information. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our 3D printing services and website."
+      },
+      {
+        "title": "Information We Collect",
+        "body": "We collect information you provide directly to us, including: your name, email address, phone number, and company name when you create an account; shipping address when you place an order; 3D model files (STL, OBJ, 3MF, STEP) that you upload for quotes and printing; payment information and transaction history; and communications you send to us through our contact form or support channels. We also automatically collect certain information when you visit our website, including your IP address, browser type, device information, and usage data through cookies and similar technologies."
+      },
+      {
+        "title": "How We Use Your Information",
+        "body": "We use the information we collect to: process and fulfill your 3D printing orders; generate instant quotes for your uploaded models; communicate with you about orders, quotes, and account updates; send you promotional emails and service notifications (you can opt out at any time); improve our services, website, and user experience; analyze usage patterns and optimize our platform; comply with legal obligations and protect our rights; and provide customer support."
+      },
+      {
+        "title": "Third-Party Services",
+        "body": "We use trusted third-party services to operate our platform: Amazon Web Services (AWS S3) for secure file storage of your 3D models; Google and GitHub for OAuth authentication when you choose to sign in with these providers; Google Analytics for anonymous website usage analytics; and Resend for transactional email delivery (order confirmations, status updates). These services have their own privacy policies and we encourage you to review them. We do not sell your personal information to third parties."
+      },
+      {
+        "title": "Cookies & Tracking",
+        "body": "We use cookies and similar tracking technologies to maintain your session, remember your preferences, and analyze website usage. Essential cookies are required for the website to function properly (authentication, language preferences). Analytics cookies help us understand how visitors interact with our website. You can control cookie preferences through your browser settings, though disabling essential cookies may affect website functionality."
+      },
+      {
+        "title": "Data Security",
+        "body": "We implement appropriate technical and organizational security measures to protect your personal information against unauthorized access, alteration, disclosure, or destruction. These measures include encryption of data in transit (HTTPS/TLS), secure authentication with hashed passwords, access controls on file storage, and regular security reviews. However, no method of transmission over the internet is 100% secure, and we cannot guarantee absolute security."
+      },
+      {
+        "title": "Data Retention",
+        "body": "We retain your personal information for as long as your account is active or as needed to provide you with our services. Your uploaded 3D model files are stored securely and can be deleted at any time from your file management dashboard. Order history and transaction records are retained for accounting and legal compliance purposes. If you request account deletion, we will remove your personal data within 30 days, except where retention is required by law."
+      },
+      {
+        "title": "Your Rights",
+        "body": "You have the right to: access the personal information we hold about you; update or correct your account information through your profile settings; request deletion of your account and personal data; download your uploaded files at any time; opt out of marketing communications; and lodge a complaint with a data protection authority. To exercise any of these rights, please contact us at support@thecybernav.com."
+      },
+      {
+        "title": "Children's Privacy",
+        "body": "Our services are not intended for children under the age of 16. We do not knowingly collect personal information from children under 16. If we become aware that we have collected personal data from a child under 16, we will take steps to delete that information promptly."
+      },
+      {
+        "title": "Changes to This Policy",
+        "body": "We may update this Privacy Policy from time to time to reflect changes in our practices or for legal, operational, or regulatory reasons. We will notify you of any material changes by posting the new policy on this page and updating the \"Last Updated\" date. Your continued use of our services after any changes constitutes your acceptance of the updated policy."
+      },
+      {
+        "title": "Contact Us",
+        "body": "If you have any questions about this Privacy Policy or our data practices, please contact us at support@thecybernav.com. We will respond to your inquiry within a reasonable timeframe."
+      }
+    ]
+  },
+  "terms": {
+    "badge": "Terms of Service",
+    "title": "Terms of Service",
+    "subtitle": "Please read these terms carefully before using our services",
+    "lastUpdated": "Last Updated: February 2026",
+    "sections": [
+      {
+        "title": "Acceptance of Terms",
+        "body": "By accessing or using TheCyberNav's website and services, you agree to be bound by these Terms of Service. If you do not agree to these terms, please do not use our services. We reserve the right to modify these terms at any time, and your continued use of the platform constitutes acceptance of any changes."
+      },
+      {
+        "title": "Service Description",
+        "body": "TheCyberNav provides an online platform for 3D printing services, including: instant quote generation for 3D models; professional 3D printing in various materials (PLA+, ABS, PETG, PETG-CF, and more); order management and tracking through a customer portal; secure file storage and management for 3D models; and customer support for printing-related inquiries. We strive to provide accurate quotes and high-quality prints, but actual results may vary based on model complexity and specifications."
+      },
+      {
+        "title": "Account Registration",
+        "body": "To access certain features, you must create an account. You agree to: provide accurate and complete registration information; maintain the security of your account credentials; notify us immediately of any unauthorized access; and accept responsibility for all activities under your account. We reserve the right to suspend or terminate accounts that violate these terms or engage in fraudulent activity."
+      },
+      {
+        "title": "Orders & Pricing",
+        "body": "All prices are displayed in Egyptian Pounds (EGP). Quotes are generated automatically based on model analysis and are valid for the period specified. Final pricing may differ if print specifications change. Accepted payment methods include Cash on Delivery, Vodafone Cash, and InstaPay. By placing an order, you agree to pay the total amount including any applicable shipping fees. Prices are subject to change without notice, but confirmed orders will be honored at the quoted price."
+      },
+      {
+        "title": "File Uploads & Intellectual Property",
+        "body": "You retain all intellectual property rights to the 3D models you upload. By uploading files, you grant us a limited license to use them solely for the purpose of providing our printing services (generating quotes, printing, and quality verification). You represent that you have the right to upload and print the models you submit, and that they do not infringe on any third party's intellectual property rights. We will not share, sell, or use your designs for any purpose other than fulfilling your orders."
+      },
+      {
+        "title": "Shipping & Delivery",
+        "body": "We deliver orders to addresses within Egypt. Standard delivery times are 2-5 business days after the order is printed and passes quality inspection. Delivery times are estimates and may vary due to factors beyond our control. You are responsible for providing an accurate and complete shipping address. We are not responsible for delays caused by incorrect address information or failed delivery attempts."
+      },
+      {
+        "title": "Cancellations & Refunds",
+        "body": "Orders can be cancelled within a limited time window after placement, before production begins. Once printing has started, orders cannot be cancelled. If you receive a defective or incorrect print, please contact us within 7 days of delivery. We will offer a reprint or refund at our discretion after reviewing the issue. Refunds, when approved, will be processed through the original payment method within 14 business days."
+      },
+      {
+        "title": "Prohibited Uses",
+        "body": "You agree not to use our services to: print items that are illegal under Egyptian law; produce weapons, weapon components, or dangerous items; create items that infringe on intellectual property rights; upload files containing malware or malicious code; attempt to reverse engineer or exploit our platform; engage in fraudulent or deceptive activities; or harass, abuse, or harm other users or our staff. We reserve the right to refuse any order at our discretion."
+      },
+      {
+        "title": "Limitation of Liability",
+        "body": "To the maximum extent permitted by law, TheCyberNav shall not be liable for any indirect, incidental, special, consequential, or punitive damages arising from your use of our services. Our total liability for any claim shall not exceed the amount you paid for the specific order giving rise to the claim. We do not guarantee that printed items will be suitable for any particular purpose, and you use printed items at your own risk."
+      },
+      {
+        "title": "Governing Law",
+        "body": "These Terms of Service are governed by and construed in accordance with the laws of the Arab Republic of Egypt. Any disputes arising from or relating to these terms or your use of our services shall be subject to the exclusive jurisdiction of the courts of Cairo, Egypt."
+      },
+      {
+        "title": "Changes to Terms",
+        "body": "We reserve the right to update or modify these Terms of Service at any time. Material changes will be communicated through our website or via email to registered users. Your continued use of our services after such modifications constitutes your acceptance of the updated terms. We encourage you to review these terms periodically."
+      },
+      {
+        "title": "Contact Us",
+        "body": "If you have any questions about these Terms of Service, please contact us at support@thecybernav.com. We aim to address all inquiries within a reasonable timeframe."
+      }
+    ]
+  },
+  "cities": {
+    "label": "Governorate",
+    "placeholder": "Select a governorate",
+    "cairo": "Cairo",
+    "giza": "Giza",
+    "alexandria": "Alexandria",
+    "qalyubia": "Qalyubia",
+    "dakahlia": "Dakahlia",
+    "sharqia": "Sharqia",
+    "monufia": "Monufia",
+    "gharbia": "Gharbia",
+    "kafrElSheikh": "Kafr El-Sheikh",
+    "beheira": "Beheira",
+    "damietta": "Damietta",
+    "portSaid": "Port Said",
+    "ismailia": "Ismailia",
+    "suez": "Suez",
+    "northSinai": "North Sinai",
+    "southSinai": "South Sinai",
+    "redSea": "Red Sea",
+    "newValley": "New Valley",
+    "matrouh": "Matrouh",
+    "fayoum": "Fayoum",
+    "beniSuef": "Beni Suef",
+    "minya": "Minya",
+    "assiut": "Assiut",
+    "sohag": "Sohag",
+    "qena": "Qena",
+    "luxor": "Luxor",
+    "aswan": "Aswan"
   }
 }

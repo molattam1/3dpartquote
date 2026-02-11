@@ -4,6 +4,18 @@ import { z } from "zod";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { sendOrderConfirmation, sendAdminOrderNotification } from "@/lib/email";
+import type { OrderStatus } from "@prisma/client";
+
+const VALID_ORDER_STATUSES: OrderStatus[] = [
+  "PENDING",
+  "CONFIRMED",
+  "PROCESSING",
+  "PRINTING",
+  "QUALITY_CHECK",
+  "SHIPPED",
+  "DELIVERED",
+  "CANCELLED",
+];
 
 const orderItemSchema = z.object({
   fileId: z.string().optional(),
@@ -18,7 +30,9 @@ const orderItemSchema = z.object({
 
 const createOrderSchema = z.object({
   items: z.array(orderItemSchema).min(1, "At least one item is required"),
-  paymentMethod: z.enum(["CASH", "VODAFONE_CASH", "XPAY"]),
+  paymentMethod: z.enum(["CASH", "VODAFONE_CASH", "INSTAPAY"]),
+  deliveryMethod: z.enum(["BOSTA", "EXPRESS"]).optional().default("BOSTA"),
+  deliveryFee: z.number().min(0).optional().default(0),
   shippingName: z.string().min(1, "Name is required"),
   shippingPhone: z.string().min(1, "Phone is required"),
   shippingAddress: z.string().min(1, "Address is required"),
@@ -29,7 +43,7 @@ const createOrderSchema = z.object({
 function generateOrderNumber(): string {
   const timestamp = Date.now().toString(36).toUpperCase();
   const random = Math.random().toString(36).substring(2, 6).toUpperCase();
-  return `PQ-${timestamp}-${random}`;
+  return `TCN-${timestamp}-${random}`;
 }
 
 export async function POST(request: NextRequest) {
@@ -56,17 +70,20 @@ export async function POST(request: NextRequest) {
     const {
       items,
       paymentMethod,
+      deliveryMethod,
+      deliveryFee,
       shippingName,
       shippingPhone,
       shippingAddress,
       notes,
     } = validation.data;
 
-    // Calculate total
-    const totalAmount = items.reduce(
+    // Calculate total (items + delivery fee)
+    const itemsTotal = items.reduce(
       (sum, item) => sum + item.unitPrice * item.quantity,
       0
     );
+    const totalAmount = itemsTotal + deliveryFee;
 
     // Create order with items in a transaction
     const order = await prisma.order.create({
@@ -77,7 +94,9 @@ export async function POST(request: NextRequest) {
         totalAmount,
         currency: "EGP",
         paymentMethod,
-        paymentStatus: paymentMethod === "CASH" ? "PENDING" : "PENDING",
+        paymentStatus: "PENDING",
+        deliveryMethod,
+        deliveryFee,
         shippingName,
         shippingPhone,
         shippingAddress,
@@ -178,11 +197,14 @@ export async function GET(request: NextRequest) {
 
     const { searchParams } = new URL(request.url);
     const status = searchParams.get("status");
+    const validStatus = status && VALID_ORDER_STATUSES.includes(status as OrderStatus)
+      ? (status as OrderStatus)
+      : undefined;
 
     const orders = await prisma.order.findMany({
       where: {
         userId: session.user.id,
-        ...(status && { status: status as never }),
+        ...(validStatus && { status: validStatus }),
       },
       orderBy: { createdAt: "desc" },
       include: {

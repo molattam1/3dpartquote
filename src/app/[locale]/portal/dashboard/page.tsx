@@ -1,5 +1,5 @@
 import { getServerSession } from "next-auth";
-import { getTranslations } from "next-intl/server";
+import { getTranslations, getLocale } from "next-intl/server";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
@@ -9,12 +9,13 @@ import { QuotesTable } from "@/components/portal/QuotesTable";
 import type { Order, Quote } from "@prisma/client";
 
 export const metadata = {
-  title: "Dashboard - PrintQuote Portal",
+  title: "Dashboard - TheCyberNav Portal",
   description: "View your orders, quotes, and files",
 };
 
 export default async function DashboardPage() {
   const session = await getServerSession(authOptions);
+  const locale = await getLocale();
   const t = await getTranslations("portal.dashboard");
 
   if (!session?.user?.id) {
@@ -52,7 +53,7 @@ export default async function DashboardPage() {
       <div>
         <h1 className="text-2xl font-bold text-white">{t("title")}</h1>
         <p className="text-zinc-400">
-          {t("welcome", { name: session.user.name || "User" })}
+          {t("welcome", { name: session.user.name || "" })}
         </p>
       </div>
 
@@ -75,7 +76,7 @@ export default async function DashboardPage() {
         />
         <StatsCard
           title={t("totalSpent")}
-          value={`${(totalSpent._sum.totalAmount || 0).toLocaleString()} EGP`}
+          value={new Intl.NumberFormat(locale, { style: "currency", currency: "EGP" }).format(totalSpent._sum.totalAmount || 0)}
           icon="dollar-sign"
         />
       </div>

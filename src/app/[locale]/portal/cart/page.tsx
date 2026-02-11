@@ -2,7 +2,7 @@ import { getTranslations } from "next-intl/server";
 import { CartView } from "@/components/portal/CartView";
 
 export const metadata = {
-  title: "Cart - PrintQuote Portal",
+  title: "Cart - TheCyberNav Portal",
   description: "Review your cart before checkout",
 };
 

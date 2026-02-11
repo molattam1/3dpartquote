@@ -1,4 +1,13 @@
-// Email templates for PrintQuote
+// Email templates for TheCyberNav
+
+function escapeHtml(str: string): string {
+  return str
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#039;");
+}
 
 const baseStyles = `
   body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; color: #333; }
@@ -18,7 +27,12 @@ const baseStyles = `
   th { background: #f4f4f5; font-weight: 600; }
 `;
 
-function wrapTemplate(content: string): string {
+function wrapTemplate(content: string, footerText?: string): string {
+  const footer = footerText
+    ? `<p>${footerText}</p>`
+    : `<p>&copy; ${new Date().getFullYear()} TheCyberNav. All rights reserved.</p>
+      <p>If you have questions, reply to this email or contact support.</p>`;
+
   return `
 <!DOCTYPE html>
 <html>
@@ -30,14 +44,13 @@ function wrapTemplate(content: string): string {
 <body>
   <div class="container">
     <div class="header">
-      <h1>PrintQuote</h1>
+      <h1>TheCyberNav</h1>
     </div>
     <div class="content">
       ${content}
     </div>
     <div class="footer">
-      <p>&copy; ${new Date().getFullYear()} PrintQuote. All rights reserved.</p>
-      <p>If you have questions, reply to this email or contact support.</p>
+      ${footer}
     </div>
   </div>
 </body>
@@ -57,7 +70,7 @@ export function orderConfirmationEmail(data: {
     .map(
       (item) => `
     <tr>
-      <td>${item.name}</td>
+      <td>${escapeHtml(item.name)}</td>
       <td>${item.quantity}</td>
       <td>${item.price.toLocaleString()} ${data.currency}</td>
     </tr>
@@ -66,11 +79,20 @@ export function orderConfirmationEmail(data: {
     .join("");
 
   return wrapTemplate(`
-    <h2>Order Confirmed!</h2>
-    <p>Hi ${data.customerName},</p>
-    <p>Thank you for your order. We've received it and will begin processing shortly.</p>
+    <h2>Order Received!</h2>
+    <p>Hi ${escapeHtml(data.customerName)},</p>
+    <p>Thank you for your order! We've received it and it's now <strong>awaiting confirmation</strong>. Our team will review your order and you'll receive an update once it's confirmed.</p>
 
     <p><strong>Order Number:</strong> ${data.orderNumber}</p>
+    <p><strong>Status:</strong> <span class="status status-pending">Pending Confirmation</span></p>
+
+    <h3>What happens next?</h3>
+    <ol style="color: #555; line-height: 1.8;">
+      <li>We review and confirm your order</li>
+      <li>Your items are prepared and printed</li>
+      <li>Quality check before shipping</li>
+      <li>Shipped to your address with tracking</li>
+    </ol>
 
     <table>
       <thead>
@@ -89,7 +111,9 @@ export function orderConfirmationEmail(data: {
       </tbody>
     </table>
 
-    <a href="${process.env.NEXT_PUBLIC_APP_URL}/portal/orders" class="button">View Order</a>
+    <a href="${process.env.NEXT_PUBLIC_APP_URL}/portal/orders" class="button">Track Your Order</a>
+
+    <p style="font-size: 14px; color: #71717a; margin-top: 20px;">You can track your order status anytime from your dashboard. We'll also email you when the status changes.</p>
   `);
 }
 
@@ -98,34 +122,46 @@ export function orderStatusUpdateEmail(data: {
   customerName: string;
   orderNumber: string;
   status: string;
+  statusDisplayName: string;
   statusMessage: string;
   trackingNumber?: string;
   trackingUrl?: string;
+  translations: {
+    heading: string;
+    greeting: string;
+    message: string;
+    statusLabel: string;
+    trackingLabel: string;
+    trackShipment: string;
+    viewOrder: string;
+    footer: string;
+  };
 }): string {
+  const { translations: t } = data;
   const statusClass = `status-${data.status.toLowerCase()}`;
   const trackingHtml = data.trackingNumber
     ? `
-    <p><strong>Tracking Number:</strong> ${data.trackingNumber}</p>
-    ${data.trackingUrl ? `<a href="${data.trackingUrl}" class="button">Track Shipment</a>` : ""}
+    <p><strong>${t.trackingLabel}</strong> ${escapeHtml(data.trackingNumber)}</p>
+    ${data.trackingUrl ? `<a href="${encodeURI(data.trackingUrl)}" class="button">${t.trackShipment}</a>` : ""}
   `
     : "";
 
   return wrapTemplate(`
-    <h2>Order Update</h2>
-    <p>Hi ${data.customerName},</p>
-    <p>Your order <strong>${data.orderNumber}</strong> has been updated.</p>
+    <h2>${t.heading}</h2>
+    <p>${t.greeting.replace("{name}", escapeHtml(data.customerName))}</p>
+    <p>${t.message.replace("{orderNumber}", `<strong>${escapeHtml(data.orderNumber)}</strong>`)}</p>
 
     <p>
-      <strong>Status:</strong>
-      <span class="status ${statusClass}">${data.status}</span>
+      <strong>${t.statusLabel}</strong>
+      <span class="status ${statusClass}">${data.statusDisplayName}</span>
     </p>
 
     <p>${data.statusMessage}</p>
 
     ${trackingHtml}
 
-    <a href="${process.env.NEXT_PUBLIC_APP_URL}/portal/orders" class="button">View Order Details</a>
-  `);
+    <a href="${process.env.NEXT_PUBLIC_APP_URL}/portal/orders" class="button">${t.viewOrder}</a>
+  `, t.footer.replace("{year}", new Date().getFullYear().toString()));
 }
 
 // Quote Ready
@@ -141,7 +177,7 @@ export function quoteReadyEmail(data: {
     .map(
       (item) => `
     <tr>
-      <td>${item.name}</td>
+      <td>${escapeHtml(item.name)}</td>
       <td>${item.quantity}</td>
       <td>${item.price.toLocaleString()} ${data.currency}</td>
     </tr>
@@ -151,7 +187,7 @@ export function quoteReadyEmail(data: {
 
   return wrapTemplate(`
     <h2>Your Quote is Ready!</h2>
-    <p>Hi ${data.customerName},</p>
+    <p>Hi ${escapeHtml(data.customerName)},</p>
     <p>We've prepared a quote for your 3D printing project.</p>
 
     <p><strong>Quote Number:</strong> ${data.quoteNumber}</p>
@@ -183,8 +219,8 @@ export function quoteReadyEmail(data: {
 // Welcome Email
 export function welcomeEmail(data: { customerName: string }): string {
   return wrapTemplate(`
-    <h2>Welcome to PrintQuote!</h2>
-    <p>Hi ${data.customerName},</p>
+    <h2>Welcome to TheCyberNav!</h2>
+    <p>Hi ${escapeHtml(data.customerName)},</p>
     <p>Thank you for creating an account with us. We're excited to help bring your 3D designs to life!</p>
 
     <h3>What you can do:</h3>
@@ -208,7 +244,7 @@ export function passwordResetEmail(data: {
 }): string {
   return wrapTemplate(`
     <h2>Reset Your Password</h2>
-    <p>Hi ${data.customerName},</p>
+    <p>Hi ${escapeHtml(data.customerName)},</p>
     <p>We received a request to reset your password. Click the button below to create a new password:</p>
 
     <a href="${data.resetLink}" class="button">Reset Password</a>
@@ -224,7 +260,7 @@ export function verificationCodeEmail(data: {
 }): string {
   return wrapTemplate(`
     <h2>Verify Your Email</h2>
-    <p>Hi ${data.customerName},</p>
+    <p>Hi ${escapeHtml(data.customerName)},</p>
     <p>Thank you for signing up! Please enter the following verification code to complete your registration:</p>
 
     <div style="text-align: center; margin: 30px 0;">
@@ -233,7 +269,49 @@ export function verificationCodeEmail(data: {
       </div>
     </div>
 
-    <p style="font-size: 14px; color: #71717a;">This code will expire in 10 minutes. If you didn't create an account with PrintQuote, you can safely ignore this email.</p>
+    <p style="font-size: 14px; color: #71717a;">This code will expire in 10 minutes. If you didn't create an account with TheCyberNav, you can safely ignore this email.</p>
+  `);
+}
+
+// Contact Form Email
+export function contactFormEmail(data: {
+  name: string;
+  email: string;
+  phone?: string;
+  subject: string;
+  message: string;
+}): string {
+  return wrapTemplate(`
+    <h2 style="color: #3b82f6;">New Contact Form Message</h2>
+
+    <div style="background: #eff6ff; border: 1px solid #bfdbfe; padding: 15px; border-radius: 8px; margin-bottom: 20px;">
+      <p style="margin: 0; font-size: 18px;"><strong>Subject:</strong> ${escapeHtml(data.subject)}</p>
+    </div>
+
+    <h3>Sender Details</h3>
+    <table style="margin-bottom: 20px;">
+      <tr>
+        <td style="width: 120px; font-weight: 600;">Name:</td>
+        <td>${escapeHtml(data.name)}</td>
+      </tr>
+      <tr>
+        <td style="font-weight: 600;">Email:</td>
+        <td><a href="mailto:${encodeURI(data.email)}">${escapeHtml(data.email)}</a></td>
+      </tr>
+      ${data.phone ? `
+      <tr>
+        <td style="font-weight: 600;">Phone:</td>
+        <td><a href="tel:${escapeHtml(data.phone)}">${escapeHtml(data.phone)}</a></td>
+      </tr>
+      ` : ""}
+    </table>
+
+    <h3>Message</h3>
+    <div style="background: #f4f4f5; border: 1px solid #e4e4e7; padding: 15px; border-radius: 8px; white-space: pre-wrap;">
+      ${escapeHtml(data.message)}
+    </div>
+
+    <p style="font-size: 14px; color: #71717a; margin-top: 20px;">This message was sent via the TheCyberNav contact form. Reply directly to <a href="mailto:${encodeURI(data.email)}">${escapeHtml(data.email)}</a> to respond.</p>
   `);
 }
 
@@ -263,8 +341,8 @@ export function adminNewOrderEmail(data: {
     .map(
       (item) => `
     <tr>
-      <td>${item.name}</td>
-      <td>${item.material} / ${item.color}</td>
+      <td>${escapeHtml(item.name)}</td>
+      <td>${escapeHtml(item.material)} / ${escapeHtml(item.color)}</td>
       <td>${item.infill ?? 20}% / ${item.layerHeight ?? 0.2}mm</td>
       <td>${item.quantity}</td>
       <td>${item.price.toLocaleString()} ${data.currency}</td>
@@ -277,27 +355,27 @@ export function adminNewOrderEmail(data: {
     <h2 style="color: #16a34a;">New Order Received!</h2>
 
     <div style="background: #f0fdf4; border: 1px solid #bbf7d0; padding: 15px; border-radius: 8px; margin-bottom: 20px;">
-      <p style="margin: 0; font-size: 18px;"><strong>Order Number:</strong> ${data.orderNumber}</p>
-      <p style="margin: 5px 0 0 0; color: #71717a;">Placed on ${data.createdAt}</p>
+      <p style="margin: 0; font-size: 18px;"><strong>Order Number:</strong> ${escapeHtml(data.orderNumber)}</p>
+      <p style="margin: 5px 0 0 0; color: #71717a;">Placed on ${escapeHtml(data.createdAt)}</p>
     </div>
 
     <h3>Customer Details</h3>
     <table style="margin-bottom: 20px;">
       <tr>
         <td style="width: 120px; font-weight: 600;">Name:</td>
-        <td>${data.customerName}</td>
+        <td>${escapeHtml(data.customerName)}</td>
       </tr>
       <tr>
         <td style="font-weight: 600;">Email:</td>
-        <td><a href="mailto:${data.customerEmail}">${data.customerEmail}</a></td>
+        <td><a href="mailto:${encodeURI(data.customerEmail)}">${escapeHtml(data.customerEmail)}</a></td>
       </tr>
       <tr>
         <td style="font-weight: 600;">Phone:</td>
-        <td><a href="tel:${data.customerPhone}">${data.customerPhone}</a></td>
+        <td><a href="tel:${escapeHtml(data.customerPhone)}">${escapeHtml(data.customerPhone)}</a></td>
       </tr>
       <tr>
         <td style="font-weight: 600;">Address:</td>
-        <td>${data.shippingAddress}</td>
+        <td>${escapeHtml(data.shippingAddress)}</td>
       </tr>
       <tr>
         <td style="font-weight: 600;">Payment:</td>
@@ -328,7 +406,7 @@ export function adminNewOrderEmail(data: {
     ${data.notes ? `
     <h3>Customer Notes</h3>
     <div style="background: #fef3c7; border: 1px solid #fcd34d; padding: 15px; border-radius: 8px;">
-      <p style="margin: 0;">${data.notes}</p>
+      <p style="margin: 0;">${escapeHtml(data.notes)}</p>
     </div>
     ` : ""}
 

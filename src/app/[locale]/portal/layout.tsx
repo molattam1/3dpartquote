@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
-import { PortalSidebar } from "@/components/portal/PortalSidebar";
+import { PortalShell } from "@/components/portal/PortalShell";
 
 interface PortalLayoutProps {
   children: React.ReactNode;
@@ -19,13 +19,5 @@ export default async function PortalLayout({
     redirect(`/${locale}/signin?callbackUrl=/${locale}/portal/dashboard`);
   }
 
-  return (
-    <div className="min-h-screen pt-24 flex">
-      {/* Sidebar */}
-      <PortalSidebar />
-
-      {/* Main Content */}
-      <main className="flex-1 p-6">{children}</main>
-    </div>
-  );
+  return <PortalShell>{children}</PortalShell>;
 }

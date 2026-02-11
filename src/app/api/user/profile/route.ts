@@ -8,7 +8,12 @@ const profileUpdateSchema = z.object({
   name: z.string().min(1, "Name is required"),
   phone: z.string().optional(),
   company: z.string().optional(),
-  address: z.string().optional(),
+  addressCity: z.string().optional(),
+  addressArea: z.string().optional(),
+  addressStreet: z.string().optional(),
+  addressBuilding: z.string().optional(),
+  addressFloor: z.string().optional(),
+  addressApartment: z.string().optional(),
 });
 
 export async function GET() {
@@ -28,7 +33,12 @@ export async function GET() {
         name: true,
         phone: true,
         company: true,
-        address: true,
+        addressCity: true,
+        addressArea: true,
+        addressStreet: true,
+        addressBuilding: true,
+        addressFloor: true,
+        addressApartment: true,
       },
     });
 
@@ -70,7 +80,17 @@ export async function PUT(request: NextRequest) {
       );
     }
 
-    const { name, phone, company, address } = validation.data;
+    const {
+      name,
+      phone,
+      company,
+      addressCity,
+      addressArea,
+      addressStreet,
+      addressBuilding,
+      addressFloor,
+      addressApartment,
+    } = validation.data;
 
     const updatedUser = await prisma.user.update({
       where: { id: session.user.id },
@@ -78,13 +98,23 @@ export async function PUT(request: NextRequest) {
         name,
         phone: phone || null,
         company: company || null,
-        address: address || null,
+        addressCity: addressCity || null,
+        addressArea: addressArea || null,
+        addressStreet: addressStreet || null,
+        addressBuilding: addressBuilding || null,
+        addressFloor: addressFloor || null,
+        addressApartment: addressApartment || null,
       },
       select: {
         name: true,
         phone: true,
         company: true,
-        address: true,
+        addressCity: true,
+        addressArea: true,
+        addressStreet: true,
+        addressBuilding: true,
+        addressFloor: true,
+        addressApartment: true,
       },
     });
 

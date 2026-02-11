@@ -1,22 +1,18 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { Badge, getOrderStatusVariant } from "@/components/ui/badge";
 
 interface OrderStatusBadgeProps {
   status: string;
 }
 
-function formatStatus(status: string) {
-  return status
-    .replace(/_/g, " ")
-    .toLowerCase()
-    .replace(/\b\w/g, (l) => l.toUpperCase());
-}
-
 export function OrderStatusBadge({ status }: OrderStatusBadgeProps) {
+  const t = useTranslations("portal.orders.statuses");
+
   return (
     <Badge variant={getOrderStatusVariant(status)}>
-      {formatStatus(status)}
+      {t(status)}
     </Badge>
   );
 }

@@ -9,7 +9,7 @@ import { OrdersTable } from "@/components/portal/OrdersTable";
 export const dynamic = "force-dynamic";
 
 export const metadata = {
-  title: "Orders - PrintQuote Portal",
+  title: "Orders - TheCyberNav Portal",
   description: "View your order history",
 };
 

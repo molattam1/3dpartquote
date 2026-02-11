@@ -5,7 +5,7 @@ import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { uploadToS3 } from "@/lib/s3";
 
-const ALLOWED_EXTENSIONS = [".stl", ".obj", ".3mf", ".step", ".stp"];
+const ALLOWED_EXTENSIONS = [".stl"];
 const MAX_FILE_SIZE = 50 * 1024 * 1024; // 50MB
 
 function getFileExtension(filename: string): string {
@@ -16,10 +16,6 @@ function getFileExtension(filename: string): string {
 function getMimeType(extension: string): string {
   const mimeTypes: Record<string, string> = {
     ".stl": "model/stl",
-    ".obj": "model/obj",
-    ".3mf": "model/3mf",
-    ".step": "model/step",
-    ".stp": "model/step",
   };
   return mimeTypes[extension] || "application/octet-stream";
 }
@@ -29,10 +25,7 @@ export async function POST(request: NextRequest) {
     const session = await getServerSession(authOptions);
 
     if (!session?.user?.id) {
-      return NextResponse.json(
-        { message: "Unauthorized" },
-        { status: 401 }
-      );
+      return NextResponse.json({ message: "Unauthorized" }, { status: 401 });
     }
 
     const formData = await request.formData();
@@ -41,7 +34,7 @@ export async function POST(request: NextRequest) {
     if (!files || files.length === 0) {
       return NextResponse.json(
         { message: "No files provided" },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
@@ -113,7 +106,7 @@ export async function POST(request: NextRequest) {
     if (uploadedFiles.length === 0 && errors.length > 0) {
       return NextResponse.json(
         { message: "All files failed to upload", errors },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
@@ -126,7 +119,7 @@ export async function POST(request: NextRequest) {
     console.error("File upload error:", error);
     return NextResponse.json(
       { message: "Failed to upload files" },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }

@@ -16,6 +16,13 @@ export function CartView() {
   const t = useTranslations("portal.cart");
   const { items, removeItem, updateQuantity, totalPrice, clearCart } = useCart();
 
+  const formatPrice = (amount: number) => {
+    return new Intl.NumberFormat(locale, {
+      style: "currency",
+      currency: "EGP",
+    }).format(amount);
+  };
+
   // Track cart view when items are present
   React.useEffect(() => {
     if (items.length > 0) {
@@ -119,8 +126,8 @@ export function CartView() {
 
               {/* Price */}
               <div className="text-end">
-                <p className="text-lg font-bold text-green-400">
-                  {(item.unitPrice * item.quantity).toFixed(2)} EGP
+                <p className="text-lg font-bold text-cyan-400">
+                  {formatPrice(item.unitPrice * item.quantity)}
                 </p>
                 <p className="text-sm text-zinc-500">
                   {item.unitPrice.toFixed(2)} {t("each")}
@@ -148,7 +155,7 @@ export function CartView() {
           <div className="space-y-3">
             <div className="flex justify-between text-zinc-400">
               <span>{t("subtotal")}</span>
-              <span>{totalPrice.toFixed(2)} EGP</span>
+              <span>{formatPrice(totalPrice)}</span>
             </div>
             <div className="flex justify-between text-zinc-400">
               <span>{t("shipping")}</span>
@@ -157,7 +164,7 @@ export function CartView() {
             <div className="border-t border-white/10 pt-3">
               <div className="flex justify-between text-white text-lg font-bold">
                 <span>{t("total")}</span>
-                <span className="text-green-400">{totalPrice.toFixed(2)} EGP</span>
+                <span className="text-cyan-400">{formatPrice(totalPrice)}</span>
               </div>
             </div>
           </div>

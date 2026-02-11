@@ -10,6 +10,16 @@ const nextConfig: NextConfig = {
     "http://192.168.1.33:3000",
     "http://192.168.1.33",
   ],
+  images: {
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "lh3.googleusercontent.com",
+        port: "",
+        pathname: "/**", // allows all paths under this domain
+      },
+    ],
+  },
 };
 
 export default withNextIntl(nextConfig);

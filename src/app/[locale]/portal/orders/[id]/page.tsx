@@ -1,5 +1,6 @@
 import { getServerSession } from "next-auth";
 import { notFound } from "next/navigation";
+import { getTranslations } from "next-intl/server";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
@@ -21,9 +22,10 @@ import {
 import { LocaleLink } from "@/components/ui/LocaleLink";
 import { OrderStatusBadge } from "./OrderStatusBadge";
 import { OrderActions } from "./OrderActions";
+import { OrderStatusTimeline } from "@/components/portal/OrderStatusTimeline";
 
 interface OrderDetailPageProps {
-  params: Promise<{ id: string }>;
+  params: Promise<{ id: string; locale: string }>;
   searchParams: Promise<{ success?: string }>;
 }
 
@@ -31,9 +33,10 @@ export default async function OrderDetailPage({
   params,
   searchParams,
 }: OrderDetailPageProps) {
-  const { id } = await params;
+  const { id, locale } = await params;
   const { success } = await searchParams;
   const session = await getServerSession(authOptions);
+  const t = await getTranslations("portal.orderDetail");
 
   if (!session?.user?.id) {
     return null;
@@ -51,7 +54,7 @@ export default async function OrderDetailPage({
   }
 
   const formatDate = (date: Date) => {
-    return date.toLocaleDateString("en-US", {
+    return date.toLocaleDateString(locale, {
       year: "numeric",
       month: "long",
       day: "numeric",
@@ -60,21 +63,7 @@ export default async function OrderDetailPage({
     });
   };
 
-  const formatStatus = (status: string) => {
-    return status
-      .replace(/_/g, " ")
-      .toLowerCase()
-      .replace(/\b\w/g, (l) => l.toUpperCase());
-  };
-
-  const formatPaymentMethod = (method: string) => {
-    const methods: Record<string, string> = {
-      CASH: "Cash on Delivery",
-      VODAFONE_CASH: "Vodafone Cash",
-      XPAY: "XPay",
-    };
-    return methods[method] || method;
-  };
+  const paymentStatusT = await getTranslations("portal.orderDetail.paymentStatuses");
 
   return (
     <div className="space-y-6">
@@ -84,17 +73,21 @@ export default async function OrderDetailPage({
         className="inline-flex items-center gap-2 text-zinc-400 hover:text-white transition-colors"
       >
         <ArrowLeft className="w-4 h-4" />
-        Back to Orders
+        {t("backToOrders")}
       </LocaleLink>
 
       {/* Success Banner */}
       {success === "true" && (
-        <div className="p-4 rounded-lg bg-green-500/10 border border-green-500/20 flex items-center gap-3">
-          <CheckCircle className="w-6 h-6 text-green-400" />
+        <div className="p-5 rounded-xl bg-green-500/10 border border-green-500/20 flex items-start gap-4">
+          <div className="w-10 h-10 rounded-full bg-green-500/20 flex items-center justify-center shrink-0">
+            <CheckCircle className="w-6 h-6 text-green-400" />
+          </div>
           <div>
-            <p className="text-green-400 font-medium">Order placed successfully!</p>
-            <p className="text-sm text-green-400/70">
-              We&apos;ll send you updates about your order via email.
+            <p className="text-green-400 font-semibold text-lg">
+              {t("successTitle")}
+            </p>
+            <p className="text-sm text-green-400/70 mt-0.5">
+              {t("successDescription")}
             </p>
           </div>
         </div>
@@ -104,10 +97,22 @@ export default async function OrderDetailPage({
       <div className="flex items-start justify-between">
         <div>
           <h1 className="text-2xl font-bold text-white">{order.orderNumber}</h1>
-          <p className="text-zinc-400">Placed on {formatDate(order.createdAt)}</p>
+          <p className="text-zinc-400">
+            {t("placedOn", { date: formatDate(order.createdAt) })}
+          </p>
         </div>
         <OrderStatusBadge status={order.status} />
       </div>
+
+      {/* Order Status Timeline */}
+      <Card>
+        <CardHeader>
+          <CardTitle>{t("orderProgress")}</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <OrderStatusTimeline currentStatus={order.status} />
+        </CardContent>
+      </Card>
 
       {/* Order Actions (Cancel) */}
       <OrderActions
@@ -122,30 +127,30 @@ export default async function OrderDetailPage({
           {/* Order Summary */}
           <Card>
             <CardHeader>
-              <CardTitle>Order Summary</CardTitle>
+              <CardTitle>{t("orderSummary")}</CardTitle>
             </CardHeader>
             <CardContent>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                 <div>
-                  <p className="text-sm text-zinc-500">Total Amount</p>
-                  <p className="text-2xl font-bold text-green-400">
+                  <p className="text-sm text-zinc-500">{t("totalAmount")}</p>
+                  <p className="text-2xl font-bold text-cyan-400">
                     {order.totalAmount.toFixed(2)} {order.currency}
                   </p>
                 </div>
                 <div>
-                  <p className="text-sm text-zinc-500">Items</p>
+                  <p className="text-sm text-zinc-500">{t("items")}</p>
                   <p className="text-2xl font-bold text-white">
                     {order.items.length}
                   </p>
                 </div>
                 <div>
-                  <p className="text-sm text-zinc-500">Payment</p>
+                  <p className="text-sm text-zinc-500">{t("payment")}</p>
                   <p className="text-lg font-medium text-white">
-                    {formatPaymentMethod(order.paymentMethod)}
+                    {t(`paymentMethods.${order.paymentMethod}`)}
                   </p>
                 </div>
                 <div>
-                  <p className="text-sm text-zinc-500">Payment Status</p>
+                  <p className="text-sm text-zinc-500">{t("paymentStatus")}</p>
                   <Badge
                     variant={
                       order.paymentStatus === "PAID"
@@ -155,7 +160,7 @@ export default async function OrderDetailPage({
                           : "warning"
                     }
                   >
-                    {formatStatus(order.paymentStatus)}
+                    {paymentStatusT(order.paymentStatus)}
                   </Badge>
                 </div>
               </div>
@@ -165,7 +170,7 @@ export default async function OrderDetailPage({
           {/* Order Items */}
           <Card>
             <CardHeader>
-              <CardTitle>Items</CardTitle>
+              <CardTitle>{t("items")}</CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
               {order.items.map((item) => (
@@ -182,14 +187,17 @@ export default async function OrderDetailPage({
                         {item.material} | {item.color}
                       </p>
                       <p className="text-sm text-zinc-500">
-                        {item.infill}% infill | {item.layerHeight}mm layer
+                        {item.infill}% {t("infill")} | {item.layerHeight}mm{" "}
+                        {t("layer")}
                       </p>
                     </div>
-                    <div className="text-right">
-                      <p className="text-lg font-bold text-green-400">
+                    <div className="text-end">
+                      <p className="text-lg font-bold text-cyan-400">
                         {item.totalPrice.toFixed(2)} {order.currency}
                       </p>
-                      <p className="text-sm text-zinc-500">Qty: {item.quantity}</p>
+                      <p className="text-sm text-zinc-500">
+                        {t("qty")}: {item.quantity}
+                      </p>
                     </div>
                   </div>
 
@@ -197,7 +205,7 @@ export default async function OrderDetailPage({
                     <div className="flex items-center gap-2">
                       <Box className="w-4 h-4 text-blue-400" />
                       <div>
-                        <p className="text-xs text-zinc-500">Unit Price</p>
+                        <p className="text-xs text-zinc-500">{t("unitPrice")}</p>
                         <p className="text-sm text-white">
                           {item.unitPrice.toFixed(2)} {order.currency}
                         </p>
@@ -206,7 +214,7 @@ export default async function OrderDetailPage({
                     <div className="flex items-center gap-2">
                       <Layers className="w-4 h-4 text-purple-400" />
                       <div>
-                        <p className="text-xs text-zinc-500">Quantity</p>
+                        <p className="text-xs text-zinc-500">{t("quantity")}</p>
                         <p className="text-sm text-white">{item.quantity}</p>
                       </div>
                     </div>
@@ -220,7 +228,7 @@ export default async function OrderDetailPage({
           {order.notes && (
             <Card>
               <CardHeader>
-                <CardTitle>Order Notes</CardTitle>
+                <CardTitle>{t("orderNotes")}</CardTitle>
               </CardHeader>
               <CardContent>
                 <p className="text-zinc-300">{order.notes}</p>
@@ -236,28 +244,28 @@ export default async function OrderDetailPage({
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <Truck className="w-5 h-5" />
-                Shipping Details
+                {t("shippingDetails")}
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="flex items-start gap-3">
                 <User className="w-5 h-5 text-zinc-500 mt-0.5" />
                 <div>
-                  <p className="text-sm text-zinc-500">Name</p>
+                  <p className="text-sm text-zinc-500">{t("name")}</p>
                   <p className="text-white">{order.shippingName}</p>
                 </div>
               </div>
               <div className="flex items-start gap-3">
                 <Phone className="w-5 h-5 text-zinc-500 mt-0.5" />
                 <div>
-                  <p className="text-sm text-zinc-500">Phone</p>
+                  <p className="text-sm text-zinc-500">{t("phone")}</p>
                   <p className="text-white">{order.shippingPhone}</p>
                 </div>
               </div>
               <div className="flex items-start gap-3">
                 <MapPin className="w-5 h-5 text-zinc-500 mt-0.5" />
                 <div>
-                  <p className="text-sm text-zinc-500">Address</p>
+                  <p className="text-sm text-zinc-500">{t("address")}</p>
                   <p className="text-white">{order.shippingAddress}</p>
                 </div>
               </div>
@@ -269,18 +277,18 @@ export default async function OrderDetailPage({
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <CreditCard className="w-5 h-5" />
-                Payment Info
+                {t("paymentInfo")}
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-3">
               <div className="flex justify-between">
-                <span className="text-zinc-500">Method</span>
+                <span className="text-zinc-500">{t("method")}</span>
                 <span className="text-white">
-                  {formatPaymentMethod(order.paymentMethod)}
+                  {t(`paymentMethods.${order.paymentMethod}`)}
                 </span>
               </div>
               <div className="flex justify-between">
-                <span className="text-zinc-500">Status</span>
+                <span className="text-zinc-500">{t("status")}</span>
                 <Badge
                   variant={
                     order.paymentStatus === "PAID"
@@ -290,12 +298,12 @@ export default async function OrderDetailPage({
                         : "warning"
                   }
                 >
-                  {formatStatus(order.paymentStatus)}
+                  {paymentStatusT(order.paymentStatus)}
                 </Badge>
               </div>
               {order.paymentRef && (
                 <div className="flex justify-between">
-                  <span className="text-zinc-500">Reference</span>
+                  <span className="text-zinc-500">{t("reference")}</span>
                   <span className="text-white font-mono">{order.paymentRef}</span>
                 </div>
               )}

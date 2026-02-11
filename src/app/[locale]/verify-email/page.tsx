@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import { VerifyEmailForm } from "@/components/auth/VerifyEmailForm";
 
 export const metadata = {
-  title: "Verify Email - PrintQuote",
+  title: "Verify Email - TheCyberNav",
   description: "Verify your email address to complete registration",
 };
 

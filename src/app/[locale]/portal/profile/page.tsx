@@ -11,7 +11,12 @@ export default function ProfilePage() {
   const [userProfile, setUserProfile] = React.useState<{
     phone?: string | null;
     company?: string | null;
-    address?: string | null;
+    addressCity?: string | null;
+    addressArea?: string | null;
+    addressStreet?: string | null;
+    addressBuilding?: string | null;
+    addressFloor?: string | null;
+    addressApartment?: string | null;
   }>({});
   const [isLoading, setIsLoading] = React.useState(true);
 
@@ -39,7 +44,12 @@ export default function ProfilePage() {
     name: string;
     phone: string;
     company: string;
-    address: string;
+    addressCity: string;
+    addressArea: string;
+    addressStreet: string;
+    addressBuilding: string;
+    addressFloor: string;
+    addressApartment: string;
   }) => {
     const response = await fetch("/api/user/profile", {
       method: "PUT",

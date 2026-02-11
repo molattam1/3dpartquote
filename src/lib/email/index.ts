@@ -1,4 +1,4 @@
-import { sendEmail } from "./sendgrid";
+import { sendEmailViaResend } from "./resend";
 import {
   orderConfirmationEmail,
   orderStatusUpdateEmail,
@@ -6,13 +6,16 @@ import {
   welcomeEmail,
   passwordResetEmail,
   adminNewOrderEmail,
+  contactFormEmail,
 } from "./templates";
+import { getEmailTranslations } from "@i18n/get-dictionary";
+import type { OrderStatus } from "@prisma/client";
 
 // Re-export for direct access
-export { sendEmail } from "./sendgrid";
+export { sendEmailViaResend } from "./resend";
 export * from "./templates";
 
-// Convenience functions that combine templates with sending
+// Convenience functions that combine templates with sending via Resend
 
 export async function sendOrderConfirmation(
   to: string,
@@ -24,9 +27,9 @@ export async function sendOrderConfirmation(
     currency: string;
   }
 ) {
-  return sendEmail({
+  return sendEmailViaResend({
     to,
-    subject: `Order Confirmed - ${data.orderNumber}`,
+    subject: `Order Received - ${data.orderNumber} | Awaiting Confirmation`,
     html: orderConfirmationEmail(data),
   });
 }
@@ -36,16 +39,41 @@ export async function sendOrderStatusUpdate(
   data: {
     customerName: string;
     orderNumber: string;
-    status: string;
-    statusMessage: string;
+    status: OrderStatus;
     trackingNumber?: string;
     trackingUrl?: string;
+    locale?: string;
   }
 ) {
-  return sendEmail({
+  const locale = data.locale || "en";
+  const t = getEmailTranslations(locale);
+
+  const statusMessage = t.statuses[data.status];
+  const statusDisplayName = t.statusNames[data.status];
+  const subject = t.subject.replace("{orderNumber}", data.orderNumber);
+
+  return sendEmailViaResend({
     to,
-    subject: `Order Update - ${data.orderNumber} is now ${data.status}`,
-    html: orderStatusUpdateEmail(data),
+    subject,
+    html: orderStatusUpdateEmail({
+      customerName: data.customerName,
+      orderNumber: data.orderNumber,
+      status: data.status,
+      statusDisplayName,
+      statusMessage,
+      trackingNumber: data.trackingNumber,
+      trackingUrl: data.trackingUrl,
+      translations: {
+        heading: t.heading,
+        greeting: t.greeting,
+        message: t.message,
+        statusLabel: t.statusLabel,
+        trackingLabel: t.trackingLabel,
+        trackShipment: t.trackShipment,
+        viewOrder: t.viewOrder,
+        footer: t.footer,
+      },
+    }),
   });
 }
 
@@ -60,7 +88,7 @@ export async function sendQuoteReady(
     items: Array<{ name: string; quantity: number; price: number }>;
   }
 ) {
-  return sendEmail({
+  return sendEmailViaResend({
     to,
     subject: `Your Quote is Ready - ${data.quoteNumber}`,
     html: quoteReadyEmail(data),
@@ -71,9 +99,9 @@ export async function sendWelcomeEmail(
   to: string,
   data: { customerName: string }
 ) {
-  return sendEmail({
+  return sendEmailViaResend({
     to,
-    subject: "Welcome to PrintQuote!",
+    subject: "Welcome to TheCyberNav!",
     html: welcomeEmail(data),
   });
 }
@@ -82,10 +110,31 @@ export async function sendPasswordReset(
   to: string,
   data: { customerName: string; resetLink: string }
 ) {
-  return sendEmail({
+  return sendEmailViaResend({
     to,
-    subject: "Reset Your Password - PrintQuote",
+    subject: "Reset Your Password - TheCyberNav",
     html: passwordResetEmail(data),
+  });
+}
+
+export async function sendContactForm(data: {
+  name: string;
+  email: string;
+  phone?: string;
+  subject: string;
+  message: string;
+}) {
+  const adminEmail = process.env.ADMIN_EMAIL;
+
+  if (!adminEmail) {
+    console.warn("ADMIN_EMAIL not configured, skipping contact form email");
+    return { success: false, error: "Admin email not configured" };
+  }
+
+  return sendEmailViaResend({
+    to: adminEmail,
+    subject: `New Contact Message - ${data.subject}`,
+    html: contactFormEmail(data),
   });
 }
 
@@ -117,7 +166,7 @@ export async function sendAdminOrderNotification(data: {
     return { success: false, error: "Admin email not configured" };
   }
 
-  return sendEmail({
+  return sendEmailViaResend({
     to: adminEmail,
     subject: `New Order Received - ${data.orderNumber} (${data.totalAmount.toLocaleString()} ${data.currency})`,
     html: adminNewOrderEmail(data),

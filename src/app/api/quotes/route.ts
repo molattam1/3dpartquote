@@ -7,6 +7,7 @@ import { prisma } from "@/lib/prisma";
 const quoteCreateSchema = z.object({
   fileName: z.string().min(1),
   material: z.string().min(1),
+  color: z.string().min(1),
   infill: z.number().min(0).max(100),
   layerHeight: z.number().min(0.05).max(0.6),
   enableSupports: z.boolean(),
@@ -44,6 +45,7 @@ export async function GET() {
             id: true,
             fileName: true,
             material: true,
+            color: true,
             quantity: true,
             unitPrice: true,
             totalPrice: true,
@@ -103,7 +105,7 @@ export async function POST(request: NextRequest) {
           create: {
             fileName: data.fileName,
             material: data.material,
-            color: "Default",
+            color: data.color,
             quantity: 1,
             unitPrice: data.estimatedCost,
             totalPrice: data.estimatedCost,

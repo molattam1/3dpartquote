@@ -1,4 +1,4 @@
-// Prisma schema for PrintQuote application
+// Prisma schema for TheCyberNav application
 // NextAuth models + Business models
 
 generator client {
@@ -25,7 +25,13 @@ model User {
   // Extended profile fields
   phone           String?
   company         String?
-  address         String?
+  address         String? // Legacy single-line address (kept for backward compat)
+  addressCity     String?
+  addressArea     String?
+  addressStreet   String?
+  addressBuilding String?
+  addressFloor    String?
+  addressApartment String?
   preferredLocale String? @default("en")
 
   createdAt DateTime @default(now())
@@ -116,7 +122,11 @@ model Order {
   // Payment fields
   paymentMethod PaymentMethod @default(CASH)
   paymentStatus PaymentStatus @default(PENDING)
-  paymentRef    String? // Reference number for Vodafone Cash or XPay transaction
+  paymentRef    String? // Reference number for Vodafone Cash or InstaPay transaction
+
+  // Delivery method
+  deliveryMethod DeliveryMethod @default(BOSTA)
+  deliveryFee    Float          @default(0)
 
   // Shipping/contact info snapshot at order time
   shippingName    String?
@@ -258,7 +268,12 @@ enum QuoteStatus {
 enum PaymentMethod {
   CASH
   VODAFONE_CASH
-  XPAY
+  INSTAPAY
+}
+
+enum DeliveryMethod {
+  BOSTA
+  EXPRESS
 }
 
 enum PaymentStatus {

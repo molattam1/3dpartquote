@@ -7,7 +7,7 @@ import { routing } from "@/lib/i18n/routing";
 const intlMiddleware = createIntlMiddleware(routing);
 
 // Routes that require authentication
-const protectedRoutes = ["/portal"];
+const protectedRoutes = ["/portal", "/admin"];
 
 // Routes only accessible when NOT authenticated
 const authRoutes = ["/signin", "/signup"];

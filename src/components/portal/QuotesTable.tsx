@@ -32,6 +32,7 @@ interface QuotesTableProps {
 export function QuotesTable({ quotes, showViewAll = false }: QuotesTableProps) {
   const locale = useLocale();
   const t = useTranslations("portal.quotes");
+  const statusT = useTranslations("portal.quotes.statuses");
 
   const formatDate = (dateString: string) => {
     return new Date(dateString).toLocaleDateString(locale, {
@@ -46,10 +47,6 @@ export function QuotesTable({ quotes, showViewAll = false }: QuotesTableProps) {
       style: "currency",
       currency: currency,
     }).format(amount);
-  };
-
-  const formatStatus = (status: string) => {
-    return status.replace(/_/g, " ").toLowerCase().replace(/\b\w/g, (l) => l.toUpperCase());
   };
 
   const isExpired = (validUntil: string) => {
@@ -96,7 +93,7 @@ export function QuotesTable({ quotes, showViewAll = false }: QuotesTableProps) {
               </TableCell>
               <TableCell>
                 <Badge variant={getQuoteStatusVariant(quote.status)}>
-                  {formatStatus(quote.status)}
+                  {statusT(quote.status)}
                 </Badge>
               </TableCell>
               <TableCell>{quote.itemCount || "-"}</TableCell>

@@ -3,6 +3,7 @@
 import * as React from "react";
 import { signIn } from "next-auth/react";
 import { useRouter } from "next/navigation";
+import { useGoogleReCaptcha } from "react-google-recaptcha-v3";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import {
@@ -14,12 +15,14 @@ import {
 } from "@/components/ui/card";
 import { LocaleLink } from "@/components/ui/LocaleLink";
 import { Github } from "lucide-react";
-import { useLocale } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { trackSignUp, trackLogin } from "@/lib/analytics";
 
 export function SignUpForm() {
   const router = useRouter();
   const locale = useLocale();
+  const t = useTranslations("auth.signUp");
+  const { executeRecaptcha } = useGoogleReCaptcha();
 
   const [isLoading, setIsLoading] = React.useState(false);
   const [formError, setFormError] = React.useState<string | null>(null);
@@ -45,18 +48,24 @@ export function SignUpForm() {
 
     // Validation
     if (formData.password !== formData.confirmPassword) {
-      setFormError("Passwords do not match");
+      setFormError(t("errorPasswordsMismatch"));
       setIsLoading(false);
       return;
     }
 
     if (formData.password.length < 8) {
-      setFormError("Password must be at least 8 characters");
+      setFormError(t("errorPasswordLength"));
       setIsLoading(false);
       return;
     }
 
     try {
+      // Execute reCAPTCHA v3
+      let recaptchaToken = "";
+      if (executeRecaptcha) {
+        recaptchaToken = await executeRecaptcha("signup");
+      }
+
       const response = await fetch("/api/auth/register", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -64,13 +73,14 @@ export function SignUpForm() {
           name: formData.name,
           email: formData.email,
           password: formData.password,
+          recaptchaToken,
         }),
       });
 
       const data = await response.json();
 
       if (!response.ok) {
-        setFormError(data.error || "Registration failed");
+        setFormError(data.error || t("errorRegistration"));
         setIsLoading(false);
         return;
       }
@@ -102,7 +112,7 @@ export function SignUpForm() {
         router.refresh();
       }
     } catch {
-      setFormError("An error occurred. Please try again.");
+      setFormError(t("errorGeneric"));
     } finally {
       setIsLoading(false);
     }
@@ -118,10 +128,10 @@ export function SignUpForm() {
     <Card className="w-full max-w-md mx-auto">
       <CardHeader>
         <CardTitle as="h1" className="text-center text-2xl">
-          Create Account
+          {t("title")}
         </CardTitle>
         <p className="text-center text-sm text-zinc-400 mt-1">
-          Get started with your free account
+          {t("subtitle")}
         </p>
       </CardHeader>
 
@@ -152,7 +162,7 @@ export function SignUpForm() {
                 d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"
               />
             </svg>
-            Continue with Google
+            {t("continueWithGoogle")}
           </button>
 
           <button
@@ -162,7 +172,7 @@ export function SignUpForm() {
             className="w-full flex items-center justify-center gap-3 px-4 py-2.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-white transition-colors disabled:opacity-50"
           >
             <Github className="w-5 h-5" />
-            Continue with GitHub
+            {t("continueWithGitHub")}
           </button>
         </div>
 
@@ -173,7 +183,7 @@ export function SignUpForm() {
           </div>
           <div className="relative flex justify-center text-sm">
             <span className="px-3 bg-[#0f172a] text-zinc-500">
-              or continue with email
+              {t("orContinueWithEmail")}
             </span>
           </div>
         </div>
@@ -186,64 +196,71 @@ export function SignUpForm() {
         )}
         <form onSubmit={handleSubmit} className="space-y-4">
           <Input
-            label="Full Name"
+            label={t("fullName")}
             type="text"
             name="name"
             value={formData.name}
             onChange={handleChange}
-            placeholder="John Doe"
+            placeholder={t("fullNamePlaceholder")}
             required
             disabled={isLoading}
           />
 
           <Input
-            label="Email"
+            label={t("email")}
             type="email"
             name="email"
             value={formData.email}
             onChange={handleChange}
-            placeholder="you@example.com"
+            placeholder={t("emailPlaceholder")}
             required
             disabled={isLoading}
           />
 
           <Input
-            label="Password"
+            label={t("password")}
             type="password"
             name="password"
             value={formData.password}
             onChange={handleChange}
-            placeholder="At least 8 characters"
-            helperText="Must contain uppercase, lowercase, and a number"
+            placeholder={t("passwordPlaceholder")}
+            helperText={t("passwordHelper")}
             required
             disabled={isLoading}
           />
 
           <Input
-            label="Confirm Password"
+            label={t("confirmPassword")}
             type="password"
             name="confirmPassword"
             value={formData.confirmPassword}
             onChange={handleChange}
-            placeholder="Confirm your password"
+            placeholder={t("confirmPasswordPlaceholder")}
             required
             disabled={isLoading}
           />
 
+          <p className="text-xs text-zinc-500">
+            {t("termsAgreement.prefix")}{" "}
+            <LocaleLink href="/terms" className="text-blue-400 hover:text-blue-300 underline">{t("termsAgreement.terms")}</LocaleLink>
+            {" "}{t("termsAgreement.and")}{" "}
+            <LocaleLink href="/privacy" className="text-blue-400 hover:text-blue-300 underline">{t("termsAgreement.privacy")}</LocaleLink>
+          </p>
+
           <Button type="submit" isLoading={isLoading} className="w-full">
-            Create Account
+            {t("submit")}
           </Button>
         </form>
       </CardContent>
 
       <CardFooter className="flex justify-center">
         <p className="text-sm text-zinc-400">
-          Already have an account?{" "}
+          {t("hasAccount")}{" "}
           <LocaleLink
             href="/signin"
             className="text-blue-400 hover:text-blue-300 transition-colors"
           >
-            Sign In
+            {t("signInLink")}
           </LocaleLink>
         </p>
       </CardFooter>

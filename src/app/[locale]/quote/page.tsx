@@ -17,11 +17,15 @@ import {
   Box,
   Clock,
   Layers,
-  Ruler,
   ChevronDown,
+  ShoppingCart,
+  Shield,
+  Truck,
+  CheckCircle2,
 } from "lucide-react";
 import { LocaleLink } from "@/components/ui/LocaleLink";
 import { FadeIn } from "@/components/animations/FadeIn";
+import { useCart } from "@/components/providers/CartProvider";
 import {
   trackQuoteGenerated,
   trackQuoteSaved,
@@ -102,42 +106,51 @@ const ColorSelector = ({
   onSelect,
   label,
   selectedLabel,
+  unavailableText,
 }: {
-  colors: { value: string; label: string; hex: string }[];
+  colors: { value: string; label: string; hex: string; available?: boolean }[];
   selectedColor: string;
   onSelect: (value: string) => void;
   label: string;
   selectedLabel: string;
+  unavailableText: string;
 }) => (
   <div>
     <label className="block text-sm font-medium text-zinc-300 mb-2">
       {label}
     </label>
     <div className="flex flex-wrap gap-2">
-      {colors.map((color) => (
-        <motion.button
-          key={color.value}
-          type="button"
-          onClick={() => onSelect(color.value)}
-          whileHover={{ scale: 1.1 }}
-          whileTap={{ scale: 0.95 }}
-          className={`
-            w-10 h-10 rounded-xl flex items-center justify-center
-            border-2 transition-all duration-200
-            ${
-              selectedColor === color.value
-                ? "border-cyan-400 shadow-[0_0_15px_rgba(6,182,212,0.4)]"
-                : "border-transparent hover:border-white/30"
+      {colors.map((color) => {
+        const disabled = color.available === false;
+        return (
+          <motion.button
+            key={color.value}
+            type="button"
+            onClick={() => !disabled && onSelect(color.value)}
+            whileHover={disabled ? {} : { scale: 1.1 }}
+            whileTap={disabled ? {} : { scale: 0.95 }}
+            className={`
+              w-10 h-10 rounded-xl flex items-center justify-center
+              border-2 transition-all duration-200
+              ${
+                disabled
+                  ? "border-transparent opacity-30 cursor-not-allowed"
+                  : selectedColor === color.value
+                    ? "border-cyan-400 shadow-[0_0_15px_rgba(6,182,212,0.4)]"
+                    : "border-transparent hover:border-white/30"
+              }
+            `}
+            title={
+              disabled ? `${color.label} (${unavailableText})` : color.label
             }
-          `}
-          title={color.label}
-        >
-          <span
-            className="w-6 h-6 rounded-full border border-white/20 shadow-inner"
-            style={{ backgroundColor: color.hex }}
-          />
-        </motion.button>
-      ))}
+          >
+            <span
+              className={`w-6 h-6 rounded-full border border-white/20 shadow-inner ${disabled ? "line-through" : ""}`}
+              style={{ backgroundColor: color.hex }}
+            />
+          </motion.button>
+        );
+      })}
     </div>
     <p className="text-xs text-zinc-500 mt-1.5">
       {selectedLabel}: {colors.find((c) => c.value === selectedColor)?.label}
@@ -247,7 +260,7 @@ const QuoteToggle = ({
         relative inline-flex h-6 w-11 items-center rounded-full
         transition-colors duration-200 ease-in-out
         focus:outline-none focus:ring-2 focus:ring-cyan-500/50 focus:ring-offset-2 focus:ring-offset-zinc-900
-        ${checked ? "bg-gradient-to-r from-cyan-500 to-blue-500" : "bg-white/20"}
+        ${checked ? "bg-linear-to-r from-cyan-500 to-blue-500" : "bg-white/20"}
       `}
     >
       <motion.span
@@ -293,8 +306,12 @@ export default function QuotePage() {
   const [isLoadingFiles, setIsLoadingFiles] = React.useState(false);
   const [showFileSelector, setShowFileSelector] = React.useState(false);
 
+  // Cart
+  const { addItem } = useCart();
+  const [addedToCart, setAddedToCart] = React.useState(false);
+
   // Print settings
-  const [materialType, setMaterialType] = React.useState("PLA");
+  const [materialType, setMaterialType] = React.useState("PLA+");
   const [infillDensity, setInfillDensity] = React.useState(20);
   const [layerHeight, setLayerHeight] = React.useState(0.2);
   const [enableSupports, setEnableSupports] = React.useState(true);
@@ -302,17 +319,19 @@ export default function QuotePage() {
 
   // Materials with translations
   const MATERIALS = [
-    { value: "PLA", label: t("materials.pla"), available: true },
-    { value: "ABS", label: t("materials.abs"), available: true },
+    { value: "PLA+", label: t("materials.pla+"), available: true },
+    { value: "ABS+", label: t("materials.abs+"), available: true },
     { value: "PETG", label: t("materials.petg"), available: true },
-    { value: "TPU", label: t("materials.tpu"), available: false },
+    { value: "PETG-CF", label: t("materials.petg-cf"), available: true },
     { value: "NYLON", label: t("materials.nylon"), available: false },
     { value: "ASA", label: t("materials.asa"), available: false },
     { value: "PC", label: t("materials.pc"), available: false },
+    { value: "TPU", label: t("materials.tpu"), available: false },
+    { value: "PEEK", label: t("materials.peek"), available: false },
   ];
 
-  // Colors with translations
-  const COLORS = [
+  // All possible colors with translations
+  const ALL_COLORS = [
     { value: "white", label: t("colors.white"), hex: "#FFFFFF" },
     { value: "black", label: t("colors.black"), hex: "#1a1a1a" },
     { value: "red", label: t("colors.red"), hex: "#DC2626" },
@@ -324,6 +343,35 @@ export default function QuotePage() {
     { value: "pink", label: t("colors.pink"), hex: "#EC4899" },
     { value: "gray", label: t("colors.gray"), hex: "#6B7280" },
   ];
+
+  // Available colors per material
+  const MATERIAL_COLORS: Record<string, string[]> = {
+    "PLA+": [
+      "white",
+      "black",
+      "red",
+      "blue",
+      "green",
+      "yellow",
+      "orange",
+      "purple",
+      "pink",
+    ],
+    "ABS+": ["white", "black", "red", "blue", "green", "yellow", "gray"],
+    PETG: ["white", "black", "red", "blue", "green", "orange", "gray"],
+    "PETG-CF": ["black"],
+    NYLON: ["white", "black"],
+    ASA: ["white", "black", "gray"],
+    PC: ["white", "black"],
+    TPU: ["white", "black"],
+  };
+
+  // Derive color availability from selected material
+  const availableColorValues = MATERIAL_COLORS[materialType] ?? [];
+  const COLORS = ALL_COLORS.map((color) => ({
+    ...color,
+    available: availableColorValues.includes(color.value),
+  }));
 
   // Fetch user's files when logged in
   React.useEffect(() => {
@@ -630,6 +678,7 @@ export default function QuotePage() {
         body: JSON.stringify({
           fileName: file?.name ?? selectedFileName ?? "Unknown",
           material: data.print_settings.material,
+          color: selectedColor,
           infill: data.print_settings.infill_percentage,
           layerHeight: data.print_settings.layer_height_mm,
           enableSupports: data.print_settings.enable_supports,
@@ -662,6 +711,23 @@ export default function QuotePage() {
     } finally {
       setIsSaving(false);
     }
+  };
+
+  const handleAddToCart = () => {
+    if (!result?.data) return;
+    const d = result.data;
+    addItem({
+      fileId: selectedFileId || undefined,
+      fileName: file?.name ?? selectedFileName ?? "Unknown",
+      material: d.print_settings.material,
+      color: selectedColor,
+      quantity: 1,
+      unitPrice: d.quoted_price_egp,
+      infill: d.print_settings.infill_percentage,
+      layerHeight: d.print_settings.layer_height_mm,
+    });
+    setAddedToCart(true);
+    setTimeout(() => setAddedToCart(false), 3000);
   };
 
   const data = result?.data;
@@ -852,6 +918,10 @@ export default function QuotePage() {
                     onChange={(value) => {
                       setMaterialType(value);
                       trackMaterialSelect(value);
+                      const newAvailable = MATERIAL_COLORS[value] ?? [];
+                      if (!newAvailable.includes(selectedColor)) {
+                        setSelectedColor(newAvailable[0] ?? "white");
+                      }
                     }}
                     options={MATERIALS}
                     unavailableText={t("settings.unavailable")}
@@ -877,9 +947,9 @@ export default function QuotePage() {
                       setLayerHeight(value);
                       trackSettingsChange("layer_height", value);
                     }}
-                    min={0.05}
-                    max={0.6}
-                    step={0.05}
+                    min={0.12}
+                    max={0.28}
+                    step={0.01}
                     unit="mm"
                   />
 
@@ -901,6 +971,7 @@ export default function QuotePage() {
                     }}
                     label={t("settings.color")}
                     selectedLabel={t("settings.selected")}
+                    unavailableText={t("settings.unavailable")}
                   />
                 </div>
               </div>
@@ -1110,7 +1181,7 @@ export default function QuotePage() {
                   <motion.div
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
-                    className="space-y-6"
+                    className="space-y-5"
                   >
                     {/* Price */}
                     <div className="text-center py-6 rounded-xl bg-gradient-to-br from-cyan-500/10 to-blue-500/10 border border-cyan-500/20">
@@ -1128,6 +1199,37 @@ export default function QuotePage() {
                         </span>
                       </motion.p>
                     </div>
+
+                    {/* Add to Cart Button */}
+                    <motion.button
+                      whileHover={{ scale: 1.02 }}
+                      whileTap={{ scale: 0.98 }}
+                      onClick={handleAddToCart}
+                      disabled={addedToCart}
+                      className={`
+                        w-full py-3.5 rounded-xl font-semibold text-white transition-all duration-300
+                        flex items-center justify-center gap-2.5 text-base
+                        ${
+                          addedToCart
+                            ? "bg-green-500/20 border border-green-500/30"
+                            : "bg-gradient-to-r from-cyan-500 to-blue-500 hover:shadow-lg hover:shadow-cyan-500/25"
+                        }
+                      `}
+                    >
+                      {addedToCart ? (
+                        <>
+                          <Check className="w-5 h-5 text-green-400" />
+                          <span className="text-green-400">
+                            {t("actions.addedToCart")}
+                          </span>
+                        </>
+                      ) : (
+                        <>
+                          <ShoppingCart className="w-5 h-5" />
+                          {t("actions.addToCart")}
+                        </>
+                      )}
+                    </motion.button>
 
                     {/* Key Stats */}
                     <div className="grid grid-cols-2 gap-3">
@@ -1161,95 +1263,50 @@ export default function QuotePage() {
                           {data.print_settings.material}
                         </p>
                       </motion.div>
-                      <motion.div
-                        whileHover={{ scale: 1.02 }}
-                        className="p-4 rounded-xl bg-white/[0.03] border border-white/5"
-                      >
-                        <div className="flex items-center gap-2 mb-1">
-                          <Layers className="w-3.5 h-3.5 text-cyan-400" />
-                          <p className="text-xs text-zinc-500">
-                            {t("results.layers")}
-                          </p>
-                        </div>
-                        <p className="text-sm font-semibold text-white">
-                          {data.estimated_layer_count.toLocaleString()}
-                        </p>
-                      </motion.div>
-                      <motion.div
-                        whileHover={{ scale: 1.02 }}
-                        className="p-4 rounded-xl bg-white/[0.03] border border-white/5"
-                      >
-                        <div className="flex items-center gap-2 mb-1">
-                          <Ruler className="w-3.5 h-3.5 text-cyan-400" />
-                          <p className="text-xs text-zinc-500">
-                            {t("results.dimensions")}
-                          </p>
-                        </div>
-                        <p className="text-sm font-semibold text-white">
-                          {data.bounding_box_mm.x.toFixed(0)} ×{" "}
-                          {data.bounding_box_mm.y.toFixed(0)} ×{" "}
-                          {data.bounding_box_mm.z.toFixed(0)}mm
-                        </p>
-                      </motion.div>
                     </div>
 
-                    {/* Price Breakdown */}
-                    <div>
-                      <p className="text-xs text-zinc-500 mb-3 uppercase tracking-wider">
-                        {t("results.breakdown")}
-                      </p>
-                      <div className="space-y-2 text-sm">
-                        <div className="flex justify-between">
-                          <span className="text-zinc-500">
-                            {t("breakdown.material")}
-                          </span>
-                          <span className="text-zinc-300">
-                            {data.material_charge_egp.toFixed(2)} EGP
-                          </span>
+                    {/* Trust Signals */}
+                    <div className="space-y-3 pt-1">
+                      {/* Quality Guarantee */}
+                      <div className="flex items-center gap-3 p-3 rounded-xl bg-green-500/5 border border-green-500/10">
+                        <Shield className="w-5 h-5 text-green-400 shrink-0" />
+                        <p className="text-xs text-green-300/90">
+                          {t("results.qualityGuarantee")}
+                        </p>
+                      </div>
+
+                      {/* Delivery */}
+                      <div className="flex items-center gap-3 p-3 rounded-xl bg-white/[0.02] border border-white/5">
+                        <Truck className="w-5 h-5 text-cyan-400 shrink-0" />
+                        <div>
+                          <p className="text-xs font-medium text-white">
+                            {t("results.delivery")}
+                          </p>
+                          <p className="text-xs text-zinc-500">
+                            {t("results.deliveryNote")}
+                          </p>
                         </div>
-                        {data.support_charge_egp > 0 && (
-                          <div className="flex justify-between">
-                            <span className="text-zinc-500">
-                              {t("breakdown.support")}
-                            </span>
-                            <span className="text-zinc-300">
-                              {data.support_charge_egp.toFixed(2)} EGP
-                            </span>
-                          </div>
-                        )}
-                        <div className="flex justify-between">
-                          <span className="text-zinc-500">
-                            {t("breakdown.labor")}
-                          </span>
-                          <span className="text-zinc-300">
-                            {data.labor_charge_egp.toFixed(2)} EGP
-                          </span>
-                        </div>
-                        {data.complexity_charge_egp > 0 && (
-                          <div className="flex justify-between">
-                            <span className="text-zinc-500">
-                              {t("breakdown.complexity")}
-                            </span>
-                            <span className="text-zinc-300">
-                              {data.complexity_charge_egp.toFixed(2)} EGP
-                            </span>
-                          </div>
-                        )}
-                        <div className="flex justify-between">
-                          <span className="text-zinc-500">
-                            {t("breakdown.setup")}
-                          </span>
-                          <span className="text-zinc-300">
-                            {data.setup_fee_egp.toFixed(2)} EGP
-                          </span>
-                        </div>
-                        <div className="flex justify-between pt-3 border-t border-white/10 font-semibold">
-                          <span className="text-white">
-                            {t("breakdown.total")}
-                          </span>
-                          <span className="text-cyan-400">
-                            {data.quoted_price_egp.toFixed(2)} EGP
-                          </span>
+                      </div>
+
+                      {/* What's Included */}
+                      <div className="p-3 rounded-xl bg-white/[0.02] border border-white/5">
+                        <p className="text-xs font-medium text-zinc-400 mb-2 uppercase tracking-wider">
+                          {t("results.includes")}
+                        </p>
+                        <div className="space-y-1.5">
+                          {[
+                            t("results.includesPrint"),
+                            t("results.includesFinish"),
+                            t("results.includesPackaging"),
+                            t("results.includesSupport"),
+                          ].map((item, i) => (
+                            <div key={i} className="flex items-center gap-2">
+                              <CheckCircle2 className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
+                              <span className="text-xs text-zinc-300">
+                                {item}
+                              </span>
+                            </div>
+                          ))}
                         </div>
                       </div>
                     </div>

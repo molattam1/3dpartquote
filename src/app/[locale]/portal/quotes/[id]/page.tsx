@@ -1,9 +1,9 @@
 import { getServerSession } from "next-auth";
 import { notFound } from "next/navigation";
+import { getTranslations } from "next-intl/server";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
-import { Badge, getQuoteStatusVariant } from "@/components/ui/badge";
 import { ArrowLeft } from "lucide-react";
 import { LocaleLink } from "@/components/ui/LocaleLink";
 import { QuoteActions } from "@/components/portal/QuoteActions";
@@ -11,14 +11,16 @@ import { QuoteActions } from "@/components/portal/QuoteActions";
 import { QuoteStatusBadge } from "./QuoteStatusBadge";
 
 interface QuoteDetailPageProps {
-  params: Promise<{ id: string }>;
+  params: Promise<{ id: string; locale: string }>;
 }
 
 export default async function QuoteDetailPage({
   params,
 }: QuoteDetailPageProps) {
-  const { id } = await params;
+  const { id, locale } = await params;
   const session = await getServerSession(authOptions);
+  const t = await getTranslations("portal.quoteDetail");
+  const statusT = await getTranslations("portal.quotes.statuses");
 
   if (!session?.user?.id) {
     return null;
@@ -36,18 +38,11 @@ export default async function QuoteDetailPage({
   }
 
   const formatDate = (date: Date) => {
-    return date.toLocaleDateString("en-US", {
+    return date.toLocaleDateString(locale, {
       year: "numeric",
       month: "long",
       day: "numeric",
     });
-  };
-
-  const formatStatus = (status: string) => {
-    return status
-      .replace(/_/g, " ")
-      .toLowerCase()
-      .replace(/\b\w/g, (l) => l.toUpperCase());
   };
 
   const isExpired = quote.validUntil < new Date();
@@ -60,7 +55,7 @@ export default async function QuoteDetailPage({
         className="inline-flex items-center gap-2 text-zinc-400 hover:text-white transition-colors"
       >
         <ArrowLeft className="w-4 h-4" />
-        Back to Quotes
+        {t("backToQuotes")}
       </LocaleLink>
 
       {/* Header */}
@@ -68,13 +63,13 @@ export default async function QuoteDetailPage({
         <div>
           <h1 className="text-2xl font-bold text-white">{quote.quoteNumber}</h1>
           <p className="text-zinc-400">
-            Created on {formatDate(quote.createdAt)}
+            {t("createdOn", { date: formatDate(quote.createdAt) })}
           </p>
         </div>
-        <div className="text-right">
-          <QuoteStatusBadge status={formatStatus(quote.status)} />
+        <div className="text-end">
+          <QuoteStatusBadge status={statusT(quote.status)} />
           {isExpired && quote.status === "DRAFT" && (
-            <p className="text-sm text-red-400 mt-1">Expired</p>
+            <p className="text-sm text-red-400 mt-1">{t("expired")}</p>
           )}
         </div>
       </div>
@@ -101,24 +96,24 @@ export default async function QuoteDetailPage({
       {/* Summary Card */}
       <Card>
         <CardHeader>
-          <CardTitle>Quote Summary</CardTitle>
+          <CardTitle>{t("summary")}</CardTitle>
         </CardHeader>
         <CardContent>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             <div>
-              <p className="text-sm text-zinc-500">Total Amount</p>
-              <p className="text-2xl font-bold text-green-400">
+              <p className="text-sm text-zinc-500">{t("totalAmount")}</p>
+              <p className="text-2xl font-bold text-cyan-400">
                 {quote.totalAmount.toFixed(2)} {quote.currency}
               </p>
             </div>
             <div>
-              <p className="text-sm text-zinc-500">Items</p>
+              <p className="text-sm text-zinc-500">{t("items")}</p>
               <p className="text-2xl font-bold text-white">
                 {quote.items.length}
               </p>
             </div>
             <div>
-              <p className="text-sm text-zinc-500">Valid Until</p>
+              <p className="text-sm text-zinc-500">{t("validUntil")}</p>
               <p
                 className={`text-lg font-medium ${isExpired ? "text-red-400" : "text-white"}`}
               >
@@ -126,9 +121,9 @@ export default async function QuoteDetailPage({
               </p>
             </div>
             <div>
-              <p className="text-sm text-zinc-500">Status</p>
+              <p className="text-sm text-zinc-500">{t("status")}</p>
               <p className="text-lg font-medium text-white">
-                {formatStatus(quote.status)}
+                {statusT(quote.status)}
               </p>
             </div>
           </div>
@@ -138,7 +133,7 @@ export default async function QuoteDetailPage({
       {/* Quote Items */}
       <Card>
         <CardHeader>
-          <CardTitle>Items</CardTitle>
+          <CardTitle>{t("itemsTitle")}</CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
           {quote.items.map((item) => (
@@ -152,18 +147,17 @@ export default async function QuoteDetailPage({
                     {item.fileName}
                   </h3>
                   <p className="text-sm text-zinc-400">
-                    {item.material} | {item.infill}% infill | {item.layerHeight}
-                    mm layer
+                    {item.material} | {item.color} | {item.infill}% {t("infill")} | {item.layerHeight}
+                    mm {t("layer")}
                   </p>
                 </div>
-                <div className="text-right">
-                  <p className="text-lg font-bold text-green-400">
+                <div className="text-end">
+                  <p className="text-lg font-bold text-cyan-400">
                     {item.totalPrice.toFixed(2)} {quote.currency}
                   </p>
-                  <p className="text-sm text-zinc-500">Qty: {item.quantity}</p>
+                  <p className="text-sm text-zinc-500">{t("qty", { count: item.quantity })}</p>
                 </div>
               </div>
-
             </div>
           ))}
         </CardContent>
@@ -173,7 +167,7 @@ export default async function QuoteDetailPage({
       {quote.notes && (
         <Card>
           <CardHeader>
-            <CardTitle>Notes</CardTitle>
+            <CardTitle>{t("notes")}</CardTitle>
           </CardHeader>
           <CardContent>
             <p className="text-zinc-300">{quote.notes}</p>

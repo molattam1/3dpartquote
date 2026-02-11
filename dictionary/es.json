@@ -33,7 +33,63 @@
       "signUp": "Registrarse",
       "viewDashboard": "Ver Panel de Control",
       "user": "Usuario",
-      "language": "Idioma"
+      "language": "Idioma",
+      "cart": "Carrito"
+    }
+  },
+  "auth": {
+    "signIn": {
+      "title": "Iniciar Sesión",
+      "subtitle": "¡Bienvenido de nuevo! Inicia sesión en tu cuenta",
+      "continueWithGoogle": "Continuar con Google",
+      "continueWithGitHub": "Continuar con GitHub",
+      "orContinueWithEmail": "o continuar con correo electrónico",
+      "email": "Correo Electrónico",
+      "emailPlaceholder": "you@example.com",
+      "password": "Contraseña",
+      "passwordPlaceholder": "Ingresa tu contraseña",
+      "submit": "Iniciar Sesión",
+      "noAccount": "¿No tienes una cuenta?",
+      "signUpLink": "Registrarse",
+      "errorInvalid": "Correo electrónico o contraseña inválidos",
+      "errorGeneric": "Ocurrió un error. Por favor, intenta de nuevo.",
+      "errorAuth": "Autenticación fallida. Por favor, intenta de nuevo.",
+      "termsAgreement": {
+        "prefix": "Al iniciar sesión, aceptas nuestros",
+        "terms": "Términos de servicio",
+        "and": "y",
+        "privacy": "Política de privacidad"
+      }
+    },
+    "signUp": {
+      "title": "Crear Cuenta",
+      "subtitle": "Comienza con tu cuenta gratis",
+      "continueWithGoogle": "Continuar con Google",
+      "continueWithGitHub": "Continuar con GitHub",
+      "orContinueWithEmail": "o continuar con correo electrónico",
+      "fullName": "Nombre Completo",
+      "fullNamePlaceholder": "Juan Pérez",
+      "email": "Correo Electrónico",
+      "emailPlaceholder": "you@example.com",
+      "password": "Contraseña",
+      "passwordPlaceholder": "Al menos 8 caracteres",
+      "passwordHelper": "Debe contener mayúsculas, minúsculas y un número",
+      "confirmPassword": "Confirmar Contraseña",
+      "confirmPasswordPlaceholder": "Confirma tu contraseña",
+      "submit": "Crear Cuenta",
+      "hasAccount": "¿Ya tienes una cuenta?",
+      "signInLink": "Iniciar Sesión",
+      "errorPasswordsMismatch": "Las contraseñas no coinciden",
+      "errorPasswordLength": "La contraseña debe tener al menos 8 caracteres",
+      "errorRegistration": "Registro fallido",
+      "errorGeneric": "Ocurrió un error. Por favor, intenta de nuevo.",
+      "errorRecaptcha": "La verificación reCAPTCHA falló. Por favor, inténtelo de nuevo.",
+      "termsAgreement": {
+        "prefix": "Al crear una cuenta, aceptas nuestros",
+        "terms": "Términos de servicio",
+        "and": "y",
+        "privacy": "Política de privacidad"
+      }
     }
   },
   "home": {
@@ -87,7 +143,7 @@
         },
         {
           "title": "Múltiples Materiales",
-          "description": "Elige entre PLA, ABS, PETG, TPU y más. Cada material está seleccionado para aplicaciones específicas y características de rendimiento."
+          "description": "Elige entre PLA+, ABS, PETG, PETG-CF y más. Cada material está seleccionado para aplicaciones específicas y características de rendimiento."
         },
         {
           "title": "Soporte Experto",
@@ -100,7 +156,7 @@
       "subtitle": "Filamentos de grado profesional para cada aplicación",
       "items": [
         {
-          "name": "PLA",
+          "name": "PLA+",
           "description": "Versátil y ecológico, perfecto para prototipos y artículos decorativos.",
           "properties": [
             "Biodegradable",
@@ -127,12 +183,13 @@
           ]
         },
         {
-          "name": "TPU",
-          "description": "Flexible y similar al caucho, ideal para juntas, sellos y wearables.",
+          "name": "PETG-CF",
+          "description": "PETG reforzado con fibra de carbono para piezas funcionales fuertes y dimensionalmente estables.",
           "properties": [
-            "Altamente flexible",
-            "Resistente al desgaste",
-            "Absorbe impactos"
+            "Alta resistencia y rigidez",
+            "Baja deformación y contracción",
+            "Resistente al calor y a productos químicos",
+            "Ligero con acabado mate"
           ]
         }
       ]
@@ -291,7 +348,7 @@
         },
         {
           "label": "Materiales",
-          "value": "PLA, ABS, PETG, TPU y más"
+          "value": "PLA+, ABS, PETG, PETG-CF y más"
         },
         {
           "label": "Precisión",
@@ -342,13 +399,15 @@
       "unavailable": "No disponible"
     },
     "materials": {
-      "pla": "PLA - Fácil, ideal para principiantes",
-      "abs": "ABS - Resistente al calor",
+      "pla+": "PLA+ - Fácil, ideal para principiantes",
+      "abs+": "ABS+ - Resistente, soporta calor",
       "petg": "PETG - Duradero y versátil",
-      "tpu": "TPU - Flexible y elástico",
-      "nylon": "NYLON - Fuerte, baja fricción",
-      "asa": "ASA - Resistente a UV",
-      "pc": "PC - Máxima resistencia al impacto"
+      "petg-cf": "PETG-CF - Material de ingeniería de alto rendimiento",
+      "nylon": "Nylon - Fuerte, resistente al desgaste, ideal para piezas funcionales",
+      "asa": "ASA - Resistente a los rayos UV, perfecto para uso exterior",
+      "pc": "PC - Extremadamente resistente, alta tolerancia al calor",
+      "tpu": "TPU - Flexible, material similar al caucho",
+      "peek": "PEEK - Rendimiento ultra alto, resistente al calor y químicos extremos"
     },
     "colors": {
       "white": "Blanco",
@@ -368,9 +427,11 @@
       "wait": "Espera {seconds}s",
       "signIn": "Iniciar Sesión",
       "signInToContinue": "Inicia sesión para continuar",
-      "save": "Guardar",
+      "save": "Guardar para Después",
       "saving": "Guardando...",
-      "saved": "Guardado"
+      "saved": "¡Guardado!",
+      "addToCart": "Añadir al Carrito",
+      "addedToCart": "¡Añadido al Carrito!"
     },
     "status": {
       "analyzing": "Analizando tu modelo...",
@@ -387,10 +448,15 @@
       "estimatedPrice": "Precio Estimado",
       "printTime": "Tiempo de Impresión",
       "material": "Material",
-      "layers": "Capas",
-      "dimensions": "Dimensiones",
-      "breakdown": "Desglose de Precios",
-      "minutes": "min"
+      "minutes": "min",
+      "qualityGuarantee": "Calidad garantizada o reimprimimos gratis",
+      "delivery": "Entrega Rápida",
+      "deliveryNote": "Envío en 2-5 días laborables",
+      "includes": "Qué incluye",
+      "includesPrint": "Impresión 3D profesional",
+      "includesFinish": "Post-procesado y limpieza",
+      "includesPackaging": "Embalaje seguro y envío",
+      "includesSupport": "Soporte al cliente dedicado"
     },
     "breakdown": {
       "material": "Material",
@@ -486,6 +552,50 @@
       "link": "Contáctanos"
     }
   },
+  "contact": {
+    "badge": "Contáctanos",
+    "hero": {
+      "title": "Contáctanos",
+      "subtitle": "Nos encantaría saber de ti. Ya sea que tengas una pregunta sobre nuestros servicios, precios o cualquier otra cosa, nuestro equipo está listo para responder."
+    },
+    "info": {
+      "emailLabel": "Escríbenos",
+      "email": "support@thecybernav.com",
+      "phoneLabel": "Llámanos",
+      "phone": "01200000000",
+      "hoursLabel": "Horario de Atención",
+      "hours": "Dom - Jue: 9AM - 6PM"
+    },
+    "form": {
+      "title": "Envíanos un Mensaje",
+      "subtitle": "Completa el formulario y te responderemos en 24 horas.",
+      "name": "Nombre Completo",
+      "namePlaceholder": "Tu nombre completo",
+      "email": "Correo Electrónico",
+      "emailPlaceholder": "you@example.com",
+      "phone": "Número de Teléfono (Opcional)",
+      "phonePlaceholder": "+20 xxx xxx xxxx",
+      "subject": "Asunto",
+      "subjectPlaceholder": "¿Cómo podemos ayudarte?",
+      "message": "Mensaje",
+      "messagePlaceholder": "Cuéntanos sobre tu proyecto...",
+      "send": "Enviar Mensaje",
+      "sending": "Enviando...",
+      "success": "¡Mensaje enviado con éxito!",
+      "successDescription": "Te responderemos en 24 horas.",
+      "error": "Error al enviar el mensaje. Por favor, intenta de nuevo.",
+      "validationName": "El nombre debe tener al menos 2 caracteres",
+      "validationEmail": "Por favor ingresa un correo válido",
+      "validationSubject": "El asunto debe tener al menos 3 caracteres",
+      "validationMessage": "El mensaje debe tener al menos 10 caracteres"
+    },
+    "cta": {
+      "title": "¿Listo para Iniciar Tu Proyecto?",
+      "description": "Obtén una cotización instantánea para tus necesidades de impresión 3D. Sin compromisos, sin cargos ocultos.",
+      "primary": "Obtener Cotización Instantánea",
+      "secondary": "Ver Nuestros Servicios"
+    }
+  },
   "portal": {
     "sidebar": {
       "dashboard": "Panel",
@@ -528,6 +638,68 @@
       "total": "Total",
       "checkout": "Proceder al Pago"
     },
+    "checkout": {
+      "title": "Pagar",
+      "subtitle": "Completa los detalles de tu pedido",
+      "backToCart": "Volver al Carrito",
+      "shippingInfo": "Información de Envío",
+      "fullName": "Nombre Completo *",
+      "fullNamePlaceholder": "Ingresa tu nombre completo",
+      "phone": "Número de Teléfono *",
+      "phonePlaceholder": "Ingresa tu número de teléfono",
+      "deliveryAddress": "Dirección de entrega *",
+      "useSavedAddress": "Usar dirección guardada",
+      "addressCity": "Ciudad *",
+      "addressCityPlaceholder": "ej. El Cairo",
+      "addressArea": "Zona / Barrio",
+      "addressAreaPlaceholder": "ej. Nasr City",
+      "addressStreet": "Calle *",
+      "addressStreetPlaceholder": "Nombre y número de calle",
+      "addressBuilding": "Edificio",
+      "addressBuildingPlaceholder": "Nombre/n.° del edificio",
+      "addressFloor": "Piso",
+      "addressFloorPlaceholder": "ej. 3",
+      "addressApartment": "Apartamento",
+      "addressApartmentPlaceholder": "ej. 5A",
+      "orderNotes": "Notas del Pedido (Opcional)",
+      "orderNotesPlaceholder": "Cualquier instrucción especial para tu pedido",
+      "paymentMethod": "Método de Pago",
+      "comingSoon": "Próximamente",
+      "paymentMethods": {
+        "CASH": "Pago Contra Entrega",
+        "CASH_DESC": "Paga cuando llegue tu pedido",
+        "VODAFONE_CASH": "Vodafone Cash",
+        "VODAFONE_CASH_DESC": "Paga a través de la billetera móvil Vodafone Cash",
+        "INSTAPAY": "InstaPay",
+        "INSTAPAY_DESC": "Pagar mediante transferencia bancaria InstaPay"
+      },
+      "paymentDisclaimer": "Nuestro equipo se pondrá en contacto contigo para completar el proceso de pago.",
+      "deliveryMethodTitle": "Método de entrega",
+      "deliveryMethods": {
+        "BOSTA": "Bosta",
+        "BOSTA_DESC": "Entrega estándar (2-5 días hábiles)",
+        "EXPRESS": "Express",
+        "EXPRESS_DESC": "Entrega en el mismo día vía WhatsApp",
+        "EXPRESS_NOTE": "Vía WhatsApp"
+      },
+      "orderSummary": "Resumen del Pedido",
+      "subtotal": "Subtotal",
+      "delivery": "Entrega",
+      "deliveryFree": "Gratis",
+      "total": "Total",
+      "placeOrder": "Realizar Pedido",
+      "termsPrefix": "Al realizar este pedido, aceptas nuestros",
+      "termsLink": "Términos de servicio",
+      "termsAnd": "y",
+      "privacyLink": "Política de privacidad",
+      "emptyCart": "Tu carrito está vacío",
+      "emptyCartDescription": "Agrega artículos a tu carrito antes de pagar",
+      "goToCart": "Ir al Carrito",
+      "errorEmptyCart": "Tu carrito está vacío",
+      "errorRequiredFields": "Por favor completa todos los campos requeridos",
+      "errorCreateOrder": "Error al crear el pedido",
+      "errorGeneric": "Ocurrió un error. Por favor, intenta de nuevo."
+    },
     "orders": {
       "title": "Pedidos",
       "subtitle": "Ver y rastrear todos tus pedidos",
@@ -538,7 +710,17 @@
       "items": "Artículos",
       "total": "Total",
       "noOrders": "No se encontraron pedidos. ¡Comienza obteniendo una cotización!",
-      "viewAll": "Ver todos los pedidos"
+      "viewAll": "Ver todos los pedidos",
+      "statuses": {
+        "PENDING": "Pendiente",
+        "CONFIRMED": "Confirmado",
+        "PROCESSING": "En proceso",
+        "PRINTING": "Imprimiendo",
+        "QUALITY_CHECK": "Control de calidad",
+        "SHIPPED": "Enviado",
+        "DELIVERED": "Entregado",
+        "CANCELLED": "Cancelado"
+      }
     },
     "quotes": {
       "title": "Cotizaciones",
@@ -551,7 +733,29 @@
       "items": "Artículos",
       "total": "Total",
       "noQuotes": "No se encontraron cotizaciones. ¡Sube un archivo 3D para comenzar!",
-      "viewAll": "Ver todas las cotizaciones"
+      "viewAll": "Ver todas las cotizaciones",
+      "statuses": {
+        "DRAFT": "Borrador",
+        "SENT": "Enviada",
+        "ACCEPTED": "Aceptada",
+        "EXPIRED": "Expirada",
+        "REJECTED": "Rechazada"
+      }
+    },
+    "quoteDetail": {
+      "backToQuotes": "Volver a cotizaciones",
+      "createdOn": "Creado el {date}",
+      "expired": "Expirada",
+      "summary": "Resumen de cotización",
+      "totalAmount": "Monto total",
+      "items": "Artículos",
+      "validUntil": "Válido hasta",
+      "status": "Estado",
+      "itemsTitle": "Artículos",
+      "qty": "Cant: {count}",
+      "infill": "relleno",
+      "layer": "capa",
+      "notes": "Notas"
     },
     "profile": {
       "title": "Configuración del Perfil",
@@ -567,10 +771,69 @@
       "businessInfo": "Información del Negocio",
       "company": "Nombre de la Empresa",
       "companyPlaceholder": "Tu empresa u organización",
-      "address": "Dirección",
-      "addressPlaceholder": "Tu dirección de envío",
+      "addressInfo": "Dirección de envío",
+      "addressCity": "Ciudad",
+      "addressCityPlaceholder": "ej. El Cairo",
+      "addressArea": "Zona / Barrio",
+      "addressAreaPlaceholder": "ej. Nasr City",
+      "addressStreet": "Calle",
+      "addressStreetPlaceholder": "Nombre y número de calle",
+      "addressBuilding": "Edificio",
+      "addressBuildingPlaceholder": "Nombre/n.° del edificio",
+      "addressFloor": "Piso",
+      "addressFloorPlaceholder": "ej. 3",
+      "addressApartment": "Apartamento",
+      "addressApartmentPlaceholder": "ej. 5A",
       "success": "¡Perfil actualizado correctamente!",
       "saveChanges": "Guardar Cambios"
+    },
+    "orderDetail": {
+      "backToOrders": "Volver a Pedidos",
+      "successTitle": "¡Pedido realizado con éxito!",
+      "successDescription": "Te enviaremos actualizaciones por correo electrónico a medida que avance tu pedido.",
+      "placedOn": "Realizado el {date}",
+      "orderProgress": "Progreso del Pedido",
+      "orderSummary": "Resumen del Pedido",
+      "totalAmount": "Monto Total",
+      "items": "Artículos",
+      "payment": "Pago",
+      "paymentStatus": "Estado del Pago",
+      "infill": "relleno",
+      "layer": "capa",
+      "qty": "Cant",
+      "unitPrice": "Precio Unitario",
+      "quantity": "Cantidad",
+      "orderNotes": "Notas del Pedido",
+      "shippingDetails": "Detalles de Envío",
+      "name": "Nombre",
+      "phone": "Teléfono",
+      "address": "Dirección",
+      "paymentInfo": "Info de Pago",
+      "method": "Método",
+      "status": "Estado",
+      "reference": "Referencia",
+      "paymentMethods": {
+        "CASH": "Pago Contra Entrega",
+        "VODAFONE_CASH": "Vodafone Cash",
+        "INSTAPAY": "InstaPay"
+      },
+      "paymentStatuses": {
+        "PENDING": "Pendiente",
+        "PAID": "Pagado",
+        "FAILED": "Fallido",
+        "REFUNDED": "Reembolsado"
+      },
+      "timeline": {
+        "PENDING": "Recibido",
+        "CONFIRMED": "Confirmado",
+        "PROCESSING": "Procesando",
+        "PRINTING": "Imprimiendo",
+        "QUALITY_CHECK": "Control de Calidad",
+        "SHIPPED": "Enviado",
+        "DELIVERED": "Entregado",
+        "cancelled": "Pedido Cancelado",
+        "cancelledNote": "Este pedido ha sido cancelado. Contacta a soporte si necesitas ayuda."
+      }
     },
     "files": {
       "title": "Archivos",
@@ -588,7 +851,131 @@
       "dropHere": "Suelta los archivos aquí",
       "orBrowse": "o haz clic para explorar (STL, OBJ, 3MF, STEP)",
       "maxSize": "Tamaño máximo: {size}MB",
-      "uploadCount": "Subir {count} archivo(s)"
+      "uploadCount": "Subir {count} archivo(s)",
+      "errorUnsupportedType": "El tipo de archivo {extension} no es compatible. Aceptados: {accepted}",
+      "errorFileTooLarge": "El archivo {fileName} es demasiado grande. Tamaño máximo: {maxSize}MB.",
+      "errorUploadFailed": "Error al subir"
+    },
+    "quoteActions": {
+      "addedToCart": "Añadido al Carrito",
+      "addToCart": "Añadir al Carrito",
+      "goToCart": "Ir al Carrito"
+    },
+    "orderActions": {
+      "confirmMessage": "¿Estás seguro de que quieres cancelar este pedido? Esta acción no se puede deshacer.",
+      "confirmYes": "Sí, Cancelar Pedido",
+      "confirmNo": "No, Mantener Pedido",
+      "cancelOrder": "Cancelar Pedido",
+      "cancellationAvailable": "Cancelación disponible por {time}",
+      "cancelFailed": "Error al cancelar el pedido",
+      "errorGeneric": "Ocurrió un error. Por favor, intenta de nuevo."
+    },
+    "header": {
+      "searchPlaceholder": "Buscar pedidos, cotizaciones, archivos...",
+      "userFallback": "Usuario"
     }
+  },
+  "emails": {
+    "orderStatusUpdate": {
+      "subject": "Actualización de pedido - {orderNumber}",
+      "heading": "Actualización de pedido",
+      "greeting": "Hola {name},",
+      "message": "Tu pedido {orderNumber} ha sido actualizado.",
+      "statusLabel": "Estado:",
+      "trackingLabel": "Número de seguimiento:",
+      "trackShipment": "Rastrear envío",
+      "viewOrder": "Ver detalles del pedido",
+      "footer": "© {year} TheCyberNav. Todos los derechos reservados. Si tienes preguntas, responde a este correo o contacta a soporte.",
+      "statuses": {
+        "PENDING": "Tu pedido ha sido recibido y está pendiente de confirmación.",
+        "CONFIRMED": "¡Tu pedido ha sido confirmado! Lo estamos preparando para producción.",
+        "PROCESSING": "Tu pedido está siendo procesado y preparado para impresión.",
+        "PRINTING": "¡Tu pedido se está imprimiendo actualmente!",
+        "QUALITY_CHECK": "Tu pedido ha sido impreso y está en control de calidad.",
+        "SHIPPED": "¡Tu pedido ha sido enviado! Está en camino hacia ti.",
+        "DELIVERED": "Tu pedido ha sido entregado. ¡Esperamos que te encante!",
+        "CANCELLED": "Tu pedido ha sido cancelado."
+      },
+      "statusNames": {
+        "PENDING": "Pendiente",
+        "CONFIRMED": "Confirmado",
+        "PROCESSING": "Procesando",
+        "PRINTING": "Imprimiendo",
+        "QUALITY_CHECK": "Control de calidad",
+        "SHIPPED": "Enviado",
+        "DELIVERED": "Entregado",
+        "CANCELLED": "Cancelado"
+      }
+    }
+  },
+  "privacy": {
+    "badge": "Política de Privacidad",
+    "title": "Política de Privacidad",
+    "subtitle": "Cómo recopilamos, utilizamos y protegemos su información personal",
+    "lastUpdated": "Última actualización: febrero de 2026",
+    "sections": [
+      {"title": "Introducción", "body": "Bienvenido a TheCyberNav (\"nosotros\", \"nos\", \"nuestro\"). Nos comprometemos a proteger su privacidad y garantizar la seguridad de su información personal. Esta Política de Privacidad explica cómo recopilamos, utilizamos, divulgamos y protegemos su información cuando utiliza nuestros servicios de impresión 3D y sitio web."},
+      {"title": "Información que recopilamos", "body": "Recopilamos la información que usted nos proporciona directamente, incluyendo: su nombre, dirección de correo electrónico, número de teléfono y nombre de empresa al crear una cuenta; dirección de envío al realizar un pedido; archivos de modelos 3D (STL, OBJ, 3MF, STEP) que carga para cotizaciones e impresión; información de pago e historial de transacciones; y comunicaciones que nos envía a través de nuestro formulario de contacto o canales de soporte. También recopilamos automáticamente cierta información cuando visita nuestro sitio web, incluyendo su dirección IP, tipo de navegador, información del dispositivo y datos de uso a través de cookies y tecnologías similares."},
+      {"title": "Cómo utilizamos su información", "body": "Utilizamos la información que recopilamos para: procesar y cumplir sus pedidos de impresión 3D; generar cotizaciones instantáneas para sus modelos cargados; comunicarnos con usted sobre pedidos, cotizaciones y actualizaciones de cuenta; enviarle correos electrónicos promocionales y notificaciones de servicio (puede darse de baja en cualquier momento); mejorar nuestros servicios, sitio web y experiencia de usuario; analizar patrones de uso y optimizar nuestra plataforma; cumplir con obligaciones legales y proteger nuestros derechos; y proporcionar atención al cliente."},
+      {"title": "Servicios de terceros", "body": "Utilizamos servicios de terceros de confianza para operar nuestra plataforma: Amazon Web Services (AWS S3) para el almacenamiento seguro de archivos de sus modelos 3D; Google y GitHub para autenticación OAuth cuando elige iniciar sesión con estos proveedores; Google Analytics para análisis anónimos de uso del sitio web; y Resend para el envío de correos electrónicos transaccionales (confirmaciones de pedidos, actualizaciones de estado). Estos servicios tienen sus propias políticas de privacidad y le recomendamos revisarlas. No vendemos su información personal a terceros."},
+      {"title": "Cookies y seguimiento", "body": "Utilizamos cookies y tecnologías de seguimiento similares para mantener su sesión, recordar sus preferencias y analizar el uso del sitio web. Las cookies esenciales son necesarias para que el sitio web funcione correctamente (autenticación, preferencias de idioma). Las cookies de análisis nos ayudan a comprender cómo los visitantes interactúan con nuestro sitio web. Puede controlar las preferencias de cookies a través de la configuración de su navegador, aunque deshabilitar las cookies esenciales puede afectar la funcionalidad del sitio web."},
+      {"title": "Seguridad de datos", "body": "Implementamos medidas de seguridad técnicas y organizativas apropiadas para proteger su información personal contra acceso no autorizado, alteración, divulgación o destrucción. Estas medidas incluyen cifrado de datos en tránsito (HTTPS/TLS), autenticación segura con contraseñas hasheadas, controles de acceso en almacenamiento de archivos y revisiones de seguridad periódicas. Sin embargo, ningún método de transmisión por Internet es 100% seguro y no podemos garantizar una seguridad absoluta."},
+      {"title": "Retención de datos", "body": "Conservamos su información personal mientras su cuenta esté activa o según sea necesario para proporcionarle nuestros servicios. Sus archivos de modelos 3D cargados se almacenan de forma segura y pueden eliminarse en cualquier momento desde su panel de gestión de archivos. El historial de pedidos y los registros de transacciones se conservan con fines contables y de cumplimiento legal. Si solicita la eliminación de su cuenta, eliminaremos sus datos personales dentro de los 30 días, excepto cuando la retención sea requerida por ley."},
+      {"title": "Sus derechos", "body": "Usted tiene derecho a: acceder a la información personal que tenemos sobre usted; actualizar o corregir la información de su cuenta a través de la configuración de su perfil; solicitar la eliminación de su cuenta y datos personales; descargar sus archivos cargados en cualquier momento; darse de baja de las comunicaciones de marketing; y presentar una queja ante una autoridad de protección de datos. Para ejercer cualquiera de estos derechos, contáctenos en support@thecybernav.com."},
+      {"title": "Privacidad de menores", "body": "Nuestros servicios no están destinados a menores de 16 años. No recopilamos conscientemente información personal de menores de 16 años. Si descubrimos que hemos recopilado datos personales de un menor de 16 años, tomaremos medidas para eliminar esa información de manera inmediata."},
+      {"title": "Cambios en esta política", "body": "Podemos actualizar esta Política de Privacidad periódicamente para reflejar cambios en nuestras prácticas o por razones legales, operativas o regulatorias. Le notificaremos sobre cualquier cambio importante publicando la nueva política en esta página y actualizando la fecha de \"Última actualización\". Su uso continuado de nuestros servicios después de cualquier cambio constituye su aceptación de la política actualizada."},
+      {"title": "Contáctenos", "body": "Si tiene alguna pregunta sobre esta Política de Privacidad o nuestras prácticas de datos, contáctenos en support@thecybernav.com. Responderemos a su consulta dentro de un plazo razonable."}
+    ]
+  },
+  "terms": {
+    "badge": "Términos de Servicio",
+    "title": "Términos de Servicio",
+    "subtitle": "Por favor lea estos términos cuidadosamente antes de utilizar nuestros servicios",
+    "lastUpdated": "Última actualización: febrero de 2026",
+    "sections": [
+      {"title": "Aceptación de los términos", "body": "Al acceder o utilizar el sitio web y los servicios de TheCyberNav, usted acepta quedar vinculado por estos Términos de Servicio. Si no está de acuerdo con estos términos, por favor no utilice nuestros servicios. Nos reservamos el derecho de modificar estos términos en cualquier momento, y su uso continuado de la plataforma constituye la aceptación de cualquier cambio."},
+      {"title": "Descripción del servicio", "body": "TheCyberNav proporciona una plataforma en línea para servicios de impresión 3D, incluyendo: generación instantánea de cotizaciones para modelos 3D; impresión 3D profesional en diversos materiales (PLA+, ABS, PETG, PETG-CF y más); gestión y seguimiento de pedidos a través de un portal de cliente; almacenamiento y gestión segura de archivos de modelos 3D; y atención al cliente para consultas relacionadas con la impresión. Nos esforzamos por proporcionar cotizaciones precisas e impresiones de alta calidad, pero los resultados reales pueden variar según la complejidad del modelo y las especificaciones."},
+      {"title": "Registro de cuenta", "body": "Para acceder a ciertas funciones, debe crear una cuenta. Usted acepta: proporcionar información de registro precisa y completa; mantener la seguridad de las credenciales de su cuenta; notificarnos inmediatamente sobre cualquier acceso no autorizado; y aceptar la responsabilidad de todas las actividades bajo su cuenta. Nos reservamos el derecho de suspender o cancelar cuentas que violen estos términos o participen en actividades fraudulentas."},
+      {"title": "Pedidos y precios", "body": "Todos los precios se muestran en Libras Egipcias (EGP). Las cotizaciones se generan automáticamente basándose en el análisis del modelo y son válidas durante el período especificado. El precio final puede diferir si las especificaciones de impresión cambian. Los métodos de pago aceptados incluyen Contra Reembolso, Vodafone Cash y InstaPay. Al realizar un pedido, usted acepta pagar el monto total incluyendo los gastos de envío aplicables. Los precios están sujetos a cambios sin previo aviso, pero los pedidos confirmados se respetarán al precio cotizado."},
+      {"title": "Carga de archivos y propiedad intelectual", "body": "Usted conserva todos los derechos de propiedad intelectual sobre los modelos 3D que carga. Al cargar archivos, nos otorga una licencia limitada para utilizarlos únicamente con el fin de prestar nuestros servicios de impresión (generación de cotizaciones, impresión y verificación de calidad). Usted declara que tiene el derecho de cargar e imprimir los modelos que envía, y que estos no infringen los derechos de propiedad intelectual de terceros. No compartiremos, venderemos ni utilizaremos sus diseños para ningún propósito que no sea el cumplimiento de sus pedidos."},
+      {"title": "Envío y entrega", "body": "Realizamos entregas a direcciones dentro de Egipto. Los tiempos de entrega estándar son de 2 a 5 días hábiles después de que el pedido se imprime y pasa la inspección de calidad. Los tiempos de entrega son estimaciones y pueden variar debido a factores fuera de nuestro control. Usted es responsable de proporcionar una dirección de envío precisa y completa. No somos responsables de retrasos causados por información de dirección incorrecta o intentos de entrega fallidos."},
+      {"title": "Cancelaciones y reembolsos", "body": "Los pedidos pueden cancelarse dentro de un período limitado después de su realización, antes de que comience la producción. Una vez que la impresión ha comenzado, los pedidos no pueden cancelarse. Si recibe una impresión defectuosa o incorrecta, contáctenos dentro de los 7 días posteriores a la entrega. Ofreceremos una reimpresión o reembolso a nuestra discreción después de revisar el problema. Los reembolsos, cuando sean aprobados, se procesarán a través del método de pago original dentro de 14 días hábiles."},
+      {"title": "Usos prohibidos", "body": "Usted acepta no utilizar nuestros servicios para: imprimir artículos que sean ilegales según la ley egipcia; producir armas, componentes de armas o artículos peligrosos; crear artículos que infrinjan derechos de propiedad intelectual; cargar archivos que contengan malware o código malicioso; intentar realizar ingeniería inversa o explotar nuestra plataforma; participar en actividades fraudulentas o engañosas; o acosar, abusar o dañar a otros usuarios o a nuestro personal. Nos reservamos el derecho de rechazar cualquier pedido a nuestra discreción."},
+      {"title": "Limitación de responsabilidad", "body": "En la máxima medida permitida por la ley, TheCyberNav no será responsable de ningún daño indirecto, incidental, especial, consecuente o punitivo que surja de su uso de nuestros servicios. Nuestra responsabilidad total por cualquier reclamación no excederá el monto que usted pagó por el pedido específico que dio origen a la reclamación. No garantizamos que los artículos impresos sean adecuados para ningún propósito particular, y usted utiliza los artículos impresos bajo su propio riesgo."},
+      {"title": "Ley aplicable", "body": "Estos Términos de Servicio se rigen e interpretan de acuerdo con las leyes de la República Árabe de Egipto. Cualquier disputa que surja de o esté relacionada con estos términos o su uso de nuestros servicios estará sujeta a la jurisdicción exclusiva de los tribunales de El Cairo, Egipto."},
+      {"title": "Cambios en los términos", "body": "Nos reservamos el derecho de actualizar o modificar estos Términos de Servicio en cualquier momento. Los cambios importantes se comunicarán a través de nuestro sitio web o por correo electrónico a los usuarios registrados. Su uso continuado de nuestros servicios después de dichas modificaciones constituye su aceptación de los términos actualizados. Le recomendamos revisar estos términos periódicamente."},
+      {"title": "Contáctenos", "body": "Si tiene alguna pregunta sobre estos Términos de Servicio, contáctenos en support@thecybernav.com. Nos esforzamos por responder a todas las consultas dentro de un plazo razonable."}
+    ]
+  },
+  "cities": {
+    "label": "Gobernación",
+    "placeholder": "Seleccionar gobernación",
+    "cairo": "El Cairo",
+    "giza": "Guiza",
+    "alexandria": "Alejandría",
+    "qalyubia": "Qalyubia",
+    "dakahlia": "Dakahlia",
+    "sharqia": "Sharqia",
+    "monufia": "Monufia",
+    "gharbia": "Gharbia",
+    "kafrElSheikh": "Kafr El-Sheikh",
+    "beheira": "Beheira",
+    "damietta": "Damieta",
+    "portSaid": "Port Said",
+    "ismailia": "Ismailia",
+    "suez": "Suez",
+    "northSinai": "Sinaí del Norte",
+    "southSinai": "Sinaí del Sur",
+    "redSea": "Mar Rojo",
+    "newValley": "Nuevo Valle",
+    "matrouh": "Matrouh",
+    "fayoum": "Fayoum",
+    "beniSuef": "Beni Suef",
+    "minya": "Minya",
+    "assiut": "Assiut",
+    "sohag": "Sohag",
+    "qena": "Qena",
+    "luxor": "Luxor",
+    "aswan": "Asuán"
   }
 }

@@ -7,7 +7,7 @@ import { QuotesTable } from "@/components/portal/QuotesTable";
 import type { Quote } from "@prisma/client";
 
 export const metadata = {
-  title: "Quotes - PrintQuote Portal",
+  title: "Quotes - TheCyberNav Portal",
   description: "View your saved quotes",
 };
 

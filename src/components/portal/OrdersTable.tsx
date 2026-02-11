@@ -31,6 +31,7 @@ interface OrdersTableProps {
 export function OrdersTable({ orders, showViewAll = false }: OrdersTableProps) {
   const locale = useLocale();
   const t = useTranslations("portal.orders");
+  const statusT = useTranslations("portal.orders.statuses");
 
   const formatDate = (dateString: string) => {
     return new Date(dateString).toLocaleDateString(locale, {
@@ -45,10 +46,6 @@ export function OrdersTable({ orders, showViewAll = false }: OrdersTableProps) {
       style: "currency",
       currency: currency,
     }).format(amount);
-  };
-
-  const formatStatus = (status: string) => {
-    return status.replace(/_/g, " ").toLowerCase().replace(/\b\w/g, (l) => l.toUpperCase());
   };
 
   if (orders.length === 0) {
@@ -85,7 +82,7 @@ export function OrdersTable({ orders, showViewAll = false }: OrdersTableProps) {
               <TableCell>{formatDate(order.createdAt)}</TableCell>
               <TableCell>
                 <Badge variant={getOrderStatusVariant(order.status)}>
-                  {formatStatus(order.status)}
+                  {statusT(order.status)}
                 </Badge>
               </TableCell>
               <TableCell>{order.itemCount || "-"}</TableCell>

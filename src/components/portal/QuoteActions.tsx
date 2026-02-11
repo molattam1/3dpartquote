@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { useRouter } from "next/navigation";
-import { useLocale } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { ShoppingCart, Check } from "lucide-react";
 import { useCart, CartItem } from "@/components/providers/CartProvider";
 import { Button } from "@/components/ui/button";
@@ -34,6 +34,7 @@ export function QuoteActions({
 }: QuoteActionsProps) {
   const router = useRouter();
   const locale = useLocale();
+  const t = useTranslations("portal.quoteActions");
   const { addItem } = useCart();
   const [addedToCart, setAddedToCart] = React.useState(false);
 
@@ -76,19 +77,19 @@ export function QuoteActions({
       >
         {addedToCart ? (
           <>
-            <Check className="w-4 h-4 mr-2" />
-            Added to Cart
+            <Check className="w-4 h-4 me-2" />
+            {t("addedToCart")}
           </>
         ) : (
           <>
-            <ShoppingCart className="w-4 h-4 mr-2" />
-            Add to Cart
+            <ShoppingCart className="w-4 h-4 me-2" />
+            {t("addToCart")}
           </>
         )}
       </Button>
       {addedToCart && (
         <Button onClick={handleGoToCart} variant="ghost">
-          Go to Cart
+          {t("goToCart")}
         </Button>
       )}
     </div>

@@ -33,7 +33,8 @@
       "signUp": "注册",
       "viewDashboard": "查看控制面板",
       "user": "用户",
-      "language": "语言"
+      "language": "语言",
+      "cart": "购物车"
     }
   },
   "home": {
@@ -87,7 +88,7 @@
         },
         {
           "title": "多种材料",
-          "description": "从PLA、ABS、PETG、TPU等中选择。每种材料都是针对特定应用和性能特性精选的。"
+          "description": "从PLA+、ABS、PETG、PETG-CF等中选择。每种材料都是针对特定应用和性能特性精选的。"
         },
         {
           "title": "专家支持",
@@ -100,7 +101,7 @@
       "subtitle": "适用于各种应用的专业级耗材",
       "items": [
         {
-          "name": "PLA",
+          "name": "PLA+",
           "description": "多功能且环保，非常适合原型和装饰物品。",
           "properties": ["可生物降解", "易于打印", "色彩鲜艳"]
         },
@@ -115,9 +116,14 @@
           "properties": ["耐化学品", "食品安全", "柔韧"]
         },
         {
-          "name": "TPU",
-          "description": "柔韧且类似橡胶，非常适合垫片、密封件和可穿戴设备。",
-          "properties": ["高度柔韧", "耐磨", "减震"]
+          "name": "PETG-CF",
+          "description": "碳纤维增强 PETG，用于制造高强度、尺寸稳定的功能性零件。",
+          "properties": [
+            "高强度和高刚性",
+            "低翘曲和低收缩",
+            "耐热且耐化学腐蚀",
+            "轻量化，哑光表面"
+          ]
         }
       ]
     },
@@ -275,7 +281,7 @@
         },
         {
           "label": "材料",
-          "value": "PLA、ABS、PETG、TPU等"
+          "value": "PLA+、ABS、PETG、PETG-CF等"
         },
         {
           "label": "精度",
@@ -326,13 +332,15 @@
       "unavailable": "不可用"
     },
     "materials": {
-      "pla": "PLA - 简单，适合初学者",
-      "abs": "ABS - 坚韧，耐热",
-      "petg": "PETG - 耐用全能",
-      "tpu": "TPU - 柔性橡胶状",
-      "nylon": "NYLON - 强度高，低摩擦",
-      "asa": "ASA - 耐紫外线，耐候",
-      "pc": "PC - 最大冲击强度"
+      "pla+": "PLA+ - 简单，适合初学者",
+      "abs+": "ABS+ - 坚固，耐高温",
+      "petg": "PETG - 耐用，多用途",
+      "petg-cf": "PETG-CF - 高性能工程材料",
+      "nylon": "尼龙 - 强韧，耐磨，适合功能性零件",
+      "asa": "ASA - 耐紫外线，适合户外使用",
+      "pc": "PC - 极其坚固，高耐热性",
+      "tpu": "TPU - 柔韧，橡胶状材料",
+      "peek": "PEEK - 超高性能，耐极端高温和化学品"
     },
     "colors": {
       "white": "白色",
@@ -352,9 +360,11 @@
       "wait": "等待 {seconds}秒",
       "signIn": "登录",
       "signInToContinue": "登录以继续",
-      "save": "保存",
+      "save": "稍后保存",
       "saving": "保存中...",
-      "saved": "已保存"
+      "saved": "已保存！",
+      "addToCart": "加入购物车",
+      "addedToCart": "已加入购物车！"
     },
     "status": {
       "analyzing": "正在分析您的模型...",
@@ -371,10 +381,15 @@
       "estimatedPrice": "预估价格",
       "printTime": "打印时间",
       "material": "材料",
-      "layers": "层数",
-      "dimensions": "尺寸",
-      "breakdown": "价格明细",
-      "minutes": "分钟"
+      "minutes": "分钟",
+      "qualityGuarantee": "质量保证，否则免费重印",
+      "delivery": "快速配送",
+      "deliveryNote": "2-5个工作日内发货",
+      "includes": "包含内容",
+      "includesPrint": "专业3D打印",
+      "includesFinish": "后处理与清洁",
+      "includesPackaging": "安全包装与运输",
+      "includesSupport": "专属客户支持"
     },
     "breakdown": {
       "material": "材料",
@@ -436,22 +451,12 @@
     "customModeling": {
       "title": "定制3D建模",
       "description": "没有3D模型？我们的设计团队可以根据草图、照片或描述创建定制模型。包含完整的咨询服务。",
-      "features": [
-        "从零开始设计",
-        "模型修复和优化",
-        "技术咨询",
-        "多轮修改"
-      ]
+      "features": ["从零开始设计", "模型修复和优化", "技术咨询", "多轮修改"]
     },
     "volumeProduction": {
       "title": "批量生产",
       "description": "为企业和开发团队提供专用产能。定期订单、优先排程和批量折扣。",
-      "features": [
-        "批量订单折扣",
-        "专用生产时段",
-        "优先排程",
-        "定制SLA协议"
-      ]
+      "features": ["批量订单折扣", "专用生产时段", "优先排程", "定制SLA协议"]
     },
     "whyUs": {
       "instant": "即时在线报价",
@@ -468,6 +473,105 @@
     "notification": {
       "text": "想在新服务上线时收到通知吗？",
       "link": "联系我们"
+    }
+  },
+  "auth": {
+    "signIn": {
+      "title": "登录",
+      "subtitle": "欢迎回来！登录您的账户",
+      "continueWithGoogle": "使用 Google 继续",
+      "continueWithGitHub": "使用 GitHub 继续",
+      "orContinueWithEmail": "或使用邮箱继续",
+      "email": "邮箱",
+      "emailPlaceholder": "you@example.com",
+      "password": "密码",
+      "passwordPlaceholder": "输入您的密码",
+      "submit": "登录",
+      "noAccount": "还没有账户？",
+      "signUpLink": "注册",
+      "errorInvalid": "邮箱或密码无效",
+      "errorGeneric": "发生错误，请重试。",
+      "errorAuth": "认证失败，请重试。",
+      "termsAgreement": {
+        "prefix": "登录即表示您同意我们的",
+        "terms": "服务条款",
+        "and": "和",
+        "privacy": "隐私政策"
+      }
+    },
+    "signUp": {
+      "title": "创建账户",
+      "subtitle": "注册免费账户开始使用",
+      "continueWithGoogle": "使用 Google 继续",
+      "continueWithGitHub": "使用 GitHub 继续",
+      "orContinueWithEmail": "或使用邮箱继续",
+      "fullName": "全名",
+      "fullNamePlaceholder": "张三",
+      "email": "邮箱",
+      "emailPlaceholder": "you@example.com",
+      "password": "密码",
+      "passwordPlaceholder": "至少8个字符",
+      "passwordHelper": "必须包含大小写字母和数字",
+      "confirmPassword": "确认密码",
+      "confirmPasswordPlaceholder": "再次输入密码",
+      "submit": "创建账户",
+      "hasAccount": "已有账户？",
+      "signInLink": "登录",
+      "errorPasswordsMismatch": "密码不匹配",
+      "errorPasswordLength": "密码至少需要8个字符",
+      "errorRegistration": "注册失败",
+      "errorGeneric": "发生错误，请重试。",
+      "errorRecaptcha": "reCAPTCHA 验证失败，请重试。",
+      "termsAgreement": {
+        "prefix": "创建账户即表示您同意我们的",
+        "terms": "服务条款",
+        "and": "和",
+        "privacy": "隐私政策"
+      }
+    }
+  },
+  "contact": {
+    "badge": "联系我们",
+    "hero": {
+      "title": "联系我们",
+      "subtitle": "我们很乐意听到您的声音。无论您对我们的服务、价格或其他任何问题有疑问，我们的团队都随时准备为您解答。"
+    },
+    "info": {
+      "emailLabel": "发送邮件",
+      "email": "support@thecybernav.com",
+      "phoneLabel": "致电我们",
+      "phone": "01200000000",
+      "hoursLabel": "工作时间",
+      "hours": "周日 - 周四：上午9点 - 下午6点"
+    },
+    "form": {
+      "title": "给我们留言",
+      "subtitle": "填写表单，我们将在24小时内回复您。",
+      "name": "全名",
+      "namePlaceholder": "您的全名",
+      "email": "电子邮箱",
+      "emailPlaceholder": "you@example.com",
+      "phone": "电话号码（可选）",
+      "phonePlaceholder": "+20 xxx xxx xxxx",
+      "subject": "主题",
+      "subjectPlaceholder": "我们能如何帮助您？",
+      "message": "消息",
+      "messagePlaceholder": "告诉我们您的项目...",
+      "send": "发送消息",
+      "sending": "发送中...",
+      "success": "消息发送成功！",
+      "successDescription": "我们将在24小时内回复您。",
+      "error": "消息发送失败，请重试。",
+      "validationName": "姓名至少需要2个字符",
+      "validationEmail": "请输入有效的电子邮箱",
+      "validationSubject": "主题至少需要3个字符",
+      "validationMessage": "消息至少需要10个字符"
+    },
+    "cta": {
+      "title": "准备好开始您的项目了吗？",
+      "description": "获取3D打印需求的即时报价。无需承诺，无隐藏费用。",
+      "primary": "获取即时报价",
+      "secondary": "查看我们的服务"
     }
   },
   "portal": {
@@ -522,7 +626,17 @@
       "items": "商品",
       "total": "总计",
       "noOrders": "未找到订单。先获取报价吧！",
-      "viewAll": "查看所有订单"
+      "viewAll": "查看所有订单",
+      "statuses": {
+        "PENDING": "待处理",
+        "CONFIRMED": "已确认",
+        "PROCESSING": "处理中",
+        "PRINTING": "打印中",
+        "QUALITY_CHECK": "质量检查",
+        "SHIPPED": "已发货",
+        "DELIVERED": "已交付",
+        "CANCELLED": "已取消"
+      }
     },
     "quotes": {
       "title": "报价",
@@ -535,7 +649,29 @@
       "items": "商品",
       "total": "总计",
       "noQuotes": "未找到报价。上传3D文件开始吧！",
-      "viewAll": "查看所有报价"
+      "viewAll": "查看所有报价",
+      "statuses": {
+        "DRAFT": "草稿",
+        "SENT": "已发送",
+        "ACCEPTED": "已接受",
+        "EXPIRED": "已过期",
+        "REJECTED": "已拒绝"
+      }
+    },
+    "quoteDetail": {
+      "backToQuotes": "返回报价列表",
+      "createdOn": "创建于 {date}",
+      "expired": "已过期",
+      "summary": "报价摘要",
+      "totalAmount": "总金额",
+      "items": "项目",
+      "validUntil": "有效期至",
+      "status": "状态",
+      "itemsTitle": "项目",
+      "qty": "数量：{count}",
+      "infill": "填充",
+      "layer": "层",
+      "notes": "备注"
     },
     "profile": {
       "title": "个人资料设置",
@@ -556,6 +692,54 @@
       "success": "个人资料更新成功！",
       "saveChanges": "保存更改"
     },
+    "orderDetail": {
+      "backToOrders": "返回订单列表",
+      "successTitle": "订单提交成功！",
+      "successDescription": "我们会在订单进展时通过邮件通知您。",
+      "placedOn": "下单时间：{date}",
+      "orderProgress": "订单进度",
+      "orderSummary": "订单摘要",
+      "totalAmount": "总金额",
+      "items": "商品",
+      "payment": "支付",
+      "paymentStatus": "支付状态",
+      "infill": "填充",
+      "layer": "层高",
+      "qty": "数量",
+      "unitPrice": "单价",
+      "quantity": "数量",
+      "orderNotes": "订单备注",
+      "shippingDetails": "配送详情",
+      "name": "姓名",
+      "phone": "电话",
+      "address": "地址",
+      "paymentInfo": "支付信息",
+      "method": "方式",
+      "status": "状态",
+      "reference": "参考号",
+      "paymentMethods": {
+        "CASH": "货到付款",
+        "VODAFONE_CASH": "Vodafone Cash",
+        "INSTAPAY": "InstaPay"
+      },
+      "paymentStatuses": {
+        "PENDING": "待付款",
+        "PAID": "已付款",
+        "FAILED": "付款失败",
+        "REFUNDED": "已退款"
+      },
+      "timeline": {
+        "PENDING": "已接收",
+        "CONFIRMED": "已确认",
+        "PROCESSING": "处理中",
+        "PRINTING": "打印中",
+        "QUALITY_CHECK": "质检中",
+        "SHIPPED": "已发货",
+        "DELIVERED": "已送达",
+        "cancelled": "订单已取消",
+        "cancelledNote": "此订单已取消。如需帮助请联系客服。"
+      }
+    },
     "files": {
       "title": "文件",
       "subtitle": "管理您上传的3D文件",
@@ -572,7 +756,193 @@
       "dropHere": "将文件放在这里",
       "orBrowse": "或点击浏览 (STL, OBJ, 3MF, STEP)",
       "maxSize": "最大文件大小：{size}MB",
-      "uploadCount": "上传 {count} 个文件"
+      "uploadCount": "上传 {count} 个文件",
+      "errorUnsupportedType": "不支持文件类型 {extension}。可接受的类型：{accepted}",
+      "errorFileTooLarge": "文件 {fileName} 太大。最大大小为 {maxSize}MB。",
+      "errorUploadFailed": "上传失败"
+    },
+    "quoteActions": {
+      "addedToCart": "已加入购物车",
+      "addToCart": "加入购物车",
+      "goToCart": "前往购物车"
+    },
+    "orderActions": {
+      "confirmMessage": "确定要取消此订单吗？此操作无法撤销。",
+      "confirmYes": "是的，取消订单",
+      "confirmNo": "不，保留订单",
+      "cancelOrder": "取消订单",
+      "cancellationAvailable": "取消功能可用时间：{time}",
+      "cancelFailed": "取消订单失败",
+      "errorGeneric": "发生错误，请重试。"
+    },
+    "header": {
+      "searchPlaceholder": "搜索订单、报价、文件...",
+      "userFallback": "用户"
+    },
+    "checkout": {
+      "title": "结账",
+      "subtitle": "完成您的订单详情",
+      "backToCart": "返回购物车",
+      "shippingInfo": "收货信息",
+      "fullName": "全名 *",
+      "fullNamePlaceholder": "输入您的全名",
+      "phone": "电话号码 *",
+      "phonePlaceholder": "输入您的电话号码",
+      "deliveryAddress": "收货地址 *",
+      "useSavedAddress": "使用已保存的地址",
+      "addressCity": "城市 *",
+      "addressCityPlaceholder": "例如：开罗",
+      "addressArea": "区域 / 地区",
+      "addressAreaPlaceholder": "例如：纳赛尔城",
+      "addressStreet": "街道 *",
+      "addressStreetPlaceholder": "街道名称和门牌号",
+      "addressBuilding": "楼栋",
+      "addressBuildingPlaceholder": "楼栋名称/编号",
+      "addressFloor": "楼层",
+      "addressFloorPlaceholder": "例如：3",
+      "addressApartment": "公寓",
+      "addressApartmentPlaceholder": "例如：5A",
+      "orderNotes": "订单备注（可选）",
+      "orderNotesPlaceholder": "您订单的任何特殊说明",
+      "paymentMethod": "支付方式",
+      "comingSoon": "即将推出",
+      "paymentMethods": {
+        "CASH": "货到付款",
+        "CASH_DESC": "订单送达时付款",
+        "VODAFONE_CASH": "Vodafone Cash",
+        "VODAFONE_CASH_DESC": "通过Vodafone Cash移动钱包支付",
+        "INSTAPAY": "InstaPay",
+        "INSTAPAY_DESC": "通过InstaPay银行转账支付"
+      },
+      "paymentDisclaimer": "我们的团队将与您联系以完成付款流程。",
+      "deliveryMethodTitle": "配送方式",
+      "deliveryMethods": {
+        "BOSTA": "Bosta",
+        "BOSTA_DESC": "标准配送（2-5个工作日）",
+        "EXPRESS": "快递",
+        "EXPRESS_DESC": "当日送达，通过WhatsApp沟通",
+        "EXPRESS_NOTE": "通过WhatsApp"
+      },
+      "orderSummary": "订单摘要",
+      "subtotal": "小计",
+      "delivery": "配送",
+      "deliveryFree": "免费",
+      "total": "总计",
+      "placeOrder": "下单",
+      "termsPrefix": "下单即表示您同意我们的",
+      "termsLink": "服务条款",
+      "termsAnd": "和",
+      "privacyLink": "隐私政策",
+      "emptyCart": "您的购物车是空的",
+      "emptyCartDescription": "结账前请先将商品加入购物车",
+      "goToCart": "前往购物车",
+      "errorEmptyCart": "您的购物车是空的",
+      "errorRequiredFields": "请填写所有必填字段",
+      "errorCreateOrder": "创建订单失败",
+      "errorGeneric": "发生错误，请重试。"
     }
+  },
+  "emails": {
+    "orderStatusUpdate": {
+      "subject": "订单更新 - {orderNumber}",
+      "heading": "订单更新",
+      "greeting": "{name}，您好，",
+      "message": "您的订单 {orderNumber} 已更新。",
+      "statusLabel": "状态：",
+      "trackingLabel": "快递单号：",
+      "trackShipment": "追踪物流",
+      "viewOrder": "查看订单详情",
+      "footer": "© {year} TheCyberNav。保留所有权利。如有疑问，请回复此邮件或联系客服。",
+      "statuses": {
+        "PENDING": "您的订单已收到，正在等待确认。",
+        "CONFIRMED": "您的订单已确认！我们正在准备生产。",
+        "PROCESSING": "您的订单正在处理中，准备进行打印。",
+        "PRINTING": "您的订单正在打印中！",
+        "QUALITY_CHECK": "您的订单已打印完成，正在进行质量检查。",
+        "SHIPPED": "您的订单已发货！正在运送途中。",
+        "DELIVERED": "您的订单已送达。希望您满意！",
+        "CANCELLED": "您的订单已取消。"
+      },
+      "statusNames": {
+        "PENDING": "待处理",
+        "CONFIRMED": "已确认",
+        "PROCESSING": "处理中",
+        "PRINTING": "打印中",
+        "QUALITY_CHECK": "质量检查",
+        "SHIPPED": "已发货",
+        "DELIVERED": "已送达",
+        "CANCELLED": "已取消"
+      }
+    }
+  },
+  "privacy": {
+    "badge": "隐私政策",
+    "title": "隐私政策",
+    "subtitle": "我们如何收集、使用和保护您的个人信息",
+    "lastUpdated": "最后更新：2026年2月",
+    "sections": [
+      {"title": "简介", "body": "欢迎访问 TheCyberNav（以下简称\u201c我们\u201d）。我们致力于保护您的隐私并确保您个人信息的安全。本隐私政策说明了当您使用我们的3D打印服务和网站时，我们如何收集、使用、披露和保护您的信息。"},
+      {"title": "我们收集的信息", "body": "我们收集您直接提供给我们的信息，包括：创建账户时的姓名、电子邮件地址、电话号码和公司名称；下订单时的收货地址；您上传用于报价和打印的3D模型文件（STL、OBJ、3MF、STEP）；支付信息和交易记录；以及您通过联系表单或支持渠道发送给我们的通信内容。我们还会在您访问我们的网站时自动收集某些信息，包括您的IP地址、浏览器类型、设备信息以及通过Cookie和类似技术收集的使用数据。"},
+      {"title": "我们如何使用您的信息", "body": "我们使用收集的信息用于：处理和执行您的3D打印订单；为您上传的模型生成即时报价；就订单、报价和账户更新与您沟通；向您发送促销邮件和服务通知（您可以随时取消订阅）；改进我们的服务、网站和用户体验；分析使用模式并优化我们的平台；遵守法律义务并保护我们的权利；以及提供客户支持。"},
+      {"title": "第三方服务", "body": "我们使用可信赖的第三方服务来运营我们的平台：Amazon Web Services (AWS S3) 用于安全存储您的3D模型文件；Google 和 GitHub 用于您选择使用这些提供商登录时的 OAuth 身份验证；Google Analytics 用于匿名网站使用分析；以及 Resend 用于发送事务性电子邮件（订单确认、状态更新）。这些服务有各自的隐私政策，我们建议您查阅。我们不会将您的个人信息出售给第三方。"},
+      {"title": "Cookie 与追踪", "body": "我们使用 Cookie 和类似的追踪技术来维护您的会话、记住您的偏好设置并分析网站使用情况。必要的 Cookie 是网站正常运行所必需的（身份验证、语言偏好）。分析 Cookie 帮助我们了解访客如何与我们的网站互动。您可以通过浏览器设置控制 Cookie 偏好，但禁用必要的 Cookie 可能会影响网站功能。"},
+      {"title": "数据安全", "body": "我们采取适当的技术和组织安全措施，保护您的个人信息免受未经授权的访问、更改、披露或销毁。这些措施包括传输中的数据加密（HTTPS/TLS）、使用哈希密码的安全身份验证、文件存储的访问控制以及定期安全审查。但是，互联网上没有任何传输方法是100%安全的，我们无法保证绝对安全。"},
+      {"title": "数据保留", "body": "只要您的账户处于活跃状态或为向您提供服务所需，我们就会保留您的个人信息。您上传的3D模型文件安全存储，可随时从文件管理面板中删除。订单历史和交易记录因会计和法律合规目的而保留。如果您请求删除账户，我们将在30天内删除您的个人数据，法律要求保留的情况除外。"},
+      {"title": "您的权利", "body": "您有权：访问我们持有的关于您的个人信息；通过个人资料设置更新或更正您的账户信息；请求删除您的账户和个人数据；随时下载您上传的文件；退出营销通信；以及向数据保护机构提出投诉。如需行使任何这些权利，请通过 support@thecybernav.com 联系我们。"},
+      {"title": "儿童隐私", "body": "我们的服务不面向16岁以下的儿童。我们不会故意收集16岁以下儿童的个人信息。如果我们发现收集了16岁以下儿童的个人数据，我们将立即采取措施删除该信息。"},
+      {"title": "政策变更", "body": "我们可能会不时更新本隐私政策，以反映我们实践的变化或出于法律、运营或监管原因。我们将通过在本页面发布新政策并更新\u201c最后更新\u201d日期来通知您任何重大变更。您在任何变更后继续使用我们的服务即表示您接受更新后的政策。"},
+      {"title": "联系我们", "body": "如果您对本隐私政策或我们的数据处理实践有任何疑问，请通过 support@thecybernav.com 联系我们。我们将在合理的时间内回复您的咨询。"}
+    ]
+  },
+  "terms": {
+    "badge": "服务条款",
+    "title": "服务条款",
+    "subtitle": "使用我们的服务前请仔细阅读这些条款",
+    "lastUpdated": "最后更新：2026年2月",
+    "sections": [
+      {"title": "条款接受", "body": "通过访问或使用 TheCyberNav 的网站和服务，您同意受这些服务条款的约束。如果您不同意这些条款，请不要使用我们的服务。我们保留随时修改这些条款的权利，您继续使用平台即表示接受任何变更。"},
+      {"title": "服务说明", "body": "TheCyberNav 提供3D打印服务的在线平台，包括：3D模型的即时报价生成；使用各种材料（PLA+、ABS、PETG、PETG-CF 等）的专业3D打印；通过客户门户进行订单管理和追踪；3D模型文件的安全存储和管理；以及打印相关咨询的客户支持。我们努力提供准确的报价和高质量的打印成品，但实际结果可能因模型复杂度和规格而有所不同。"},
+      {"title": "账户注册", "body": "要访问某些功能，您必须创建账户。您同意：提供准确完整的注册信息；维护账户凭据的安全性；发现任何未经授权的访问时立即通知我们；并对您账户下的所有活动承担责任。我们保留暂停或终止违反这些条款或从事欺诈活动的账户的权利。"},
+      {"title": "订单与定价", "body": "所有价格以埃及镑（EGP）显示。报价根据模型分析自动生成，在指定期限内有效。如果打印规格发生变化，最终价格可能有所不同。接受的支付方式包括货到付款、Vodafone Cash 和 InstaPay。下订单即表示您同意支付包含适用运费在内的总金额。价格可能在不另行通知的情况下变更，但已确认的订单将按报价执行。"},
+      {"title": "文件上传与知识产权", "body": "您保留对所上传3D模型的所有知识产权。通过上传文件，您授予我们有限许可，仅用于提供我们的打印服务（生成报价、打印和质量验证）。您声明您有权上传和打印所提交的模型，且这些模型不侵犯任何第三方的知识产权。我们不会出于履行您订单之外的任何目的分享、出售或使用您的设计。"},
+      {"title": "配送与交付", "body": "我们向埃及境内的地址配送订单。标准配送时间为订单打印完成并通过质量检验后的2-5个工作日。配送时间为预估值，可能因我们无法控制的因素而有所变化。您有责任提供准确完整的收货地址。我们不对因地址信息错误或配送失败造成的延迟承担责任。"},
+      {"title": "取消与退款", "body": "订单可在下单后的有限时间窗口内、生产开始前取消。一旦打印开始，订单将无法取消。如果您收到有缺陷或错误的打印品，请在收货后7天内联系我们。我们将在审查问题后酌情提供重新打印或退款。经批准的退款将在14个工作日内通过原始支付方式处理。"},
+      {"title": "禁止用途", "body": "您同意不将我们的服务用于：打印违反埃及法律的物品；生产武器、武器组件或危险物品；制造侵犯知识产权的物品；上传包含恶意软件或恶意代码的文件；试图对我们的平台进行逆向工程或攻击；从事欺诈或欺骗性活动；或骚扰、虐待或伤害其他用户或我们的员工。我们保留自行决定拒绝任何订单的权利。"},
+      {"title": "责任限制", "body": "在法律允许的最大范围内，TheCyberNav 不对因您使用我们的服务而产生的任何间接、附带、特殊、后果性或惩罚性损害承担责任。我们对任何索赔的总责任不超过您为引起索赔的特定订单所支付的金额。我们不保证打印物品适用于任何特定目的，您使用打印物品的风险由您自行承担。"},
+      {"title": "管辖法律", "body": "本服务条款受阿拉伯埃及共和国法律管辖并依其解释。因本条款或您使用我们服务而产生或与之相关的任何争议，应受开罗（埃及）法院的专属管辖。"},
+      {"title": "条款变更", "body": "我们保留随时更新或修改本服务条款的权利。重大变更将通过我们的网站或向注册用户发送电子邮件进行通知。您在此类修改后继续使用我们的服务即表示您接受更新后的条款。我们建议您定期查阅这些条款。"},
+      {"title": "联系我们", "body": "如果您对本服务条款有任何疑问，请通过 support@thecybernav.com 联系我们。我们将尽力在合理的时间内回复所有咨询。"}
+    ]
+  },
+  "cities": {
+    "label": "省份",
+    "placeholder": "选择省份",
+    "cairo": "开罗",
+    "giza": "吉萨",
+    "alexandria": "亚历山大",
+    "qalyubia": "盖勒尤卜",
+    "dakahlia": "达卡利亚",
+    "sharqia": "沙尔基亚",
+    "monufia": "米努菲亚",
+    "gharbia": "加比亚",
+    "kafrElSheikh": "谢赫村",
+    "beheira": "布海拉",
+    "damietta": "杜姆亚特",
+    "portSaid": "塞得港",
+    "ismailia": "伊斯梅利亚",
+    "suez": "苏伊士",
+    "northSinai": "北西奈",
+    "southSinai": "南西奈",
+    "redSea": "红海",
+    "newValley": "新河谷",
+    "matrouh": "马特鲁",
+    "fayoum": "法尤姆",
+    "beniSuef": "贝尼苏韦夫",
+    "minya": "明亚",
+    "assiut": "艾斯尤特",
+    "sohag": "索哈杰",
+    "qena": "基纳",
+    "luxor": "卢克索",
+    "aswan": "阿斯旺"
   }
 }

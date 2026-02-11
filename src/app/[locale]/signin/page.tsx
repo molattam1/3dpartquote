@@ -2,8 +2,8 @@ import { Suspense } from "react";
 import { SignInForm } from "@/components/auth/SignInForm";
 
 export const metadata = {
-  title: "Sign In - PrintQuote",
-  description: "Sign in to your PrintQuote account",
+  title: "Sign In - TheCyberNav",
+  description: "Sign in to your TheCyberNav account",
 };
 
 export default function SignInPage() {

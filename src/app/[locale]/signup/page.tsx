@@ -1,17 +1,19 @@
-import { Suspense } from "react";
-import { SignUpForm } from "@/components/auth/SignUpForm";
+"use client";
 
-export const metadata = {
-  title: "Sign Up - PrintQuote",
-  description: "Create your PrintQuote account",
-};
+import { Suspense } from "react";
+import { GoogleReCaptchaProvider } from "react-google-recaptcha-v3";
+import { SignUpForm } from "@/components/auth/SignUpForm";
 
 export default function SignUpPage() {
   return (
     <div className="min-h-screen flex items-center justify-center px-4 py-20">
-      <Suspense fallback={<div className="text-zinc-400">Loading...</div>}>
-        <SignUpForm />
-      </Suspense>
+      <GoogleReCaptchaProvider
+        reCaptchaKey={process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY ?? ""}
+      >
+        <Suspense fallback={<div className="text-zinc-400">Loading...</div>}>
+          <SignUpForm />
+        </Suspense>
+      </GoogleReCaptchaProvider>
     </div>
   );
 }

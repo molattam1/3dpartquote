@@ -42,10 +42,10 @@ export function FileUploader({
     for (const file of files) {
       const extension = "." + file.name.split(".").pop()?.toLowerCase();
       if (!acceptedExtensions.includes(extension)) {
-        return `File type ${extension} is not supported. Accepted: ${accept}`;
+        return t("errorUnsupportedType", { extension, accepted: accept });
       }
       if (file.size > maxBytes) {
-        return `File ${file.name} is too large. Maximum size is ${maxSize}MB.`;
+        return t("errorFileTooLarge", { fileName: file.name, maxSize: String(maxSize) });
       }
     }
     return null;
@@ -93,7 +93,7 @@ export function FileUploader({
       await onUpload(selectedFiles);
       setSelectedFiles([]);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Upload failed");
+      setError(err instanceof Error ? err.message : t("errorUploadFailed"));
     } finally {
       setIsUploading(false);
     }

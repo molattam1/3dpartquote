@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { XCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
@@ -19,6 +20,7 @@ export function OrderActions({
   createdAt,
 }: OrderActionsProps) {
   const router = useRouter();
+  const t = useTranslations("portal.orderActions");
   const [isCancelling, setIsCancelling] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
   const [timeRemaining, setTimeRemaining] = React.useState<number | null>(null);
@@ -71,7 +73,7 @@ export function OrderActions({
       const data = await response.json();
 
       if (!response.ok) {
-        setError(data.error || "Failed to cancel order");
+        setError(data.error || t("cancelFailed"));
         setShowConfirm(false);
         setIsCancelling(false);
         return;
@@ -80,7 +82,7 @@ export function OrderActions({
       // Refresh the page to show updated status
       router.refresh();
     } catch {
-      setError("An error occurred. Please try again.");
+      setError(t("errorGeneric"));
       setShowConfirm(false);
       setIsCancelling(false);
     }
@@ -106,8 +108,7 @@ export function OrderActions({
       {showConfirm ? (
         <div className="p-4 rounded-lg bg-red-500/10 border border-red-500/20">
           <p className="text-white mb-3">
-            Are you sure you want to cancel this order? This action cannot be
-            undone.
+            {t("confirmMessage")}
           </p>
           <div className="flex gap-3">
             <Button
@@ -115,26 +116,26 @@ export function OrderActions({
               isLoading={isCancelling}
               variant="danger"
             >
-              Yes, Cancel Order
+              {t("confirmYes")}
             </Button>
             <Button
               onClick={() => setShowConfirm(false)}
               variant="ghost"
               disabled={isCancelling}
             >
-              No, Keep Order
+              {t("confirmNo")}
             </Button>
           </div>
         </div>
       ) : (
         <div className="flex items-center gap-4">
           <Button onClick={handleCancel} variant="danger">
-            <XCircle className="w-4 h-4 mr-2" />
-            Cancel Order
+            <XCircle className="w-4 h-4 me-2" />
+            {t("cancelOrder")}
           </Button>
           {timeRemaining && (
             <span className="text-sm text-zinc-400">
-              Cancellation available for {formatTimeRemaining(timeRemaining)}
+              {t("cancellationAvailable", { time: formatTimeRemaining(timeRemaining) })}
             </span>
           )}
         </div>

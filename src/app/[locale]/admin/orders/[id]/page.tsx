@@ -17,8 +17,7 @@ import {
   Mail,
 } from "lucide-react";
 
-import type { OrderItem } from "@prisma/client";
-
+import type { Prisma } from "@prisma/client";
 export const dynamic = "force-dynamic";
 
 interface AdminOrderDetailPageProps {
@@ -53,6 +52,15 @@ export default async function AdminOrderDetailPage({
       minute: "2-digit",
     });
   };
+
+  type OrderWithItems = Prisma.OrderGetPayload<{
+    include: {
+      items: true;
+      user: { select: { name: true; email: true; phone: true } };
+    };
+  }>;
+
+  type OrderItem = OrderWithItems["items"][number];
 
   return (
     <div className="space-y-6">
@@ -130,7 +138,7 @@ export default async function AdminOrderDetailPage({
               <CardTitle>Items</CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
-              {order.items.map((item: OrderItem) => (
+              {order.items.map((item) => (
                 <div
                   key={item.id}
                   className="p-4 rounded-lg bg-white/5 border border-white/10"

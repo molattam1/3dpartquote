@@ -17,6 +17,8 @@ import {
   Mail,
 } from "lucide-react";
 
+import type { OrderItem } from "@prisma/client";
+
 export const dynamic = "force-dynamic";
 
 interface AdminOrderDetailPageProps {
@@ -66,10 +68,10 @@ export default async function AdminOrderDetailPage({
       {/* Header */}
       <div className="flex items-start justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-white">
-            {order.orderNumber}
-          </h1>
-          <p className="text-zinc-400">Placed on {formatDate(order.createdAt)}</p>
+          <h1 className="text-2xl font-bold text-white">{order.orderNumber}</h1>
+          <p className="text-zinc-400">
+            Placed on {formatDate(order.createdAt)}
+          </p>
         </div>
         <Badge variant={getOrderStatusVariant(order.status)}>
           {order.status}
@@ -128,7 +130,7 @@ export default async function AdminOrderDetailPage({
               <CardTitle>Items</CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
-              {order.items.map((item) => (
+              {order.items.map((item: OrderItem) => (
                 <div
                   key={item.id}
                   className="p-4 rounded-lg bg-white/5 border border-white/10"
@@ -268,9 +270,7 @@ export default async function AdminOrderDetailPage({
                 <MapPin className="w-5 h-5 text-zinc-500 mt-0.5" />
                 <div>
                   <p className="text-sm text-zinc-500">Address</p>
-                  <p className="text-white">
-                    {order.shippingAddress || "N/A"}
-                  </p>
+                  <p className="text-white">{order.shippingAddress || "N/A"}</p>
                 </div>
               </div>
             </CardContent>

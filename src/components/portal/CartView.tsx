@@ -126,7 +126,7 @@ export function CartView() {
 
               {/* Price */}
               <div className="text-end">
-                <p className="text-lg font-bold text-cyan-400">
+                <p className="text-lg font-bold from-white to-cyan-200">
                   {formatPrice(item.unitPrice * item.quantity)}
                 </p>
                 <p className="text-sm text-zinc-500">
@@ -164,7 +164,7 @@ export function CartView() {
             <div className="border-t border-white/10 pt-3">
               <div className="flex justify-between text-white text-lg font-bold">
                 <span>{t("total")}</span>
-                <span className="text-cyan-400">{formatPrice(totalPrice)}</span>
+                <span className="from-white to-cyan-200">{formatPrice(totalPrice)}</span>
               </div>
             </div>
           </div>

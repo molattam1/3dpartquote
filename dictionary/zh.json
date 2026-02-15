@@ -3,652 +3,666 @@
     "navigation": {
       "home": "首页",
       "quote": "即时报价",
-      "services": "服务",
-      "about": "关于",
-      "contact": "联系"
+      "services": "服务能力",
+      "about": "我们的标准",
+      "contact": "联系我们"
     },
     "footer": {
-      "quickLinks": "快速链接",
-      "instantQuote": "立即报价",
-      "description": "提供优质3D打印服务，即时报价，价格透明，质量保证。",
-      "location": "开罗，埃及",
-      "paymentMethods": "支付方式",
+      "quickLinks": "快速导航",
+      "instantQuote": "开始报价",
+      "description": "埃及首选工业级3D打印服务商，将复杂CAD文件转化为高精度实体零件，并提供零风险保障。",
+      "location": "埃及开罗新开罗区",
+      "paymentMethods": "安全支付",
       "vodafoneCash": "Vodafone Cash",
-      "instapay": "Instapay",
+      "instapay": "InstaPay",
       "bankTransfer": "银行转账",
-      "cash": "现金",
-      "followUs": "关注我们",
+      "cash": "货到付款",
+      "followUs": "关注我们的动态",
       "privacyPolicy": "隐私政策",
       "termsOfService": "服务条款",
       "email": "support@thecybernav.com",
-      "rights": "© 2026 thecybernav. 版权所有。"
+      "rights": "© 2026 thecybernav. 精密制造，准时交付。"
     },
     "actions": {
-      "submit": "提交",
+      "submit": "确认并继续",
       "cancel": "取消",
       "close": "关闭"
     },
     "header": {
-      "signIn": "登录",
-      "signUp": "注册",
-      "viewDashboard": "查看控制面板",
-      "user": "用户",
+      "signIn": "客户登录",
+      "signUp": "创建账户",
+      "viewDashboard": "项目控制台",
+      "user": "我的账户",
       "language": "语言",
-      "cart": "购物车"
+      "cart": "订单购物车"
     }
   },
   "home": {
     "hero": {
-      "title": "轻松实现3D打印",
-      "subtitle": "即时获取您的3D模型报价",
-      "description": "上传您的STL文件，选择您的偏好，几秒钟内获得准确的价格估算。专业品质打印，快速交付时间。",
+      "title": "工业级3D打印，即时在线报价。",
+      "subtitle": "从CAD文件到实体零件，最短的距离。",
+      "description": "上传STL文件，秒级获得确定报价。无需等待邮件，无需猜测价格，只需高精度制造，直送您在埃及的门口。",
       "cta": {
-        "primary": "获取报价",
-        "secondary": "了解流程"
+        "primary": "立即获取报价",
+        "secondary": "了解我们的标准"
       },
-      "badge": "秒内获取即时报价"
+      "badge": "埃及最快报价引擎"
     },
     "howItWorks": {
-      "title": "工作流程",
-      "subtitle": "三个简单步骤，从创意到打印成品",
+      "title": "从文件到成品零件",
+      "subtitle": "我们的流程彻底消除传统制造的繁琐环节。",
       "steps": [
         {
-          "title": "上传文件",
-          "description": "只需将您的STL文件拖放到我们的系统中。我们支持所有标准3D文件格式，并即时分析它们。"
+          "title": "上传与分析",
+          "description": "拖放您的STL文件，我们的引擎即时分析几何结构，评估可打印性并精确计算成本。"
         },
         {
-          "title": "配置设置",
-          "description": "选择您喜欢的材料、填充密度、层高和颜色。我们的系统会计算出最佳的打印参数。"
+          "title": "配置参数",
+          "description": "按需定制您的零件，从工程级材料到填充密度，再到定制表面处理，一步到位。"
         },
         {
-          "title": "接收打印",
-          "description": "获取即时报价，下单后我们将处理其余事项。快速交付，保证专业品质。"
+          "title": "精密生产",
+          "description": "确认后，您的项目立即进入高端生产队列，即刻开始执行。"
         }
       ]
     },
     "features": {
-      "title": "追求卓越",
-      "subtitle": "专业级3D打印所需的一切",
+      "title": "为可靠性而生",
+      "subtitle": "这就是埃及顶尖工程师和设计师选择我们的原因。",
       "items": [
         {
-          "title": "即时报价",
-          "description": "借助我们的先进算法，在几秒钟内获得准确的价格，该算法会分析您模型的复杂性、尺寸和要求。"
+          "title": "零等待报价",
+          "description": "我们的专有算法实时提供透明固定报价，绝无隐藏费用。"
         },
         {
-          "title": "优质品质",
-          "description": "工业级打印机和优质材料确保每次打印都达到最高的质量和精度标准。"
+          "title": "工业级精度",
+          "description": "我们使用专业级打印机，经过精密校准，确保严格公差与优异机械强度。"
         },
         {
-          "title": "快速交付",
-          "description": "优化的生产流程意味着您可以更快地获得打印品，同时不影响质量或细节关注度。"
+          "title": "快速交货",
+          "description": "高效的工作流程确保您的原型或批量零件在最短时间内完成。"
         },
         {
           "title": "认证材料",
-          "description": "我们所有的材料都经过认证和测试，确保每次都能获得可靠且可重复的结果。"
+          "description": "我们只使用经批次检测的优质耗材，确保一致的结构完整性。"
         },
         {
-          "title": "多种材料",
-          "description": "从PLA+、ABS、PETG、PETG-CF等中选择。每种材料都是针对特定应用和性能特性精选的。"
+          "title": "丰富的材料组合",
+          "description": "从PLA+到碳纤维PETG，覆盖功能测试到最终用途零件的全系列材料。"
         },
         {
-          "title": "专家支持",
-          "description": "我们的3D打印专家团队随时帮助您进行材料选择、设计优化和技术问题解答。"
+          "title": "专家全程把控",
+          "description": "每个文件均由专业人员审核，确保您的设计完美转化为实物。"
         }
       ]
     },
     "materials": {
-      "title": "优质材料",
-      "subtitle": "适用于各种应用的专业级耗材",
+      "title": "高性能材料",
+      "subtitle": "为耐久性和精良外观而优选。",
       "items": [
         {
           "name": "PLA+",
-          "description": "多功能且环保，非常适合原型和装饰物品。",
-          "properties": ["可生物降解", "易于打印", "色彩鲜艳"]
+          "description": "增强韧性，适用于高精细原型和高分辨率模型。",
+          "properties": ["高细节还原", "卓越表面质量", "尺寸精准"]
         },
         {
           "name": "ABS",
-          "description": "耐用且耐热，非常适合功能性零件和外壳。",
-          "properties": ["高强度", "耐热", "抗冲击"]
+          "description": "功能性零件的工业标准材料，具备优异的耐热性和耐用性。",
+          "properties": ["抗冲击", "热稳定", "易于后处理"]
         },
         {
           "name": "PETG",
-          "description": "两全其美 - 坚固、柔韧且易于打印。",
-          "properties": ["耐化学品", "食品安全", "柔韧"]
+          "description": "兼顾强度与适度柔韧性的机械零件首选材料。",
+          "properties": ["耐化学腐蚀", "结构强度高", "耐候性强"]
         },
         {
           "name": "PETG-CF",
-          "description": "碳纤维增强 PETG，用于制造高强度、尺寸稳定的功能性零件。",
-          "properties": [
-            "高强度和高刚性",
-            "低翘曲和低收缩",
-            "耐热且耐化学腐蚀",
-            "轻量化，哑光表面"
-          ]
+          "description": "碳纤维增强材料，极致刚性，呈现高端哑光工业外观。",
+          "properties": ["超高刚性", "零翘曲", "工业哑光表面", "极强耐久性"]
         }
       ]
     },
     "stats": {
       "items": [
-        { "value": 1000, "suffix": "+", "label": "已完成项目" },
-        { "value": 500, "suffix": "+", "label": "满意客户" },
-        { "value": 99, "suffix": "%", "label": "质量率" },
-        { "value": 24, "suffix": "小时", "label": "平均交付" }
+        { "value": 1000, "suffix": "+", "label": "工业项目" },
+        { "value": 500, "suffix": "+", "label": "专业客户" },
+        { "value": 99, "suffix": "%", "label": "精度准确率" },
+        { "value": 24, "suffix": "h", "label": "平均生产时间" }
       ]
     },
     "testimonials": {
-      "title": "客户评价",
-      "subtitle": "加入数百位信任我们3D打印服务的满意客户",
+      "title": "专业人士的信赖之选",
+      "subtitle": "了解我们对品质的承诺如何让我们成为埃及3D制造领域的领军企业。",
       "items": [
         {
-          "name": "艾哈迈德·哈桑",
-          "role": "工程学生",
-          "content": "即时报价功能为我节省了很多时间。我项目原型的质量超出了我的预期。强烈推荐给学生！",
+          "name": "Ahmed Hassan",
+          "role": "机械工程师",
+          "content": "即时报价系统彻底改变了我的工作流程。原型件的尺寸精度完全满足我们团队装配测试的需求。",
           "rating": 5
         },
         {
-          "name": "萨拉·穆罕默德",
-          "role": "产品设计师",
-          "content": "作为设计师，我需要可靠的3D打印服务。材料种类和打印质量都非常出色。我所有原型需求的首选服务。",
+          "name": "Sara Mohamed",
+          "role": "工业设计师",
+          "content": "在埃及找到一家将表面质量置于成本之上的服务商实属难得。他们的PETG-CF打印件成品精良，外观出众。",
           "rating": 5
         },
         {
-          "name": "优素福·易卜拉欣",
-          "role": "创业公司创始人",
-          "content": "交付快速，质量专业。他们帮助我们快速迭代产品设计。团队真正理解技术要求。",
+          "name": "Youssef Ibrahim",
+          "role": "科技创业公司创始人",
+          "content": "快速、专业、可靠。他们帮助我们在不到48小时内完成了从数字设计到实体测试版本的全过程。",
           "rating": 5
         }
       ]
     },
     "faq": {
-      "title": "常见问题",
-      "subtitle": "关于我们3D打印服务您需要了解的一切",
+      "title": "常见问题解答",
+      "subtitle": "关于我们专业标准的一切，您想知道的都在这里。",
       "items": [
         {
-          "question": "您接受哪些文件格式？",
-          "answer": "我们主要接受STL文件，这是3D打印的标准格式。大多数3D建模软件都可以导出为STL。如果您有其他格式的文件，如OBJ或3MF，请联系我们，我们将帮助您转换。"
+          "question": "你们支持哪些文件格式？",
+          "answer": "我们的报价引擎主要处理STL格式文件。对于复杂装配体或STEP/IGES文件，我们的设计团队可提供人工审核服务。"
         },
         {
-          "question": "即时报价有多准确？",
-          "answer": "我们的报价非常准确，因为它们是使用与实际打印相同的算法计算的。最终价格只有在预打印检查中发现特定要求或问题时才会有所变化。"
+          "question": "即时报价的可靠性如何？",
+          "answer": "您看到的价格就是您支付的价格。我们的算法精确计算材料用量和机器工时。在参数不变的情况下，报价是固定不变的。"
         },
         {
-          "question": "您的交付时间是多少？",
-          "answer": "大多数打印的标准交付时间为24-48小时。更大或更复杂的打印可能需要更长时间。我们还为时间敏感的项目提供加急服务 - 请联系我们讨论您的时间表。"
+          "question": "标准交货周期是多长？",
+          "answer": "大多数项目在24至48小时内发货。我们在保持速度优先的同时，绝不放弃对每个零件严格的质量检验。"
         },
         {
-          "question": "您提供学生折扣吗？",
-          "answer": "是的！我们支持学生和学术项目。在注册时验证您的学生身份，即可解锁所有打印的特别价格。我们相信让3D打印对教育更加可及。"
+          "question": "你们是否为学术研究提供支持？",
+          "answer": "当然。我们为学生和研究人员提供专属优惠，积极支持埃及工程领域的创新发展。"
         },
         {
-          "question": "您接受哪些付款方式？",
-          "answer": "我们接受Vodafone Cash、InstaPay、银行转账和货到付款。在结账时选择您喜欢的方式，享受顺畅的支付体验。"
+          "question": "支持哪些付款方式？",
+          "answer": "我们支持InstaPay、Vodafone Cash、银行转账等本地支付方式，以及货到付款，方便您灵活选择。"
         },
         {
-          "question": "我可以跟踪我的订单吗？",
-          "answer": "当然可以！订单下达后，您可以通过仪表板跟踪订单状态。我们还会在流程的每个阶段通过电子邮件向您发送更新。"
+          "question": "我的知识产权是否受到保护？",
+          "answer": "您的设计严格保密。我们使用安全服务器，绝不与任何第三方共享您的文件。您的知识产权始终归您所有。"
         }
       ]
     },
     "cta": {
-      "title": "准备好将您的创意变为现实了吗？",
-      "description": "立即上传您的3D模型并获取即时报价。专业品质打印只需几次点击。",
-      "button": "获取免费报价"
+      "title": "准备好开始生产了吗？",
+      "description": "立即上传模型，体验埃及3D打印的全新标准。",
+      "button": "立即获取报价"
     }
   },
   "about": {
-    "badge": "我们的故事",
+    "badge": "我们的使命",
     "hero": {
-      "title": "让创意变为现实",
-      "subtitle": "我们的使命是让埃及每个人都能获得专业的3D打印服务。",
-      "description": "怀着对创新和技术的热情，我们将尖端的3D打印能力与卓越的客户服务相结合，帮助创作者、工程师和企业将数字设计转化为实物。"
+      "title": "规模化精密制造",
+      "subtitle": "为埃及3D制造树立黄金标准。",
+      "description": "我们创立thecybernav，只为解决一个问题：埃及市场缺乏可靠的工业级3D打印服务。我们用即时技术和工业可靠性，取代了漫长的邮件往返和模糊不清的报价。"
     },
     "mission": {
-      "badge": "我们的使命",
-      "title": "让制造业民主化",
-      "description": "我们相信每个人都应该能够获得专业级制造服务。我们的使命是打破想象与创造之间的障碍，使个人和企业能够在没有传统制造限制的情况下实现他们的想法。",
+      "badge": "我们的初心",
+      "title": "赋能创新",
+      "description": "我们的使命是让埃及的工程师和创作者能够使用与全球同等水平的高端制造工具。通过对精度的极致追求，我们在卓越创意与物理现实之间架起一座桥梁。",
       "vision": {
         "title": "我们的愿景",
-        "description": "成为中东北非地区领先的3D打印服务商，以质量、速度和客户满意度著称。"
+        "description": "成为中东北非地区最值得信赖的制造合作伙伴，以卓越的技术实力和一丝不苟的品质享誉业界。"
       }
     },
     "values": {
-      "badge": "我们的信念",
-      "title": "核心价值观",
-      "subtitle": "指导我们一切行动的原则",
+      "badge": "我们的文化",
+      "title": "我们坚守的标准",
+      "subtitle": "确保您项目成功的核心原则。",
       "items": [
         {
-          "title": "质量第一",
-          "description": "我们从不在质量上妥协。每次打印都经过检查，必须符合我们的严格标准才能交付给您。"
+          "title": "绝对品质",
+          "description": "不完美，不出厂。我们对每一个零件进行多点质量检验。"
         },
         {
-          "title": "透明度",
-          "description": "没有隐藏费用，没有意外。我们的即时报价系统会准确显示您需要支付的金额。"
+          "title": "极致透明",
+          "description": "我们的即时报价引擎确保您事先掌握所有信息。没有意外，没有隐藏费用。"
         },
         {
-          "title": "创新",
-          "description": "我们不断投资最新的技术和方法，为您提供最佳的结果。"
+          "title": "持续创新",
+          "description": "我们不断升级硬件设备和材料科学，为客户带来最前沿的制造技术。"
         },
         {
-          "title": "以客户为中心",
-          "description": "您的成功就是我们的成功。我们从第一次报价到最终交付全程支持您。"
+          "title": "伙伴思维",
+          "description": "我们不只是供应商，更是您团队的延伸。您的截止日期，就是我们的截止日期。"
         }
       ]
     },
     "whyUs": {
-      "badge": "为什么选择我们",
-      "title": "我们的与众不同之处",
-      "subtitle": "我们不仅仅是打印服务商——我们是您的制造合作伙伴",
+      "badge": "我们的优势",
+      "title": "为什么专业人士选择我们",
+      "subtitle": "我们提供的不只是打印，而是完整的制造解决方案。",
       "items": [
         {
-          "title": "即时在线报价",
-          "description": "通过我们先进的算法在几秒钟内获得准确的价格。无需等待回电或邮件回复。"
+          "title": "即时市场准入",
+          "description": "秒级获得报价，数天内收到零件。快速迭代，领先竞争对手。"
         },
         {
-          "title": "快速交付",
-          "description": "大多数订单在24-48小时内发货。需要更快？我们提供加急服务。"
+          "title": "结果可预期",
+          "description": "我们使用工业级FDM和光固化设备，输出稳定、可重复的高质量成品。"
         },
         {
-          "title": "优质材料",
-          "description": "我们只使用来自可靠制造商的认证高品质耗材，确保一致可靠的结果。"
+          "title": "材料专业建议",
+          "description": "我们为您的具体应用场景推荐最合适的材料——从外观美学到极端耐热需求。"
         },
         {
-          "title": "专家支持",
-          "description": "我们的专家团队随时帮助您进行材料选择、设计优化和技术问题解答。"
+          "title": "工程设计支持",
+          "description": "我们的专家帮助您优化设计，使其更适合3D打印，从而降低成本、提升强度。"
         },
         {
-          "title": "安全私密",
-          "description": "您的设计是您的知识产权。我们严格保密并安全处理文件。"
+          "title": "知识产权保护",
+          "description": "我们以最高安全标准处理您的数据。您的设计在我们这里绝对安全。"
         },
         {
-          "title": "满意保证",
-          "description": "对打印不满意？我们会与您合作解决。您的满意是我们的首要任务。"
+          "title": "100%满意保证",
+          "description": "我们对自己的工作负责。若未达到约定规格，我们将承诺补救。没有例外。"
         }
       ]
     },
     "technology": {
-      "badge": "我们的技术",
-      "title": "先进设备",
-      "subtitle": "我们投资最好的，以提供最好的",
-      "description": "我们的设施配备了工业级FDM和树脂打印机，能够处理从小型原型到大规模生产的一切。我们保持严格的校准计划，并使用先进的切片软件来优化每次打印。",
+      "badge": "我们的工厂",
+      "title": "先进制造设备",
+      "subtitle": "技术与工艺在此交汇。",
+      "description": "我们的工厂配备工业级高温打印和超精细光固化设备，每台设备每日进行校准，将精度维持在±0.1mm标准。",
       "specs": [
         {
-          "label": "打印体积",
-          "value": "最大250×210×210mm"
+          "label": "工业打印尺寸",
+          "value": "最大 256×256×256mm"
         },
         {
-          "label": "层分辨率",
-          "value": "低至0.05mm"
+          "label": "超精细分辨率",
+          "value": "最低0.05mm层厚"
         },
         {
-          "label": "材料",
-          "value": "PLA+、ABS、PETG、PETG-CF等"
+          "label": "先进高分子材料",
+          "value": "碳纤维、TPU及工程光固化树脂"
         },
         {
-          "label": "精度",
-          "value": "±0.1mm公差"
+          "label": "公差标准",
+          "value": "±0.1mm精度"
         }
       ]
     },
     "trust": {
-      "title": "数百人的信任",
-      "subtitle": "从学生到创业公司到成熟企业",
+      "title": "信任背后的数字",
+      "subtitle": "量化我们对埃及市场的承诺。",
       "stats": [
-        { "value": "1000+", "label": "已完成项目" },
-        { "value": "500+", "label": "满意客户" },
-        { "value": "99%", "label": "满意率" },
-        { "value": "24小时", "label": "平均交付" }
+        { "value": "1000+", "label": "交付项目" },
+        { "value": "500+", "label": "企业客户" },
+        { "value": "99%", "label": "客户留存率" },
+        { "value": "24h", "label": "生产速度" }
       ]
     },
     "cta": {
-      "title": "准备开始您的项目了吗？",
-      "description": "上传您的3D模型并获取即时报价。无需承诺，无隐藏费用。",
+      "title": "今天就启动您的项目",
+      "description": "上传文件，见证为何埃及最优秀的工程师选择将他们的愿景交付于我们。",
       "primary": "获取即时报价",
-      "secondary": "联系我们"
+      "secondary": "查看我们的案例"
     }
   },
   "quote": {
-    "badge": "即时报价计算器",
-    "title": "获取您的报价",
-    "subtitle": "上传您的STL文件并配置打印设置",
+    "badge": "精密报价估算器",
+    "title": "安全即时报价",
+    "subtitle": "上传STL文件，即刻计算工业生产成本。",
     "sections": {
-      "file": "上传文件",
-      "settings": "打印设置"
+      "file": "1. 上传STL模型",
+      "settings": "2. 配置规格参数"
     },
     "file": {
-      "dragDrop": "拖放您的STL文件",
-      "dropHere": "将文件放在此处",
-      "orBrowse": "或点击浏览",
-      "myFiles": "我的文件",
-      "fromLibrary": "从库中",
-      "uploadToLibrary": "将文件上传到您的库"
+      "dragDrop": "拖放STL文件至此",
+      "dropHere": "松开即可分析",
+      "orBrowse": "或从本地选择文件",
+      "myFiles": "我的项目库",
+      "fromLibrary": "从已保存文件中选择",
+      "uploadToLibrary": "上传至安全文件库"
     },
     "settings": {
-      "material": "材料",
-      "infill": "填充密度",
-      "layerHeight": "层高",
-      "supports": "启用支撑",
-      "color": "颜色",
-      "selected": "已选择",
-      "unavailable": "不可用"
+      "material": "材料选择",
+      "infill": "内部填充密度（影响强度）",
+      "layerHeight": "打印精度（影响细节）",
+      "supports": "支撑结构",
+      "color": "零件颜色",
+      "selected": "已选",
+      "unavailable": "暂时缺货"
     },
     "materials": {
-      "pla+": "PLA+ - 简单，适合初学者",
-      "abs+": "ABS+ - 坚固，耐高温",
-      "petg": "PETG - 耐用，多用途",
-      "petg-cf": "PETG-CF - 高性能工程材料",
-      "nylon": "尼龙 - 强韧，耐磨，适合功能性零件",
-      "asa": "ASA - 耐紫外线，适合户外使用",
-      "pc": "PC - 极其坚固，高耐热性",
-      "tpu": "TPU - 柔韧，橡胶状材料",
-      "peek": "PEEK - 超高性能，耐极端高温和化学品"
+      "pla+": "PLA+ — 表面质量卓越，刚性高",
+      "abs+": "ABS+ — 高抗冲击，高耐热",
+      "petg": "PETG — 专业强度与韧性平衡",
+      "petg-cf": "PETG-CF — 工业碳纤维增强（极限强度）",
+      "nylon": "尼龙 — 自润滑，耐磨损",
+      "asa": "ASA — 抗紫外线，适合户外使用",
+      "pc": "聚碳酸酯 — 极端抗冲击强度",
+      "tpu": "TPU — 柔性橡胶质感（邵氏硬度95A）",
+      "peek": "PEEK — 航空航天级超高性能"
     },
     "colors": {
-      "white": "白色",
-      "black": "黑色",
-      "red": "红色",
-      "blue": "蓝色",
-      "green": "绿色",
-      "yellow": "黄色",
-      "orange": "橙色",
-      "purple": "紫色",
-      "pink": "粉色",
-      "gray": "灰色"
+      "white": "信号白",
+      "black": "深邃黑",
+      "red": "工业红",
+      "blue": "商务蓝",
+      "green": "翡翠绿",
+      "yellow": "警示黄",
+      "orange": "高可见橙",
+      "purple": "皇家紫",
+      "pink": "亮粉色",
+      "gray": "机械灰"
     },
     "actions": {
-      "getQuote": "获取报价",
-      "analyzing": "分析中...",
-      "wait": "等待 {seconds}秒",
-      "signIn": "登录",
-      "signInToContinue": "登录以继续",
-      "save": "稍后保存",
-      "saving": "保存中...",
-      "saved": "已保存！",
-      "addToCart": "加入购物车",
-      "addedToCart": "已加入购物车！"
+      "getQuote": "生成报价",
+      "analyzing": "正在分析几何结构...",
+      "wait": "计算中... {seconds}秒",
+      "signIn": "登录以保存",
+      "signInToContinue": "登录以获取完整功能",
+      "save": "保存配置",
+      "saving": "正在保存报价...",
+      "saved": "报价已保存！",
+      "addToCart": "加入订单",
+      "addedToCart": "已加入队列"
     },
     "status": {
-      "analyzing": "正在分析您的模型...",
-      "uploadToStart": "上传文件以开始",
-      "freeQuoteAvailable": "1次免费报价可用。",
-      "forMore": "获取更多。",
-      "signInForMore": "登录获取无限报价",
-      "quotesRemaining": "本分钟剩余{count}次报价",
-      "pleaseWait": "请等待 {seconds}秒",
-      "toSaveQuote": "以保存此报价"
+      "analyzing": "正在执行几何分析...",
+      "uploadToStart": "等待上传STL文件...",
+      "freeQuoteAvailable": "剩余1次免费试用报价。",
+      "forMore": "以解锁更多。",
+      "signInForMore": "登录享受无限次工业报价",
+      "quotesRemaining": "本分钟内剩余报价次数：{count}",
+      "pleaseWait": "处理中... {seconds}秒",
+      "toSaveQuote": "以锁定此价格"
     },
     "results": {
-      "title": "报价摘要",
-      "estimatedPrice": "预估价格",
-      "printTime": "打印时间",
-      "material": "材料",
+      "title": "项目汇总",
+      "estimatedPrice": "项目总费用",
+      "printTime": "预计生产时间",
+      "material": "材料规格",
       "minutes": "分钟",
-      "qualityGuarantee": "质量保证，否则免费重印",
-      "delivery": "快速配送",
-      "deliveryNote": "2-5个工作日内发货",
-      "includes": "包含内容",
-      "includesPrint": "专业3D打印",
-      "includesFinish": "后处理与清洁",
-      "includesPackaging": "安全包装与运输",
-      "includesSupport": "专属客户支持"
+      "qualityGuarantee": "精度保证，不达标免费重打。",
+      "delivery": "优先配送",
+      "deliveryNote": "1至3天内准备发货",
+      "includes": "Cybernav增值服务",
+      "includesPrint": "工业级FDM打印",
+      "includesFinish": "专业后处理",
+      "includesPackaging": "抗冲击安全包装",
+      "includesSupport": "一对一设计咨询"
     },
     "breakdown": {
-      "material": "材料",
-      "support": "支撑",
-      "labor": "人工",
-      "complexity": "复杂度",
-      "setup": "设置费",
-      "total": "总计"
+      "material": "原材料",
+      "support": "支撑材料",
+      "labor": "专业人工",
+      "complexity": "几何复杂度",
+      "setup": "设备准备费",
+      "total": "最终报价"
     },
     "warnings": {
-      "nonManifold": "模型可能存在非流形几何体"
+      "nonManifold": "警告：检测到非流形几何结构，可能影响结构完整性。"
     },
     "errors": {
-      "stlOnly": "请上传STL文件",
-      "rateLimitWait": "请等待{seconds}秒后再请求新报价。",
-      "freeQuoteUsed": "您已使用免费报价。请登录以继续。",
-      "fetchFailed": "从库中获取文件失败",
-      "noFile": "未选择文件",
-      "analysisFailed": "分析失败",
-      "saveFailed": "保存报价失败"
+      "stlOnly": "格式无效，请上传STL文件。",
+      "rateLimitWait": "请等待{seconds}秒以完成服务器处理。",
+      "freeQuoteUsed": "免费试用次数已用完，请登录以获取专业访问权限。",
+      "fetchFailed": "无法获取文件。",
+      "noFile": "未检测到文件。",
+      "analysisFailed": "几何分析失败，请检查文件。",
+      "saveFailed": "无法保存配置。",
+      "uploadFailed": "安全上传中断。"
+    },
+    "progress": {
+      "preparing": "正在为引擎优化文件...",
+      "uploading": "正在安全传输CAD数据...",
+      "fetching": "正在加载文件以进行几何审查...",
+      "analyzing": "正在计算体积与加工路径...",
+      "calculating": "正在应用工业报价标准...",
+      "complete": "分析完成！"
     }
   },
   "services": {
-    "badge": "我们的服务",
-    "title": "专业3D打印服务",
-    "subtitle": "从快速原型制作到批量生产，我们为您的所有3D打印需求提供精准和高质量服务。",
-    "comingSoon": "即将推出",
-    "getQuote": "获取报价",
+    "badge": "我们的服务能力",
+    "title": "端到端制造解决方案",
+    "subtitle": "从单个原型到大批量生产，每次交付都达到工业精度标准。",
+    "comingSoon": "敬请期待",
+    "getQuote": "启动项目",
     "fdmPrinting": {
-      "title": "FDM 3D打印",
-      "description": "专业级熔融沉积成型技术，提供多种材料选择。非常适合原型、功能零件和创意项目。",
+      "title": "工业FDM打印",
+      "description": "采用先进高分子材料制作高强度功能零件，非常适合机械部件和耐用外壳。",
       "features": [
-        "PLA、ABS、PETG等多种材料",
-        "层高从0.1mm到0.3mm",
-        "最大打印尺寸250×210×210mm",
-        "24-48小时快速交付"
+        "全系列材料（PLA+至碳纤维）",
+        "精密层高（0.1mm至0.3mm）",
+        "超大打印空间：256×256×256mm",
+        "快速生产周期：24至48小时"
       ]
     },
     "resinPrinting": {
-      "title": "树脂打印 (SLA/DLP)",
-      "description": "超高精度树脂打印，适用于微缩模型、珠宝、牙科模型以及需要卓越表面质量的精密零件。",
+      "title": "超精细光固化打印（SLA）",
+      "description": "微精度打印，适合珠宝、牙科模型及需要注塑级表面的精密零件。",
       "features": [
-        "50微米层分辨率",
-        "光滑表面质量",
-        "适合小型精细零件",
-        "多种树脂类型可选"
+        "50微米工业级分辨率",
+        "近乎不可见的层纹",
+        "支持复杂内部几何结构",
+        "针对各应用场景的专业光固化树脂"
       ]
     },
     "postProcessing": {
-      "title": "后处理",
-      "description": "专业的表面处理服务，提升您的打印品质量。从ABS的丙酮蒸汽抛光到手工精修和喷漆。",
+      "title": "专业表面处理",
+      "description": "通过我们的全套后处理技术，将3D打印件提升为成品级产品。",
       "features": [
-        "丙酮蒸汽抛光（ABS）",
-        "打磨和表面处理",
-        "喷漆和涂层",
-        "组装和攻丝"
+        "化学蒸汽抛光",
+        "工业打磨与底漆处理",
+        "定制喷漆与防护涂层",
+        "五金嵌件与装配服务"
       ]
     },
     "customModeling": {
-      "title": "定制3D建模",
-      "description": "没有3D模型？我们的设计团队可以根据草图、照片或描述创建定制模型。包含完整的咨询服务。",
-      "features": ["从零开始设计", "模型修复和优化", "技术咨询", "多轮修改"]
+      "title": "工程设计与CAD建模",
+      "description": "我们的专家将您的草图和想法转化为可打印的功能性CAD文件。",
+      "features": [
+        "DFM（面向制造的设计）优化",
+        "零件合并与结构优化",
+        "技术工程图纸",
+        "迭代设计周期"
+      ]
     },
     "volumeProduction": {
-      "title": "批量生产",
-      "description": "为企业和开发团队提供专用产能。定期订单、优先排程和批量折扣。",
-      "features": ["批量订单折扣", "专用生产时段", "优先排程", "定制SLA协议"]
+      "title": "过渡性批量生产",
+      "description": "无需承担模具成本，我们为您提供稳定质量的小中批量生产服务。",
+      "features": [
+        "可观的批量折扣",
+        "专属设备分配",
+        "分阶段交货计划",
+        "严格的质量SLA协议"
+      ]
     },
     "whyUs": {
       "instant": "即时在线报价",
-      "quality": "质量保证",
-      "delivery": "快速交付",
-      "support": "专家支持"
+      "quality": "精度有保障",
+      "delivery": "本地快速配送",
+      "support": "直接技术支持"
     },
     "cta": {
-      "title": "准备好开始您的项目了吗？",
-      "description": "获取3D打印需求的即时报价，或联系我们获取定制解决方案。",
+      "title": "将您的项目提升到新的高度",
+      "description": "加入信任我们承接关键零件生产的初创公司和工程公司行列。",
       "primary": "获取即时报价",
-      "secondary": "联系我们"
+      "secondary": "联系专业顾问"
     },
     "notification": {
-      "text": "想在新服务上线时收到通知吗？",
-      "link": "联系我们"
+      "text": "想第一时间了解我们的新材料发布？",
+      "link": "加入通知名单"
     }
   },
   "auth": {
     "signIn": {
-      "title": "登录",
-      "subtitle": "欢迎回来！登录您的账户",
-      "continueWithGoogle": "使用 Google 继续",
-      "continueWithGitHub": "使用 GitHub 继续",
-      "orContinueWithEmail": "或使用邮箱继续",
-      "email": "邮箱",
-      "emailPlaceholder": "you@example.com",
+      "title": "欢迎回来",
+      "subtitle": "访问您的项目和报价。",
+      "continueWithGoogle": "通过Google登录",
+      "continueWithGitHub": "通过GitHub登录",
+      "orContinueWithEmail": "或使用专业邮箱登录",
+      "email": "电子邮箱",
+      "emailPlaceholder": "name@example.com",
       "password": "密码",
-      "passwordPlaceholder": "输入您的密码",
-      "submit": "登录",
-      "noAccount": "还没有账户？",
-      "signUpLink": "注册",
-      "errorInvalid": "邮箱或密码无效",
-      "errorGeneric": "发生错误，请重试。",
-      "errorAuth": "认证失败，请重试。",
+      "passwordPlaceholder": "请输入您的密码",
+      "submit": "安全登录",
+      "noAccount": "需要工业级服务？",
+      "signUpLink": "创建账户",
+      "errorInvalid": "账号或密码不正确。",
+      "errorGeneric": "连接发生错误。",
+      "errorAuth": "安全认证失败。",
       "termsAgreement": {
         "prefix": "登录即表示您同意我们的",
         "terms": "服务条款",
-        "and": "和",
+        "and": "及",
         "privacy": "隐私政策"
       }
     },
     "signUp": {
-      "title": "创建账户",
-      "subtitle": "注册免费账户开始使用",
-      "continueWithGoogle": "使用 Google 继续",
-      "continueWithGitHub": "使用 GitHub 继续",
-      "orContinueWithEmail": "或使用邮箱继续",
-      "fullName": "全名",
-      "fullNamePlaceholder": "张三",
-      "email": "邮箱",
-      "emailPlaceholder": "you@example.com",
+      "title": "创建您的账户",
+      "subtitle": "解锁无限次报价和项目追踪功能。",
+      "continueWithGoogle": "通过Google注册",
+      "continueWithGitHub": "通过GitHub注册",
+      "orContinueWithEmail": "或通过邮箱注册",
+      "fullName": "姓名",
+      "fullNamePlaceholder": "例：工程师 Ahmed Hassan",
+      "email": "专业邮箱",
+      "emailPlaceholder": "name@company.com",
       "password": "密码",
-      "passwordPlaceholder": "至少8个字符",
-      "passwordHelper": "必须包含大小写字母和数字",
+      "passwordPlaceholder": "至少8位字符",
+      "passwordHelper": "需包含大写字母、小写字母和数字",
       "confirmPassword": "确认密码",
       "confirmPasswordPlaceholder": "再次输入密码",
-      "submit": "创建账户",
+      "submit": "创建专业账户",
       "hasAccount": "已有账户？",
-      "signInLink": "登录",
-      "errorPasswordsMismatch": "密码不匹配",
-      "errorPasswordLength": "密码至少需要8个字符",
-      "errorRegistration": "注册失败",
-      "errorGeneric": "发生错误，请重试。",
-      "errorRecaptcha": "reCAPTCHA 验证失败，请重试。",
+      "signInLink": "立即登录",
+      "errorPasswordsMismatch": "两次输入的密码不一致。",
+      "errorPasswordLength": "密码长度不符合安全要求。",
+      "errorRegistration": "注册未能完成。",
+      "errorGeneric": "系统发生错误。",
+      "errorRecaptcha": "安全验证失败。",
       "termsAgreement": {
-        "prefix": "创建账户即表示您同意我们的",
-        "terms": "服务条款",
-        "and": "和",
+        "prefix": "注册即表示您同意我们的",
+        "terms": "制造服务条款",
+        "and": "及",
         "privacy": "隐私政策"
       }
     }
   },
   "contact": {
-    "badge": "联系我们",
+    "badge": "直联我们的专家",
     "hero": {
-      "title": "联系我们",
-      "subtitle": "我们很乐意听到您的声音。无论您对我们的服务、价格或其他任何问题有疑问，我们的团队都随时准备为您解答。"
+      "title": "与我们的工程师直接沟通",
+      "subtitle": "有复杂项目或特殊材料需求？我们的技术团队随时待命，确保您的设计完美转化为高性能零件。"
     },
     "info": {
-      "emailLabel": "发送邮件",
+      "emailLabel": "技术支持",
       "email": "support@thecybernav.com",
-      "phoneLabel": "致电我们",
+      "phoneLabel": "直拨电话",
       "phone": "01200000000",
-      "hoursLabel": "工作时间",
-      "hours": "周日 - 周四：上午9点 - 下午6点"
+      "hoursLabel": "生产服务时间",
+      "hours": "周日至周四：上午9点至下午6点（开罗时间）"
     },
     "form": {
-      "title": "给我们留言",
-      "subtitle": "填写表单，我们将在24小时内回复您。",
-      "name": "全名",
-      "namePlaceholder": "您的全名",
+      "title": "项目咨询",
+      "subtitle": "告诉我们您的需求，我们将在24个工作小时内给予专业回复。",
+      "name": "姓名",
+      "namePlaceholder": "例：工程师 Mostafa Mahmoud",
       "email": "电子邮箱",
-      "emailPlaceholder": "you@example.com",
-      "phone": "电话号码（可选）",
-      "phonePlaceholder": "+20 xxx xxx xxxx",
-      "subject": "主题",
-      "subjectPlaceholder": "我们能如何帮助您？",
-      "message": "消息",
-      "messagePlaceholder": "告诉我们您的项目...",
-      "send": "发送消息",
+      "emailPlaceholder": "name@example.com",
+      "phone": "联系电话（选填）",
+      "phonePlaceholder": "+20 1xx xxx xxxx",
+      "subject": "咨询主题",
+      "subjectPlaceholder": "例：批量生产 / 材料选型",
+      "message": "项目详情",
+      "messagePlaceholder": "请描述您的应用场景、公差要求和交货期...",
+      "send": "提交咨询",
       "sending": "发送中...",
-      "success": "消息发送成功！",
-      "successDescription": "我们将在24小时内回复您。",
-      "error": "消息发送失败，请重试。",
-      "validationName": "姓名至少需要2个字符",
-      "validationEmail": "请输入有效的电子邮箱",
-      "validationSubject": "主题至少需要3个字符",
-      "validationMessage": "消息至少需要10个字符"
+      "success": "咨询已成功提交",
+      "successDescription": "工程专家将审阅您的信息并在24小时内与您联系。",
+      "error": "发送失败，请检查网络连接后重试。",
+      "validationName": "请输入您的姓名（至少2个字符）",
+      "validationEmail": "请输入有效的专业邮箱",
+      "validationSubject": "请填写咨询主题",
+      "validationMessage": "请详细描述您的项目（至少10个字符）"
     },
     "cta": {
-      "title": "准备好开始您的项目了吗？",
-      "description": "获取3D打印需求的即时报价。无需承诺，无隐藏费用。",
+      "title": "准备好开始生产了吗？",
+      "description": "无需等待，立即上传STL文件获取即时工业报价。",
       "primary": "获取即时报价",
-      "secondary": "查看我们的服务"
+      "secondary": "了解我们的服务能力"
     }
   },
   "portal": {
     "sidebar": {
-      "dashboard": "仪表板",
-      "cart": "购物车",
-      "orders": "订单",
-      "quotes": "报价",
-      "files": "文件",
-      "profile": "个人资料",
-      "signOut": "退出登录"
+      "dashboard": "控制中心",
+      "cart": "当前订单",
+      "orders": "生产历史",
+      "quotes": "已保存报价",
+      "files": "CAD文件库",
+      "profile": "账户设置",
+      "signOut": "安全退出"
     },
     "common": {
-      "loading": "加载中...",
-      "noData": "暂无数据"
+      "loading": "正在加载安全数据...",
+      "noData": "未找到相关记录"
     },
     "dashboard": {
-      "title": "仪表板",
-      "welcome": "欢迎回来，{name}！",
-      "totalOrders": "总订单数",
-      "activeQuotes": "活跃报价",
-      "uploadedFiles": "已上传文件",
-      "totalSpent": "总消费",
-      "recentOrders": "最近订单",
-      "recentQuotes": "最近报价"
+      "title": "制造管理控制台",
+      "welcome": "欢迎回来，{name}",
+      "totalOrders": "已完成项目",
+      "activeQuotes": "有效报价",
+      "uploadedFiles": "已存储CAD模型",
+      "totalSpent": "累计投入",
+      "recentOrders": "当前生产状态",
+      "recentQuotes": "最新报价"
     },
     "cart": {
-      "title": "购物车",
-      "subtitle": "结账前请检查您的商品",
-      "empty": "您的购物车是空的",
-      "emptyDescription": "从您的报价中添加商品开始",
-      "browseQuotes": "浏览报价",
-      "cartItems": "购物车商品 ({count})",
-      "clearAll": "清空全部",
-      "infill": "填充",
-      "layer": "层",
-      "each": "每个",
-      "orderSummary": "订单摘要",
-      "subtotal": "小计",
-      "shipping": "运费",
-      "shippingNote": "结账时计算",
-      "total": "总计",
-      "checkout": "前往结账"
+      "title": "生产队列",
+      "subtitle": "启动生产前请核对您的规格参数",
+      "empty": "您的队列目前为空",
+      "emptyDescription": "将已保存的报价转为有效订单，即可开始生产",
+      "browseQuotes": "查看已保存报价",
+      "cartItems": "队列中的项目（{count}）",
+      "clearAll": "清空队列",
+      "infill": "填充密度",
+      "layer": "层高",
+      "each": "单价",
+      "orderSummary": "项目汇总",
+      "subtotal": "制造净成本",
+      "shipping": "物流与配送",
+      "shippingNote": "结算时确定",
+      "total": "总计投入",
+      "checkout": "启动生产"
     },
     "orders": {
-      "title": "订单",
-      "subtitle": "查看和跟踪您的所有订单",
-      "history": "订单历史",
-      "orderNumber": "订单号",
-      "date": "日期",
-      "status": "状态",
-      "items": "商品",
-      "total": "总计",
-      "noOrders": "未找到订单。先获取报价吧！",
-      "viewAll": "查看所有订单",
+      "title": "生产历史",
+      "subtitle": "追踪和管理您的制造流水线",
+      "history": "历史项目",
+      "orderNumber": "订单编号",
+      "date": "创建日期",
+      "status": "生产阶段",
+      "items": "零件数",
+      "total": "金额",
+      "noOrders": "暂无进行中的订单，立即启动您的第一个项目。",
+      "viewAll": "查看完整历史",
       "statuses": {
-        "PENDING": "待处理",
-        "CONFIRMED": "已确认",
-        "PROCESSING": "处理中",
-        "PRINTING": "打印中",
-        "QUALITY_CHECK": "质量检查",
+        "PENDING": "待审核",
+        "CONFIRMED": "项目已确认",
+        "PROCESSING": "文件处理中",
+        "PRINTING": "生产中",
+        "QUALITY_CHECK": "质量检验",
         "SHIPPED": "已发货",
-        "DELIVERED": "已交付",
-        "CANCELLED": "已取消"
+        "DELIVERED": "项目已交付",
+        "CANCELLED": "订单已取消"
       }
     },
     "quotes": {
-      "title": "报价",
-      "subtitle": "查看和管理您保存的报价",
-      "allQuotes": "所有报价",
-      "quoteNumber": "报价号",
+      "title": "已保存报价",
+      "subtitle": "管理您的待处理费用估算",
+      "allQuotes": "所有有效报价",
+      "quoteNumber": "报价单号",
       "created": "创建时间",
       "validUntil": "有效期至",
-      "status": "状态",
-      "items": "商品",
-      "total": "总计",
-      "noQuotes": "未找到报价。上传3D文件开始吧！",
+      "status": "报价状态",
+      "items": "已配置零件",
+      "total": "估算总价",
+      "noQuotes": "暂无有效报价，上传文件即可获取即时报价。",
       "viewAll": "查看所有报价",
       "statuses": {
         "DRAFT": "草稿",
@@ -660,274 +674,361 @@
     },
     "quoteDetail": {
       "backToQuotes": "返回报价列表",
-      "createdOn": "创建于 {date}",
-      "expired": "已过期",
-      "summary": "报价摘要",
-      "totalAmount": "总金额",
-      "items": "项目",
-      "validUntil": "有效期至",
+      "createdOn": "创建于：{date}",
+      "expired": "报价已过期",
+      "summary": "技术摘要",
+      "totalAmount": "项目总价值",
+      "items": "指定零件",
+      "validUntil": "价格保证至",
       "status": "状态",
-      "itemsTitle": "项目",
+      "itemsTitle": "零件规格",
       "qty": "数量：{count}",
       "infill": "填充",
-      "layer": "层",
-      "notes": "备注"
+      "layer": "层高",
+      "notes": "工程备注"
     },
     "profile": {
-      "title": "个人资料设置",
-      "subtitle": "管理您的账户信息",
-      "loading": "加载个人资料中...",
-      "accountInfo": "账户信息",
-      "fullName": "全名",
-      "fullNamePlaceholder": "您的全名",
+      "title": "账户管理",
+      "subtitle": "管理您的专业信息和配送偏好设置",
+      "loading": "正在获取个人资料...",
+      "accountInfo": "身份信息",
+      "fullName": "法定全名",
+      "fullNamePlaceholder": "请输入证件上的姓名",
       "email": "电子邮箱",
-      "emailNote": "电子邮箱无法更改",
-      "phone": "电话号码",
-      "phonePlaceholder": "+20 123 456 7890",
-      "businessInfo": "商业信息",
-      "company": "公司名称",
-      "companyPlaceholder": "您的公司或组织",
-      "address": "地址",
-      "addressPlaceholder": "您的收货地址",
-      "success": "个人资料更新成功！",
-      "saveChanges": "保存更改"
+      "emailNote": "主邮箱已锁定以确保安全",
+      "phone": "联系电话",
+      "phonePlaceholder": "例：010xxxxxxxx",
+      "businessInfo": "企业信息",
+      "company": "所在机构/公司",
+      "companyPlaceholder": "您的公司或单位名称",
+      "addressInfo": "默认收货地址",
+      "addressCity": "省/市",
+      "addressCityPlaceholder": "选择城市",
+      "addressArea": "区/街道",
+      "addressAreaPlaceholder": "例：Maadi",
+      "addressStreet": "街道详情",
+      "addressStreetPlaceholder": "街道名称和门牌号",
+      "addressBuilding": "楼栋/地标",
+      "addressBuildingPlaceholder": "楼栋标识",
+      "addressFloor": "楼层",
+      "addressFloorPlaceholder": "例：5层",
+      "addressApartment": "房间/办公室编号",
+      "addressApartmentPlaceholder": "例：12室",
+      "success": "个人资料已成功更新",
+      "saveChanges": "保存修改"
     },
     "orderDetail": {
-      "backToOrders": "返回订单列表",
-      "successTitle": "订单提交成功！",
-      "successDescription": "我们会在订单进展时通过邮件通知您。",
-      "placedOn": "下单时间：{date}",
-      "orderProgress": "订单进度",
-      "orderSummary": "订单摘要",
-      "totalAmount": "总金额",
-      "items": "商品",
-      "payment": "支付",
-      "paymentStatus": "支付状态",
+      "backToOrders": "返回项目列表",
+      "successTitle": "生产已成功启动",
+      "successDescription": "您的项目已进入我们的制造流水线。每完成一个质量关卡，您将收到邮件通知。",
+      "placedOn": "启动于 {date}",
+      "orderProgress": "生产里程碑",
+      "orderSummary": "账单摘要",
+      "totalAmount": "总投入",
+      "items": "订单明细",
+      "payment": "财务状态",
+      "paymentStatus": "付款确认",
       "infill": "填充",
       "layer": "层高",
       "qty": "数量",
       "unitPrice": "单价",
       "quantity": "数量",
-      "orderNotes": "订单备注",
-      "shippingDetails": "配送详情",
-      "name": "姓名",
-      "phone": "电话",
-      "address": "地址",
-      "paymentInfo": "支付信息",
-      "method": "方式",
-      "status": "状态",
-      "reference": "参考号",
+      "orderNotes": "项目要求",
+      "shippingDetails": "配送目的地",
+      "name": "收货人",
+      "phone": "联系方式",
+      "address": "收货地址",
+      "paymentInfo": "财务详情",
+      "method": "付款方式",
+      "status": "交易状态",
+      "reference": "交易ID",
       "paymentMethods": {
         "CASH": "货到付款",
-        "VODAFONE_CASH": "Vodafone Cash",
-        "INSTAPAY": "InstaPay"
+        "VODAFONE_CASH": "Vodafone Cash电子钱包",
+        "INSTAPAY": "InstaPay即时转账"
       },
       "paymentStatuses": {
-        "PENDING": "待付款",
-        "PAID": "已付款",
-        "FAILED": "付款失败",
+        "PENDING": "待结算",
+        "PAID": "已支付",
+        "FAILED": "支付失败",
         "REFUNDED": "已退款"
       },
       "timeline": {
-        "PENDING": "已接收",
-        "CONFIRMED": "已确认",
-        "PROCESSING": "处理中",
-        "PRINTING": "打印中",
-        "QUALITY_CHECK": "质检中",
-        "SHIPPED": "已发货",
-        "DELIVERED": "已送达",
-        "cancelled": "订单已取消",
-        "cancelledNote": "此订单已取消。如需帮助请联系客服。"
+        "PENDING": "需求已记录",
+        "CONFIRMED": "规格已确认",
+        "PROCESSING": "生产准备中",
+        "PRINTING": "正在生产",
+        "QUALITY_CHECK": "质量检验中",
+        "SHIPPED": "运输中",
+        "DELIVERED": "已签收",
+        "cancelled": "项目已取消",
+        "cancelledNote": "生产已停止，如需了解详情请联系我们的团队。"
       }
     },
+    "checkout": {
+      "title": "确认生产订单",
+      "subtitle": "确认您的技术参数和物流信息",
+      "backToCart": "返回队列",
+      "shippingInfo": "物流信息",
+      "fullName": "收货人全名 *",
+      "fullNamePlaceholder": "谁来接收包裹？",
+      "phone": "直接联系电话 *",
+      "phonePlaceholder": "01xxxxxxxxx",
+      "deliveryAddress": "收货地址 *",
+      "useSavedAddress": "使用已保存的地址",
+      "addressCity": "省/市 *",
+      "addressCityPlaceholder": "例：开罗",
+      "addressArea": "区域 *",
+      "addressAreaPlaceholder": "例：Dokki",
+      "addressStreet": "街道名称 *",
+      "addressStreetPlaceholder": "完整街道地址",
+      "addressBuilding": "楼栋信息",
+      "addressBuildingPlaceholder": "楼栋名称或编号",
+      "addressFloor": "楼层",
+      "addressFloorPlaceholder": "例：2",
+      "addressApartment": "单元/房间号",
+      "addressApartmentPlaceholder": "例：101",
+      "orderNotes": "项目备注（选填）",
+      "orderNotesPlaceholder": "任何特殊处理或配送说明",
+      "paymentMethod": "选择付款方式",
+      "comingSoon": "集成开发中",
+      "paymentMethods": {
+        "CASH": "货到付款（COD）",
+        "CASH_DESC": "专业送达后再结算",
+        "VODAFONE_CASH": "Vodafone Cash",
+        "VODAFONE_CASH_DESC": "通过移动钱包即时转账",
+        "INSTAPAY": "InstaPay",
+        "INSTAPAY_DESC": "埃及银行安全实时转账"
+      },
+      "paymentDisclaimer": "我们的支持团队将核实转账详情后将您的项目移入生产流程。",
+      "paymentInstructions": {
+        "sendTo": "请将付款发送至",
+        "whatsapp": "然后通过WhatsApp将交易截图发送至"
+      },
+      "codFeeNotice": "货到付款订单将收取{fee}的手续费。",
+      "codFee": "货到付款手续费",
+      "deliveryMethodTitle": "物流服务商",
+      "deliveryMethods": {
+        "BOSTA": "Wassalha",
+        "BOSTA_DESC": "安全配送（全埃及2至5个工作日）",
+        "EXPRESS": "直达快递",
+        "EXPRESS_DESC": "通过我们的WhatsApp专属服务立即发货",
+        "EXPRESS_NOTE": "直接协调",
+        "SELECT_CITY": "选择省/市"
+      },
+      "orderSummary": "项目总投入",
+      "subtotal": "制造小计",
+      "delivery": "物流费用",
+      "deliveryFree": "免费",
+      "total": "总计",
+      "placeOrder": "确认并启动生产",
+      "termsPrefix": "提交订单即表示您同意我们的",
+      "termsLink": "服务标准",
+      "termsAnd": "及",
+      "privacyLink": "知识产权保护政策",
+      "emptyCart": "您的生产队列为空",
+      "emptyCartDescription": "请先配置零件参数，再进行结算",
+      "goToCart": "返回队列",
+      "errorEmptyCart": "队列中未找到任何零件",
+      "errorRequiredFields": "请填写所有必填的物流信息",
+      "errorCreateOrder": "启动生产时发生系统错误",
+      "errorGeneric": "数据传输发生错误，请重试。"
+    },
     "files": {
-      "title": "文件",
-      "subtitle": "管理您上传的3D文件",
-      "loading": "加载文件中...",
-      "upload": "上传文件",
-      "yourFiles": "您的文件 ({count})",
-      "noFiles": "还没有上传文件。",
-      "noFilesDescription": "上传您的3D模型开始吧！",
+      "title": "CAD文件库",
+      "subtitle": "专业3D模型的安全存储空间",
+      "loading": "正在加载安全文件...",
+      "upload": "添加新模型",
+      "yourFiles": "已存储文件（{count}）",
+      "noFiles": "未找到CAD模型。",
+      "noFilesDescription": "上传您的设计文件以获取即时制造报价。",
       "view": "查看",
       "download": "下载",
       "delete": "删除",
-      "confirmDelete": "确定要删除此文件吗？",
-      "dragDrop": "拖放文件到此处",
-      "dropHere": "将文件放在这里",
-      "orBrowse": "或点击浏览 (STL, OBJ, 3MF, STEP)",
-      "maxSize": "最大文件大小：{size}MB",
-      "uploadCount": "上传 {count} 个文件",
-      "errorUnsupportedType": "不支持文件类型 {extension}。可接受的类型：{accepted}",
-      "errorFileTooLarge": "文件 {fileName} 太大。最大大小为 {maxSize}MB。",
-      "errorUploadFailed": "上传失败"
+      "confirmDelete": "确定要永久删除此模型吗？此操作不可撤销。",
+      "dragDrop": "拖放STL文件至此",
+      "dropHere": "松开即可安全上传",
+      "orBrowse": "或从本地选择文件（STL）",
+      "maxSize": "文件限制：每个文件最大{size}MB",
+      "uploadCount": "已加入队列 {count} 个文件待分析",
+      "errorUnsupportedType": "格式 {extension} 不受支持，接受的格式：{accepted}",
+      "errorFileTooLarge": "文件 {fileName} 超出 {maxSize}MB 的上传限制。",
+      "errorUploadFailed": "安全上传失败"
     },
     "quoteActions": {
-      "addedToCart": "已加入购物车",
-      "addToCart": "加入购物车",
-      "goToCart": "前往购物车"
+      "addedToCart": "零件已加入队列",
+      "addToCart": "加入生产队列",
+      "goToCart": "查看队列"
     },
     "orderActions": {
-      "confirmMessage": "确定要取消此订单吗？此操作无法撤销。",
-      "confirmYes": "是的，取消订单",
-      "confirmNo": "不，保留订单",
-      "cancelOrder": "取消订单",
-      "cancellationAvailable": "取消功能可用时间：{time}",
-      "cancelFailed": "取消订单失败",
-      "errorGeneric": "发生错误，请重试。"
+      "confirmMessage": "确定要取消此项目吗？已分配的生产资源可能无法退款。",
+      "confirmYes": "确认取消订单",
+      "confirmNo": "不，继续生产",
+      "cancelOrder": "申请取消",
+      "cancellationAvailable": "取消窗口将在{time}后关闭",
+      "cancelFailed": "无法取消，生产已进入关键阶段。",
+      "errorGeneric": "系统发生错误，请联系客服。"
     },
     "header": {
-      "searchPlaceholder": "搜索订单、报价、文件...",
-      "userFallback": "用户"
-    },
-    "checkout": {
-      "title": "结账",
-      "subtitle": "完成您的订单详情",
-      "backToCart": "返回购物车",
-      "shippingInfo": "收货信息",
-      "fullName": "全名 *",
-      "fullNamePlaceholder": "输入您的全名",
-      "phone": "电话号码 *",
-      "phonePlaceholder": "输入您的电话号码",
-      "deliveryAddress": "收货地址 *",
-      "useSavedAddress": "使用已保存的地址",
-      "addressCity": "城市 *",
-      "addressCityPlaceholder": "例如：开罗",
-      "addressArea": "区域 / 地区",
-      "addressAreaPlaceholder": "例如：纳赛尔城",
-      "addressStreet": "街道 *",
-      "addressStreetPlaceholder": "街道名称和门牌号",
-      "addressBuilding": "楼栋",
-      "addressBuildingPlaceholder": "楼栋名称/编号",
-      "addressFloor": "楼层",
-      "addressFloorPlaceholder": "例如：3",
-      "addressApartment": "公寓",
-      "addressApartmentPlaceholder": "例如：5A",
-      "orderNotes": "订单备注（可选）",
-      "orderNotesPlaceholder": "您订单的任何特殊说明",
-      "paymentMethod": "支付方式",
-      "comingSoon": "即将推出",
-      "paymentMethods": {
-        "CASH": "货到付款",
-        "CASH_DESC": "订单送达时付款",
-        "VODAFONE_CASH": "Vodafone Cash",
-        "VODAFONE_CASH_DESC": "通过Vodafone Cash移动钱包支付",
-        "INSTAPAY": "InstaPay",
-        "INSTAPAY_DESC": "通过InstaPay银行转账支付"
-      },
-      "paymentDisclaimer": "我们的团队将与您联系以完成付款流程。",
-      "deliveryMethodTitle": "配送方式",
-      "deliveryMethods": {
-        "BOSTA": "Bosta",
-        "BOSTA_DESC": "标准配送（2-5个工作日）",
-        "EXPRESS": "快递",
-        "EXPRESS_DESC": "当日送达，通过WhatsApp沟通",
-        "EXPRESS_NOTE": "通过WhatsApp"
-      },
-      "orderSummary": "订单摘要",
-      "subtotal": "小计",
-      "delivery": "配送",
-      "deliveryFree": "免费",
-      "total": "总计",
-      "placeOrder": "下单",
-      "termsPrefix": "下单即表示您同意我们的",
-      "termsLink": "服务条款",
-      "termsAnd": "和",
-      "privacyLink": "隐私政策",
-      "emptyCart": "您的购物车是空的",
-      "emptyCartDescription": "结账前请先将商品加入购物车",
-      "goToCart": "前往购物车",
-      "errorEmptyCart": "您的购物车是空的",
-      "errorRequiredFields": "请填写所有必填字段",
-      "errorCreateOrder": "创建订单失败",
-      "errorGeneric": "发生错误，请重试。"
+      "searchPlaceholder": "搜索项目、报价或CAD文件...",
+      "userFallback": "专业用户"
     }
   },
   "emails": {
     "orderStatusUpdate": {
-      "subject": "订单更新 - {orderNumber}",
-      "heading": "订单更新",
-      "greeting": "{name}，您好，",
-      "message": "您的订单 {orderNumber} 已更新。",
-      "statusLabel": "状态：",
-      "trackingLabel": "快递单号：",
-      "trackShipment": "追踪物流",
-      "viewOrder": "查看订单详情",
-      "footer": "© {year} TheCyberNav。保留所有权利。如有疑问，请回复此邮件或联系客服。",
+      "subject": "重要更新：项目 {orderNumber} 状态变更",
+      "heading": "制造状态报告",
+      "greeting": "尊敬的 {name}，",
+      "message": "您的项目（{orderNumber}）已成功完成最新里程碑。",
+      "statusLabel": "当前阶段：",
+      "trackingLabel": "物流追踪号：",
+      "trackShipment": "实时追踪进度",
+      "viewOrder": "查看技术详情",
+      "footer": "© {year} thecybernav Manufacturing Group。如需就此次更新进行技术咨询，请回复此安全邮件。",
       "statuses": {
-        "PENDING": "您的订单已收到，正在等待确认。",
-        "CONFIRMED": "您的订单已确认！我们正在准备生产。",
-        "PROCESSING": "您的订单正在处理中，准备进行打印。",
-        "PRINTING": "您的订单正在打印中！",
-        "QUALITY_CHECK": "您的订单已打印完成，正在进行质量检查。",
-        "SHIPPED": "您的订单已发货！正在运送途中。",
-        "DELIVERED": "您的订单已送达。希望您满意！",
-        "CANCELLED": "您的订单已取消。"
+        "PENDING": "您的项目数据已收到，目前正在进行工程审核。",
+        "CONFIRMED": "项目已确认，您的设计已获准进入生产。",
+        "PROCESSING": "技术设置已完成，设备正在为您的特定材料进行校准。",
+        "PRINTING": "生产正在进行中，您的零件正按规格制造。",
+        "QUALITY_CHECK": "生产已完成，零件正在接受我们的多点质量检验。",
+        "SHIPPED": "质量已验证，您的零件已安全打包并发货。",
+        "DELIVERED": "交接完成，期望零件完全满足您的严格标准。",
+        "CANCELLED": "应您的要求，此项目的生产已终止。"
       },
       "statusNames": {
-        "PENDING": "待处理",
+        "PENDING": "待审核",
         "CONFIRMED": "已确认",
-        "PROCESSING": "处理中",
+        "PROCESSING": "准备中",
         "PRINTING": "打印中",
-        "QUALITY_CHECK": "质量检查",
+        "QUALITY_CHECK": "质量检验中",
         "SHIPPED": "已发货",
-        "DELIVERED": "已送达",
+        "DELIVERED": "已交付",
         "CANCELLED": "已取消"
       }
     }
   },
   "privacy": {
-    "badge": "隐私政策",
-    "title": "隐私政策",
-    "subtitle": "我们如何收集、使用和保护您的个人信息",
+    "badge": "知识产权保护与隐私",
+    "title": "工业隐私保护协议",
+    "subtitle": "我们如何保护您的知识产权和数据",
     "lastUpdated": "最后更新：2026年2月",
     "sections": [
-      {"title": "简介", "body": "欢迎访问 TheCyberNav（以下简称\u201c我们\u201d）。我们致力于保护您的隐私并确保您个人信息的安全。本隐私政策说明了当您使用我们的3D打印服务和网站时，我们如何收集、使用、披露和保护您的信息。"},
-      {"title": "我们收集的信息", "body": "我们收集您直接提供给我们的信息，包括：创建账户时的姓名、电子邮件地址、电话号码和公司名称；下订单时的收货地址；您上传用于报价和打印的3D模型文件（STL、OBJ、3MF、STEP）；支付信息和交易记录；以及您通过联系表单或支持渠道发送给我们的通信内容。我们还会在您访问我们的网站时自动收集某些信息，包括您的IP地址、浏览器类型、设备信息以及通过Cookie和类似技术收集的使用数据。"},
-      {"title": "我们如何使用您的信息", "body": "我们使用收集的信息用于：处理和执行您的3D打印订单；为您上传的模型生成即时报价；就订单、报价和账户更新与您沟通；向您发送促销邮件和服务通知（您可以随时取消订阅）；改进我们的服务、网站和用户体验；分析使用模式并优化我们的平台；遵守法律义务并保护我们的权利；以及提供客户支持。"},
-      {"title": "第三方服务", "body": "我们使用可信赖的第三方服务来运营我们的平台：Amazon Web Services (AWS S3) 用于安全存储您的3D模型文件；Google 和 GitHub 用于您选择使用这些提供商登录时的 OAuth 身份验证；Google Analytics 用于匿名网站使用分析；以及 Resend 用于发送事务性电子邮件（订单确认、状态更新）。这些服务有各自的隐私政策，我们建议您查阅。我们不会将您的个人信息出售给第三方。"},
-      {"title": "Cookie 与追踪", "body": "我们使用 Cookie 和类似的追踪技术来维护您的会话、记住您的偏好设置并分析网站使用情况。必要的 Cookie 是网站正常运行所必需的（身份验证、语言偏好）。分析 Cookie 帮助我们了解访客如何与我们的网站互动。您可以通过浏览器设置控制 Cookie 偏好，但禁用必要的 Cookie 可能会影响网站功能。"},
-      {"title": "数据安全", "body": "我们采取适当的技术和组织安全措施，保护您的个人信息免受未经授权的访问、更改、披露或销毁。这些措施包括传输中的数据加密（HTTPS/TLS）、使用哈希密码的安全身份验证、文件存储的访问控制以及定期安全审查。但是，互联网上没有任何传输方法是100%安全的，我们无法保证绝对安全。"},
-      {"title": "数据保留", "body": "只要您的账户处于活跃状态或为向您提供服务所需，我们就会保留您的个人信息。您上传的3D模型文件安全存储，可随时从文件管理面板中删除。订单历史和交易记录因会计和法律合规目的而保留。如果您请求删除账户，我们将在30天内删除您的个人数据，法律要求保留的情况除外。"},
-      {"title": "您的权利", "body": "您有权：访问我们持有的关于您的个人信息；通过个人资料设置更新或更正您的账户信息；请求删除您的账户和个人数据；随时下载您上传的文件；退出营销通信；以及向数据保护机构提出投诉。如需行使任何这些权利，请通过 support@thecybernav.com 联系我们。"},
-      {"title": "儿童隐私", "body": "我们的服务不面向16岁以下的儿童。我们不会故意收集16岁以下儿童的个人信息。如果我们发现收集了16岁以下儿童的个人数据，我们将立即采取措施删除该信息。"},
-      {"title": "政策变更", "body": "我们可能会不时更新本隐私政策，以反映我们实践的变化或出于法律、运营或监管原因。我们将通过在本页面发布新政策并更新\u201c最后更新\u201d日期来通知您任何重大变更。您在任何变更后继续使用我们的服务即表示您接受更新后的政策。"},
-      {"title": "联系我们", "body": "如果您对本隐私政策或我们的数据处理实践有任何疑问，请通过 support@thecybernav.com 联系我们。我们将在合理的时间内回复您的咨询。"}
+      {
+        "title": "数据承诺",
+        "body": "在thecybernav，我们将您的3D模型视为敏感的知识产权。本协议阐述了我们在整个制造生命周期内确保您的设计和个人数据保密安全的承诺。"
+      },
+      {
+        "title": "信息保护",
+        "body": "我们仅收集工业订单履行所必需的数据：用于生产的CAD文件（STL、OBJ等）、用于计费的身份数据以及用于配送的物流信息。所有模型数据仅用于报价生成和生产验证。"
+      },
+      {
+        "title": "数据使用",
+        "body": "您的设计仅用于履行您的具体订单。我们不会将您的专有几何数据用于机器学习、公开营销（未经同意）或内部研究。我们的员工访问您的文件，仅为确保可打印性和质量。"
+      },
+      {
+        "title": "安全基础设施",
+        "body": "我们使用AWS S3提供军事级文件加密，使用Resend进行安全通信。您的文件以加密状态存储，访问权限仅限于我们的核心工程团队。"
+      },
+      {
+        "title": "会话管理",
+        "body": "我们使用必要的Cookie维护安全会话，确保您的CAD文件库仅对您可见。我们不使用侵入性的第三方追踪器，不会损害您的隐私。"
+      },
+      {
+        "title": "生产安全",
+        "body": "我们埃及工厂的实物安全措施确保打印零件仅由授权人员处理。生产后的数字文件将按照您的意愿进行归档或删除。"
+      },
+      {
+        "title": "知识产权归属",
+        "body": "您对文件享有100%的所有权。您可以随时通过控制台即时从我们的服务器删除任何模型。我们保留交易记录，仅用于在埃及的税务和法律合规。"
+      },
+      {
+        "title": "您的权利",
+        "body": "作为专业合作伙伴，您有权要求对我们持有的数据进行全面审计，要求彻底删除所有数据，并随时获取您的交易历史记录副本。"
+      },
+      {
+        "title": "使用资格",
+        "body": "我们的专业制造平台仅面向16岁及以上的用户开放，我们不会故意处理未成年人的数据。"
+      },
+      {
+        "title": "协议更新",
+        "body": "我们会根据国际数据法律和埃及数字法规的发展不断更新本标准。继续使用我们的服务即表示接受当前有效的协议。"
+      },
+      {
+        "title": "治理",
+        "body": "如有任何与知识产权相关的问题或安全顾虑，请联系我们的数据保护负责人：support@thecybernav.com。"
+      }
     ]
   },
   "terms": {
-    "badge": "服务条款",
+    "badge": "运营标准",
     "title": "服务条款",
-    "subtitle": "使用我们的服务前请仔细阅读这些条款",
-    "lastUpdated": "最后更新：2026年2月",
+    "subtitle": "规范我们专业制造合作关系",
+    "lastUpdated": "生效日期：2026年2月",
     "sections": [
-      {"title": "条款接受", "body": "通过访问或使用 TheCyberNav 的网站和服务，您同意受这些服务条款的约束。如果您不同意这些条款，请不要使用我们的服务。我们保留随时修改这些条款的权利，您继续使用平台即表示接受任何变更。"},
-      {"title": "服务说明", "body": "TheCyberNav 提供3D打印服务的在线平台，包括：3D模型的即时报价生成；使用各种材料（PLA+、ABS、PETG、PETG-CF 等）的专业3D打印；通过客户门户进行订单管理和追踪；3D模型文件的安全存储和管理；以及打印相关咨询的客户支持。我们努力提供准确的报价和高质量的打印成品，但实际结果可能因模型复杂度和规格而有所不同。"},
-      {"title": "账户注册", "body": "要访问某些功能，您必须创建账户。您同意：提供准确完整的注册信息；维护账户凭据的安全性；发现任何未经授权的访问时立即通知我们；并对您账户下的所有活动承担责任。我们保留暂停或终止违反这些条款或从事欺诈活动的账户的权利。"},
-      {"title": "订单与定价", "body": "所有价格以埃及镑（EGP）显示。报价根据模型分析自动生成，在指定期限内有效。如果打印规格发生变化，最终价格可能有所不同。接受的支付方式包括货到付款、Vodafone Cash 和 InstaPay。下订单即表示您同意支付包含适用运费在内的总金额。价格可能在不另行通知的情况下变更，但已确认的订单将按报价执行。"},
-      {"title": "文件上传与知识产权", "body": "您保留对所上传3D模型的所有知识产权。通过上传文件，您授予我们有限许可，仅用于提供我们的打印服务（生成报价、打印和质量验证）。您声明您有权上传和打印所提交的模型，且这些模型不侵犯任何第三方的知识产权。我们不会出于履行您订单之外的任何目的分享、出售或使用您的设计。"},
-      {"title": "配送与交付", "body": "我们向埃及境内的地址配送订单。标准配送时间为订单打印完成并通过质量检验后的2-5个工作日。配送时间为预估值，可能因我们无法控制的因素而有所变化。您有责任提供准确完整的收货地址。我们不对因地址信息错误或配送失败造成的延迟承担责任。"},
-      {"title": "取消与退款", "body": "订单可在下单后的有限时间窗口内、生产开始前取消。一旦打印开始，订单将无法取消。如果您收到有缺陷或错误的打印品，请在收货后7天内联系我们。我们将在审查问题后酌情提供重新打印或退款。经批准的退款将在14个工作日内通过原始支付方式处理。"},
-      {"title": "禁止用途", "body": "您同意不将我们的服务用于：打印违反埃及法律的物品；生产武器、武器组件或危险物品；制造侵犯知识产权的物品；上传包含恶意软件或恶意代码的文件；试图对我们的平台进行逆向工程或攻击；从事欺诈或欺骗性活动；或骚扰、虐待或伤害其他用户或我们的员工。我们保留自行决定拒绝任何订单的权利。"},
-      {"title": "责任限制", "body": "在法律允许的最大范围内，TheCyberNav 不对因您使用我们的服务而产生的任何间接、附带、特殊、后果性或惩罚性损害承担责任。我们对任何索赔的总责任不超过您为引起索赔的特定订单所支付的金额。我们不保证打印物品适用于任何特定目的，您使用打印物品的风险由您自行承担。"},
-      {"title": "管辖法律", "body": "本服务条款受阿拉伯埃及共和国法律管辖并依其解释。因本条款或您使用我们服务而产生或与之相关的任何争议，应受开罗（埃及）法院的专属管辖。"},
-      {"title": "条款变更", "body": "我们保留随时更新或修改本服务条款的权利。重大变更将通过我们的网站或向注册用户发送电子邮件进行通知。您在此类修改后继续使用我们的服务即表示您接受更新后的条款。我们建议您定期查阅这些条款。"},
-      {"title": "联系我们", "body": "如果您对本服务条款有任何疑问，请通过 support@thecybernav.com 联系我们。我们将尽力在合理的时间内回复所有咨询。"}
+      {
+        "title": "服务协议",
+        "body": "通过使用thecybernav的3D打印服务，您与我们建立了一种受本运营标准约束的专业合作关系，旨在为双方提供高精度、零摩擦的体验。"
+      },
+      {
+        "title": "制造范围",
+        "body": "我们的平台提供即时算法报价和工业级FDM/光固化制造服务。虽然我们追求绝对精度，但最终结果在很大程度上取决于所提供STL/CAD文件的质量。我们提供工程支持，但对设计本身固有缺陷不承担责任。"
+      },
+      {
+        "title": "专业注册",
+        "body": "用户必须提供真实的身份信息。对于提供虚假信息或企图利用我们即时报价算法的账户，我们保留终止其使用权的权利。"
+      },
+      {
+        "title": "定价与结算",
+        "body": "所有报价均以埃及镑为单位，包含制造人工和材料费用。报价在您控制台中显示的期限内有效。我们接受InstaPay、Vodafone Cash和货到付款。生产仅在付款确认后开始（适用时）。"
+      },
+      {
+        "title": "知识产权保证",
+        "body": "您保证对所上传的所有模型拥有所有权或使用许可。thecybernav仅作为制造服务提供商，不主张对您设计的任何权利。我们保留拒绝明显违反商标或专利法的订单的权利。"
+      },
+      {
+        "title": "物流与风险",
+        "body": "配送由专业埃及快递公司（Wassalha或同类服务商）负责。风险在交付时转移给客户。我们使用抗冲击包装，最大程度降低运输途中的损坏风险。"
+      },
+      {
+        "title": "质量保证与退款",
+        "body": "若零件未达到我们声明的公差或材料规格，我们将提供免费重新打印。定制零件的退款申请须在7天内提出，并需通过将模型与打印件进行工程审查后方可决定。"
+      },
+      {
+        "title": "禁止制造物品",
+        "body": "我们严格禁止制造武器、管控物品附属品，或任何在阿拉伯埃及共和国法律下属于违禁的物品。违规将导致账户立即被封停。"
+      },
+      {
+        "title": "责任限制",
+        "body": "我们的责任严格限于所下订单的金额。thecybernav对因设计缺陷或第三方物流原因导致的间接损失或项目延误不承担责任。"
+      },
+      {
+        "title": "管辖权",
+        "body": "本条款受埃及法律管辖，所有争议均须在埃及开罗的法院专属管辖下解决。"
+      },
+      {
+        "title": "条款更新",
+        "body": "随着我们技术和能力的扩展，我们会不断完善条款。注册用户将通过主邮箱收到重大变更通知。"
+      },
+      {
+        "title": "咨询",
+        "body": "如需就本条款进行咨询，请通过 support@thecybernav.com 联系我们的法律和运营团队。"
+      }
     ]
   },
   "cities": {
-    "label": "省份",
-    "placeholder": "选择省份",
+    "label": "选择省份",
+    "placeholder": "选择您所在的地区...",
     "cairo": "开罗",
     "giza": "吉萨",
     "alexandria": "亚历山大",
-    "qalyubia": "盖勒尤卜",
-    "dakahlia": "达卡利亚",
+    "qalyubia": "卡柳比亚",
+    "dakahlia": "达卡赫利亚",
     "sharqia": "沙尔基亚",
-    "monufia": "米努菲亚",
-    "gharbia": "加比亚",
-    "kafrElSheikh": "谢赫村",
-    "beheira": "布海拉",
-    "damietta": "杜姆亚特",
+    "monufia": "穆努菲亚",
+    "gharbia": "盖尔比亚",
+    "kafrElSheikh": "卡夫尔谢赫",
+    "beheira": "贝赫拉",
+    "damietta": "达米埃塔",
     "portSaid": "塞得港",
     "ismailia": "伊斯梅利亚",
     "suez": "苏伊士",
@@ -939,7 +1040,7 @@
     "fayoum": "法尤姆",
     "beniSuef": "贝尼苏韦夫",
     "minya": "明亚",
-    "assiut": "艾斯尤特",
+    "assiut": "阿斯尤特",
     "sohag": "索哈杰",
     "qena": "基纳",
     "luxor": "卢克索",

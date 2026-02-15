@@ -13,12 +13,37 @@ import { LocaleLink } from "@/components/ui/LocaleLink";
 type PaymentMethod = "CASH" | "VODAFONE_CASH" | "INSTAPAY";
 type DeliveryMethod = "BOSTA" | "EXPRESS";
 
-const GOVERNORATE_KEYS = [
-  "cairo", "giza", "alexandria", "qalyubia", "dakahlia", "sharqia", "monufia",
-  "gharbia", "kafrElSheikh", "beheira", "damietta", "portSaid", "ismailia",
-  "suez", "northSinai", "southSinai", "redSea", "newValley", "matrouh",
-  "fayoum", "beniSuef", "minya", "assiut", "sohag", "qena", "luxor", "aswan",
-] as const;
+const GOVERNORATE_DELIVERY_FEES: Record<string, number> = {
+  cairo: 85,
+  giza: 85,
+  qalyubia: 85,
+  alexandria: 90,
+  dakahlia: 90,
+  sharqia: 90,
+  monufia: 90,
+  gharbia: 90,
+  kafrElSheikh: 90,
+  beheira: 90,
+  damietta: 90,
+  portSaid: 95,
+  ismailia: 95,
+  suez: 95,
+  fayoum: 100,
+  beniSuef: 100,
+  minya: 100,
+  assiut: 100,
+  sohag: 135,
+  qena: 135,
+  luxor: 135,
+  aswan: 135,
+  redSea: 135,
+  newValley: 145,
+  northSinai: 145,
+  southSinai: 145,
+  matrouh: 145,
+};
+
+const GOVERNORATE_KEYS = Object.keys(GOVERNORATE_DELIVERY_FEES) as (keyof typeof GOVERNORATE_DELIVERY_FEES)[];
 
 interface UserProfile {
   name: string | null;
@@ -137,13 +162,17 @@ export function CheckoutForm({ userProfile, hasSavedAddress }: CheckoutFormProps
     },
   ];
 
+  const bostaFee = formData.addressCity
+    ? GOVERNORATE_DELIVERY_FEES[formData.addressCity] ?? 0
+    : 0;
+
   const deliveryMethods = [
     {
       id: "BOSTA" as const,
       name: t("deliveryMethods.BOSTA"),
       description: t("deliveryMethods.BOSTA_DESC"),
       icon: Truck,
-      fee: 100,
+      fee: bostaFee,
     },
     {
       id: "EXPRESS" as const,
@@ -154,8 +183,10 @@ export function CheckoutForm({ userProfile, hasSavedAddress }: CheckoutFormProps
     },
   ];
 
+  const COD_FEE = 7.5;
   const selectedDeliveryFee = deliveryMethods.find((m) => m.id === deliveryMethod)?.fee ?? 0;
-  const orderTotal = totalPrice + selectedDeliveryFee;
+  const codFee = paymentMethod === "CASH" ? COD_FEE : 0;
+  const orderTotal = totalPrice + selectedDeliveryFee + codFee;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -191,6 +222,7 @@ export function CheckoutForm({ userProfile, hasSavedAddress }: CheckoutFormProps
           paymentMethod,
           deliveryMethod,
           deliveryFee: selectedDeliveryFee,
+          codFee,
           shippingName: formData.name,
           shippingPhone: formData.phone,
           shippingAddress: buildShippingAddress(),
@@ -434,8 +466,12 @@ export function CheckoutForm({ userProfile, hasSavedAddress }: CheckoutFormProps
                       <p className="text-sm text-zinc-500">{method.description}</p>
                     </div>
                     <div className="text-end shrink-0">
-                      <p className={`font-semibold ${isSelected ? "text-cyan-400" : "text-zinc-300"}`}>
-                        {method.fee > 0 ? formatPrice(method.fee) : t("deliveryMethods.EXPRESS_NOTE")}
+                      <p className={`font-semibold ${isSelected ? "from-white to-cyan-200" : "text-zinc-300"}`}>
+                        {method.id === "BOSTA"
+                          ? formData.addressCity
+                            ? formatPrice(method.fee)
+                            : t("deliveryMethods.SELECT_CITY")
+                          : t("deliveryMethods.EXPRESS_NOTE")}
                       </p>
                     </div>
                     {isSelected && (
@@ -508,11 +544,28 @@ export function CheckoutForm({ userProfile, hasSavedAddress }: CheckoutFormProps
                 );
               })}
 
-              {/* Payment Disclaimer */}
+              {/* Payment Instructions */}
               {(paymentMethod === "VODAFONE_CASH" || paymentMethod === "INSTAPAY") && (
+                <div className="space-y-3">
+                  <div className="flex items-start gap-3 p-3 rounded-lg bg-amber-500/10 border border-amber-500/20">
+                    <AlertTriangle className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />
+                    <p className="text-sm text-amber-300">{t("paymentDisclaimer")}</p>
+                  </div>
+                  <div className="flex items-start gap-3 p-3 rounded-lg bg-blue-500/10 border border-blue-500/20">
+                    <Smartphone className="w-5 h-5 text-blue-400 shrink-0 mt-0.5" />
+                    <div className="text-sm text-blue-300">
+                      <p>{t("paymentInstructions.sendTo")} <span className="font-mono font-semibold text-white" dir="ltr">01044511449</span></p>
+                      <p className="mt-1">{t("paymentInstructions.whatsapp")} <span className="font-mono font-semibold text-white" dir="ltr">01044511449</span></p>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* COD Fee Notice */}
+              {paymentMethod === "CASH" && (
                 <div className="flex items-start gap-3 p-3 rounded-lg bg-amber-500/10 border border-amber-500/20">
                   <AlertTriangle className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />
-                  <p className="text-sm text-amber-300">{t("paymentDisclaimer")}</p>
+                  <p className="text-sm text-amber-300">{t("codFeeNotice", { fee: formatPrice(COD_FEE) })}</p>
                 </div>
               )}
             </CardContent>
@@ -552,10 +605,16 @@ export function CheckoutForm({ userProfile, hasSavedAddress }: CheckoutFormProps
                   <span>{t("delivery")}</span>
                   <span>{selectedDeliveryFee > 0 ? formatPrice(selectedDeliveryFee) : t("deliveryMethods.EXPRESS_NOTE")}</span>
                 </div>
+                {codFee > 0 && (
+                  <div className="flex justify-between text-zinc-400">
+                    <span>{t("codFee")}</span>
+                    <span>{formatPrice(codFee)}</span>
+                  </div>
+                )}
                 <div className="border-t border-white/10 pt-3">
                   <div className="flex justify-between text-white text-lg font-bold">
                     <span>{t("total")}</span>
-                    <span className="text-cyan-400">
+                    <span className="from-white to-cyan-200">
                       {formatPrice(orderTotal)}
                     </span>
                   </div>

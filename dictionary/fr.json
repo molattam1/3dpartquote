@@ -3,1040 +3,1047 @@
     "navigation": {
       "home": "Accueil",
       "quote": "Devis Instantané",
-      "services": "Services",
-      "about": "À propos",
-      "contact": "Contact"
+      "services": "Capacités",
+      "about": "Notre Exigence",
+      "contact": "Nous Contacter"
     },
     "footer": {
-      "quickLinks": "Liens rapides",
-      "instantQuote": "Devis instantané",
-      "description": "Services d'impression 3D haut de gamme avec devis instantanés, prix transparents et qualité garantie.",
-      "location": "Le Caire, Égypte",
-      "paymentMethods": "Modes de Paiement",
+      "quickLinks": "Liens Rapides",
+      "instantQuote": "Demander un Devis",
+      "description": "Le partenaire industriel de référence en impression 3D en Égypte. Nous transformons vos fichiers CAO complexes en pièces de haute précision, avec une garantie zéro risque.",
+      "location": "Nouveau Caire, Le Caire, Égypte",
+      "paymentMethods": "Paiements Sécurisés",
       "vodafoneCash": "Vodafone Cash",
-      "instapay": "Instapay",
-      "bankTransfer": "Virement",
-      "cash": "Espèces",
-      "followUs": "Suivez-nous",
+      "instapay": "InstaPay",
+      "bankTransfer": "Virement Bancaire",
+      "cash": "Paiement à la Livraison",
+      "followUs": "Suivez Notre Travail",
       "privacyPolicy": "Politique de Confidentialité",
-      "termsOfService": "Conditions d'Utilisation",
+      "termsOfService": "Conditions Générales",
       "email": "support@thecybernav.com",
-      "rights": "© 2026 thecybernav. Tous droits réservés."
+      "rights": "© 2026 thecybernav. La Fabrication de Précision Livrée."
     },
     "actions": {
-      "submit": "Soumettre",
+      "submit": "Confirmer et Continuer",
       "cancel": "Annuler",
       "close": "Fermer"
     },
     "header": {
-      "signIn": "Connexion",
-      "signUp": "Inscription",
-      "viewDashboard": "Voir le Tableau de Bord",
-      "user": "Utilisateur",
+      "signIn": "Espace Client",
+      "signUp": "Créer un Compte",
+      "viewDashboard": "Tableau de Bord Projets",
+      "user": "Mon Compte",
       "language": "Langue",
-      "cart": "Panier"
+      "cart": "Panier de Commande"
     }
   },
   "home": {
     "hero": {
-      "title": "L'impression 3D Simplifiée",
-      "subtitle": "Obtenez des devis instantanés pour vos modèles 3D",
-      "description": "Téléchargez votre fichier STL, sélectionnez vos préférences et recevez une estimation de prix précise en quelques secondes. Impression de qualité professionnelle avec des délais rapides.",
+      "title": "Impression 3D Industrielle. Tarification Instantanée.",
+      "subtitle": "Le chemin le plus court entre votre fichier CAO et la pièce physique.",
+      "description": "Déposez votre STL et obtenez un devis définitif en quelques secondes. Sans attente, sans approximation tarifaire. Une fabrication haute précision livrée directement chez vous en Égypte.",
       "cta": {
-        "primary": "Obtenir un Devis",
-        "secondary": "Voir Comment Ça Marche"
+        "primary": "Obtenir Mon Devis Instantané",
+        "secondary": "Découvrir Nos Exigences"
       },
-      "badge": "Devis instantanés en quelques secondes"
+      "badge": "Le Moteur de Devis le Plus Rapide d'Égypte"
     },
     "howItWorks": {
-      "title": "Comment Ça Marche",
-      "subtitle": "De l'idée à la réalité imprimée en trois étapes simples",
+      "title": "Du Fichier à la Pièce Finie",
+      "subtitle": "Notre processus simplifié élimine les frictions de la fabrication traditionnelle.",
       "steps": [
         {
-          "title": "Téléchargez Votre Fichier",
-          "description": "Glissez-déposez simplement votre fichier STL dans notre système. Nous prenons en charge tous les formats de fichiers 3D standard et les analysons instantanément."
+          "title": "Dépôt et Analyse",
+          "description": "Glissez-déposez votre STL. Notre moteur analyse instantanément la géométrie pour évaluer l'imprimabilité et calculer le coût."
         },
         {
-          "title": "Configurez les Paramètres",
-          "description": "Choisissez votre matériau préféré, la densité de remplissage, la hauteur de couche et la couleur. Notre système calcule les paramètres optimaux pour votre impression."
+          "title": "Définition des Spécifications",
+          "description": "Personnalisez votre pièce. Choisissez parmi des matériaux de grade industriel, la densité de remplissage et les finitions sur mesure."
         },
         {
-          "title": "Recevez et Imprimez",
-          "description": "Obtenez votre devis instantané, passez votre commande et nous nous occupons du reste. Livraison rapide avec qualité professionnelle garantie."
+          "title": "Production de Précision",
+          "description": "Une fois validé, votre projet intègre notre file de production haut de gamme pour une exécution immédiate."
         }
       ]
     },
     "features": {
-      "title": "Conçu pour l'Excellence",
-      "subtitle": "Tout ce dont vous avez besoin pour une impression 3D professionnelle",
+      "title": "Conçu pour la Fiabilité",
+      "subtitle": "Pourquoi les meilleurs ingénieurs et designers d'Égypte choisissent notre atelier.",
       "items": [
         {
-          "title": "Devis Instantanés",
-          "description": "Obtenez des prix précis en quelques secondes grâce à notre algorithme avancé qui analyse la complexité, les dimensions et les exigences de votre modèle."
+          "title": "Devis Sans Attente",
+          "description": "Notre algorithme propriétaire fournit une tarification transparente et fixe en temps réel. Aucun frais caché, jamais."
         },
         {
-          "title": "Qualité Premium",
-          "description": "Des imprimantes de qualité industrielle et des matériaux premium garantissent que chaque impression répond aux normes les plus élevées de qualité et de précision."
+          "title": "Précision Industrielle",
+          "description": "Nous utilisons des imprimantes de grade professionnel calibrées pour des tolérances serrées et une résistance mécanique optimale."
         },
         {
-          "title": "Délais Rapides",
-          "description": "Un flux de production optimisé signifie que vous obtenez vos impressions plus rapidement sans compromettre la qualité ou l'attention aux détails."
+          "title": "Délai d'Exécution Rapide",
+          "description": "Des workflows optimisés garantissent que vos prototypes ou pièces de production sont prêts en un temps record."
         },
         {
           "title": "Matériaux Certifiés",
-          "description": "Tous nos matériaux sont certifiés et testés pour leur cohérence, garantissant des résultats fiables et reproductibles à chaque fois."
+          "description": "Nous n'utilisons que des filaments premium testés par lot pour assurer une intégrité structurelle constante."
         },
         {
-          "title": "Multiples Matériaux",
-          "description": "Choisissez parmi PLA+, ABS, PETG, PETG-CF et plus encore. Chaque matériau est sélectionné pour des applications et caractéristiques de performance spécifiques."
+          "title": "Portefeuille Matériaux Complet",
+          "description": "Du PLA+ au PETG Fibre de Carbone, nous proposons des matériaux adaptés aux tests fonctionnels comme aux pièces finales."
         },
         {
-          "title": "Support Expert",
-          "description": "Notre équipe de spécialistes de l'impression 3D est là pour vous aider avec la sélection des matériaux, l'optimisation du design et les questions techniques."
+          "title": "Supervision d'Experts",
+          "description": "Chaque fichier est examiné par nos spécialistes pour garantir que votre conception se traduit parfaitement en réalité."
         }
       ]
     },
     "materials": {
-      "title": "Matériaux Premium",
-      "subtitle": "Filaments de qualité professionnelle pour chaque application",
+      "title": "Matériaux Haute Performance",
+      "subtitle": "Sélectionnés pour leur durabilité et la qualité de leur rendu.",
       "items": [
         {
           "name": "PLA+",
-          "description": "Polyvalent et écologique, parfait pour les prototypes et les objets décoratifs.",
+          "description": "Rigidité renforcée pour les prototypes détaillés et les modèles haute résolution.",
           "properties": [
-            "Biodégradable",
-            "Facile à imprimer",
-            "Couleurs vibrantes"
+            "Haute Définition",
+            "Finition Supérieure",
+            "Dimensionnellement Stable"
           ]
         },
         {
           "name": "ABS",
-          "description": "Durable et résistant à la chaleur, idéal pour les pièces fonctionnelles et les boîtiers.",
+          "description": "Référence industrielle pour les pièces fonctionnelles exigeant résistance à la chaleur et robustesse.",
           "properties": [
-            "Haute résistance",
-            "Résistant à la chaleur",
-            "Résistant aux chocs"
+            "Résistant aux Chocs",
+            "Stable Thermiquement",
+            "Post-Traitement Facilité"
           ]
         },
         {
           "name": "PETG",
-          "description": "Le meilleur des deux mondes - solide, flexible et facile à imprimer.",
+          "description": "Le choix professionnel pour les pièces mécaniques alliant rigidité et légère flexibilité.",
           "properties": [
-            "Résistant aux produits chimiques",
-            "Alimentaire",
-            "Flexible"
+            "Résistant aux Produits Chimiques",
+            "Résistance Structurelle",
+            "Résistant aux Intempéries"
           ]
         },
         {
           "name": "PETG-CF",
-          "description": "PETG renforcé de fibres de carbone pour des pièces fonctionnelles solides et stables dimensionnellement.",
+          "description": "Renforcé à la Fibre de Carbone pour une rigidité maximale et un aspect mat haut de gamme.",
           "properties": [
-            "Haute résistance et rigidité",
-            "Faible déformation et retrait",
-            "Résistant à la chaleur et aux produits chimiques",
-            "Léger avec finition mate"
+            "Rigidité Extrême",
+            "Zéro Gauchissement",
+            "Finition Mate Industrielle",
+            "Durabilité Exceptionnelle"
           ]
         }
       ]
     },
     "stats": {
       "items": [
-        { "value": 1000, "suffix": "+", "label": "Projets Réalisés" },
-        { "value": 500, "suffix": "+", "label": "Clients Satisfaits" },
-        { "value": 99, "suffix": "%", "label": "Taux de Qualité" },
-        { "value": 24, "suffix": "h", "label": "Délai Moyen" }
+        { "value": 1000, "suffix": "+", "label": "Projets Industriels" },
+        { "value": 500, "suffix": "+", "label": "Clients Professionnels" },
+        { "value": 99, "suffix": "%", "label": "Précision Garantie" },
+        { "value": 24, "suffix": "h", "label": "Temps de Production Moyen" }
       ]
     },
     "testimonials": {
-      "title": "Ce Que Disent Nos Clients",
-      "subtitle": "Rejoignez des centaines de clients satisfaits qui nous font confiance pour leurs besoins d'impression 3D",
+      "title": "La Confiance des Professionnels",
+      "subtitle": "Découvrez pourquoi notre engagement qualité fait de nous un acteur de référence en fabrication 3D en Égypte.",
       "items": [
         {
           "name": "Ahmed Hassan",
-          "role": "Étudiant en Ingénierie",
-          "content": "La fonction de devis instantané m'a fait gagner beaucoup de temps. La qualité de mes prototypes de projet a dépassé mes attentes. Hautement recommandé pour les étudiants !",
+          "role": "Ingénieur Mécanique",
+          "content": "Le système de devis instantané a complètement transformé mon flux de travail. La précision dimensionnelle des prototypes correspondait exactement aux besoins de notre équipe pour les tests d'assemblage.",
           "rating": 5
         },
         {
           "name": "Sara Mohamed",
-          "role": "Designer Produit",
-          "content": "En tant que designer, j'ai besoin de services d'impression 3D fiables. La variété des matériaux et la qualité d'impression sont exceptionnelles. Mon service préféré pour tous mes besoins de prototypage.",
+          "role": "Designer Industriel",
+          "content": "Trouver un prestataire en Égypte qui place la qualité de finition avant le coût est rare. Leurs impressions PETG-CF sont prêtes à l'emploi et visuellement impressionnantes.",
           "rating": 5
         },
         {
           "name": "Youssef Ibrahim",
-          "role": "Fondateur de Startup",
-          "content": "Délais rapides et qualité professionnelle. Ils nous ont aidés à itérer rapidement sur nos conceptions de produits. L'équipe comprend vraiment les exigences techniques.",
+          "role": "Fondateur de Startup Tech",
+          "content": "Rapide, professionnel et fiable. Ils nous ont aidés à passer de la conception numérique aux tests bêta physiques en moins de 48 heures.",
           "rating": 5
         }
       ]
     },
     "faq": {
-      "title": "Questions Fréquentes",
-      "subtitle": "Tout ce que vous devez savoir sur nos services d'impression 3D",
+      "title": "Vos Questions, Nos Réponses",
+      "subtitle": "Tout ce que vous devez savoir sur nos standards professionnels.",
       "items": [
         {
           "question": "Quels formats de fichiers acceptez-vous ?",
-          "answer": "Nous acceptons principalement les fichiers STL, qui est le format standard pour l'impression 3D. La plupart des logiciels de modélisation 3D peuvent exporter en STL. Si vous avez des fichiers dans d'autres formats comme OBJ ou 3MF, contactez-nous et nous vous aiderons à les convertir."
+          "answer": "Nous travaillons principalement avec des fichiers STL pour le moteur de devis. Pour les assemblages complexes ou les fichiers STEP/IGES, notre équipe de conception est disponible pour une analyse manuelle."
         },
         {
-          "question": "Quelle est la précision des devis instantanés ?",
-          "answer": "Nos devis sont très précis car ils sont calculés en utilisant les mêmes algorithmes que nous utilisons pour l'impression réelle. Le prix final peut varier uniquement s'il y a des exigences spécifiques ou des problèmes détectés lors de l'inspection pré-impression."
+          "question": "Le devis instantané est-il fiable ?",
+          "answer": "Le prix affiché est le prix facturé. Notre algorithme calcule avec précision la consommation matière et le temps machine. Sauf modification de vos paramètres, le devis est ferme."
         },
         {
-          "question": "Quel est votre délai de livraison ?",
-          "answer": "Le délai standard est de 24-48 heures pour la plupart des impressions. Les impressions plus grandes ou plus complexes peuvent prendre plus de temps. Nous offrons également des services express pour les projets urgents - contactez-nous pour discuter de votre calendrier."
+          "question": "Quels sont les délais de livraison habituels ?",
+          "answer": "La plupart des commandes sont expédiées sous 24 à 48 heures. Nous donnons la priorité à la rapidité sans jamais sacrifier les contrôles qualité rigoureux appliqués à chaque pièce."
         },
         {
-          "question": "Offrez-vous des réductions étudiantes ?",
-          "answer": "Oui ! Nous soutenons les étudiants et les projets académiques. Vérifiez votre statut d'étudiant lors de l'inscription pour débloquer des tarifs spéciaux sur toutes vos impressions. Nous croyons en rendant l'impression 3D accessible pour l'éducation."
+          "question": "Proposez-vous des tarifs pour la recherche académique ?",
+          "answer": "Absolument. Nous offrons des tarifs spéciaux aux étudiants et chercheurs afin de soutenir l'innovation au sein de la communauté ingénieurs égyptienne."
         },
         {
-          "question": "Quels modes de paiement acceptez-vous ?",
-          "answer": "Nous acceptons Vodafone Cash, InstaPay, Virement Bancaire et Paiement à la Livraison. Choisissez votre méthode préférée lors du paiement pour une expérience fluide."
+          "question": "Quels modes de paiement sont disponibles ?",
+          "answer": "Nous facilitons les paiements locaux via InstaPay, Vodafone Cash et virement bancaire, ainsi que le paiement à la livraison pour votre commodité."
         },
         {
-          "question": "Puis-je suivre ma commande ?",
-          "answer": "Absolument ! Une fois votre commande passée, vous pouvez suivre son statut via votre tableau de bord. Nous vous enverrons également des mises à jour par email à chaque étape du processus."
+          "question": "Mes fichiers et ma propriété intellectuelle sont-ils protégés ?",
+          "answer": "Vos conceptions sont strictement confidentielles. Nous utilisons des serveurs sécurisés et ne partageons jamais vos fichiers avec des tiers. Votre propriété intellectuelle vous appartient."
         }
       ]
     },
     "cta": {
-      "title": "Prêt à Donner Vie à Vos Idées ?",
-      "description": "Téléchargez votre modèle 3D maintenant et obtenez un devis instantané. L'impression de qualité professionnelle n'est qu'à quelques clics.",
-      "button": "Obtenez Votre Devis Gratuit"
-    }
-  },
-  "auth": {
-    "signIn": {
-      "title": "Se Connecter",
-      "subtitle": "Bon retour ! Connectez-vous à votre compte",
-      "continueWithGoogle": "Continuer avec Google",
-      "continueWithGitHub": "Continuer avec GitHub",
-      "orContinueWithEmail": "ou continuer avec l'email",
-      "email": "Email",
-      "emailPlaceholder": "you@example.com",
-      "password": "Mot de Passe",
-      "passwordPlaceholder": "Entrez votre mot de passe",
-      "submit": "Se Connecter",
-      "noAccount": "Vous n'avez pas de compte ?",
-      "signUpLink": "S'Inscrire",
-      "errorInvalid": "Email ou mot de passe invalide",
-      "errorGeneric": "Une erreur s'est produite. Veuillez réessayer.",
-      "errorAuth": "L'authentification a échoué. Veuillez réessayer.",
-      "termsAgreement": {
-        "prefix": "En vous connectant, vous acceptez nos",
-        "terms": "Conditions d'utilisation",
-        "and": "et",
-        "privacy": "Politique de confidentialité"
-      }
-    },
-    "signUp": {
-      "title": "Créer un Compte",
-      "subtitle": "Commencez avec votre compte gratuit",
-      "continueWithGoogle": "Continuer avec Google",
-      "continueWithGitHub": "Continuer avec GitHub",
-      "orContinueWithEmail": "ou continuer avec l'email",
-      "fullName": "Nom Complet",
-      "fullNamePlaceholder": "John Doe",
-      "email": "Email",
-      "emailPlaceholder": "you@example.com",
-      "password": "Mot de Passe",
-      "passwordPlaceholder": "Au moins 8 caractères",
-      "passwordHelper": "Doit contenir majuscule, minuscule et un chiffre",
-      "confirmPassword": "Confirmer le Mot de Passe",
-      "confirmPasswordPlaceholder": "Confirmez votre mot de passe",
-      "submit": "Créer un Compte",
-      "hasAccount": "Vous avez déjà un compte ?",
-      "signInLink": "Se Connecter",
-      "errorPasswordsMismatch": "Les mots de passe ne correspondent pas",
-      "errorPasswordLength": "Le mot de passe doit contenir au moins 8 caractères",
-      "errorRegistration": "L'inscription a échoué",
-      "errorGeneric": "Une erreur s'est produite. Veuillez réessayer.",
-      "errorRecaptcha": "La vérification reCAPTCHA a échoué. Veuillez réessayer.",
-      "termsAgreement": {
-        "prefix": "En créant un compte, vous acceptez nos",
-        "terms": "Conditions d'utilisation",
-        "and": "et",
-        "privacy": "Politique de confidentialité"
-      }
+      "title": "Prêt à Lancer la Production ?",
+      "description": "Déposez votre modèle maintenant et découvrez le nouveau standard de l'impression 3D en Égypte.",
+      "button": "Obtenir Mon Devis Maintenant"
     }
   },
   "about": {
-    "badge": "Notre Histoire",
+    "badge": "Notre Mission",
     "hero": {
-      "title": "Donner Vie aux Idées",
-      "subtitle": "Notre mission est de rendre l'impression 3D professionnelle accessible à tous en Égypte.",
-      "description": "Fondée avec une passion pour l'innovation et la technologie, nous combinons des capacités d'impression 3D de pointe avec un service client exceptionnel pour aider les créateurs, ingénieurs et entreprises à transformer leurs designs numériques en réalité physique."
+      "title": "La Précision à Grande Échelle",
+      "subtitle": "Définir le standard d'excellence en fabrication 3D en Égypte.",
+      "description": "Nous avons fondé thecybernav pour résoudre un problème unique : l'absence de services d'impression 3D fiables et de qualité industrielle sur le marché égyptien. Nous avons remplacé les échanges interminables et les tarifs flous par une technologie instantanée et une fiabilité industrielle."
     },
     "mission": {
-      "badge": "Notre Mission",
-      "title": "Démocratiser la Fabrication",
-      "description": "Nous croyons que tout le monde devrait avoir accès à une fabrication de qualité professionnelle. Notre mission est de briser les barrières entre l'imagination et la création, permettant aux individus et entreprises de concrétiser leurs idées sans les contraintes traditionnelles de fabrication.",
+      "badge": "Notre Raison d'Être",
+      "title": "Libérer l'Innovation",
+      "description": "Notre mission est de donner aux ingénieurs et créateurs égyptiens accès aux mêmes outils de fabrication haut de gamme disponibles à l'échelle mondiale. Nous faisons le pont entre une idée brillante et sa concrétisation physique, grâce à une précision sans compromis.",
       "vision": {
         "title": "Notre Vision",
-        "description": "Devenir le service d'impression 3D leader dans la région MENA, reconnu pour la qualité, la rapidité et la satisfaction client."
+        "description": "Devenir le partenaire de fabrication le plus reconnu de la région MENA, distingué pour son excellence technique et sa qualité irréprochable."
       }
     },
     "values": {
-      "badge": "Ce Que Nous Défendons",
-      "title": "Nos Valeurs Fondamentales",
-      "subtitle": "Les principes qui guident tout ce que nous faisons",
+      "badge": "Notre Culture",
+      "title": "Les Standards Qui Nous Définissent",
+      "subtitle": "Des principes qui garantissent le succès de votre projet.",
       "items": [
         {
-          "title": "Qualité d'Abord",
-          "description": "Nous ne compromettons jamais la qualité. Chaque impression est inspectée et doit répondre à nos normes strictes avant de vous parvenir."
+          "title": "Qualité Absolue",
+          "description": "Si ce n'est pas parfait, ce n'est pas expédié. Nous effectuons un contrôle multipoint sur chaque pièce produite."
         },
         {
-          "title": "Transparence",
-          "description": "Pas de frais cachés, pas de surprises. Notre système de devis instantané vous montre exactement ce que vous paierez."
+          "title": "Transparence Totale",
+          "description": "Notre moteur de tarification instantanée vous donne tous les faits en amont. Aucune surprise, aucun frais dissimulé."
         },
         {
-          "title": "Innovation",
-          "description": "Nous investissons continuellement dans les dernières technologies et techniques pour vous offrir les meilleurs résultats possibles."
+          "title": "Innovation Continue",
+          "description": "Nous mettons constamment à niveau notre matériel et notre expertise en science des matériaux pour vous proposer les dernières avancées technologiques."
         },
         {
-          "title": "Focus Client",
-          "description": "Votre succès est notre succès. Nous sommes là pour vous accompagner du premier devis à la livraison finale."
+          "title": "Mentalité Partenaire",
+          "description": "Nous ne sommes pas qu'un prestataire ; nous sommes une extension de votre équipe. Vos délais sont les nôtres."
         }
       ]
     },
     "whyUs": {
-      "badge": "Pourquoi Nous Choisir",
-      "title": "Ce Qui Nous Différencie",
-      "subtitle": "Nous ne sommes pas qu'un service d'impression — nous sommes votre partenaire de fabrication",
+      "badge": "L'Avantage Cybernav",
+      "title": "Pourquoi les Professionnels Nous Choisissent",
+      "subtitle": "Au-delà de l'impression, nous apportons des solutions de fabrication complètes.",
       "items": [
         {
-          "title": "Devis Instantanés en Ligne",
-          "description": "Obtenez des prix précis en quelques secondes avec notre algorithme avancé. Pas d'attente pour des rappels ou des emails."
+          "title": "Accès Marché Immédiat",
+          "description": "Obtenez un tarif en secondes et vos pièces en quelques jours. Dépassez vos concurrents grâce à des itérations rapides."
         },
         {
-          "title": "Délais Rapides",
-          "description": "La plupart des commandes sont expédiées sous 24-48 heures. Besoin plus rapide? Nous offrons des services express."
+          "title": "Résultats Prévisibles",
+          "description": "Nous utilisons des machines FDM et résine de grade industriel qui livrent une qualité constante et reproductible."
         },
         {
-          "title": "Matériaux Premium",
-          "description": "Nous utilisons uniquement des filaments certifiés et de haute qualité de fabricants de confiance pour des résultats fiables."
+          "title": "Expertise Matériaux",
+          "description": "Nous vous guidons vers le matériau adapté à votre application spécifique, de l'esthétique à la haute résistance thermique."
         },
         {
-          "title": "Support Expert",
-          "description": "Notre équipe de spécialistes est là pour vous aider avec la sélection des matériaux, l'optimisation du design et les questions techniques."
+          "title": "Support Ingénierie",
+          "description": "Nos spécialistes vous aident à optimiser vos conceptions pour l'impression 3D, afin de réduire les coûts et d'augmenter la résistance."
         },
         {
-          "title": "Sécurisé et Privé",
-          "description": "Vos designs sont votre propriété intellectuelle. Nous maintenons une confidentialité stricte et un traitement sécurisé des fichiers."
+          "title": "Protection de la PI",
+          "description": "Nous traitons vos données avec le plus haut niveau de sécurité. Vos conceptions sont en sécurité entre nos mains."
         },
         {
-          "title": "Satisfaction Garantie",
-          "description": "Pas satisfait de votre impression? Nous travaillerons avec vous pour arranger cela. Votre satisfaction est notre priorité."
+          "title": "Satisfaction 100%",
+          "description": "Nous assumons notre travail. Si nous ne respectons pas les tolérances convenues, nous corrigeons le tir. Sans exception."
         }
       ]
     },
     "technology": {
-      "badge": "Notre Technologie",
-      "title": "Équipement de Pointe",
-      "subtitle": "Nous investissons dans le meilleur pour offrir le meilleur",
-      "description": "Notre installation est équipée d'imprimantes FDM et résine de qualité industrielle, capables de gérer des prototypes aux productions à grande échelle. Nous maintenons des calendriers d'étalonnage stricts et utilisons des logiciels de découpe avancés.",
+      "badge": "L'Atelier",
+      "title": "Équipements de Fabrication Avancés",
+      "subtitle": "Là où la technologie rencontre le savoir-faire.",
+      "description": "Notre atelier est équipé de machines industrielles capables d'impression haute température et de détail ultra-fin en résine. Chaque machine fait l'objet d'un étalonnage quotidien pour maintenir une précision de ±0,1 mm.",
       "specs": [
         {
-          "label": "Volume de Construction",
-          "value": "Jusqu'à 250×210×210mm"
+          "label": "Volume de Construction Industriel",
+          "value": "Jusqu'à 256x256x256 mm"
         },
         {
-          "label": "Résolution de Couche",
-          "value": "Jusqu'à 0.05mm"
+          "label": "Résolution Ultra-Fine",
+          "value": "Couches jusqu'à 0,05 mm"
         },
         {
-          "label": "Matériaux",
-          "value": "PLA+, ABS, PETG, PETG-CF et plus"
+          "label": "Polymères Avancés",
+          "value": "Fibre de Carbone, TPU et Résine Technique"
         },
         {
-          "label": "Précision",
-          "value": "±0.1mm de tolérance"
+          "label": "Norme de Tolérance",
+          "value": "Précision ±0,1 mm"
         }
       ]
     },
     "trust": {
-      "title": "La Confiance de Centaines de Clients",
-      "subtitle": "Des étudiants aux startups aux entreprises établies",
+      "title": "Les Chiffres Derrière la Confiance",
+      "subtitle": "La mesure de notre engagement envers le marché égyptien.",
       "stats": [
-        { "value": "1000+", "label": "Projets Réalisés" },
-        { "value": "500+", "label": "Clients Satisfaits" },
-        { "value": "99%", "label": "Taux de Satisfaction" },
-        { "value": "24h", "label": "Délai Moyen" }
+        { "value": "1000+", "label": "Projets Livrés" },
+        { "value": "500+", "label": "Clients Entreprises" },
+        { "value": "99%", "label": "Taux de Fidélisation" },
+        { "value": "24h", "label": "Vitesse de Production" }
       ]
     },
     "cta": {
-      "title": "Prêt à Démarrer Votre Projet?",
-      "description": "Téléchargez votre modèle 3D et obtenez un devis instantané. Sans engagement, sans frais cachés.",
+      "title": "Démarrez Votre Projet Aujourd'hui",
+      "description": "Déposez votre fichier et découvrez pourquoi les meilleurs ingénieurs d'Égypte nous confient leur vision.",
       "primary": "Obtenir un Devis Instantané",
-      "secondary": "Nous Contacter"
+      "secondary": "Voir Nos Réalisations"
     }
   },
   "quote": {
-    "badge": "Calculateur de Devis Instantané",
-    "title": "Obtenez Votre Devis",
-    "subtitle": "Téléchargez votre fichier STL et configurez vos paramètres d'impression",
+    "badge": "Estimateur de Précision",
+    "title": "Devis Instantané Sécurisé",
+    "subtitle": "Déposez votre fichier STL pour calculer les coûts de production industrielle.",
     "sections": {
-      "file": "Télécharger le Fichier",
-      "settings": "Paramètres d'Impression"
+      "file": "1. Déposer le Modèle STL",
+      "settings": "2. Configurer les Spécifications"
     },
     "file": {
-      "dragDrop": "Glissez-déposez votre fichier STL",
-      "dropHere": "Déposez votre fichier ici",
-      "orBrowse": "ou cliquez pour parcourir",
-      "myFiles": "Mes Fichiers",
-      "fromLibrary": "De la bibliothèque",
-      "uploadToLibrary": "Télécharger des fichiers dans votre bibliothèque"
+      "dragDrop": "Glissez-Déposez votre Fichier STL",
+      "dropHere": "Relâchez pour Analyser",
+      "orBrowse": "ou sélectionnez depuis votre ordinateur",
+      "myFiles": "Ma Bibliothèque de Projets",
+      "fromLibrary": "Choisir parmi les fichiers sauvegardés",
+      "uploadToLibrary": "Ajouter à votre bibliothèque sécurisée"
     },
     "settings": {
-      "material": "Matériau",
-      "infill": "Densité de Remplissage",
-      "layerHeight": "Hauteur de Couche",
-      "supports": "Activer les Supports",
-      "color": "Couleur",
+      "material": "Choix du Matériau",
+      "infill": "Densité Interne (Résistance)",
+      "layerHeight": "Résolution (Détail)",
+      "supports": "Structures de Support",
+      "color": "Couleur de la Pièce",
       "selected": "Sélectionné",
-      "unavailable": "Indisponible"
+      "unavailable": "Rupture de Stock"
     },
     "materials": {
-      "pla+": "PLA+ - Facile, adapté aux débutants",
-      "abs+": "ABS+ - Robuste, résistant à la chaleur",
-      "petg": "PETG - Durable et polyvalent",
-      "petg-cf": "PETG-CF - Matériau d'ingénierie haute performance",
-      "nylon": "Nylon - Solide, résistant à l'usure, idéal pour les pièces fonctionnelles",
-      "asa": "ASA - Résistant aux UV, idéal pour une utilisation extérieure",
-      "pc": "PC - Extrêmement résistant, haute résistance à la chaleur",
-      "tpu": "TPU - Flexible, matériau semblable au caoutchouc",
-      "peek": "PEEK - Très haute performance, résistance extrême à la chaleur et aux produits chimiques"
+      "pla+": "PLA+ - Finition supérieure, haute rigidité",
+      "abs+": "ABS+ - Haute résistance aux chocs et à la chaleur",
+      "petg": "PETG - Équilibre structurel professionnel",
+      "petg-cf": "PETG-CF - Fibre de Carbone Industrielle (Résistance Maximale)",
+      "nylon": "Nylon - Auto-lubrifiant, résistant à l'usure",
+      "asa": "ASA - Stabilisé UV pour applications extérieures",
+      "pc": "Polycarbonate - Résistance aux chocs extrême",
+      "tpu": "TPU - Flexible et élastique (Shore 95A)",
+      "peek": "PEEK - Performances ultra-élevées, grade aérospatial"
     },
     "colors": {
-      "white": "Blanc",
-      "black": "Noir",
-      "red": "Rouge",
-      "blue": "Bleu",
-      "green": "Vert",
-      "yellow": "Jaune",
-      "orange": "Orange",
-      "purple": "Violet",
-      "pink": "Rose",
-      "gray": "Gris"
+      "white": "Blanc Signal",
+      "black": "Noir Profond",
+      "red": "Rouge Industriel",
+      "blue": "Bleu Corporate",
+      "green": "Vert Émeraude",
+      "yellow": "Jaune Avertissement",
+      "orange": "Orange Haute Visibilité",
+      "purple": "Violet Royal",
+      "pink": "Rose Vif",
+      "gray": "Gris Mécanique"
     },
     "actions": {
-      "getQuote": "Obtenir un Devis",
-      "analyzing": "Analyse en cours...",
-      "wait": "Attendez {seconds}s",
-      "signIn": "Connexion",
-      "signInToContinue": "Connectez-vous pour continuer",
-      "save": "Enregistrer pour Plus Tard",
-      "saving": "Enregistrement...",
-      "saved": "Enregistré !",
-      "addToCart": "Ajouter au Panier",
-      "addedToCart": "Ajouté au Panier !"
+      "getQuote": "Générer le Devis",
+      "analyzing": "Analyse Géométrique en Cours...",
+      "wait": "Calcul en cours... {seconds}s",
+      "signIn": "Connexion pour Sauvegarder",
+      "signInToContinue": "Connexion pour accès complet",
+      "save": "Sauvegarder la Configuration",
+      "saving": "Sécurisation du Devis...",
+      "saved": "Devis Sécurisé !",
+      "addToCart": "Passer à la Commande",
+      "addedToCart": "Ajouté à la File"
     },
     "status": {
-      "analyzing": "Analyse de votre modèle...",
-      "uploadToStart": "Téléchargez un fichier pour commencer",
-      "freeQuoteAvailable": "1 devis gratuit disponible.",
-      "forMore": "pour plus.",
-      "signInForMore": "Connectez-vous pour des devis illimités",
-      "quotesRemaining": "{count} devis restant(s) cette minute",
-      "pleaseWait": "Veuillez patienter {seconds}s",
-      "toSaveQuote": "pour enregistrer ce devis"
+      "analyzing": "Analyse géométrique en cours...",
+      "uploadToStart": "En attente du fichier STL...",
+      "freeQuoteAvailable": "1 Devis d'Essai Disponible.",
+      "forMore": "pour déverrouiller.",
+      "signInForMore": "Connectez-vous pour des devis industriels illimités",
+      "quotesRemaining": "{count} devis disponible(s) cette minute",
+      "pleaseWait": "Traitement en cours... {seconds}s",
+      "toSaveQuote": "pour confirmer ce tarif"
     },
     "results": {
-      "title": "Résumé du Devis",
-      "estimatedPrice": "Prix Estimé",
-      "printTime": "Temps d'Impression",
-      "material": "Matériau",
+      "title": "Récapitulatif du Projet",
+      "estimatedPrice": "Total du Projet",
+      "printTime": "Temps de Production Estimé",
+      "material": "Spécifications Matériau",
       "minutes": "min",
-      "qualityGuarantee": "Qualité garantie ou réimpression gratuite",
-      "delivery": "Livraison Rapide",
-      "deliveryNote": "Expédition sous 2 à 5 jours ouvrés",
-      "includes": "Ce qui est inclus",
-      "includesPrint": "Impression 3D professionnelle",
-      "includesFinish": "Post-traitement et nettoyage",
-      "includesPackaging": "Emballage sécurisé et expédition",
-      "includesSupport": "Support client dédié"
+      "qualityGuarantee": "Précision garantie ou réimpression offerte.",
+      "delivery": "Expédition Prioritaire",
+      "deliveryNote": "Prêt à l'expédition sous 1 à 3 jours",
+      "includes": "L'Avantage Cybernav",
+      "includesPrint": "Impression FDM de Grade Industriel",
+      "includesFinish": "Post-Traitement Professionnel",
+      "includesPackaging": "Emballage Anti-Choc",
+      "includesSupport": "Consultation Design 1-pour-1"
     },
     "breakdown": {
-      "material": "Matériau",
-      "support": "Support",
-      "labor": "Main d'œuvre",
-      "complexity": "Complexité",
-      "setup": "Frais de mise en place",
-      "total": "Total"
+      "material": "Matière Première",
+      "support": "Matériau de Support",
+      "labor": "Main-d'Œuvre Experte",
+      "complexity": "Complexité Géométrique",
+      "setup": "Frais de Préparation Machine",
+      "total": "Investissement Final"
     },
     "warnings": {
-      "nonManifold": "Le modèle peut avoir une géométrie non-manifold"
+      "nonManifold": "Alerte : Géométrie non-manifold détectée. Peut affecter l'intégrité structurelle."
     },
     "errors": {
-      "stlOnly": "Veuillez télécharger un fichier STL",
-      "rateLimitWait": "Veuillez patienter {seconds} secondes avant de demander un autre devis.",
-      "freeQuoteUsed": "Vous avez utilisé votre devis gratuit. Veuillez vous connecter pour continuer.",
-      "fetchFailed": "Échec de la récupération du fichier de la bibliothèque",
-      "noFile": "Aucun fichier sélectionné",
-      "analysisFailed": "L'analyse a échoué",
-      "saveFailed": "Échec de l'enregistrement du devis",
-      "uploadFailed": "Échec du téléchargement du fichier"
+      "stlOnly": "Format invalide. Veuillez déposer un fichier STL.",
+      "rateLimitWait": "Veuillez patienter {seconds}s pour le traitement serveur.",
+      "freeQuoteUsed": "Limite d'essai atteinte. Veuillez vous connecter pour un accès professionnel.",
+      "fetchFailed": "Impossible de récupérer le fichier.",
+      "noFile": "Aucun fichier détecté.",
+      "analysisFailed": "Analyse géométrique échouée. Veuillez vérifier le fichier.",
+      "saveFailed": "Impossible de sauvegarder la configuration.",
+      "uploadFailed": "Téléversement sécurisé interrompu."
     },
     "progress": {
-      "preparing": "Préparation de votre fichier...",
-      "uploading": "Téléchargement vers le stockage sécurisé...",
-      "fetching": "Chargement du fichier pour analyse...",
-      "analyzing": "Analyse du modèle 3D...",
-      "calculating": "Calcul du prix...",
-      "complete": "Terminé !"
+      "preparing": "Optimisation du fichier pour le moteur...",
+      "uploading": "Transmission sécurisée des données CAO...",
+      "fetching": "Chargement pour révision géométrique...",
+      "analyzing": "Calcul du volume et des trajectoires...",
+      "calculating": "Application des tarifs industriels...",
+      "complete": "Analyse Terminée !"
     }
   },
   "services": {
-    "badge": "Nos Services",
-    "title": "Services d'Impression 3D Professionnels",
-    "subtitle": "Du prototypage rapide aux séries de production, nous offrons précision et qualité pour tous vos besoins d'impression 3D.",
-    "comingSoon": "Bientôt Disponible",
-    "getQuote": "Obtenir un Devis",
+    "badge": "Nos Capacités",
+    "title": "Solutions de Fabrication de Bout en Bout",
+    "subtitle": "Du prototype individuel à la production en série, nous livrons une précision industrielle à chaque fois.",
+    "comingSoon": "Réservé au Lancement",
+    "getQuote": "Démarrer un Projet",
     "fdmPrinting": {
-      "title": "Impression 3D FDM",
-      "description": "Modélisation par dépôt de fil fondu de qualité professionnelle avec une large gamme de matériaux. Parfait pour les prototypes, pièces fonctionnelles et projets créatifs.",
+      "title": "Impression FDM Industrielle",
+      "description": "Pièces fonctionnelles haute résistance utilisant des polymères avancés. Idéal pour les composants mécaniques et les boîtiers robustes.",
       "features": [
-        "PLA, ABS, PETG et plus",
-        "Hauteurs de couche de 0,1mm à 0,3mm",
-        "Taille de construction max 250×210×210mm",
-        "Délai rapide 24-48 heures"
+        "Gamme complète de matériaux (du PLA+ à la Fibre de Carbone)",
+        "Résolution de couche précise (0,1 mm - 0,3 mm)",
+        "Grand volume de construction : 256x256x256 mm",
+        "Cycle de production rapide de 24 à 48h"
       ]
     },
     "resinPrinting": {
-      "title": "Impression Résine (SLA/DLP)",
-      "description": "Impression résine ultra-détaillée pour miniatures, bijoux, modèles dentaires et pièces de précision nécessitant une finition exceptionnelle.",
+      "title": "Résine Ultra-Détail (SLA)",
+      "description": "Impression en micro-précision pour la bijouterie, les modèles dentaires et les pièces exigeant un rendu équivalent à l'injection plastique.",
       "features": [
-        "Résolution de couche 50 microns",
-        "Finition de surface lisse",
-        "Idéal pour petites pièces détaillées",
-        "Différents types de résine disponibles"
+        "Résolution industrielle à 50 microns",
+        "Lignes de couche quasi invisibles",
+        "Support de géométries internes complexes",
+        "Résines spéciales pour chaque application"
       ]
     },
     "postProcessing": {
-      "title": "Post-Traitement",
-      "description": "Services de finition professionnels pour améliorer vos impressions. Du lissage à la vapeur d'acétone pour l'ABS à la finition manuelle et la peinture.",
+      "title": "Finition Professionnelle",
+      "description": "Transformez vos impressions 3D en produits finis grâce à notre gamme de techniques de post-traitement.",
       "features": [
-        "Lissage vapeur acétone (ABS)",
-        "Ponçage et finition de surface",
-        "Peinture et revêtement",
-        "Assemblage et filetage"
+        "Lissage chimique par vapeur",
+        "Ponçage et apprêt industriels",
+        "Peinture sur mesure et revêtements de protection",
+        "Insertion de quincaillerie et assemblage"
       ]
     },
     "customModeling": {
-      "title": "Modélisation 3D Personnalisée",
-      "description": "Pas de modèle 3D? Notre équipe de design peut créer des modèles personnalisés à partir de croquis, photos ou descriptions. Consultation complète incluse.",
+      "title": "Ingénierie et Conception CAO",
+      "description": "Nos experts transforment vos croquis et idées en fichiers CAO fonctionnels et prêts à l'impression.",
       "features": [
-        "Conception à partir de zéro",
-        "Réparation et optimisation de modèles",
-        "Consultation technique",
-        "Plusieurs tours de révision"
+        "Optimisation DFM (Conception pour la Fabrication)",
+        "Consolidation et optimisation des pièces",
+        "Mise en plan technique",
+        "Cycles de conception itératifs"
       ]
     },
     "volumeProduction": {
-      "title": "Production en Volume",
-      "description": "Capacité de production dédiée pour entreprises et équipes de développement. Commandes régulières, planification prioritaire et remises sur volume.",
+      "title": "Production en Pont",
+      "description": "Évitez les coûts d'outillage. Nous assurons la production de petits et moyens lots avec une qualité homogène.",
       "features": [
-        "Remises sur commandes groupées",
-        "Créneaux de production dédiés",
-        "Planification prioritaire",
-        "Accords SLA personnalisés"
+        "Remises significatives sur les volumes",
+        "Allocation machine dédiée",
+        "Calendriers de livraison échelonnés",
+        "Accords SLA qualité stricts"
       ]
     },
     "whyUs": {
-      "instant": "Devis Instantanés en Ligne",
-      "quality": "Qualité Garantie",
-      "delivery": "Livraison Rapide",
-      "support": "Support Expert"
+      "instant": "Estimations en Ligne Instantanées",
+      "quality": "Précision Garantie",
+      "delivery": "Expédition Locale Express",
+      "support": "Accès Technique Direct"
     },
     "cta": {
-      "title": "Prêt à Démarrer Votre Projet?",
-      "description": "Obtenez un devis instantané pour vos besoins d'impression 3D ou contactez-nous pour des solutions personnalisées.",
+      "title": "Élevez Votre Projet au Niveau Supérieur",
+      "description": "Rejoignez les startups et bureaux d'ingénierie qui font confiance à notre atelier pour leurs pièces critiques.",
       "primary": "Obtenir un Devis Instantané",
-      "secondary": "Nous Contacter"
+      "secondary": "Contacter un Spécialiste"
     },
     "notification": {
-      "text": "Vous voulez être notifié lors du lancement de nouveaux services?",
-      "link": "Contactez-nous"
+      "text": "Vous souhaitez être les premiers informés de nos nouveaux matériaux ?",
+      "link": "Rejoindre notre liste d'alerte"
+    }
+  },
+  "auth": {
+    "signIn": {
+      "title": "Bon Retour",
+      "subtitle": "Accédez à vos projets et devis.",
+      "continueWithGoogle": "Se connecter avec Google",
+      "continueWithGitHub": "Se connecter avec GitHub",
+      "orContinueWithEmail": "ou utilisez votre email professionnel",
+      "email": "Email",
+      "emailPlaceholder": "nom@exemple.com",
+      "password": "Mot de Passe",
+      "passwordPlaceholder": "Entrez votre mot de passe sécurisé",
+      "submit": "Connexion Sécurisée",
+      "noAccount": "Besoin d'un service de qualité industrielle ?",
+      "signUpLink": "Créer un Compte",
+      "errorInvalid": "Identifiants non reconnus.",
+      "errorGeneric": "Une erreur de connexion s'est produite.",
+      "errorAuth": "L'authentification sécurisée a échoué.",
+      "termsAgreement": {
+        "prefix": "En vous connectant, vous acceptez nos",
+        "terms": "Conditions Générales",
+        "and": "et notre",
+        "privacy": "Politique de Confidentialité"
+      }
+    },
+    "signUp": {
+      "title": "Créer Votre Compte",
+      "subtitle": "Débloquez les devis illimités et le suivi de vos projets.",
+      "continueWithGoogle": "S'inscrire avec Google",
+      "continueWithGitHub": "S'inscrire avec GitHub",
+      "orContinueWithEmail": "ou inscrivez-vous par email",
+      "fullName": "Nom Complet",
+      "fullNamePlaceholder": "ex. : Ing. Ahmed Hassan",
+      "email": "Email Professionnel",
+      "emailPlaceholder": "nom@entreprise.com",
+      "password": "Mot de Passe",
+      "passwordPlaceholder": "8 caractères minimum requis",
+      "passwordHelper": "Inclure des majuscules, minuscules et un chiffre",
+      "confirmPassword": "Confirmer le Mot de Passe",
+      "confirmPasswordPlaceholder": "Ressaisissez votre mot de passe",
+      "submit": "Créer Mon Compte Professionnel",
+      "hasAccount": "Déjà membre ?",
+      "signInLink": "Se Connecter",
+      "errorPasswordsMismatch": "Les mots de passe doivent être identiques.",
+      "errorPasswordLength": "Le mot de passe est trop court pour être sécurisé.",
+      "errorRegistration": "Impossible de finaliser l'inscription.",
+      "errorGeneric": "Une erreur système s'est produite.",
+      "errorRecaptcha": "La vérification de sécurité a échoué.",
+      "termsAgreement": {
+        "prefix": "En vous inscrivant, vous acceptez nos",
+        "terms": "Conditions de Fabrication",
+        "and": "et notre",
+        "privacy": "Politique de Confidentialité"
+      }
     }
   },
   "contact": {
-    "badge": "Contactez-Nous",
+    "badge": "Accès Direct à Nos Experts",
     "hero": {
-      "title": "Nous Contacter",
-      "subtitle": "Nous serions ravis de vous entendre. Que vous ayez une question sur nos services, nos tarifs ou autre chose, notre équipe est prête à répondre."
+      "title": "Consultez Nos Ingénieurs",
+      "subtitle": "Vous avez un projet complexe ou des exigences matériaux spécifiques ? Notre équipe technique est disponible pour s'assurer que votre conception se transforme parfaitement en pièce haute performance."
     },
     "info": {
-      "emailLabel": "Écrivez-Nous",
+      "emailLabel": "Support Technique",
       "email": "support@thecybernav.com",
-      "phoneLabel": "Appelez-Nous",
+      "phoneLabel": "Ligne Directe",
       "phone": "01200000000",
-      "hoursLabel": "Heures d'Ouverture",
-      "hours": "Dim - Jeu : 9h - 18h"
+      "hoursLabel": "Heures de Production",
+      "hours": "Dim - Jeu : 9h - 18h (Heure du Caire)"
     },
     "form": {
-      "title": "Envoyez-Nous un Message",
-      "subtitle": "Remplissez le formulaire et nous vous répondrons dans les 24 heures.",
+      "title": "Demande de Projet",
+      "subtitle": "Exposez-nous vos besoins. Vous recevrez une réponse professionnelle dans les 24 heures ouvrées.",
       "name": "Nom Complet",
-      "namePlaceholder": "Votre nom complet",
+      "namePlaceholder": "ex. : Ing. Mostafa Mahmoud",
       "email": "Adresse Email",
-      "emailPlaceholder": "you@example.com",
-      "phone": "Numéro de Téléphone (Optionnel)",
-      "phonePlaceholder": "+20 xxx xxx xxxx",
-      "subject": "Sujet",
-      "subjectPlaceholder": "Comment pouvons-nous vous aider ?",
-      "message": "Message",
-      "messagePlaceholder": "Parlez-nous de votre projet...",
-      "send": "Envoyer le Message",
+      "emailPlaceholder": "nom@exemple.com",
+      "phone": "Téléphone Direct (Optionnel)",
+      "phonePlaceholder": "+20 1xx xxx xxxx",
+      "subject": "Objet de la Demande",
+      "subjectPlaceholder": "ex. : Production en Lot / Sélection de Matériau",
+      "message": "Détails du Projet",
+      "messagePlaceholder": "Décrivez votre application, les tolérances requises et vos délais...",
+      "send": "Soumettre la Demande",
       "sending": "Envoi en cours...",
-      "success": "Message envoyé avec succès !",
-      "successDescription": "Nous vous répondrons dans les 24 heures.",
-      "error": "Échec de l'envoi du message. Veuillez réessayer.",
-      "validationName": "Le nom doit comporter au moins 2 caractères",
-      "validationEmail": "Veuillez entrer un email valide",
-      "validationSubject": "Le sujet doit comporter au moins 3 caractères",
-      "validationMessage": "Le message doit comporter au moins 10 caractères"
+      "success": "Demande Reçue avec Succès",
+      "successDescription": "Un spécialiste ingénierie examinera vos informations et vous contactera sous 24 heures.",
+      "error": "Transmission échouée. Vérifiez votre connexion et réessayez.",
+      "validationName": "Veuillez entrer votre nom complet (2 caractères minimum)",
+      "validationEmail": "Un email professionnel valide est requis",
+      "validationSubject": "Veuillez préciser l'objet de votre demande",
+      "validationMessage": "Veuillez détailler votre projet (10 caractères minimum)"
     },
     "cta": {
-      "title": "Prêt à Démarrer Votre Projet ?",
-      "description": "Obtenez un devis instantané pour vos besoins d'impression 3D. Sans engagement, sans frais cachés.",
+      "title": "Prêt à Lancer la Production ?",
+      "description": "Sans attente. Déposez votre STL maintenant pour un devis industriel instantané.",
       "primary": "Obtenir un Devis Instantané",
-      "secondary": "Voir Nos Services"
+      "secondary": "Découvrir Nos Capacités"
     }
   },
   "portal": {
     "sidebar": {
-      "dashboard": "Tableau de bord",
-      "cart": "Panier",
-      "orders": "Commandes",
-      "quotes": "Devis",
-      "files": "Fichiers",
-      "profile": "Profil",
-      "signOut": "Déconnexion"
+      "dashboard": "Centre de Commande",
+      "cart": "Commandes en Cours",
+      "orders": "Historique de Production",
+      "quotes": "Estimations Sauvegardées",
+      "files": "Bibliothèque CAO",
+      "profile": "Paramètres du Compte",
+      "signOut": "Déconnexion Sécurisée"
     },
     "common": {
-      "loading": "Chargement...",
-      "noData": "Aucune donnée disponible"
+      "loading": "Accès aux Données Sécurisées...",
+      "noData": "Aucun enregistrement trouvé"
     },
     "dashboard": {
-      "title": "Tableau de bord",
-      "welcome": "Bienvenue, {name} !",
-      "totalOrders": "Total des Commandes",
-      "activeQuotes": "Devis Actifs",
-      "uploadedFiles": "Fichiers Téléchargés",
-      "totalSpent": "Total Dépensé",
-      "recentOrders": "Commandes Récentes",
-      "recentQuotes": "Devis Récents"
+      "title": "Tableau de Bord Fabrication",
+      "welcome": "Bon retour, {name}",
+      "totalOrders": "Projets Réalisés",
+      "activeQuotes": "Devis Valides",
+      "uploadedFiles": "Modèles CAO Stockés",
+      "totalSpent": "Investissement Total",
+      "recentOrders": "État de Production Actuel",
+      "recentQuotes": "Dernières Estimations"
     },
     "cart": {
-      "title": "Panier",
-      "subtitle": "Vérifiez vos articles avant de payer",
-      "empty": "Votre panier est vide",
-      "emptyDescription": "Ajoutez des articles de vos devis pour commencer",
-      "browseQuotes": "Parcourir les Devis",
-      "cartItems": "Articles du Panier ({count})",
-      "clearAll": "Tout effacer",
-      "infill": "remplissage",
-      "layer": "couche",
-      "each": "chacun",
-      "orderSummary": "Résumé de la Commande",
-      "subtotal": "Sous-total",
-      "shipping": "Livraison",
-      "shippingNote": "Calculé à la caisse",
-      "total": "Total",
-      "checkout": "Procéder au Paiement"
+      "title": "File de Production",
+      "subtitle": "Vérifiez vos spécifications avant de lancer la fabrication",
+      "empty": "Votre file est actuellement vide",
+      "emptyDescription": "Convertissez vos devis sauvegardés en commandes actives pour démarrer la production",
+      "browseQuotes": "Voir les Devis Sauvegardés",
+      "cartItems": "Articles en File ({count})",
+      "clearAll": "Vider la File",
+      "infill": "Densité",
+      "layer": "Résolution",
+      "each": "prix unitaire",
+      "orderSummary": "Récapitulatif du Projet",
+      "subtotal": "Coût de Fabrication Net",
+      "shipping": "Logistique et Livraison",
+      "shippingNote": "Finalisé lors du paiement",
+      "total": "Investissement Total",
+      "checkout": "Lancer la Production"
     },
     "orders": {
-      "title": "Commandes",
-      "subtitle": "Voir et suivre toutes vos commandes",
-      "history": "Historique des Commandes",
-      "orderNumber": "Commande #",
-      "date": "Date",
-      "status": "Statut",
-      "items": "Articles",
-      "total": "Total",
-      "noOrders": "Aucune commande trouvée. Commencez par obtenir un devis !",
-      "viewAll": "Voir toutes les commandes",
+      "title": "Historique de Production",
+      "subtitle": "Suivez et gérez votre pipeline de fabrication",
+      "history": "Projets Passés",
+      "orderNumber": "N° de Commande",
+      "date": "Date d'Initiation",
+      "status": "Phase de Production",
+      "items": "Pièces",
+      "total": "Montant",
+      "noOrders": "Aucune commande en cours. Démarrez votre premier projet dès aujourd'hui.",
+      "viewAll": "Voir l'Historique Complet",
       "statuses": {
-        "PENDING": "En attente",
-        "CONFIRMED": "Confirmée",
-        "PROCESSING": "En traitement",
-        "PRINTING": "Impression",
-        "QUALITY_CHECK": "Contrôle qualité",
-        "SHIPPED": "Expédiée",
-        "DELIVERED": "Livrée",
-        "CANCELLED": "Annulée"
+        "PENDING": "En Attente de Validation",
+        "CONFIRMED": "Projet Confirmé",
+        "PROCESSING": "Préparation du Fichier",
+        "PRINTING": "En Production",
+        "QUALITY_CHECK": "Contrôle Qualité",
+        "SHIPPED": "Expédié",
+        "DELIVERED": "Projet Livré",
+        "CANCELLED": "Commande Annulée"
       }
     },
     "quotes": {
-      "title": "Devis",
-      "subtitle": "Voir et gérer vos devis enregistrés",
-      "allQuotes": "Tous les Devis",
-      "quoteNumber": "Devis #",
-      "created": "Créé",
-      "validUntil": "Valable Jusqu'au",
-      "status": "Statut",
-      "items": "Articles",
-      "total": "Total",
-      "noQuotes": "Aucun devis trouvé. Téléchargez un fichier 3D pour commencer !",
-      "viewAll": "Voir tous les devis",
+      "title": "Estimations Sauvegardées",
+      "subtitle": "Gérez vos estimations de coûts en attente",
+      "allQuotes": "Toutes les Estimations Valides",
+      "quoteNumber": "Réf. Devis",
+      "created": "Généré le",
+      "validUntil": "Garanti Jusqu'au",
+      "status": "Statut du Devis",
+      "items": "Pièces Configurées",
+      "total": "Total Estimé",
+      "noQuotes": "Aucun devis actif. Déposez un fichier pour une estimation instantanée.",
+      "viewAll": "Consulter Toutes les Estimations",
       "statuses": {
         "DRAFT": "Brouillon",
-        "SENT": "Envoyé",
+        "SENT": "Émis",
         "ACCEPTED": "Accepté",
         "EXPIRED": "Expiré",
-        "REJECTED": "Rejeté"
+        "REJECTED": "Refusé"
       }
     },
     "quoteDetail": {
-      "backToQuotes": "Retour aux devis",
-      "createdOn": "Créé le {date}",
-      "expired": "Expiré",
-      "summary": "Résumé du devis",
-      "totalAmount": "Montant total",
-      "items": "Articles",
-      "validUntil": "Valide jusqu'au",
+      "backToQuotes": "Retour aux Estimations",
+      "createdOn": "Généré le : {date}",
+      "expired": "Devis Expiré",
+      "summary": "Résumé Technique",
+      "totalAmount": "Valeur Totale du Projet",
+      "items": "Pièces Spécifiées",
+      "validUntil": "Tarif Garanti Jusqu'au",
       "status": "Statut",
-      "itemsTitle": "Articles",
-      "qty": "Qté : {count}",
+      "itemsTitle": "Spécifications des Pièces",
+      "qty": "Quantité : {count}",
       "infill": "remplissage",
       "layer": "couche",
-      "notes": "Notes"
+      "notes": "Notes Techniques"
     },
     "profile": {
-      "title": "Paramètres du Profil",
-      "subtitle": "Gérez les informations de votre compte",
-      "loading": "Chargement du profil...",
-      "accountInfo": "Informations du Compte",
-      "fullName": "Nom Complet",
-      "fullNamePlaceholder": "Votre nom complet",
-      "email": "Email",
-      "emailNote": "L'email ne peut pas être modifié",
-      "phone": "Numéro de Téléphone",
-      "phonePlaceholder": "+20 123 456 7890",
-      "businessInfo": "Informations Professionnelles",
-      "company": "Nom de l'Entreprise",
-      "companyPlaceholder": "Votre entreprise ou organisation",
-      "addressInfo": "Adresse de livraison",
-      "addressCity": "Ville",
-      "addressCityPlaceholder": "ex. Le Caire",
-      "addressArea": "Quartier / Zone",
-      "addressAreaPlaceholder": "ex. Nasr City",
-      "addressStreet": "Rue",
-      "addressStreetPlaceholder": "Nom et numéro de rue",
-      "addressBuilding": "Bâtiment",
-      "addressBuildingPlaceholder": "Nom/n° du bâtiment",
+      "title": "Gestion du Compte",
+      "subtitle": "Gérez vos informations professionnelles et préférences de livraison",
+      "loading": "Récupération du profil...",
+      "accountInfo": "Informations d'Identité",
+      "fullName": "Nom Légal Complet",
+      "fullNamePlaceholder": "Entrez votre nom tel qu'il apparaît sur vos documents",
+      "email": "Adresse Email",
+      "emailNote": "L'email principal est verrouillé pour des raisons de sécurité",
+      "phone": "Numéro de Contact",
+      "phonePlaceholder": "ex. : 010xxxxxxxx",
+      "businessInfo": "Informations Entreprise",
+      "company": "Nom de l'Organisation / Société",
+      "companyPlaceholder": "Votre entreprise ou établissement",
+      "addressInfo": "Adresse de Livraison Principale",
+      "addressCity": "Gouvernorat",
+      "addressCityPlaceholder": "Sélectionner la Ville",
+      "addressArea": "Quartier / Arrondissement",
+      "addressAreaPlaceholder": "ex. : Maadi",
+      "addressStreet": "Détails de la Rue",
+      "addressStreetPlaceholder": "Nom et numéro de la rue",
+      "addressBuilding": "Bâtiment / Repère",
+      "addressBuildingPlaceholder": "Identifiant du bâtiment",
       "addressFloor": "Étage",
-      "addressFloorPlaceholder": "ex. 3",
-      "addressApartment": "Appartement",
-      "addressApartmentPlaceholder": "ex. 5A",
-      "success": "Profil mis à jour avec succès !",
-      "saveChanges": "Enregistrer les Modifications"
+      "addressFloorPlaceholder": "ex. : 5ème",
+      "addressApartment": "N° d'Unité / Bureau",
+      "addressApartmentPlaceholder": "ex. : Suite 12",
+      "success": "Paramètres du profil mis à jour avec succès",
+      "saveChanges": "Appliquer les Modifications"
     },
     "orderDetail": {
-      "backToOrders": "Retour aux Commandes",
-      "successTitle": "Commande passée avec succès !",
-      "successDescription": "Nous vous enverrons des mises à jour par e-mail au fur et à mesure de l'avancement de votre commande.",
-      "placedOn": "Passée le {date}",
-      "orderProgress": "Progression de la Commande",
-      "orderSummary": "Résumé de la Commande",
-      "totalAmount": "Montant Total",
-      "items": "Articles",
-      "payment": "Paiement",
-      "paymentStatus": "Statut du Paiement",
+      "backToOrders": "Retour à la Liste des Projets",
+      "successTitle": "Production Lancée avec Succès",
+      "successDescription": "Votre projet est désormais dans notre pipeline de fabrication. Vous recevrez des mises à jour par email à chaque étape de validation qualité franchie.",
+      "placedOn": "Lancé le {date}",
+      "orderProgress": "Jalons de Fabrication",
+      "orderSummary": "Récapitulatif de Facturation",
+      "totalAmount": "Investissement Total",
+      "items": "Lignes de Commande",
+      "payment": "Statut Financier",
+      "paymentStatus": "Confirmation de Paiement",
       "infill": "remplissage",
       "layer": "couche",
       "qty": "Qté",
       "unitPrice": "Prix Unitaire",
       "quantity": "Quantité",
-      "orderNotes": "Notes de Commande",
-      "shippingDetails": "Détails de Livraison",
-      "name": "Nom",
-      "phone": "Téléphone",
-      "address": "Adresse",
-      "paymentInfo": "Infos de Paiement",
-      "method": "Méthode",
-      "status": "Statut",
-      "reference": "Référence",
+      "orderNotes": "Exigences du Projet",
+      "shippingDetails": "Destination Logistique",
+      "name": "Destinataire",
+      "phone": "Contact",
+      "address": "Adresse de Livraison",
+      "paymentInfo": "Informations Financières",
+      "method": "Mode de Paiement",
+      "status": "Statut de la Transaction",
+      "reference": "ID de Transaction",
       "paymentMethods": {
-        "CASH": "Paiement à la Livraison",
-        "VODAFONE_CASH": "Vodafone Cash",
-        "INSTAPAY": "InstaPay"
+        "CASH": "Paiement Sécurisé à la Livraison",
+        "VODAFONE_CASH": "Portefeuille Mobile Vodafone Cash",
+        "INSTAPAY": "Virement Bancaire Instantané InstaPay"
       },
       "paymentStatuses": {
-        "PENDING": "En attente",
-        "PAID": "Payé",
-        "FAILED": "Échoué",
-        "REFUNDED": "Remboursé"
+        "PENDING": "En Attente de Règlement",
+        "PAID": "Réglé",
+        "FAILED": "Refusé",
+        "REFUNDED": "Transaction Remboursée"
       },
       "timeline": {
-        "PENDING": "Reçue",
-        "CONFIRMED": "Confirmée",
-        "PROCESSING": "En Traitement",
-        "PRINTING": "Impression",
-        "QUALITY_CHECK": "Contrôle Qualité",
-        "SHIPPED": "Expédiée",
-        "DELIVERED": "Livrée",
-        "cancelled": "Commande Annulée",
-        "cancelledNote": "Cette commande a été annulée. Contactez le support si vous avez besoin d'aide."
+        "PENDING": "Demande Enregistrée",
+        "CONFIRMED": "Spécifications Vérifiées",
+        "PROCESSING": "Pré-Production",
+        "PRINTING": "Fabrication Active",
+        "QUALITY_CHECK": "Inspection QA",
+        "SHIPPED": "En Transit",
+        "DELIVERED": "Remis au Destinataire",
+        "cancelled": "Projet Annulé",
+        "cancelledNote": "La fabrication a été arrêtée. Contactez notre équipe pour plus d'informations."
       }
     },
+    "checkout": {
+      "title": "Finaliser la Commande de Production",
+      "subtitle": "Confirmez vos données techniques et logistiques",
+      "backToCart": "Retour à la File",
+      "shippingInfo": "Informations Logistiques",
+      "fullName": "Nom Complet du Destinataire *",
+      "fullNamePlaceholder": "Qui doit réceptionner le colis ?",
+      "phone": "Numéro de Contact Direct *",
+      "phonePlaceholder": "01xxxxxxxxx",
+      "deliveryAddress": "Destination d'Expédition *",
+      "useSavedAddress": "Utiliser l'Adresse Enregistrée",
+      "addressCity": "Gouvernorat *",
+      "addressCityPlaceholder": "ex. : Le Caire",
+      "addressArea": "Quartier *",
+      "addressAreaPlaceholder": "ex. : Dokki",
+      "addressStreet": "Nom de la Rue *",
+      "addressStreetPlaceholder": "Adresse complète",
+      "addressBuilding": "Informations sur le Bâtiment",
+      "addressBuildingPlaceholder": "Nom ou numéro du bâtiment",
+      "addressFloor": "Étage",
+      "addressFloorPlaceholder": "ex. : 2",
+      "addressApartment": "Unité / Appartement",
+      "addressApartmentPlaceholder": "ex. : 101",
+      "orderNotes": "Instructions Projet (Optionnel)",
+      "orderNotesPlaceholder": "Toute instruction spécifique de manipulation ou de livraison",
+      "paymentMethod": "Choisir le Mode de Paiement",
+      "comingSoon": "Intégration en Cours",
+      "paymentMethods": {
+        "CASH": "Paiement à la Livraison (PAL)",
+        "CASH_DESC": "Réglez le solde lors de la livraison professionnelle",
+        "VODAFONE_CASH": "Vodafone Cash",
+        "VODAFONE_CASH_DESC": "Virement instantané par portefeuille mobile",
+        "INSTAPAY": "InstaPay",
+        "INSTAPAY_DESC": "Virement bancaire égyptien sécurisé en temps réel"
+      },
+      "paymentDisclaimer": "Notre équipe support vérifiera les détails du virement pour lancer votre projet en production.",
+      "paymentInstructions": {
+        "sendTo": "Envoyez le paiement à",
+        "whatsapp": "Puis envoyez une capture d'écran de la transaction via WhatsApp au"
+      },
+      "codFeeNotice": "Des frais de {fee} s'appliquent aux commandes en paiement à la livraison.",
+      "codFee": "Frais PAL",
+      "deliveryMethodTitle": "Prestataire Logistique",
+      "deliveryMethods": {
+        "BOSTA": "Wassalha",
+        "BOSTA_DESC": "Expédition sécurisée (2 à 5 jours ouvrés sur toute l'Égypte)",
+        "EXPRESS": "Express Direct",
+        "EXPRESS_DESC": "Expédition immédiate via notre service WhatsApp dédié",
+        "EXPRESS_NOTE": "Coordination Directe",
+        "SELECT_CITY": "Sélectionner le gouvernorat"
+      },
+      "orderSummary": "Investissement Total du Projet",
+      "subtotal": "Sous-total de Fabrication",
+      "delivery": "Frais Logistiques",
+      "deliveryFree": "Offerts",
+      "total": "Total Général",
+      "placeOrder": "Confirmer et Lancer la Production",
+      "termsPrefix": "En lançant cette commande, vous acceptez nos",
+      "termsLink": "Standards de Service",
+      "termsAnd": "et notre",
+      "privacyLink": "Politique de Protection de la PI",
+      "emptyCart": "Votre file de production est vide",
+      "emptyCartDescription": "Veuillez configurer une pièce avant de procéder au paiement",
+      "goToCart": "Retour à la File",
+      "errorEmptyCart": "Aucune pièce trouvée dans la file",
+      "errorRequiredFields": "Veuillez compléter tous les champs logistiques obligatoires",
+      "errorCreateOrder": "Erreur système lors du lancement de la production",
+      "errorGeneric": "Une erreur de transmission s'est produite. Veuillez réessayer."
+    },
     "files": {
-      "title": "Fichiers",
-      "subtitle": "Gérez vos fichiers 3D téléchargés",
-      "loading": "Chargement des fichiers...",
-      "upload": "Télécharger des Fichiers",
-      "yourFiles": "Vos Fichiers ({count})",
-      "noFiles": "Aucun fichier téléchargé.",
-      "noFilesDescription": "Téléchargez vos modèles 3D pour commencer !",
-      "view": "Voir",
+      "title": "Bibliothèque CAO",
+      "subtitle": "Stockage sécurisé pour vos modèles 3D professionnels",
+      "loading": "Récupération des fichiers sécurisés...",
+      "upload": "Ajouter de Nouveaux Modèles",
+      "yourFiles": "Fichiers Sécurisés ({count})",
+      "noFiles": "Aucun modèle CAO trouvé.",
+      "noFilesDescription": "Déposez vos conceptions pour obtenir des devis de fabrication instantanés.",
+      "view": "Inspecter",
       "download": "Télécharger",
       "delete": "Supprimer",
-      "confirmDelete": "Êtes-vous sûr de vouloir supprimer ce fichier ?",
-      "dragDrop": "Glissez-déposez vos fichiers ici",
-      "dropHere": "Déposez les fichiers ici",
-      "orBrowse": "ou cliquez pour parcourir (STL, OBJ, 3MF, STEP)",
-      "maxSize": "Taille max : {size} Mo",
-      "uploadCount": "Télécharger {count} fichier(s)",
-      "errorUnsupportedType": "Le type de fichier {extension} n'est pas pris en charge. Acceptés : {accepted}",
-      "errorFileTooLarge": "Le fichier {fileName} est trop volumineux. Taille maximale : {maxSize} Mo.",
-      "errorUploadFailed": "Échec du téléchargement"
-    },
-    "checkout": {
-      "title": "Paiement",
-      "subtitle": "Complétez les détails de votre commande",
-      "backToCart": "Retour au Panier",
-      "shippingInfo": "Informations de Livraison",
-      "fullName": "Nom Complet *",
-      "fullNamePlaceholder": "Entrez votre nom complet",
-      "phone": "Numéro de Téléphone *",
-      "phonePlaceholder": "Entrez votre numéro de téléphone",
-      "deliveryAddress": "Adresse de livraison *",
-      "useSavedAddress": "Utiliser l'adresse enregistrée",
-      "addressCity": "Ville *",
-      "addressCityPlaceholder": "ex. Le Caire",
-      "addressArea": "Quartier / Zone",
-      "addressAreaPlaceholder": "ex. Nasr City",
-      "addressStreet": "Rue *",
-      "addressStreetPlaceholder": "Nom et numéro de rue",
-      "addressBuilding": "Bâtiment",
-      "addressBuildingPlaceholder": "Nom/n° du bâtiment",
-      "addressFloor": "Étage",
-      "addressFloorPlaceholder": "ex. 3",
-      "addressApartment": "Appartement",
-      "addressApartmentPlaceholder": "ex. 5A",
-      "orderNotes": "Notes de Commande (Optionnel)",
-      "orderNotesPlaceholder": "Instructions spéciales pour votre commande",
-      "paymentMethod": "Méthode de Paiement",
-      "comingSoon": "Bientôt Disponible",
-      "paymentMethods": {
-        "CASH": "Paiement à la Livraison",
-        "CASH_DESC": "Payez à la réception de votre commande",
-        "VODAFONE_CASH": "Vodafone Cash",
-        "VODAFONE_CASH_DESC": "Payez via le portefeuille mobile Vodafone Cash",
-        "INSTAPAY": "InstaPay",
-        "INSTAPAY_DESC": "Payer par virement bancaire InstaPay"
-      },
-      "paymentDisclaimer": "Notre équipe vous contactera pour finaliser le processus de paiement.",
-      "deliveryMethodTitle": "Méthode de livraison",
-      "deliveryMethods": {
-        "BOSTA": "Bosta",
-        "BOSTA_DESC": "Livraison standard (2-5 jours ouvrables)",
-        "EXPRESS": "Express",
-        "EXPRESS_DESC": "Livraison le jour même via WhatsApp",
-        "EXPRESS_NOTE": "Via WhatsApp"
-      },
-      "orderSummary": "Résumé de la Commande",
-      "subtotal": "Sous-total",
-      "delivery": "Livraison",
-      "deliveryFree": "Gratuit",
-      "total": "Total",
-      "placeOrder": "Passer la Commande",
-      "termsPrefix": "En passant cette commande, vous acceptez nos",
-      "termsLink": "Conditions d'utilisation",
-      "termsAnd": "et",
-      "privacyLink": "Politique de confidentialité",
-      "emptyCart": "Votre panier est vide",
-      "emptyCartDescription": "Ajoutez des articles à votre panier avant de passer à la caisse",
-      "goToCart": "Aller au Panier",
-      "errorEmptyCart": "Votre panier est vide",
-      "errorRequiredFields": "Veuillez remplir tous les champs obligatoires",
-      "errorCreateOrder": "Échec de la création de la commande",
-      "errorGeneric": "Une erreur s'est produite. Veuillez réessayer."
+      "confirmDelete": "Êtes-vous sûr de vouloir supprimer définitivement ce modèle ? Cette action est irréversible.",
+      "dragDrop": "Glissez-Déposez votre Fichier STL",
+      "dropHere": "Relâchez pour Téléverser en Sécurité",
+      "orBrowse": "ou sélectionnez des fichiers depuis votre poste (STL)",
+      "maxSize": "Limite de Fichier : {size} Mo par fichier",
+      "uploadCount": "Mettre en file {count} fichier(s) pour analyse",
+      "errorUnsupportedType": "Le format {extension} n'est pas standard. Formats acceptés : {accepted}",
+      "errorFileTooLarge": "Le fichier {fileName} dépasse notre limite industrielle de {maxSize} Mo.",
+      "errorUploadFailed": "Le téléversement sécurisé a échoué"
     },
     "quoteActions": {
-      "addedToCart": "Ajouté au Panier",
-      "addToCart": "Ajouter au Panier",
-      "goToCart": "Aller au Panier"
+      "addedToCart": "Pièce Mise en File",
+      "addToCart": "Ajouter à la File de Production",
+      "goToCart": "Voir la File"
     },
     "orderActions": {
-      "confirmMessage": "Êtes-vous sûr de vouloir annuler cette commande ? Cette action est irréversible.",
+      "confirmMessage": "Êtes-vous sûr de vouloir annuler ce projet ? Les ressources de fabrication déjà allouées peuvent ne pas être remboursables.",
       "confirmYes": "Oui, Annuler la Commande",
-      "confirmNo": "Non, Garder la Commande",
-      "cancelOrder": "Annuler la Commande",
-      "cancellationAvailable": "Annulation disponible pendant {time}",
-      "cancelFailed": "Échec de l'annulation de la commande",
-      "errorGeneric": "Une erreur s'est produite. Veuillez réessayer."
+      "confirmNo": "Non, Maintenir la Production",
+      "cancelOrder": "Demander l'Annulation",
+      "cancellationAvailable": "La fenêtre d'annulation se ferme dans {time}",
+      "cancelFailed": "Annulation impossible ; la production a déjà atteint une étape critique.",
+      "errorGeneric": "Une erreur système s'est produite. Veuillez contacter le support."
     },
     "header": {
-      "searchPlaceholder": "Rechercher commandes, devis, fichiers...",
-      "userFallback": "Utilisateur"
+      "searchPlaceholder": "Rechercher des projets, devis ou fichiers CAO...",
+      "userFallback": "Professionnel"
     }
   },
   "emails": {
     "orderStatusUpdate": {
-      "subject": "Mise à jour de commande - {orderNumber}",
-      "heading": "Mise à jour de commande",
-      "greeting": "Bonjour {name},",
-      "message": "Votre commande {orderNumber} a été mise à jour.",
-      "statusLabel": "Statut :",
-      "trackingLabel": "Numéro de suivi :",
-      "trackShipment": "Suivre l'expédition",
-      "viewOrder": "Voir les détails de la commande",
-      "footer": "© {year} TheCyberNav. Tous droits réservés. Si vous avez des questions, répondez à cet e-mail ou contactez le support.",
+      "subject": "Mise à Jour Importante : Changement de Statut du Projet {orderNumber}",
+      "heading": "Rapport de Statut de Fabrication",
+      "greeting": "Cher(e) {name},",
+      "message": "Votre projet ({orderNumber}) a franchi avec succès son dernier jalon.",
+      "statusLabel": "Phase Actuelle :",
+      "trackingLabel": "N° de Suivi Logistique :",
+      "trackShipment": "Suivre l'Avancement en Temps Réel",
+      "viewOrder": "Consulter les Détails Techniques",
+      "footer": "© {year} thecybernav Manufacturing Group. Si vous souhaitez une consultation technique concernant cette mise à jour, veuillez répondre à cet email sécurisé.",
       "statuses": {
-        "PENDING": "Votre commande a été reçue et est en attente de confirmation.",
-        "CONFIRMED": "Votre commande a été confirmée ! Nous la préparons pour la production.",
-        "PROCESSING": "Votre commande est en cours de traitement et de préparation pour l'impression.",
-        "PRINTING": "Votre commande est actuellement en cours d'impression !",
-        "QUALITY_CHECK": "Votre commande a été imprimée et est en cours de contrôle qualité.",
-        "SHIPPED": "Votre commande a été expédiée ! Elle est en route vers vous.",
-        "DELIVERED": "Votre commande a été livrée. Nous espérons qu'elle vous plaît !",
-        "CANCELLED": "Votre commande a été annulée."
+        "PENDING": "Les données de votre projet ont été reçues et sont en cours d'examen par nos ingénieurs.",
+        "CONFIRMED": "Projet validé. Vos conceptions ont été approuvées pour la fabrication.",
+        "PROCESSING": "Configuration technique terminée. Les machines sont en cours de calibration pour vos matériaux spécifiques.",
+        "PRINTING": "La production est actuellement active. Vos pièces sont en cours de fabrication selon les spécifications.",
+        "QUALITY_CHECK": "Fabrication terminée. Les pièces font l'objet de notre inspection qualité multipoint.",
+        "SHIPPED": "Qualité vérifiée. Vos pièces ont été soigneusement emballées et expédiées.",
+        "DELIVERED": "Remise effectuée. Nous espérons que les pièces répondent à vos exigences les plus strictes.",
+        "CANCELLED": "La production de ce projet a été arrêtée conformément à votre demande."
       },
       "statusNames": {
-        "PENDING": "En attente",
-        "CONFIRMED": "Confirmée",
-        "PROCESSING": "En traitement",
-        "PRINTING": "Impression",
-        "QUALITY_CHECK": "Contrôle qualité",
-        "SHIPPED": "Expédiée",
-        "DELIVERED": "Livrée",
-        "CANCELLED": "Annulée"
+        "PENDING": "En Attente de Validation",
+        "CONFIRMED": "Confirmé",
+        "PROCESSING": "En Préparation",
+        "PRINTING": "En Cours d'Impression",
+        "QUALITY_CHECK": "En Inspection QA",
+        "SHIPPED": "Expédié",
+        "DELIVERED": "Livré",
+        "CANCELLED": "Annulé"
       }
     }
   },
   "privacy": {
-    "badge": "Politique de confidentialité",
-    "title": "Politique de confidentialité",
-    "subtitle": "Comment nous collectons, utilisons et protégeons vos informations personnelles",
-    "lastUpdated": "Dernière mise à jour : février 2026",
+    "badge": "Protection de la PI et Confidentialité",
+    "title": "Protocole de Confidentialité Industrielle",
+    "subtitle": "Comment nous protégeons votre propriété intellectuelle et vos données",
+    "lastUpdated": "Dernière Révision : Février 2026",
     "sections": [
       {
-        "title": "Introduction",
-        "body": "Bienvenue sur TheCyberNav (« nous », « notre », « nos »). Nous nous engageons à protéger votre vie privée et à garantir la sécurité de vos informations personnelles. La présente Politique de confidentialité explique comment nous collectons, utilisons, divulguons et protégeons vos informations lorsque vous utilisez nos services d'impression 3D et notre site web."
+        "title": "Engagement sur les Données",
+        "body": "Chez thecybernav, nous traitons vos modèles 3D comme une propriété intellectuelle sensible. Ce protocole décrit notre engagement à garantir que vos conceptions et données personnelles restent confidentielles et sécurisées tout au long du cycle de fabrication."
       },
       {
-        "title": "Informations que nous collectons",
-        "body": "Nous collectons les informations que vous nous fournissez directement, notamment : votre nom, adresse e-mail, numéro de téléphone et nom d'entreprise lors de la création de votre compte ; votre adresse de livraison lorsque vous passez une commande ; les fichiers de modèles 3D (STL, OBJ, 3MF, STEP) que vous téléchargez pour obtenir des devis et procéder à l'impression ; les informations de paiement et l'historique des transactions ; ainsi que les communications que vous nous adressez via notre formulaire de contact ou nos canaux d'assistance. Nous collectons également automatiquement certaines informations lorsque vous visitez notre site web, notamment votre adresse IP, le type de navigateur, les informations relatives à votre appareil et les données d'utilisation par le biais de cookies et de technologies similaires."
+        "title": "Protection des Informations",
+        "body": "Nous ne collectons que les données essentielles à l'exécution de votre commande industrielle : fichiers CAO (STL, OBJ, etc.) pour la fabrication ; données d'identité pour la facturation ; et coordonnées logistiques pour la livraison. Toutes les données de modélisation sont utilisées exclusivement pour la génération de devis et la vérification de production."
       },
       {
-        "title": "Comment nous utilisons vos informations",
-        "body": "Nous utilisons les informations collectées pour : traiter et exécuter vos commandes d'impression 3D ; générer des devis instantanés pour vos modèles téléchargés ; communiquer avec vous au sujet de vos commandes, devis et mises à jour de compte ; vous envoyer des e-mails promotionnels et des notifications de service (vous pouvez vous désabonner à tout moment) ; améliorer nos services, notre site web et l'expérience utilisateur ; analyser les tendances d'utilisation et optimiser notre plateforme ; respecter nos obligations légales et protéger nos droits ; et fournir un support client."
+        "title": "Utilisation des Données",
+        "body": "Vos conceptions sont traitées uniquement pour honorer vos commandes spécifiques. Nous n'utilisons pas votre géométrie propriétaire pour l'apprentissage automatique, le marketing public (sans consentement) ou la recherche interne. Nos équipes n'accèdent à vos fichiers que pour vérifier l'imprimabilité et la qualité."
       },
       {
-        "title": "Services tiers",
-        "body": "Nous faisons appel à des services tiers de confiance pour exploiter notre plateforme : Amazon Web Services (AWS S3) pour le stockage sécurisé de vos modèles 3D ; Google et GitHub pour l'authentification OAuth lorsque vous choisissez de vous connecter via ces fournisseurs ; Google Analytics pour l'analyse anonyme de l'utilisation du site web ; et Resend pour l'envoi d'e-mails transactionnels (confirmations de commande, mises à jour de statut). Ces services disposent de leurs propres politiques de confidentialité et nous vous encourageons à les consulter. Nous ne vendons pas vos informations personnelles à des tiers."
+        "title": "Infrastructure Sécurisée",
+        "body": "Nous utilisons AWS S3 pour un chiffrement de fichiers de niveau militaire et Resend pour des communications sécurisées. Vos fichiers sont stockés chiffrés et l'accès est réservé à notre équipe ingénierie principale."
       },
       {
-        "title": "Cookies et suivi",
-        "body": "Nous utilisons des cookies et des technologies de suivi similaires pour maintenir votre session, mémoriser vos préférences et analyser l'utilisation du site web. Les cookies essentiels sont nécessaires au bon fonctionnement du site (authentification, préférences linguistiques). Les cookies analytiques nous aident à comprendre comment les visiteurs interagissent avec notre site. Vous pouvez gérer vos préférences en matière de cookies via les paramètres de votre navigateur, bien que la désactivation des cookies essentiels puisse affecter le fonctionnement du site."
+        "title": "Contrôle de Session",
+        "body": "Nous utilisons des cookies essentiels pour maintenir des sessions sécurisées et garantir que votre bibliothèque CAO n'est accessible qu'à vous. Nous n'utilisons pas de traceurs tiers intrusifs qui compromettent votre vie privée."
       },
       {
-        "title": "Sécurité des données",
-        "body": "Nous mettons en œuvre des mesures de sécurité techniques et organisationnelles appropriées pour protéger vos informations personnelles contre tout accès, modification, divulgation ou destruction non autorisés. Ces mesures comprennent le chiffrement des données en transit (HTTPS/TLS), l'authentification sécurisée avec des mots de passe hachés, les contrôles d'accès au stockage des fichiers et des audits de sécurité réguliers. Toutefois, aucune méthode de transmission sur Internet n'est sécurisée à 100 %, et nous ne pouvons garantir une sécurité absolue."
+        "title": "Sécurité en Fabrication",
+        "body": "La sécurité physique de notre atelier égyptien garantit que les pièces imprimées ne sont manipulées que par du personnel autorisé. Les fichiers numériques post-production sont archivés ou supprimés selon votre préférence."
       },
       {
-        "title": "Conservation des données",
-        "body": "Nous conservons vos informations personnelles aussi longtemps que votre compte est actif ou que cela est nécessaire pour vous fournir nos services. Vos fichiers de modèles 3D téléchargés sont stockés de manière sécurisée et peuvent être supprimés à tout moment depuis votre tableau de bord de gestion des fichiers. L'historique des commandes et les relevés de transactions sont conservés à des fins comptables et de conformité légale. Si vous demandez la suppression de votre compte, nous supprimerons vos données personnelles dans un délai de 30 jours, sauf lorsque la conservation est requise par la loi."
+        "title": "Conservation de la PI",
+        "body": "Vous conservez la propriété à 100% de vos fichiers. Vous pouvez supprimer instantanément tout modèle de nos serveurs via votre tableau de bord. Nous conservons uniquement les données transactionnelles à des fins fiscales et légales en Égypte."
       },
       {
-        "title": "Vos droits",
-        "body": "Vous avez le droit de : accéder aux informations personnelles que nous détenons à votre sujet ; mettre à jour ou corriger les informations de votre compte via les paramètres de votre profil ; demander la suppression de votre compte et de vos données personnelles ; télécharger vos fichiers à tout moment ; vous désabonner des communications marketing ; et déposer une réclamation auprès d'une autorité de protection des données. Pour exercer l'un de ces droits, veuillez nous contacter à support@thecybernav.com."
+        "title": "Vos Droits",
+        "body": "En tant que partenaire professionnel, vous avez le droit de demander un audit complet des données que nous détenons, d'exiger la suppression totale de vos données, et de recevoir une copie de votre historique transactionnel à tout moment."
       },
       {
-        "title": "Confidentialité des enfants",
-        "body": "Nos services ne sont pas destinés aux enfants de moins de 16 ans. Nous ne collectons pas sciemment d'informations personnelles auprès d'enfants de moins de 16 ans. Si nous apprenons que nous avons collecté des données personnelles d'un enfant de moins de 16 ans, nous prendrons les mesures nécessaires pour supprimer ces informations dans les plus brefs délais."
+        "title": "Conditions d'Éligibilité",
+        "body": "Notre plateforme de fabrication professionnelle est strictement réservée aux utilisateurs âgés de 16 ans et plus. Nous ne traitons pas intentionnellement les données de mineurs."
       },
       {
-        "title": "Modifications de cette politique",
-        "body": "Nous pouvons mettre à jour cette Politique de confidentialité de temps à autre pour refléter des changements dans nos pratiques ou pour des raisons juridiques, opérationnelles ou réglementaires. Nous vous informerons de toute modification importante en publiant la nouvelle politique sur cette page et en mettant à jour la date de « Dernière mise à jour ». Votre utilisation continue de nos services après toute modification constitue votre acceptation de la politique mise à jour."
+        "title": "Évolution du Protocole",
+        "body": "Nous mettons à jour ces standards pour les aligner avec l'évolution du droit international des données et des réglementations numériques égyptiennes. La poursuite de l'utilisation de notre atelier implique l'acceptation du protocole en vigueur."
       },
       {
-        "title": "Nous contacter",
-        "body": "Si vous avez des questions concernant cette Politique de confidentialité ou nos pratiques en matière de données, veuillez nous contacter à support@thecybernav.com. Nous répondrons à votre demande dans un délai raisonnable."
+        "title": "Gouvernance",
+        "body": "Pour toute question relative à la propriété intellectuelle ou préoccupation de sécurité, contactez notre Responsable de la Protection des Données à support@thecybernav.com."
       }
     ]
   },
   "terms": {
-    "badge": "Conditions d'utilisation",
-    "title": "Conditions d'utilisation",
-    "subtitle": "Veuillez lire attentivement ces conditions avant d'utiliser nos services",
-    "lastUpdated": "Dernière mise à jour : février 2026",
+    "badge": "Standards Opérationnels",
+    "title": "Conditions Générales de Service",
+    "subtitle": "Régissant notre relation professionnelle de fabrication",
+    "lastUpdated": "En vigueur : Février 2026",
     "sections": [
       {
-        "title": "Acceptation des conditions",
-        "body": "En accédant au site web et aux services de TheCyberNav ou en les utilisant, vous acceptez d'être lié par les présentes Conditions d'utilisation. Si vous n'acceptez pas ces conditions, veuillez ne pas utiliser nos services. Nous nous réservons le droit de modifier ces conditions à tout moment, et votre utilisation continue de la plateforme constitue l'acceptation de toute modification."
+        "title": "Accord de Service",
+        "body": "En faisant appel à thecybernav pour des services d'impression 3D, vous concluez un accord professionnel régi par ces standards opérationnels. Ces conditions garantissent une expérience de haute précision et sans friction pour les deux parties."
       },
       {
-        "title": "Description du service",
-        "body": "TheCyberNav fournit une plateforme en ligne de services d'impression 3D, comprenant : la génération de devis instantanés pour les modèles 3D ; l'impression 3D professionnelle dans divers matériaux (PLA+, ABS, PETG, PETG-CF et autres) ; la gestion et le suivi des commandes via un portail client ; le stockage sécurisé et la gestion des fichiers de modèles 3D ; et l'assistance client pour les questions liées à l'impression. Nous nous efforçons de fournir des devis précis et des impressions de haute qualité, mais les résultats réels peuvent varier en fonction de la complexité du modèle et des spécifications."
+        "title": "Périmètre de Fabrication",
+        "body": "Notre plateforme fournit une tarification algorithmique instantanée et une fabrication industrielle FDM/Résine. Bien que nous visions une précision absolue, le résultat final dépend largement de la qualité du fichier STL/CAO fourni. Nous apportons un support ingénierie mais ne saurions être tenus responsables des défauts inhérents à la conception."
       },
       {
-        "title": "Inscription au compte",
-        "body": "Pour accéder à certaines fonctionnalités, vous devez créer un compte. Vous vous engagez à : fournir des informations d'inscription exactes et complètes ; maintenir la sécurité de vos identifiants de connexion ; nous informer immédiatement de tout accès non autorisé ; et assumer la responsabilité de toutes les activités effectuées sous votre compte. Nous nous réservons le droit de suspendre ou de résilier les comptes qui enfreignent ces conditions ou qui sont impliqués dans des activités frauduleuses."
+        "title": "Inscription Professionnelle",
+        "body": "Les utilisateurs doivent fournir des données d'identité authentiques. Nous nous réservons le droit de résilier les comptes fournissant des informations frauduleuses ou tentant d'exploiter nos algorithmes de tarification instantanée."
       },
       {
-        "title": "Commandes et tarification",
-        "body": "Tous les prix sont affichés en Livres égyptiennes (EGP). Les devis sont générés automatiquement sur la base de l'analyse du modèle et sont valables pendant la durée indiquée. Le prix final peut différer si les spécifications d'impression changent. Les méthodes de paiement acceptées comprennent le paiement à la livraison, Vodafone Cash et InstaPay. En passant une commande, vous acceptez de payer le montant total, y compris les frais de livraison applicables. Les prix sont susceptibles de changer sans préavis, mais les commandes confirmées seront honorées au prix indiqué dans le devis."
+        "title": "Tarification et Règlement",
+        "body": "Tous les devis sont exprimés en EGP et comprennent la main-d'œuvre de fabrication et les matériaux. Les devis sont valides pour la durée indiquée dans votre tableau de bord. Nous acceptons InstaPay, Vodafone Cash et le paiement à la livraison. La production ne commence qu'après vérification du paiement (le cas échéant)."
       },
       {
-        "title": "Téléchargement de fichiers et propriété intellectuelle",
-        "body": "Vous conservez tous les droits de propriété intellectuelle sur les modèles 3D que vous téléchargez. En téléchargeant des fichiers, vous nous accordez une licence limitée pour les utiliser uniquement dans le but de fournir nos services d'impression (génération de devis, impression et vérification de la qualité). Vous déclarez que vous avez le droit de télécharger et de faire imprimer les modèles que vous soumettez, et que ceux-ci ne portent pas atteinte aux droits de propriété intellectuelle de tiers. Nous ne partagerons, ne vendrons ni n'utiliserons vos créations à d'autres fins que l'exécution de vos commandes."
+        "title": "Garantie de Propriété Intellectuelle",
+        "body": "Vous garantissez être propriétaire ou disposer d'une licence sur tous les modèles déposés. thecybernav agit exclusivement en tant que prestataire de fabrication et ne revendique aucun droit sur vos conceptions. Nous nous réservons le droit de refuser les commandes qui contreviennent manifestement aux lois sur les marques ou brevets."
       },
       {
-        "title": "Livraison et expédition",
-        "body": "Nous livrons les commandes aux adresses situées en Égypte. Les délais de livraison standard sont de 2 à 5 jours ouvrés après l'impression et le passage du contrôle qualité de la commande. Les délais de livraison sont des estimations et peuvent varier en raison de facteurs indépendants de notre volonté. Vous êtes responsable de fournir une adresse de livraison exacte et complète. Nous ne sommes pas responsables des retards causés par des informations d'adresse incorrectes ou des tentatives de livraison infructueuses."
+        "title": "Logistique et Responsabilité",
+        "body": "La livraison est assurée par des transporteurs professionnels égyptiens (Wassalha ou équivalent). Le risque de perte est transféré au client à la livraison. Nous utilisons un emballage anti-choc pour minimiser les risques de dommages durant le transport."
       },
       {
-        "title": "Annulations et remboursements",
-        "body": "Les commandes peuvent être annulées dans un délai limité après leur passation, avant le début de la production. Une fois l'impression lancée, les commandes ne peuvent plus être annulées. Si vous recevez une impression défectueuse ou incorrecte, veuillez nous contacter dans les 7 jours suivant la livraison. Nous proposerons une réimpression ou un remboursement à notre discrétion après examen du problème. Les remboursements, lorsqu'ils sont approuvés, seront traités via le mode de paiement d'origine dans un délai de 14 jours ouvrés."
+        "title": "Garantie Qualité et Remboursements",
+        "body": "Si une pièce ne respecte pas nos tolérances ou spécifications matériaux déclarées, nous procédons à une réimpression gratuite. Les demandes de remboursement pour pièces fabriquées sur mesure doivent être formulées dans les 7 jours et sont soumises à un examen technique comparant le modèle et l'impression."
       },
       {
-        "title": "Utilisations interdites",
-        "body": "Vous vous engagez à ne pas utiliser nos services pour : imprimer des articles illégaux en vertu de la loi égyptienne ; produire des armes, des composants d'armes ou des objets dangereux ; créer des articles portant atteinte aux droits de propriété intellectuelle ; télécharger des fichiers contenant des logiciels malveillants ou du code malveillant ; tenter de procéder à la rétro-ingénierie ou d'exploiter notre plateforme ; se livrer à des activités frauduleuses ou trompeuses ; ou harceler, insulter ou nuire à d'autres utilisateurs ou à notre personnel. Nous nous réservons le droit de refuser toute commande à notre discrétion."
+        "title": "Articles Interdits",
+        "body": "Nous interdisons strictement la fabrication d'armes, d'accessoires liés à des substances contrôlées, ou de tout article illégal en vertu des lois de la République Arabe d'Égypte. Toute violation entraîne la résiliation immédiate du compte."
       },
       {
-        "title": "Limitation de responsabilité",
-        "body": "Dans les limites maximales autorisées par la loi, TheCyberNav ne saurait être tenu responsable de tout dommage indirect, accessoire, spécial, consécutif ou punitif découlant de votre utilisation de nos services. Notre responsabilité totale pour toute réclamation ne saurait excéder le montant que vous avez payé pour la commande spécifique à l'origine de la réclamation. Nous ne garantissons pas que les articles imprimés seront adaptés à un usage particulier, et vous utilisez les articles imprimés à vos propres risques."
+        "title": "Limitation de Responsabilité",
+        "body": "Notre responsabilité est strictement limitée au montant de la commande passée. thecybernav ne saurait être tenu responsable des préjudices indirects ou des retards de projet causés par un défaut de conception ou par des prestataires logistiques tiers."
       },
       {
-        "title": "Droit applicable",
-        "body": "Les présentes Conditions d'utilisation sont régies et interprétées conformément aux lois de la République arabe d'Égypte. Tout litige découlant de ces conditions ou de votre utilisation de nos services sera soumis à la compétence exclusive des tribunaux du Caire, en Égypte."
+        "title": "Juridiction Compétente",
+        "body": "Ces conditions sont régies par le droit égyptien. Tout litige sera réglé exclusivement devant les tribunaux du Caire, Égypte."
       },
       {
-        "title": "Modifications des conditions",
-        "body": "Nous nous réservons le droit de mettre à jour ou de modifier les présentes Conditions d'utilisation à tout moment. Les modifications importantes seront communiquées via notre site web ou par e-mail aux utilisateurs inscrits. Votre utilisation continue de nos services après de telles modifications constitue votre acceptation des conditions mises à jour. Nous vous encourageons à consulter régulièrement ces conditions."
+        "title": "Mise à Jour des Standards",
+        "body": "Nous faisons évoluer nos conditions au rythme de nos avancées technologiques et capacités. Les clients inscrits seront informés des modifications substantielles via leur email principal."
       },
       {
-        "title": "Nous contacter",
-        "body": "Si vous avez des questions concernant les présentes Conditions d'utilisation, veuillez nous contacter à support@thecybernav.com. Nous nous efforçons de répondre à toutes les demandes dans un délai raisonnable."
+        "title": "Consultation",
+        "body": "Pour toute clarification sur ces conditions, veuillez contacter notre équipe juridique et opérationnelle à support@thecybernav.com."
       }
     ]
   },
   "cities": {
-    "label": "Gouvernorat",
-    "placeholder": "Sélectionnez un gouvernorat",
+    "label": "Sélectionner le Gouvernorat",
+    "placeholder": "Choisissez votre localisation...",
     "cairo": "Le Caire",
     "giza": "Gizeh",
     "alexandria": "Alexandrie",
     "qalyubia": "Qalyubia",
     "dakahlia": "Dakahlia",
-    "sharqia": "Sharqia",
+    "sharqia": "Charqia",
     "monufia": "Monufia",
     "gharbia": "Gharbia",
-    "kafrElSheikh": "Kafr El-Sheikh",
+    "kafrElSheikh": "Kafr El-Cheikh",
     "beheira": "Beheira",
     "damietta": "Damiette",
     "portSaid": "Port-Saïd",
@@ -1048,11 +1055,11 @@
     "newValley": "Nouvelle Vallée",
     "matrouh": "Matrouh",
     "fayoum": "Fayoum",
-    "beniSuef": "Beni Souef",
+    "beniSuef": "Beni Suef",
     "minya": "Minya",
     "assiut": "Assiout",
     "sohag": "Sohag",
-    "qena": "Qena",
+    "qena": "Qéna",
     "luxor": "Louxor",
     "aswan": "Assouan"
   }

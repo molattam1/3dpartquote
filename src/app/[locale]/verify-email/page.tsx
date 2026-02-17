@@ -2,8 +2,9 @@ import { Suspense } from "react";
 import { VerifyEmailForm } from "@/components/auth/VerifyEmailForm";
 
 export const metadata = {
-  title: "Verify Email - TheCyberNav",
-  description: "Verify your email address to complete registration",
+  title: "Verify Email",
+  description: "Verify your email address to complete your thecybernav registration.",
+  robots: { index: false, follow: false },
 };
 
 export default function VerifyEmailPage() {

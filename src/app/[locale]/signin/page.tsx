@@ -1,10 +1,25 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
+import { getTranslations } from "next-intl/server";
 import { SignInForm } from "@/components/auth/SignInForm";
+import { buildMetadata } from "@/lib/seo";
 
-export const metadata = {
-  title: "Sign In - TheCyberNav",
-  description: "Sign in to your TheCyberNav account",
+type PageProps = {
+  params: Promise<{ locale: string }>;
 };
+
+export async function generateMetadata({
+  params,
+}: PageProps): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "seo.signin" });
+  return buildMetadata({
+    title: t("title"),
+    description: t("description"),
+    locale,
+    path: "/signin",
+  });
+}
 
 export default function SignInPage() {
   return (

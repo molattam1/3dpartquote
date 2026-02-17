@@ -1,11 +1,11 @@
 {
-"common": {
+  "common": {
     "navigation": {
       "home": "Home",
       "quote": "Instant Quote",
       "services": "Capabilities",
-      "about": "Our Standard",
-      "contact": "Get in Touch"
+      "about": "Standards",
+      "contact": "Contact"
     },
     "footer": {
       "quickLinks": "Quick Links",
@@ -29,7 +29,7 @@
       "close": "Close"
     },
     "header": {
-      "signIn": "Client Login",
+      "signIn": "Log in",
       "signUp": "Create Account",
       "viewDashboard": "Project Dashboard",
       "user": "Account",
@@ -103,17 +103,29 @@
         {
           "name": "PLA+",
           "description": "Enhanced toughness for detailed prototypes and high-resolution models.",
-          "properties": ["High Detail", "Superior Finish", "Dimensionally Accurate"]
+          "properties": [
+            "High Detail",
+            "Superior Finish",
+            "Dimensionally Accurate"
+          ]
         },
         {
           "name": "ABS",
           "description": "Industrial standard for functional parts requiring heat resistance and durability.",
-          "properties": ["Impact Resistant", "Heat Stable", "Post-Process Ready"]
+          "properties": [
+            "Impact Resistant",
+            "Heat Stable",
+            "Post-Process Ready"
+          ]
         },
         {
           "name": "PETG",
           "description": "The professional choice for mechanical parts needing strength and slight flexibility.",
-          "properties": ["Chemical Resistant", "Structural Strength", "Weatherproof"]
+          "properties": [
+            "Chemical Resistant",
+            "Structural Strength",
+            "Weatherproof"
+          ]
         },
         {
           "name": "PETG-CF",
@@ -559,7 +571,7 @@
       "emailLabel": "Technical Support",
       "email": "support@thecybernav.com",
       "phoneLabel": "Direct Line",
-      "phone": "01200000000",
+      "phone": "+201044511449",
       "hoursLabel": "Production Hours",
       "hours": "Sun - Thu: 9AM - 6PM (Cairo Time)"
     },
@@ -601,7 +613,7 @@
       "quotes": "Saved Estimates",
       "files": "CAD Library",
       "profile": "Account Settings",
-      "signOut": "Secure Sign Out"
+      "signOut": "Sign Out"
     },
     "common": {
       "loading": "Accessing Secure Data...",
@@ -1050,5 +1062,73 @@
     "qena": "Qena",
     "luxor": "Luxor",
     "aswan": "Aswan"
+  },
+  "seo": {
+    "home": {
+      "title": "thecybernav | Instant 3D Printing Quotes in Egypt",
+      "description": "Upload your STL file and get an instant 3D printing quote. Industrial-grade FDM printing with fast delivery across Egypt. Free first quote — no account required."
+    },
+    "quote": {
+      "title": "Instant 3D Printing Quote | thecybernav",
+      "description": "Get an automated price for your 3D model in seconds. Upload STL, choose material, infill & finish, and order. FDM printing starting same-day in Egypt."
+    },
+    "about": {
+      "title": "Our Standard | thecybernav",
+      "description": "thecybernav is Egypt's premier industrial 3D printing partner. Precision manufacturing, zero-risk quality guarantees, and fast turnaround on every order."
+    },
+    "services": {
+      "title": "3D Printing Capabilities | thecybernav",
+      "description": "FDM and resin 3D printing, post-processing, custom 3D modeling, and volume production. Industrial-grade manufacturing services across Egypt."
+    },
+    "contact": {
+      "title": "Contact Us | thecybernav",
+      "description": "Reach the thecybernav team for technical support, custom project quotes, or partnership inquiries. Based in New Cairo, Cairo, Egypt."
+    },
+    "signin": {
+      "title": "Sign In | thecybernav",
+      "description": "Sign in to your thecybernav account to manage your 3D printing orders, saved quotes, and CAD file library."
+    },
+    "signup": {
+      "title": "Create Account | thecybernav",
+      "description": "Join thecybernav for unlimited 3D printing quotes, full order tracking, and a personal CAD file library. Free to register."
+    },
+    "privacy": {
+      "title": "Privacy Policy | thecybernav",
+      "description": "Read how thecybernav collects, uses, and protects your personal data in compliance with Egyptian data protection standards."
+    },
+    "terms": {
+      "title": "Terms of Service | thecybernav",
+      "description": "Read thecybernav's terms and conditions for using our 3D printing services, ordering, manufacturing, and delivery in Egypt."
+    },
+    "portal": {
+      "dashboard": {
+        "title": "Dashboard | thecybernav",
+        "description": "Your personal 3D printing dashboard — view recent orders, quotes, and account stats."
+      },
+      "orders": {
+        "title": "My Orders | thecybernav",
+        "description": "View and track your 3D printing orders."
+      },
+      "quotes": {
+        "title": "My Quotes | thecybernav",
+        "description": "View and manage your saved 3D printing quotes."
+      },
+      "cart": {
+        "title": "Cart | thecybernav",
+        "description": "Review your 3D printing items before checkout."
+      },
+      "checkout": {
+        "title": "Checkout | thecybernav",
+        "description": "Complete your 3D printing order."
+      },
+      "files": {
+        "title": "My Files | thecybernav",
+        "description": "Manage your uploaded 3D model files."
+      },
+      "profile": {
+        "title": "Account Settings | thecybernav",
+        "description": "Manage your thecybernav account settings and profile."
+      }
+    }
   }
 }

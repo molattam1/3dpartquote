@@ -4,8 +4,8 @@
       "home": "Startseite",
       "quote": "Sofortangebot",
       "services": "Leistungen",
-      "about": "Unser Anspruch",
-      "contact": "Kontakt aufnehmen"
+      "about": "Standards",
+      "contact": "Kontakt"
     },
     "footer": {
       "quickLinks": "Schnellzugriff",
@@ -563,7 +563,7 @@
       "emailLabel": "Technischer Support",
       "email": "support@thecybernav.com",
       "phoneLabel": "Direktleitung",
-      "phone": "01200000000",
+      "phone": "+201044511449",
       "hoursLabel": "Produktionszeiten",
       "hours": "So – Do: 9:00 – 18:00 Uhr (Kairoer Zeit)"
     },
@@ -1054,5 +1054,73 @@
     "qena": "Qena",
     "luxor": "Luxor",
     "aswan": "Assuan"
+  },
+  "seo": {
+    "home": {
+      "title": "thecybernav | Sofortangebote für 3D-Druck in Ägypten",
+      "description": "Erhalten Sie sofort ein Angebot für Ihren 3D-Druck. Industrieller FDM-Druck mit schneller Lieferung in ganz Ägypten. Erstes Angebot kostenlos — ohne Konto."
+    },
+    "quote": {
+      "title": "Sofortangebot für 3D-Druck | thecybernav",
+      "description": "Erhalten Sie in Sekunden einen automatischen Preis für Ihr 3D-Modell. STL-Datei hochladen, Material und Einstellungen wählen, in Minuten bestellen."
+    },
+    "about": {
+      "title": "Unser Standard | thecybernav",
+      "description": "thecybernav ist Ägyptens führender industrieller 3D-Druck-Partner. Präzisionsfertigung, risikofreie Qualitätsgarantien und schnelle Lieferung bei jeder Bestellung."
+    },
+    "services": {
+      "title": "3D-Druck-Fähigkeiten | thecybernav",
+      "description": "FDM- und Resin-Druck, Nachbearbeitung, benutzerdefinierte 3D-Modellierung und Serienfertigung. Industrielle Fertigungsdienstleistungen in Ägypten."
+    },
+    "contact": {
+      "title": "Kontakt | thecybernav",
+      "description": "Kontaktieren Sie das thecybernav-Team für technischen Support, individuelle Angebote oder Partnerschaften. Ansässig in Neu-Kairo, Ägypten."
+    },
+    "signin": {
+      "title": "Anmelden | thecybernav",
+      "description": "Melden Sie sich bei Ihrem thecybernav-Konto an, um Bestellungen, Angebote und Ihre CAD-Dateibibliothek zu verwalten."
+    },
+    "signup": {
+      "title": "Konto erstellen | thecybernav",
+      "description": "Treten Sie thecybernav bei für unbegrenzte Angebote, Bestellverfolgung und eine persönliche Dateibibliothek. Kostenlose Registrierung."
+    },
+    "privacy": {
+      "title": "Datenschutzrichtlinie | thecybernav",
+      "description": "Erfahren Sie, wie thecybernav Ihre persönlichen Daten sammelt, verwendet und schützt."
+    },
+    "terms": {
+      "title": "Nutzungsbedingungen | thecybernav",
+      "description": "Lesen Sie thecybernavs Allgemeine Geschäftsbedingungen für 3D-Druck-Dienste, Bestellungen, Fertigung und Lieferung in Ägypten."
+    },
+    "portal": {
+      "dashboard": {
+        "title": "Dashboard | thecybernav",
+        "description": "Ihr persönliches 3D-Druck-Dashboard — aktuelle Bestellungen, Angebote und Kontostatistiken."
+      },
+      "orders": {
+        "title": "Meine Bestellungen | thecybernav",
+        "description": "Bestellungen anzeigen und verfolgen."
+      },
+      "quotes": {
+        "title": "Meine Angebote | thecybernav",
+        "description": "Gespeicherte Angebote verwalten."
+      },
+      "cart": {
+        "title": "Warenkorb | thecybernav",
+        "description": "Artikel vor der Bestellung überprüfen."
+      },
+      "checkout": {
+        "title": "Kasse | thecybernav",
+        "description": "Ihre 3D-Druck-Bestellung abschließen."
+      },
+      "files": {
+        "title": "Meine Dateien | thecybernav",
+        "description": "Hochgeladene 3D-Modelldateien verwalten."
+      },
+      "profile": {
+        "title": "Kontoeinstellungen | thecybernav",
+        "description": "thecybernav-Kontoeinstellungen verwalten."
+      }
+    }
   }
 }

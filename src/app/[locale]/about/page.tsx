@@ -39,26 +39,68 @@ export default function AboutPage() {
   const t = useTranslations("about");
 
   const values = [
-    { title: t("values.items.0.title"), description: t("values.items.0.description") },
-    { title: t("values.items.1.title"), description: t("values.items.1.description") },
-    { title: t("values.items.2.title"), description: t("values.items.2.description") },
-    { title: t("values.items.3.title"), description: t("values.items.3.description") },
+    {
+      title: t("values.items.0.title"),
+      description: t("values.items.0.description"),
+    },
+    {
+      title: t("values.items.1.title"),
+      description: t("values.items.1.description"),
+    },
+    {
+      title: t("values.items.2.title"),
+      description: t("values.items.2.description"),
+    },
+    {
+      title: t("values.items.3.title"),
+      description: t("values.items.3.description"),
+    },
   ];
 
   const whyUsItems = [
-    { title: t("whyUs.items.0.title"), description: t("whyUs.items.0.description") },
-    { title: t("whyUs.items.1.title"), description: t("whyUs.items.1.description") },
-    { title: t("whyUs.items.2.title"), description: t("whyUs.items.2.description") },
-    { title: t("whyUs.items.3.title"), description: t("whyUs.items.3.description") },
-    { title: t("whyUs.items.4.title"), description: t("whyUs.items.4.description") },
-    { title: t("whyUs.items.5.title"), description: t("whyUs.items.5.description") },
+    {
+      title: t("whyUs.items.0.title"),
+      description: t("whyUs.items.0.description"),
+    },
+    {
+      title: t("whyUs.items.1.title"),
+      description: t("whyUs.items.1.description"),
+    },
+    {
+      title: t("whyUs.items.2.title"),
+      description: t("whyUs.items.2.description"),
+    },
+    {
+      title: t("whyUs.items.3.title"),
+      description: t("whyUs.items.3.description"),
+    },
+    {
+      title: t("whyUs.items.4.title"),
+      description: t("whyUs.items.4.description"),
+    },
+    {
+      title: t("whyUs.items.5.title"),
+      description: t("whyUs.items.5.description"),
+    },
   ];
 
   const specs = [
-    { label: t("technology.specs.0.label"), value: t("technology.specs.0.value") },
-    { label: t("technology.specs.1.label"), value: t("technology.specs.1.value") },
-    { label: t("technology.specs.2.label"), value: t("technology.specs.2.value") },
-    { label: t("technology.specs.3.label"), value: t("technology.specs.3.value") },
+    {
+      label: t("technology.specs.0.label"),
+      value: t("technology.specs.0.value"),
+    },
+    {
+      label: t("technology.specs.1.label"),
+      value: t("technology.specs.1.value"),
+    },
+    {
+      label: t("technology.specs.2.label"),
+      value: t("technology.specs.2.value"),
+    },
+    {
+      label: t("technology.specs.3.label"),
+      value: t("technology.specs.3.value"),
+    },
   ];
 
   const trustStats = [
@@ -188,7 +230,10 @@ export default function AboutPage() {
             </FadeIn>
           </div>
 
-          <FadeInStagger className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6" staggerDelay={0.1}>
+          <FadeInStagger
+            className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6"
+            staggerDelay={0.1}
+          >
             {values.map((value, index) => {
               const Icon = valueIcons[index];
               return (
@@ -242,7 +287,10 @@ export default function AboutPage() {
             </FadeIn>
           </div>
 
-          <FadeInStagger className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6" staggerDelay={0.1}>
+          <FadeInStagger
+            className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"
+            staggerDelay={0.1}
+          >
             {whyUsItems.map((item, index) => {
               const Icon = whyUsIcons[index];
               return (
@@ -311,7 +359,9 @@ export default function AboutPage() {
                     <div className="absolute inset-0 rounded-xl bg-gradient-to-br from-cyan-500/5 to-blue-500/5 opacity-0 hover:opacity-100 transition-opacity duration-300" />
                     <div className="relative">
                       <p className="text-sm text-zinc-500 mb-1">{spec.label}</p>
-                      <p className="text-lg font-semibold text-white">{spec.value}</p>
+                      <p className="text-lg font-semibold text-white">
+                        {spec.value}
+                      </p>
                     </div>
                   </motion.div>
                 ))}
@@ -321,48 +371,49 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Trust Stats Section */}
-      <section className="relative py-24 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-r from-cyan-500/10 via-blue-500/10 to-cyan-500/10" />
-        <div className="absolute inset-0 bg-[#0B0F14]/80 backdrop-blur-sm" />
-        <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-cyan-500/50 to-transparent" />
-        <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-cyan-500/50 to-transparent" />
+      {/*
+        <section className="relative py-24 overflow-hidden">
+          <div className="absolute inset-0 bg-gradient-to-r from-cyan-500/10 via-blue-500/10 to-cyan-500/10" />
+          <div className="absolute inset-0 bg-[#0B0F14]/80 backdrop-blur-sm" />
+          <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-cyan-500/50 to-transparent" />
+          <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-cyan-500/50 to-transparent" />
 
-        <div className="relative z-10 max-w-6xl mx-auto px-6">
-          <FadeIn>
-            <div className="text-center mb-12">
-              <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">
-                {t("trust.title")}
-              </h2>
-              <p className="text-zinc-400">
-                {t("trust.subtitle")}
-              </p>
-            </div>
-          </FadeIn>
+          <div className="relative z-10 max-w-6xl mx-auto px-6">
+            <FadeIn>
+              <div className="text-center mb-12">
+                <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">
+                  {t("trust.title")}
+                </h2>
+                <p className="text-zinc-400">
+                  {t("trust.subtitle")}
+                </p>
+              </div>
+            </FadeIn>
 
-          <FadeIn delay={0.2}>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12">
-              {trustStats.map((stat, index) => (
-                <motion.div
-                  key={index}
-                  className="text-center"
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: index * 0.1 }}
-                >
-                  <div className="text-4xl sm:text-5xl font-bold text-white mb-2">
-                    {stat.value}
-                  </div>
-                  <div className="text-zinc-400 text-sm sm:text-base">
-                    {stat.label}
-                  </div>
-                </motion.div>
-              ))}
-            </div>
-          </FadeIn>
-        </div>
-      </section>
+            <FadeIn delay={0.2}>
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12">
+                {trustStats.map((stat, index) => (
+                  <motion.div
+                    key={index}
+                    className="text-center"
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: index * 0.1 }}
+                  >
+                    <div className="text-4xl sm:text-5xl font-bold text-white mb-2">
+                      {stat.value}
+                    </div>
+                    <div className="text-zinc-400 text-sm sm:text-base">
+                      {stat.label}
+                    </div>
+                  </motion.div>
+                ))}
+              </div>
+            </FadeIn>
+          </div>
+        </section>
+      */}
 
       {/* CTA Section */}
       <section className="relative py-32 overflow-hidden">
@@ -372,7 +423,8 @@ export default function AboutPage() {
           <motion.div
             className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full"
             style={{
-              background: "radial-gradient(circle, rgba(6,182,212,0.15) 0%, transparent 70%)",
+              background:
+                "radial-gradient(circle, rgba(6,182,212,0.15) 0%, transparent 70%)",
             }}
             animate={{
               scale: [1, 1.2, 1],
@@ -400,14 +452,22 @@ export default function AboutPage() {
                 <motion.div
                   className="absolute top-8 right-8 text-cyan-400/30"
                   animate={{ rotate: 360 }}
-                  transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+                  transition={{
+                    duration: 20,
+                    repeat: Infinity,
+                    ease: "linear",
+                  }}
                 >
                   <Sparkles className="w-8 h-8" />
                 </motion.div>
                 <motion.div
                   className="absolute bottom-8 left-8 text-cyan-400/30"
                   animate={{ rotate: -360 }}
-                  transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+                  transition={{
+                    duration: 20,
+                    repeat: Infinity,
+                    ease: "linear",
+                  }}
                 >
                   <Sparkles className="w-6 h-6" />
                 </motion.div>
@@ -421,7 +481,10 @@ export default function AboutPage() {
                 </p>
 
                 <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                  <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.98 }}>
+                  <motion.div
+                    whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.98 }}
+                  >
                     <Button
                       href="/quote"
                       variant="primary"
@@ -433,7 +496,10 @@ export default function AboutPage() {
                     </Button>
                   </motion.div>
 
-                  <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.98 }}>
+                  <motion.div
+                    whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.98 }}
+                  >
                     <Button
                       href="/contact"
                       variant="secondary"

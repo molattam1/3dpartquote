@@ -4,7 +4,7 @@
       "home": "Accueil",
       "quote": "Devis Instantané",
       "services": "Capacités",
-      "about": "Notre Exigence",
+      "about": "Normes",
       "contact": "Nous Contacter"
     },
     "footer": {
@@ -571,7 +571,7 @@
       "emailLabel": "Support Technique",
       "email": "support@thecybernav.com",
       "phoneLabel": "Ligne Directe",
-      "phone": "01200000000",
+      "phone": "+201044511449",
       "hoursLabel": "Heures de Production",
       "hours": "Dim - Jeu : 9h - 18h (Heure du Caire)"
     },
@@ -1062,5 +1062,73 @@
     "qena": "Qéna",
     "luxor": "Louxor",
     "aswan": "Assouan"
+  },
+  "seo": {
+    "home": {
+      "title": "thecybernav | Devis impression 3D instantanés en Égypte",
+      "description": "Obtenez un devis instantané pour votre impression 3D. Impression FDM industrielle avec livraison rapide partout en Égypte. Premier devis gratuit sans inscription."
+    },
+    "quote": {
+      "title": "Devis impression 3D instantané | thecybernav",
+      "description": "Obtenez un prix instantané pour votre modèle 3D en quelques secondes. Téléversez un fichier STL, choisissez vos paramètres et commandez en quelques minutes."
+    },
+    "about": {
+      "title": "Notre Standard | thecybernav",
+      "description": "thecybernav est le partenaire industriel de référence en Égypte pour l'impression 3D. Fabrication de précision, garanties sans risque et livraison rapide."
+    },
+    "services": {
+      "title": "Capacités d'Impression 3D | thecybernav",
+      "description": "Impression FDM et résine, post-traitement, modélisation 3D personnalisée et production en volume. Services de fabrication industrielle en Égypte."
+    },
+    "contact": {
+      "title": "Contactez-nous | thecybernav",
+      "description": "Contactez l'équipe thecybernav pour du support technique, des devis personnalisés ou des partenariats. Basé au Nouveau Caire, Égypte."
+    },
+    "signin": {
+      "title": "Connexion | thecybernav",
+      "description": "Connectez-vous à votre compte thecybernav pour gérer vos commandes, devis et bibliothèque de fichiers CAO."
+    },
+    "signup": {
+      "title": "Créer un compte | thecybernav",
+      "description": "Rejoignez thecybernav pour des devis illimités, le suivi de commandes et une bibliothèque de fichiers personnelle. Inscription gratuite."
+    },
+    "privacy": {
+      "title": "Politique de confidentialité | thecybernav",
+      "description": "Découvrez comment thecybernav collecte, utilise et protège vos données personnelles."
+    },
+    "terms": {
+      "title": "Conditions d'utilisation | thecybernav",
+      "description": "Lisez les conditions générales d'utilisation des services d'impression 3D, commandes, fabrication et livraison en Égypte."
+    },
+    "portal": {
+      "dashboard": {
+        "title": "Tableau de bord | thecybernav",
+        "description": "Votre tableau de bord personnel d'impression 3D — commandes récentes, devis et statistiques."
+      },
+      "orders": {
+        "title": "Mes commandes | thecybernav",
+        "description": "Consultez et suivez vos commandes d'impression 3D."
+      },
+      "quotes": {
+        "title": "Mes devis | thecybernav",
+        "description": "Gérez vos devis d'impression 3D enregistrés."
+      },
+      "cart": {
+        "title": "Panier | thecybernav",
+        "description": "Révisez vos articles avant de passer commande."
+      },
+      "checkout": {
+        "title": "Paiement | thecybernav",
+        "description": "Finalisez votre commande d'impression 3D."
+      },
+      "files": {
+        "title": "Mes fichiers | thecybernav",
+        "description": "Gérez vos fichiers de modèles 3D téléversés."
+      },
+      "profile": {
+        "title": "Paramètres du compte | thecybernav",
+        "description": "Gérez les paramètres de votre compte thecybernav."
+      }
+    }
   }
 }

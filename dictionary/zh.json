@@ -3,9 +3,9 @@
     "navigation": {
       "home": "首页",
       "quote": "即时报价",
-      "services": "服务能力",
-      "about": "我们的标准",
-      "contact": "联系我们"
+      "services": "能力",
+      "about": "标准",
+      "contact": "接触"
     },
     "footer": {
       "quickLinks": "快速导航",
@@ -554,7 +554,7 @@
       "emailLabel": "技术支持",
       "email": "support@thecybernav.com",
       "phoneLabel": "直拨电话",
-      "phone": "01200000000",
+      "phone": "+201044511449",
       "hoursLabel": "生产服务时间",
       "hours": "周日至周四：上午9点至下午6点（开罗时间）"
     },
@@ -1045,5 +1045,73 @@
     "qena": "基纳",
     "luxor": "卢克索",
     "aswan": "阿斯旺"
+  },
+  "seo": {
+    "home": {
+      "title": "thecybernav | 埃及即时3D打印报价",
+      "description": "立即获取您的3D打印报价。工业级FDM打印，快速配送至埃及各地。首次报价免费，无需账户。"
+    },
+    "quote": {
+      "title": "即时3D打印报价 | thecybernav",
+      "description": "几秒内获取您的3D模型自动报价。上传STL文件，选择材料和设置，几分钟内下单。"
+    },
+    "about": {
+      "title": "我们的标准 | thecybernav",
+      "description": "thecybernav是埃及领先的工业3D打印合作伙伴。精密制造、零风险质量保障和快速交付。"
+    },
+    "services": {
+      "title": "3D打印能力 | thecybernav",
+      "description": "FDM和树脂3D打印、后处理、定制3D建模和量产。埃及工业级制造服务。"
+    },
+    "contact": {
+      "title": "联系我们 | thecybernav",
+      "description": "联系thecybernav团队获取技术支持、定制报价或合作咨询。总部位于埃及新开罗。"
+    },
+    "signin": {
+      "title": "登录 | thecybernav",
+      "description": "登录您的thecybernav账户以管理订单、报价和CAD文件库。"
+    },
+    "signup": {
+      "title": "创建账户 | thecybernav",
+      "description": "加入thecybernav，享受无限报价、订单跟踪和个人文件库。注册免费。"
+    },
+    "privacy": {
+      "title": "隐私政策 | thecybernav",
+      "description": "了解thecybernav如何收集、使用和保护您的个人数据。"
+    },
+    "terms": {
+      "title": "服务条款 | thecybernav",
+      "description": "阅读thecybernav的3D打印服务、订单、制造和交付的条款与条件。"
+    },
+    "portal": {
+      "dashboard": {
+        "title": "控制台 | thecybernav",
+        "description": "您的个人3D打印控制台 — 查看近期订单、报价和账户统计。"
+      },
+      "orders": {
+        "title": "我的订单 | thecybernav",
+        "description": "查看和跟踪您的3D打印订单。"
+      },
+      "quotes": {
+        "title": "我的报价 | thecybernav",
+        "description": "管理保存的3D打印报价。"
+      },
+      "cart": {
+        "title": "购物车 | thecybernav",
+        "description": "结账前检查您的3D打印项目。"
+      },
+      "checkout": {
+        "title": "结账 | thecybernav",
+        "description": "完成您的3D打印订单。"
+      },
+      "files": {
+        "title": "我的文件 | thecybernav",
+        "description": "管理上传的3D模型文件。"
+      },
+      "profile": {
+        "title": "账户设置 | thecybernav",
+        "description": "管理您的thecybernav账户设置。"
+      }
+    }
   }
 }

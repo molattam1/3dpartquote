@@ -9,6 +9,7 @@ import { Footer } from "@/components/sections/footer";
 import { AuthProvider } from "@/components/providers/AuthProvider";
 import { CartProvider } from "@/components/providers/CartProvider";
 import { GoogleAnalytics } from "@/components/analytics/GoogleAnalytics";
+import { OrganizationJsonLd } from "@/components/seo/JsonLd";
 import "../globals.css";
 
 const geistSans = Geist({
@@ -21,10 +22,88 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const APP_URL = process.env.NEXT_PUBLIC_APP_URL || "https://thecybernav.com";
+
 export const metadata: Metadata = {
-  title: "thecybernav - Instant Auto-Quoting Service",
+  metadataBase: new URL(APP_URL),
+  title: {
+    default: "thecybernav | Instant 3D Printing Quotes in Egypt",
+    template: "%s | thecybernav",
+  },
   description:
-    "The fastest 3D printing service in Egypt with AI-Powered Printability Analysis and student benefits.",
+    "Egypt's fastest industrial 3D printing service. Upload your STL file, get an instant automated quote, and order in minutes. FDM printing with fast delivery nationwide.",
+  keywords: [
+    "3D printing Egypt",
+    "instant 3D printing quote",
+    "FDM printing Cairo",
+    "STL file printing",
+    "3D printing service Egypt",
+    "industrial 3D printing",
+    "online 3D printing",
+    "PLA printing Egypt",
+    "ABS printing Cairo",
+    "rapid prototyping Egypt",
+    "طباعة ثلاثية الأبعاد مصر",
+    "خدمة طباعة ثلاثية الأبعاد",
+  ],
+  authors: [{ name: "thecybernav", url: APP_URL }],
+  creator: "thecybernav",
+  publisher: "thecybernav",
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    alternateLocale: ["ar_EG", "fr_FR", "de_DE", "es_ES", "ru_RU", "zh_CN"],
+    url: APP_URL,
+    siteName: "thecybernav",
+    title: "thecybernav | Instant 3D Printing Quotes in Egypt",
+    description:
+      "Egypt's fastest industrial 3D printing service. Upload your STL file, get an instant automated quote, and order in minutes.",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "thecybernav — Instant 3D Printing Quotes",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "thecybernav | Instant 3D Printing Quotes in Egypt",
+    description:
+      "Egypt's fastest industrial 3D printing service. Upload your STL file and get an instant quote.",
+    images: ["/og-image.png"],
+    creator: "@thecybernav",
+    site: "@thecybernav",
+  },
+  manifest: "/manifest.json",
+  alternates: {
+    canonical: APP_URL,
+    languages: {
+      en: `${APP_URL}/en`,
+      ar: `${APP_URL}/ar`,
+      fr: `${APP_URL}/fr`,
+      de: `${APP_URL}/de`,
+      es: `${APP_URL}/es`,
+      ru: `${APP_URL}/ru`,
+      zh: `${APP_URL}/zh`,
+    },
+  },
+  verification: {
+    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
+  },
+  category: "Manufacturing & Technology",
 };
 
 export function generateStaticParams() {
@@ -55,8 +134,14 @@ export default async function RootLayout({
       dir={dir}
       className={`${geistSans.variable} ${geistMono.variable}`}
     >
+      <head>
+        <meta name="theme-color" content="#0B0F14" />
+        <meta name="color-scheme" content="dark" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+      </head>
       <body className="flex flex-col min-h-screen">
         <GoogleAnalytics />
+        <OrganizationJsonLd />
         <AuthProvider>
           <CartProvider>
             <NextIntlClientProvider messages={messages} locale={locale}>

@@ -2,8 +2,8 @@ import { getTranslations } from "next-intl/server";
 import { CartView } from "@/components/portal/CartView";
 
 export const metadata = {
-  title: "Cart - TheCyberNav Portal",
-  description: "Review your cart before checkout",
+  title: "Cart",
+  description: "Review your 3D printing items before checkout.",
 };
 
 export default async function CartPage() {

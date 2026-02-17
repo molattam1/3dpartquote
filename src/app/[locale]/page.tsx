@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import {
   HeroSection,
@@ -9,10 +10,25 @@ import {
   FAQSection,
   CTASection,
 } from "@/components/home";
+import { FaqJsonLd } from "@/components/seo/JsonLd";
+import { buildMetadata } from "@/lib/seo";
 
 type PageProps = {
   params: Promise<{ locale: string }>;
 };
+
+export async function generateMetadata({
+  params,
+}: PageProps): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "seo.home" });
+  return buildMetadata({
+    title: t("title"),
+    description: t("description"),
+    locale,
+    path: "",
+  });
+}
 
 export default async function Home({ params }: PageProps) {
   const { locale } = await params;
@@ -216,11 +232,12 @@ export default async function Home({ params }: PageProps) {
 
   return (
     <div className="relative overflow-hidden bg-gradient-to-br from-[#0B0F14] via-[#0E1422] to-black">
+      <FaqJsonLd faqs={faqData.faqs} />
       <HeroSection {...heroData} />
       <HowItWorksSection {...howItWorksData} />
       <FeaturesSection {...featuresData} />
       <MaterialsSection {...materialsData} />
-      <StatsSection {...statsData} />
+      {/* <StatsSection {...statsData} /> */}
       <TestimonialsSection {...testimonialsData} />
       <FAQSection {...faqData} />
       <CTASection {...ctaData} />

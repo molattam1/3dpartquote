@@ -10,6 +10,19 @@ import { QuoteActions } from "@/components/portal/QuoteActions";
 
 import { QuoteStatusBadge } from "./QuoteStatusBadge";
 
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
+  const { id } = await params;
+  return {
+    title: `Quote #${id.slice(0, 8).toUpperCase()}`,
+    description: "View your 3D printing quote details.",
+    robots: { index: false, follow: false },
+  };
+}
+
 interface QuoteDetailPageProps {
   params: Promise<{ id: string; locale: string }>;
 }

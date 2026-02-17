@@ -5,8 +5,8 @@ import { getTranslations } from "next-intl/server";
 import { CheckoutForm } from "@/components/portal/CheckoutForm";
 
 export const metadata = {
-  title: "Checkout - TheCyberNav Portal",
-  description: "Complete your order",
+  title: "Checkout",
+  description: "Complete your 3D printing order.",
 };
 
 export default async function CheckoutPage() {

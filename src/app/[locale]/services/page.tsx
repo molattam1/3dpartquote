@@ -18,7 +18,11 @@ import {
   Package,
 } from "lucide-react";
 import { LocaleLink } from "@/components/ui/LocaleLink";
-import { FadeIn, FadeInStagger, FadeInStaggerItem } from "@/components/animations/FadeIn";
+import {
+  FadeIn,
+  FadeInStagger,
+  FadeInStaggerItem,
+} from "@/components/animations/FadeIn";
 
 // Service Card Component
 const ServiceCard = ({
@@ -61,12 +65,10 @@ const ServiceCard = ({
       )}
 
       {/* Coming Soon / Available Badge */}
-      <div className="absolute top-4 right-4">
+      <div className="absolute top-4 ltr:right-4 rtl:left-4">
+        {" "}
         {available ? (
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-green-500/20 border border-green-500/30 text-green-400 text-xs font-medium">
-            <Check className="w-3 h-3" />
-            Available
-          </span>
+          <span></span>
         ) : (
           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-yellow-500/20 border border-yellow-500/30 text-yellow-400 text-xs font-medium">
             <Clock className="w-3 h-3" />
@@ -122,7 +124,7 @@ const ServiceCard = ({
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-500 text-white text-sm font-medium hover:shadow-lg hover:shadow-cyan-500/25 transition-all group"
           >
             {ctaText}
-            <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+            <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1 rtl:rotate-180" />
           </LocaleLink>
         ) : (
           <button
@@ -268,7 +270,10 @@ export default function ServicesPage() {
         </FadeIn>
 
         {/* Services Grid */}
-        <FadeInStagger className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" staggerDelay={0.1}>
+        <FadeInStagger
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+          staggerDelay={0.1}
+        >
           {services.map((service, index) => (
             <FadeInStaggerItem key={index}>
               <ServiceCard

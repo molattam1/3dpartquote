@@ -9,8 +9,8 @@ import { QuotesTable } from "@/components/portal/QuotesTable";
 import type { Order, Quote } from "@prisma/client";
 
 export const metadata = {
-  title: "Dashboard - TheCyberNav Portal",
-  description: "View your orders, quotes, and files",
+  title: "Dashboard",
+  description: "Your personal 3D printing dashboard.",
 };
 
 export default async function DashboardPage() {

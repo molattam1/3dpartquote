@@ -1,0 +1,20 @@
+{
+  "name": "thecybernav",
+  "short_name": "thecybernav",
+  "description": "Instant 3D printing quotes and ordering in Egypt",
+  "start_url": "/en",
+  "display": "standalone",
+  "background_color": "#0B0F14",
+  "theme_color": "#0B0F14",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/favicon.ico",
+      "sizes": "any",
+      "type": "image/x-icon"
+    }
+  ],
+  "categories": ["business", "productivity", "utilities"],
+  "lang": "en",
+  "dir": "ltr"
+}

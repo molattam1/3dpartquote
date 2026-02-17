@@ -69,23 +69,16 @@ export const metadata: Metadata = {
     title: "thecybernav | Instant 3D Printing Quotes in Egypt",
     description:
       "Egypt's fastest industrial 3D printing service. Upload your STL file, get an instant automated quote, and order in minutes.",
-    images: [
-      {
-        url: "/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: "thecybernav — Instant 3D Printing Quotes",
-      },
-    ],
+    images: [{ url: `${APP_URL}/og-image.png`, width: 1200, height: 630, alt: "thecybernav — Instant 3D Printing Quotes in Egypt" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "thecybernav | Instant 3D Printing Quotes in Egypt",
     description:
       "Egypt's fastest industrial 3D printing service. Upload your STL file and get an instant quote.",
-    images: ["/og-image.png"],
     creator: "@thecybernav",
     site: "@thecybernav",
+    images: [`${APP_URL}/og-image.png`],
   },
   manifest: "/manifest.json",
   alternates: {

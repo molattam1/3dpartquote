@@ -165,12 +165,14 @@ const QuoteSelect = ({
   onChange,
   options,
   unavailableText,
+  isRTL = false, // <-- add this prop
 }: {
   label: string;
   value: string;
   onChange: (value: string) => void;
   options: { value: string; label: string; available?: boolean }[];
   unavailableText: string;
+  isRTL?: boolean;
 }) => (
   <div>
     <label className="block text-sm font-medium text-zinc-300 mb-1.5">
@@ -180,7 +182,9 @@ const QuoteSelect = ({
       <select
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white appearance-none cursor-pointer focus:outline-none focus:ring-2 focus:ring-cyan-500/50 focus:border-cyan-500/50 transition-all duration-200"
+        className={`w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white appearance-none cursor-pointer focus:outline-none focus:ring-2 focus:ring-cyan-500/50 focus:border-cyan-500/50 transition-all duration-200 ${
+          isRTL ? "pr-4 pl-10 text-right" : "pr-10 pl-4"
+        }`}
       >
         {options.map((option) => (
           <option
@@ -194,7 +198,13 @@ const QuoteSelect = ({
           </option>
         ))}
       </select>
-      <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-400 pointer-events-none" />
+
+      {/* Arrow */}
+      <ChevronDown
+        className={`absolute top-1/2 w-4 h-4 text-zinc-400 pointer-events-none -translate-y-1/2 ${
+          isRTL ? "left-4 rotate-180" : "right-4"
+        }`}
+      />
     </div>
   </div>
 );

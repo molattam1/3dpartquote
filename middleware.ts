@@ -28,10 +28,18 @@ export default async function middleware(request: NextRequest) {
     return NextResponse.next();
   }
 
-  // Get session token
+  // Mirror NextAuth's own cookie-name logic exactly:
+  // NextAuth sets __Secure-next-auth.session-token when NEXTAUTH_URL starts
+  // with https://. getToken must look for the same name or it returns null.
+  // Fall back to NODE_ENV when NEXTAUTH_URL is not set.
+  const secureCookies =
+    process.env.NEXTAUTH_URL?.startsWith("https://") ??
+    process.env.NODE_ENV === "production";
+
   const token = await getToken({
     req: request,
-    secret: process.env.NEXTAUTH_SECRET
+    secret: process.env.NEXTAUTH_SECRET,
+    secureCookie: secureCookies,
   });
 
   // Extract locale from pathname (e.g., /en/portal -> en)

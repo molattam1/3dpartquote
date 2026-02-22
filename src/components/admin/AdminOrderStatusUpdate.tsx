@@ -78,7 +78,7 @@ export function AdminOrderStatusUpdate({
       <div>
         <label
           htmlFor="status"
-          className="block text-sm font-medium text-zinc-400 mb-1.5"
+          className="block text-sm font-medium text-[#909090] mb-1.5"
         >
           New Status
         </label>
@@ -86,23 +86,23 @@ export function AdminOrderStatusUpdate({
           id="status"
           value={status}
           onChange={(e) => setStatus(e.target.value)}
-          className="w-full rounded-lg bg-white/5 border border-white/10 text-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500/50 focus:border-amber-500/50"
+          className="w-full rounded-[4px] bg-[#0E0E0E] border border-[#2A2A2A] text-[#EFEFEF] px-3 py-2 text-sm focus:outline-none focus:border-[#404040] transition-colors duration-150"
         >
           {ORDER_STATUSES.map((s) => (
-            <option key={s} value={s} className="bg-zinc-900">
+            <option key={s} value={s} className="bg-[#0E0E0E]">
               {s.replace("_", " ")}
             </option>
           ))}
         </select>
       </div>
 
-      {/* Tracking fields (shown when SHIPPED) */}
+      {/* Tracking fields */}
       {showTrackingFields && (
         <>
           <div>
             <label
               htmlFor="trackingNumber"
-              className="block text-sm font-medium text-zinc-400 mb-1.5"
+              className="block text-sm font-medium text-[#909090] mb-1.5"
             >
               Tracking Number
             </label>
@@ -112,13 +112,13 @@ export function AdminOrderStatusUpdate({
               value={trackingNumber}
               onChange={(e) => setTrackingNumber(e.target.value)}
               placeholder="e.g. EG123456789"
-              className="w-full rounded-lg bg-white/5 border border-white/10 text-white px-3 py-2 text-sm placeholder:text-zinc-600 focus:outline-none focus:ring-2 focus:ring-amber-500/50 focus:border-amber-500/50"
+              className="w-full rounded-[4px] bg-[#0E0E0E] border border-[#2A2A2A] text-[#EFEFEF] px-3 py-2 text-sm placeholder:text-[#4A4A4A] focus:outline-none focus:border-[#404040] transition-colors duration-150"
             />
           </div>
           <div>
             <label
               htmlFor="trackingUrl"
-              className="block text-sm font-medium text-zinc-400 mb-1.5"
+              className="block text-sm font-medium text-[#909090] mb-1.5"
             >
               Tracking URL
             </label>
@@ -128,7 +128,7 @@ export function AdminOrderStatusUpdate({
               value={trackingUrl}
               onChange={(e) => setTrackingUrl(e.target.value)}
               placeholder="https://..."
-              className="w-full rounded-lg bg-white/5 border border-white/10 text-white px-3 py-2 text-sm placeholder:text-zinc-600 focus:outline-none focus:ring-2 focus:ring-amber-500/50 focus:border-amber-500/50"
+              className="w-full rounded-[4px] bg-[#0E0E0E] border border-[#2A2A2A] text-[#EFEFEF] px-3 py-2 text-sm placeholder:text-[#4A4A4A] focus:outline-none focus:border-[#404040] transition-colors duration-150"
             />
           </div>
         </>
@@ -137,10 +137,10 @@ export function AdminOrderStatusUpdate({
       {/* Feedback message */}
       {message && (
         <div
-          className={`text-sm px-3 py-2 rounded-lg ${
+          className={`text-sm px-3 py-2 rounded-[4px] border ${
             message.type === "success"
-              ? "bg-green-500/10 text-green-400 border border-green-500/20"
-              : "bg-red-500/10 text-red-400 border border-red-500/20"
+              ? "bg-[#0E0E0E] text-[#EFEFEF] border-[#404040]"
+              : "bg-[#0E0808] text-[#CC4444] border-[#2A1515]"
           }`}
         >
           {message.text}
@@ -151,7 +151,7 @@ export function AdminOrderStatusUpdate({
       <button
         type="submit"
         disabled={loading || status === currentStatus}
-        className="w-full px-4 py-2.5 rounded-lg bg-gradient-to-r from-amber-500 to-orange-500 text-white font-medium text-sm hover:from-amber-600 hover:to-orange-600 disabled:opacity-50 disabled:cursor-not-allowed transition-all"
+        className="w-full px-4 py-2.5 rounded-[4px] bg-[#EFEFEF] text-[#080808] font-medium text-sm hover:bg-[#E8E8E8] disabled:opacity-40 disabled:cursor-not-allowed transition-all duration-150 tracking-[0.02em]"
       >
         {loading ? "Updating..." : "Update Status"}
       </button>

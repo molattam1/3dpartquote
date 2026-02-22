@@ -21,12 +21,12 @@ export const Slider = React.forwardRef<HTMLInputElement, SliderProps>(
           <div className="flex items-center justify-between mb-1.5">
             <label
               htmlFor={sliderId}
-              className="block text-sm font-medium text-zinc-300"
+              className="block text-sm font-medium text-[#909090]"
             >
               {label}
             </label>
             {showValue && (
-              <span className="text-sm font-medium text-white">
+              <span className="text-sm font-medium text-[#EFEFEF] font-mono">
                 {value}{unit}
               </span>
             )}
@@ -39,18 +39,18 @@ export const Slider = React.forwardRef<HTMLInputElement, SliderProps>(
           value={value}
           className={`
             w-full h-2 rounded-lg appearance-none cursor-pointer
-            bg-white/10
-            accent-blue-500
-            disabled:opacity-50 disabled:cursor-not-allowed
+            bg-[#2A2A2A]
+            accent-[#EFEFEF]
+            disabled:opacity-40 disabled:cursor-not-allowed
             ${className}
           `}
           {...props}
         />
         {error && (
-          <p className="mt-1.5 text-sm text-red-400">{error}</p>
+          <p className="mt-1.5 text-sm text-[#CC4444]">{error}</p>
         )}
         {helperText && !error && (
-          <p className="mt-1.5 text-sm text-zinc-500">{helperText}</p>
+          <p className="mt-1.5 text-sm text-[#4A4A4A]">{helperText}</p>
         )}
       </div>
     );

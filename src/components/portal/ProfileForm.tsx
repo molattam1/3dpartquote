@@ -149,7 +149,7 @@ export function ProfileForm({ user, onSave }: ProfileFormProps) {
         <CardContent className="space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-sm font-medium text-zinc-300 mb-1.5">
+              <label className="block text-sm font-medium text-[#909090] mb-1.5">
                 {t("addressCity")}
               </label>
               <select
@@ -157,11 +157,11 @@ export function ProfileForm({ user, onSave }: ProfileFormProps) {
                 value={formData.addressCity}
                 onChange={handleChange}
                 disabled={isLoading}
-                className="w-full px-4 py-2.5 rounded-lg bg-white/5 border border-white/10 text-white focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500/50 transition-all disabled:opacity-50"
+                className="w-full px-4 py-2.5 rounded-[4px] bg-[#151515] border border-[#2A2A2A] text-[#EFEFEF] focus:outline-none focus:border-[#404040] transition-all disabled:opacity-50"
               >
-                <option value="" className="bg-zinc-900">{tCities("placeholder")}</option>
+                <option value="" className="bg-[#0E0E0E]">{tCities("placeholder")}</option>
                 {GOVERNORATE_KEYS.map((key) => (
-                  <option key={key} value={key} className="bg-zinc-900">
+                  <option key={key} value={key} className="bg-[#0E0E0E]">
                     {tCities(key)}
                   </option>
                 ))}
@@ -220,13 +220,13 @@ export function ProfileForm({ user, onSave }: ProfileFormProps) {
 
       {/* Messages */}
       {success && (
-        <div className="p-3 rounded-lg bg-green-500/10 border border-green-500/20 text-green-400 text-sm">
+        <div className="p-3 rounded-[4px] bg-[#0E0E0E] border border-[#2A2A2A] text-[#EFEFEF] text-sm">
           {t("success")}
         </div>
       )}
 
       {error && (
-        <div className="p-3 rounded-lg bg-red-500/10 border border-red-500/20 text-red-400 text-sm">
+        <div className="p-3 rounded-[4px] bg-[#0E0808] border border-[#2A1515] text-[#CC4444] text-sm">
           {error}
         </div>
       )}

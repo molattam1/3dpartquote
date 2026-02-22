@@ -254,10 +254,10 @@ export function CheckoutForm({ userProfile, hasSavedAddress }: CheckoutFormProps
       <Card>
         <CardContent className="py-12">
           <div className="text-center">
-            <h2 className="text-xl font-semibold text-white mb-2">
+            <h2 className="text-xl font-semibold text-[#EFEFEF] mb-2">
               {t("emptyCart")}
             </h2>
-            <p className="text-zinc-400 mb-6">
+            <p className="text-[#909090] mb-6">
               {t("emptyCartDescription")}
             </p>
             <LocaleLink href="/portal/cart">
@@ -274,14 +274,14 @@ export function CheckoutForm({ userProfile, hasSavedAddress }: CheckoutFormProps
       {/* Back to Cart Link */}
       <LocaleLink
         href="/portal/cart"
-        className="inline-flex items-center gap-2 text-zinc-400 hover:text-white transition-colors"
+        className="inline-flex items-center gap-2 text-[#909090] hover:text-[#EFEFEF] transition-colors"
       >
         <ArrowLeft className="w-4 h-4" />
         {t("backToCart")}
       </LocaleLink>
 
       {error && (
-        <div className="p-4 rounded-lg bg-red-500/10 border border-red-500/20 text-red-400">
+        <div className="p-4 rounded-[4px] bg-[#0E0808] border border-[#2A1515] text-[#CC4444]">
           {error}
         </div>
       )}
@@ -316,7 +316,7 @@ export function CheckoutForm({ userProfile, hasSavedAddress }: CheckoutFormProps
               {/* Address Section */}
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
-                  <label className="block text-sm font-medium text-zinc-300">
+                  <label className="block text-sm font-medium text-[#909090]">
                     {t("deliveryAddress")}
                   </label>
                   {hasSavedAddress && (
@@ -326,17 +326,17 @@ export function CheckoutForm({ userProfile, hasSavedAddress }: CheckoutFormProps
                         onClick={() => handleToggleSavedAddress(!useSavedAddress)}
                         className={`
                           relative inline-flex h-5 w-9 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200
-                          ${useSavedAddress ? "bg-blue-500" : "bg-white/20"}
+                          ${useSavedAddress ? "bg-[#EFEFEF]" : "bg-[#2A2A2A]"}
                         `}
                       >
                         <span
                           className={`
-                            pointer-events-none inline-block h-4 w-4 rounded-full bg-white shadow transition-transform duration-200
+                            pointer-events-none inline-block h-4 w-4 rounded-full bg-[#080808] shadow transition-transform duration-200
                             ${useSavedAddress ? "translate-x-4" : "translate-x-0"}
                           `}
                         />
                       </button>
-                      <span className="text-sm text-zinc-400">
+                      <span className="text-sm text-[#909090]">
                         {t("useSavedAddress")}
                       </span>
                     </div>
@@ -345,19 +345,19 @@ export function CheckoutForm({ userProfile, hasSavedAddress }: CheckoutFormProps
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-sm font-medium text-zinc-300 mb-1.5">
-                      {t("addressCity")} <span className="text-red-400">*</span>
+                    <label className="block text-sm font-medium text-[#909090] mb-1.5">
+                      {t("addressCity")} <span className="text-[#CC4444]">*</span>
                     </label>
                     <select
                       name="addressCity"
                       value={formData.addressCity}
                       onChange={handleChange}
                       required
-                      className="w-full px-4 py-2.5 rounded-lg bg-white/5 border border-white/10 text-white focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500/50 transition-all"
+                      className="w-full px-4 py-2.5 rounded-[4px] bg-[#151515] border border-[#2A2A2A] text-[#EFEFEF] focus:outline-none focus:border-[#404040] transition-all"
                     >
-                      <option value="" className="bg-zinc-900">{tCities("placeholder")}</option>
+                      <option value="" className="bg-[#0E0E0E]">{tCities("placeholder")}</option>
                       {GOVERNORATE_KEYS.map((key) => (
-                        <option key={key} value={key} className="bg-zinc-900">
+                        <option key={key} value={key} className="bg-[#0E0E0E]">
                           {tCities(key)}
                         </option>
                       ))}
@@ -405,7 +405,7 @@ export function CheckoutForm({ userProfile, hasSavedAddress }: CheckoutFormProps
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-zinc-300 mb-1.5">
+                <label className="block text-sm font-medium text-[#909090] mb-1.5">
                   {t("orderNotes")}
                 </label>
                 <textarea
@@ -414,7 +414,7 @@ export function CheckoutForm({ userProfile, hasSavedAddress }: CheckoutFormProps
                   onChange={handleChange}
                   placeholder={t("orderNotesPlaceholder")}
                   rows={2}
-                  className="w-full px-4 py-2.5 rounded-lg bg-white/5 border border-white/10 text-white placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500/50 transition-all"
+                  className="w-full px-4 py-2.5 rounded-[4px] bg-[#151515] border border-[#2A2A2A] text-[#EFEFEF] placeholder-[#4A4A4A] focus:outline-none focus:border-[#404040] transition-all"
                 />
               </div>
             </CardContent>
@@ -436,37 +436,37 @@ export function CheckoutForm({ userProfile, hasSavedAddress }: CheckoutFormProps
                     type="button"
                     onClick={() => setDeliveryMethod(method.id)}
                     className={`
-                      w-full flex items-center gap-4 p-4 rounded-lg border transition-all text-start
+                      w-full flex items-center gap-4 p-4 rounded-[4px] border transition-all text-start
                       ${
                         isSelected
-                          ? "bg-blue-500/20 border-blue-500/50"
-                          : "bg-white/5 border-white/10 hover:bg-white/10 hover:border-white/20"
+                          ? "bg-[#1E1E1E] border-[#404040]"
+                          : "bg-[#151515] border-[#1E1E1E] hover:bg-[#1E1E1E] hover:border-[#2A2A2A]"
                       }
                     `}
                   >
                     <div
-                      className={`p-2 rounded-lg ${
-                        isSelected ? "bg-blue-500/20" : "bg-white/10"
+                      className={`p-2 rounded-[4px] ${
+                        isSelected ? "bg-[#2A2A2A]" : "bg-[#1E1E1E]"
                       }`}
                     >
                       <Icon
                         className={`w-6 h-6 ${
-                          isSelected ? "text-blue-400" : "text-zinc-400"
+                          isSelected ? "text-[#EFEFEF]" : "text-[#909090]"
                         }`}
                       />
                     </div>
                     <div className="flex-1">
                       <p
                         className={`font-medium ${
-                          isSelected ? "text-white" : "text-zinc-300"
+                          isSelected ? "text-[#EFEFEF]" : "text-[#909090]"
                         }`}
                       >
                         {method.name}
                       </p>
-                      <p className="text-sm text-zinc-500">{method.description}</p>
+                      <p className="text-sm text-[#4A4A4A]">{method.description}</p>
                     </div>
                     <div className="text-end shrink-0">
-                      <p className={`font-semibold ${isSelected ? "from-white to-cyan-200" : "text-zinc-300"}`}>
+                      <p className={`font-semibold ${isSelected ? "text-[#EFEFEF]" : "text-[#909090]"}`}>
                         {method.id === "BOSTA"
                           ? formData.addressCity
                             ? formatPrice(method.fee)
@@ -475,7 +475,7 @@ export function CheckoutForm({ userProfile, hasSavedAddress }: CheckoutFormProps
                       </p>
                     </div>
                     {isSelected && (
-                      <Check className="w-5 h-5 text-blue-400" />
+                      <Check className="w-5 h-5 text-[#EFEFEF]" />
                     )}
                   </button>
                 );
@@ -501,44 +501,44 @@ export function CheckoutForm({ userProfile, hasSavedAddress }: CheckoutFormProps
                     onClick={() => method.available && setPaymentMethod(method.id)}
                     disabled={isDisabled}
                     className={`
-                      w-full flex items-center gap-4 p-4 rounded-lg border transition-all text-start
+                      w-full flex items-center gap-4 p-4 rounded-[4px] border transition-all text-start
                       ${
                         isSelected
-                          ? "bg-blue-500/20 border-blue-500/50"
+                          ? "bg-[#1E1E1E] border-[#404040]"
                           : isDisabled
-                            ? "bg-white/5 border-white/10 opacity-50 cursor-not-allowed"
-                            : "bg-white/5 border-white/10 hover:bg-white/10 hover:border-white/20"
+                            ? "bg-[#151515] border-[#1E1E1E] opacity-50 cursor-not-allowed"
+                            : "bg-[#151515] border-[#1E1E1E] hover:bg-[#1E1E1E] hover:border-[#2A2A2A]"
                       }
                     `}
                   >
                     <div
-                      className={`p-2 rounded-lg ${
-                        isSelected ? "bg-blue-500/20" : "bg-white/10"
+                      className={`p-2 rounded-[4px] ${
+                        isSelected ? "bg-[#2A2A2A]" : "bg-[#1E1E1E]"
                       }`}
                     >
                       <Icon
                         className={`w-6 h-6 ${
-                          isSelected ? "text-blue-400" : "text-zinc-400"
+                          isSelected ? "text-[#EFEFEF]" : "text-[#909090]"
                         }`}
                       />
                     </div>
                     <div className="flex-1">
                       <p
                         className={`font-medium ${
-                          isSelected ? "text-white" : "text-zinc-300"
+                          isSelected ? "text-[#EFEFEF]" : "text-[#909090]"
                         }`}
                       >
                         {method.name}
                         {isDisabled && (
-                          <span className="ms-2 text-xs text-zinc-500">
+                          <span className="ms-2 text-xs text-[#4A4A4A]">
                             ({t("comingSoon")})
                           </span>
                         )}
                       </p>
-                      <p className="text-sm text-zinc-500">{method.description}</p>
+                      <p className="text-sm text-[#4A4A4A]">{method.description}</p>
                     </div>
                     {isSelected && (
-                      <Check className="w-5 h-5 text-blue-400" />
+                      <Check className="w-5 h-5 text-[#EFEFEF]" />
                     )}
                   </button>
                 );
@@ -547,15 +547,15 @@ export function CheckoutForm({ userProfile, hasSavedAddress }: CheckoutFormProps
               {/* Payment Instructions */}
               {(paymentMethod === "VODAFONE_CASH" || paymentMethod === "INSTAPAY") && (
                 <div className="space-y-3">
-                  <div className="flex items-start gap-3 p-3 rounded-lg bg-amber-500/10 border border-amber-500/20">
-                    <AlertTriangle className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />
-                    <p className="text-sm text-amber-300">{t("paymentDisclaimer")}</p>
+                  <div className="flex items-start gap-3 p-3 rounded-[4px] bg-[#151515] border border-[#2A2A2A]">
+                    <AlertTriangle className="w-5 h-5 text-[#909090] shrink-0 mt-0.5" />
+                    <p className="text-sm text-[#909090]">{t("paymentDisclaimer")}</p>
                   </div>
-                  <div className="flex items-start gap-3 p-3 rounded-lg bg-blue-500/10 border border-blue-500/20">
-                    <Smartphone className="w-5 h-5 text-blue-400 shrink-0 mt-0.5" />
-                    <div className="text-sm text-blue-300">
-                      <p>{t("paymentInstructions.sendTo")} <span className="font-mono font-semibold text-white" dir="ltr">01044511449</span></p>
-                      <p className="mt-1">{t("paymentInstructions.whatsapp")} <span className="font-mono font-semibold text-white" dir="ltr">01044511449</span></p>
+                  <div className="flex items-start gap-3 p-3 rounded-[4px] bg-[#151515] border border-[#2A2A2A]">
+                    <Smartphone className="w-5 h-5 text-[#909090] shrink-0 mt-0.5" />
+                    <div className="text-sm text-[#909090]">
+                      <p>{t("paymentInstructions.sendTo")} <span className="font-mono font-semibold text-[#EFEFEF]" dir="ltr">01044511449</span></p>
+                      <p className="mt-1">{t("paymentInstructions.whatsapp")} <span className="font-mono font-semibold text-[#EFEFEF]" dir="ltr">01044511449</span></p>
                     </div>
                   </div>
                 </div>
@@ -563,9 +563,9 @@ export function CheckoutForm({ userProfile, hasSavedAddress }: CheckoutFormProps
 
               {/* COD Fee Notice */}
               {paymentMethod === "CASH" && (
-                <div className="flex items-start gap-3 p-3 rounded-lg bg-amber-500/10 border border-amber-500/20">
-                  <AlertTriangle className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />
-                  <p className="text-sm text-amber-300">{t("codFeeNotice", { fee: formatPrice(COD_FEE) })}</p>
+                <div className="flex items-start gap-3 p-3 rounded-[4px] bg-[#151515] border border-[#2A2A2A]">
+                  <AlertTriangle className="w-5 h-5 text-[#909090] shrink-0 mt-0.5" />
+                  <p className="text-sm text-[#909090]">{t("codFeeNotice", { fee: formatPrice(COD_FEE) })}</p>
                 </div>
               )}
             </CardContent>
@@ -586,35 +586,35 @@ export function CheckoutForm({ userProfile, hasSavedAddress }: CheckoutFormProps
                     key={item.id}
                     className="flex justify-between text-sm"
                   >
-                    <span className="text-zinc-400">
+                    <span className="text-[#909090]">
                       {item.fileName} x {item.quantity}
                     </span>
-                    <span className="text-white">
+                    <span className="text-[#EFEFEF]">
                       {formatPrice(item.unitPrice * item.quantity)}
                     </span>
                   </div>
                 ))}
               </div>
 
-              <div className="border-t border-white/10 pt-4 space-y-3">
-                <div className="flex justify-between text-zinc-400">
+              <div className="border-t border-[#1E1E1E] pt-4 space-y-3">
+                <div className="flex justify-between text-[#909090]">
                   <span>{t("subtotal")}</span>
                   <span>{formatPrice(totalPrice)}</span>
                 </div>
-                <div className="flex justify-between text-zinc-400">
+                <div className="flex justify-between text-[#909090]">
                   <span>{t("delivery")}</span>
                   <span>{selectedDeliveryFee > 0 ? formatPrice(selectedDeliveryFee) : t("deliveryMethods.EXPRESS_NOTE")}</span>
                 </div>
                 {codFee > 0 && (
-                  <div className="flex justify-between text-zinc-400">
+                  <div className="flex justify-between text-[#909090]">
                     <span>{t("codFee")}</span>
                     <span>{formatPrice(codFee)}</span>
                   </div>
                 )}
-                <div className="border-t border-white/10 pt-3">
-                  <div className="flex justify-between text-white text-lg font-bold">
+                <div className="border-t border-[#1E1E1E] pt-3">
+                  <div className="flex justify-between text-[#EFEFEF] text-lg font-bold">
                     <span>{t("total")}</span>
-                    <span className="from-white to-cyan-200">
+                    <span>
                       {formatPrice(orderTotal)}
                     </span>
                   </div>
@@ -629,11 +629,11 @@ export function CheckoutForm({ userProfile, hasSavedAddress }: CheckoutFormProps
                 {t("placeOrder")}
               </Button>
 
-              <p className="text-xs text-zinc-500 text-center mt-4">
+              <p className="text-xs text-[#4A4A4A] text-center mt-4">
                 {t("termsPrefix")}{" "}
-                <LocaleLink href="/terms" className="text-blue-400 hover:text-blue-300 underline">{t("termsLink")}</LocaleLink>
+                <LocaleLink href="/terms" className="text-[#909090] hover:text-[#EFEFEF] underline">{t("termsLink")}</LocaleLink>
                 {" "}{t("termsAnd")}{" "}
-                <LocaleLink href="/privacy" className="text-blue-400 hover:text-blue-300 underline">{t("privacyLink")}</LocaleLink>
+                <LocaleLink href="/privacy" className="text-[#909090] hover:text-[#EFEFEF] underline">{t("privacyLink")}</LocaleLink>
               </p>
             </CardContent>
           </Card>

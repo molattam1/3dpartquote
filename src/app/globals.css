@@ -1,56 +1,208 @@
 @import "tailwindcss";
 
+/* ── TheCyberNav Design System ─────────────────────────────────────────────
+   Aesthetic: Futuristic Industrial · High-End Minimal · Dark Monochrome
+   Palette:   Strictly black, white, and grayscale — no color accents
+   ──────────────────────────────────────────────────────────────────────── */
+
 :root {
-    /* Industrial Slate Palette */
-    --background: #f8fafc;
-    --foreground: #0f172a;
-    --accent: #3b82f6; /* Precision Blue */
-    --card: #ffffff;
-    --border: #e2e8f0;
+  /* ── Background Layers (depth through contrast, not color) ── */
+  --bg-deep:     #030303;  /* Hero, footer — absolute floor                 */
+  --bg-base:     #080808;  /* Primary body background                       */
+  --bg-elevated: #0E0E0E;  /* Cards, panels, modals                         */
+  --bg-surface:  #151515;  /* Inputs, hover overlays, subtle fills          */
+
+  /* ── Text ── */
+  --text-primary:   #EFEFEF;  /* Headings, body copy                        */
+  --text-secondary: #909090;  /* Supporting labels, meta                    */
+  --text-muted:     #4A4A4A;  /* Placeholders, tertiary info                */
+  --text-disabled:  #272727;  /* Disabled states                            */
+
+  /* ── Borders & Dividers ── */
+  --border-hairline:    #161616;  /* Section dividers, ultra-subtle          */
+  --border-card:        #1E1E1E;  /* Card edges                             */
+  --border-interactive: #2A2A2A;  /* Form elements, interactive default     */
+  --border-hover:       #404040;  /* Hover intensification                  */
+
+  /* ── Functional ── */
+  --white: #FFFFFF;
+  --black: #000000;
+
+  /* ── Legacy aliases (backward compat with existing component references) */
+  --background: var(--bg-base);
+  --foreground: var(--text-primary);
+  --accent:     var(--white);
+  --card:       var(--bg-elevated);
+  --border:     var(--border-card);
+
+  /* ── Typography Scale ── */
+  --text-h1:    clamp(2.5rem, 6vw, 4.5rem);   /* 40–72px */
+  --text-h2:    clamp(1.75rem, 4vw, 3rem);     /* 28–48px */
+  --text-h3:    clamp(1.25rem, 2.5vw, 2rem);   /* 20–32px */
+  --text-body:  1rem;                           /* 16px    */
+  --text-small: 0.875rem;                       /* 14px    */
+  --text-label: 0.6875rem;                      /* 11px    */
+
+  /* ── Letter Spacing ── */
+  --tracking-tight:   -0.04em;   /* H1 — compressed headlines  */
+  --tracking-snug:    -0.02em;   /* H2/H3                      */
+  --tracking-normal:   0em;      /* Body                       */
+  --tracking-wide:     0.06em;   /* Buttons                    */
+  --tracking-widest:   0.12em;   /* Uppercase labels / caps    */
+
+  /* ── Motion ── */
+  --ease-mechanical: cubic-bezier(0.2, 0, 0, 1);   /* Controlled, precise */
+  --duration-fast:   150ms;
+  --duration-base:   200ms;
+  --duration-slow:   400ms;
+
+  /* ── Spacing scale (8px base) ── */
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-6:  24px;
+  --space-8:  32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-24: 96px;
+  --space-32: 128px;
 }
 
+/* ── Tailwind 4 theme mapping ──────────────────────────────────────────── */
+@theme inline {
+  --color-background:   var(--bg-base);
+  --color-foreground:   var(--text-primary);
+  --color-accent:       var(--white);
+  --color-card:         var(--bg-elevated);
+  --color-border:       var(--border-card);
+
+  /* Grayscale design tokens exposed as Tailwind colors */
+  --color-bg-deep:          var(--bg-deep);
+  --color-bg-base:          var(--bg-base);
+  --color-bg-elevated:      var(--bg-elevated);
+  --color-bg-surface:       var(--bg-surface);
+
+  --color-text-primary:     var(--text-primary);
+  --color-text-secondary:   var(--text-secondary);
+  --color-text-muted:       var(--text-muted);
+  --color-text-disabled:    var(--text-disabled);
+
+  --color-border-hairline:    var(--border-hairline);
+  --color-border-card:        var(--border-card);
+  --color-border-interactive: var(--border-interactive);
+  --color-border-hover:       var(--border-hover);
+
+  /* Font stacks */
+  --font-mono:    "JetBrains Mono", ui-monospace, monospace;
+  --font-display: "Barlow", ui-sans-serif, system-ui, sans-serif;
+  --font-body:    "Geist", ui-sans-serif, system-ui, sans-serif;
+}
+
+/* ── Text selection ─────────────────────────────────────────────────────── */
 ::selection {
-    background-color: #3df2ff;
-    color: #0b0f14;
-    text-shadow: 0 0 2px #3df2ff;
+  background-color: #FFFFFF;
+  color: #080808;
 }
 
 ::-moz-selection {
-    background-color: #3df2ff;
-    color: #0b0f14;
-    text-shadow: 0 0 2px #3df2ff;
+  background-color: #FFFFFF;
+  color: #080808;
 }
 
-@theme inline {
-    --color-background: var(--background);
-    --color-foreground: var(--foreground);
-    --color-accent: var(--accent);
-    --color-card: var(--card);
-    --color-border: var(--border);
-    /* Adding a technical font stack */
-    --font-mono: "JetBrains Mono", ui-monospace, monospace;
-}
-
-@media (prefers-color-scheme: dark) {
-    :root {
-        --background: #020617; /* Deep Navy/Slate */
-        --foreground: #f1f5f9;
-        --accent: #38bdf8;
-        --card: #0f172a;
-        --border: #1e293b;
-    }
-}
-
-/* globals.css */
+/* ── Base styles ────────────────────────────────────────────────────────── */
 @layer base {
-    body {
-        @apply antialiased;
-    }
+  body {
+    @apply antialiased;
+    background-color: var(--bg-base);
+    color: var(--text-primary);
+    font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+    font-size: var(--text-body);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* ── Heading hierarchy ── */
+  h1 {
+    font-family: var(--font-barlow, var(--font-geist-sans)), ui-sans-serif, sans-serif;
+    font-size: var(--text-h1);
+    font-weight: 800;
+    line-height: 1.03;
+    letter-spacing: var(--tracking-tight);
+    color: var(--text-primary);
+  }
+
+  h2 {
+    font-family: var(--font-barlow, var(--font-geist-sans)), ui-sans-serif, sans-serif;
+    font-size: var(--text-h2);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: var(--tracking-snug);
+    color: var(--text-primary);
+  }
+
+  h3 {
+    font-family: var(--font-barlow, var(--font-geist-sans)), ui-sans-serif, sans-serif;
+    font-size: var(--text-h3);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: var(--tracking-snug);
+    color: var(--text-primary);
+  }
+
+  h4, h5, h6 {
+    font-family: var(--font-barlow, var(--font-geist-sans)), ui-sans-serif, sans-serif;
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: var(--tracking-snug);
+    color: var(--text-primary);
+  }
+
+  /* ── Uppercase technical label ── */
+  .label-caps {
+    font-size: var(--text-label);
+    font-weight: 600;
+    letter-spacing: var(--tracking-widest);
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  /* ── Mono data / spec display ── */
+  .mono-data {
+    font-family: var(--font-mono);
+    font-size: var(--text-small);
+    letter-spacing: 0.02em;
+    color: var(--text-secondary);
+  }
 }
 
-body {
-    background: var(--background);
-    color: var(--foreground);
-    /* Monospace for numbers/quotes gives a "Data" feel */
-    font-family: ui-sans-serif, system-ui, sans-serif;
+/* ── Global focus ring — kill browser blue, enforce monochrome ─────────── */
+*:focus {
+  outline: none;
+}
+
+*:focus-visible {
+  outline: 1px solid var(--border-hover);  /* #404040 */
+  outline-offset: 2px;
+}
+
+/* ── Micro-interaction utilities ────────────────────────────────────────── */
+@layer utilities {
+  /* Card hover lift — apply to any card wrapper */
+  .hover-lift {
+    transition:
+      transform var(--duration-base) var(--ease-mechanical),
+      border-color var(--duration-base) var(--ease-mechanical);
+  }
+
+  .hover-lift:hover {
+    transform: translateY(-3px);
+    border-color: var(--border-hover);
+  }
+
+  /* Divider hairline */
+  .divider {
+    border-top: 1px solid var(--border-hairline);
+  }
 }

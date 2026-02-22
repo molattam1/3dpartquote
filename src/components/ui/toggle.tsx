@@ -18,13 +18,13 @@ export const Toggle = React.forwardRef<HTMLInputElement, ToggleProps>(
           {label && (
             <label
               htmlFor={toggleId}
-              className="block text-sm font-medium text-zinc-300 cursor-pointer"
+              className="block text-sm font-medium text-[#909090] cursor-pointer"
             >
               {label}
             </label>
           )}
           {description && (
-            <p className="text-sm text-zinc-500">{description}</p>
+            <p className="text-sm text-[#4A4A4A]">{description}</p>
           )}
         </div>
         <button
@@ -39,16 +39,16 @@ export const Toggle = React.forwardRef<HTMLInputElement, ToggleProps>(
           }}
           className={`
             relative inline-flex h-6 w-11 items-center rounded-full
-            transition-colors duration-200 ease-in-out
-            focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:ring-offset-2 focus:ring-offset-zinc-900
-            ${checked ? "bg-blue-600" : "bg-white/20"}
+            transition-colors duration-200 ease-[cubic-bezier(0.2,0,0,1)]
+            focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#404040] focus-visible:outline-offset-2
+            ${checked ? "bg-[#EFEFEF]" : "bg-[#2A2A2A]"}
           `}
         >
           <span
             className={`
-              inline-block h-4 w-4 transform rounded-full bg-white shadow-lg
-              transition-transform duration-200 ease-in-out
-              ${checked ? "translate-x-6" : "translate-x-1"}
+              inline-block h-4 w-4 transform rounded-full shadow-sm
+              transition-transform duration-200 ease-[cubic-bezier(0.2,0,0,1)]
+              ${checked ? "translate-x-6 bg-[#080808]" : "translate-x-1 bg-[#909090]"}
             `}
           />
         </button>

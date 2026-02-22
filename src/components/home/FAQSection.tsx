@@ -31,24 +31,22 @@ function FAQItem({
 }) {
   return (
     <motion.div
-      className="border border-white/5 rounded-xl overflow-hidden bg-white/[0.02] transition-colors hover:border-white/10"
+      className={`border rounded-[4px] overflow-hidden transition-colors duration-150 ${
+        isOpen ? "border-[#2A2A2A] bg-[#0E0E0E]" : "border-[#1E1E1E] bg-[#0E0E0E] hover:border-[#2A2A2A]"
+      }`}
       initial={false}
     >
       <button
         onClick={onToggle}
-        className="w-full flex items-center justify-between p-6 text-left gap-4"
+        className="w-full flex items-center justify-between p-6 text-start gap-4"
       >
-        <span className="text-white font-medium pr-4">{faq.question}</span>
+        <span className="text-[#EFEFEF] font-medium pe-4">{faq.question}</span>
         <motion.div
-          animate={{ rotate: isOpen ? 180 : 0 }}
-          transition={{ duration: 0.2 }}
-          className="flex-shrink-0 w-8 h-8 rounded-full bg-cyan-500/10 flex items-center justify-center"
+          animate={{ rotate: isOpen ? 45 : 0 }}
+          transition={{ duration: 0.15, ease: [0.2, 0, 0, 1] }}
+          className="flex-shrink-0 w-7 h-7 rounded-[3px] bg-[#151515] border border-[#2A2A2A] flex items-center justify-center"
         >
-          {isOpen ? (
-            <Minus className="w-4 h-4 text-cyan-400" />
-          ) : (
-            <Plus className="w-4 h-4 text-cyan-400" />
-          )}
+          <Plus className="w-3.5 h-3.5 text-[#909090]" />
         </motion.div>
       </button>
 
@@ -58,9 +56,9 @@ function FAQItem({
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.3, ease: [0.25, 0.4, 0.25, 1] }}
+            transition={{ duration: 0.2, ease: [0.2, 0, 0, 1] }}
           >
-            <div className="px-6 pb-6 text-zinc-400 leading-relaxed">
+            <div className="px-6 pb-6 text-[#909090] leading-relaxed border-t border-[#1E1E1E] pt-4">
               {faq.answer}
             </div>
           </motion.div>
@@ -75,32 +73,27 @@ export function FAQSection({ title, subtitle, faqs }: FAQSectionProps) {
 
   return (
     <section className="relative py-32 overflow-hidden">
-      {/* Background */}
-      <div className="absolute inset-0 bg-gradient-to-b from-[#0B0F14] via-[#0a1020] to-[#0B0F14]" />
+      <div className="absolute inset-0 bg-[#080808]" />
 
       <div className="relative z-10 max-w-3xl mx-auto px-6">
-        {/* Header */}
         <div className="text-center mb-16">
           <FadeIn delay={0.1}>
-            <h2 className="text-4xl sm:text-5xl font-bold text-white mb-4">
+            <h2 className="text-4xl sm:text-5xl font-bold text-[#EFEFEF] mb-4 tracking-[-0.03em]">
               {title}
             </h2>
           </FadeIn>
           <FadeIn delay={0.2}>
-            <p className="text-lg text-zinc-400">{subtitle}</p>
+            <p className="text-lg text-[#909090]">{subtitle}</p>
           </FadeIn>
         </div>
 
-        {/* FAQ List */}
-        <FadeInStagger className="space-y-4" staggerDelay={0.1}>
+        <FadeInStagger className="space-y-2" staggerDelay={0.06}>
           {faqs.map((faq, index) => (
             <FadeInStaggerItem key={index}>
               <FAQItem
                 faq={faq}
                 isOpen={openIndex === index}
-                onToggle={() =>
-                  setOpenIndex(openIndex === index ? null : index)
-                }
+                onToggle={() => setOpenIndex(openIndex === index ? null : index)}
               />
             </FadeInStaggerItem>
           ))}

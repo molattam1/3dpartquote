@@ -10,7 +10,7 @@ export default function SignUpPage() {
       <GoogleReCaptchaProvider
         reCaptchaKey={process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY ?? ""}
       >
-        <Suspense fallback={<div className="text-zinc-400">Loading...</div>}>
+        <Suspense fallback={<div className="text-[#909090]">Loading...</div>}>
           <SignUpForm />
         </Suspense>
       </GoogleReCaptchaProvider>

@@ -55,7 +55,7 @@ export function QuotesTable({ quotes, showViewAll = false }: QuotesTableProps) {
 
   if (quotes.length === 0) {
     return (
-      <div className="text-center py-8 text-zinc-500">
+      <div className="text-center py-8 text-[#4A4A4A]">
         {t("noQuotes")}
       </div>
     );
@@ -80,14 +80,14 @@ export function QuotesTable({ quotes, showViewAll = false }: QuotesTableProps) {
               <TableCell>
                 <LocaleLink
                   href={`/portal/quotes/${quote.id}`}
-                  className="text-blue-400 hover:text-blue-300 transition-colors"
+                  className="text-[#EFEFEF] hover:text-[#EFEFEF] transition-colors"
                 >
                   {quote.quoteNumber}
                 </LocaleLink>
               </TableCell>
               <TableCell>{formatDate(quote.createdAt)}</TableCell>
               <TableCell>
-                <span className={isExpired(quote.validUntil) ? "text-red-400" : ""}>
+                <span className={isExpired(quote.validUntil) ? "text-[#CC4444]" : ""}>
                   {formatDate(quote.validUntil)}
                 </span>
               </TableCell>
@@ -109,7 +109,7 @@ export function QuotesTable({ quotes, showViewAll = false }: QuotesTableProps) {
         <div className="mt-4 text-center">
           <LocaleLink
             href="/portal/quotes"
-            className="text-sm text-blue-400 hover:text-blue-300 transition-colors"
+            className="text-sm text-[#909090] hover:text-[#EFEFEF] transition-colors"
           >
             {t("viewAll")}
           </LocaleLink>

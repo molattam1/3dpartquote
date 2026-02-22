@@ -28,13 +28,13 @@ const FooterLink: React.FC<{ href: string; children: React.ReactNode }> = ({
   return (
     <LocaleLink
       href={href}
-      className="group flex items-center gap-2 text-zinc-400 hover:text-white transition-all duration-300 py-1.5 text-sm tracking-wide font-light"
+      className="group flex items-center gap-2 text-[#4A4A4A] hover:text-[#EFEFEF] transition-all duration-150 py-1.5 text-sm tracking-wide font-light"
     >
       <span className="relative">
         {children}
-        <span className="absolute -bottom-0.5 left-0 w-0 h-px bg-gradient-to-r from-cyan-400 to-blue-400 transition-all duration-300 group-hover:w-full" />
+        <span className="absolute -bottom-0.5 start-0 w-0 h-px bg-[#EFEFEF] transition-all duration-200 group-hover:w-full" />
       </span>
-      <ArrowUpRight className="w-3 h-3 opacity-0 -translate-y-1 translate-x-1 group-hover:opacity-100 group-hover:translate-y-0 group-hover:translate-x-0 transition-all duration-300" />
+      <ArrowUpRight className="w-3 h-3 opacity-0 -translate-y-1 translate-x-1 group-hover:opacity-100 group-hover:translate-y-0 group-hover:translate-x-0 transition-all duration-150" />
     </LocaleLink>
   );
 };
@@ -50,13 +50,11 @@ const SocialLink: React.FC<{
       aria-label={label}
       target="_blank"
       rel="noopener noreferrer"
-      whileHover={{ scale: 1.1, y: -2 }}
+      whileHover={{ y: -2 }}
       whileTap={{ scale: 0.95 }}
-      className="group relative flex h-11 w-11 items-center justify-center rounded-xl bg-white/5 border border-white/10 transition-all duration-300 hover:border-cyan-400/40 hover:bg-cyan-500/10 hover:shadow-[0_0_30px_rgba(6,182,212,0.3)]"
+      className="group relative flex h-10 w-10 items-center justify-center rounded-[4px] bg-[#0E0E0E] border border-[#1E1E1E] transition-all duration-150 hover:border-[#404040] hover:bg-[#151515]"
     >
-      <Icon className="h-5 w-5 text-zinc-400 transition-colors duration-300 group-hover:text-cyan-300" />
-      {/* Glow effect */}
-      <div className="absolute inset-0 rounded-xl bg-cyan-400/20 opacity-0 blur-xl transition-opacity duration-300 group-hover:opacity-100" />
+      <Icon className="h-4 w-4 text-[#4A4A4A] transition-colors duration-150 group-hover:text-[#EFEFEF]" />
     </motion.a>
   );
 };
@@ -67,11 +65,11 @@ const PaymentBadge: React.FC<{ icon: React.ElementType; label: string }> = ({
 }) => {
   return (
     <motion.div
-      whileHover={{ scale: 1.05, y: -2 }}
-      className="group flex items-center gap-2 px-3 py-2 rounded-xl bg-white/[0.03] border border-white/5 hover:border-cyan-500/20 hover:bg-white/[0.05] transition-all duration-300"
+      whileHover={{ y: -1 }}
+      className="group flex items-center gap-2 px-3 py-2 rounded-[4px] bg-[#0E0E0E] border border-[#1E1E1E] hover:border-[#2A2A2A] transition-all duration-150"
     >
-      <Icon className="w-4 h-4 text-zinc-500 group-hover:text-cyan-400 transition-colors" />
-      <span className="text-xs tracking-wide text-zinc-400 group-hover:text-zinc-300 transition-colors">
+      <Icon className="w-4 h-4 text-[#4A4A4A] group-hover:text-[#909090] transition-colors duration-150" />
+      <span className="text-xs tracking-wide text-[#4A4A4A] group-hover:text-[#909090] transition-colors duration-150">
         {label}
       </span>
     </motion.div>
@@ -79,7 +77,6 @@ const PaymentBadge: React.FC<{ icon: React.ElementType; label: string }> = ({
 };
 
 export const Footer: React.FC = () => {
-  const t = useTranslations("common");
   const navT = useTranslations("common.navigation");
   const footerT = useTranslations("common.footer");
 
@@ -91,16 +88,8 @@ export const Footer: React.FC = () => {
   ];
 
   const socialLinks = [
-    {
-      label: "Facebook",
-      href: "https://facebook.com/thecybernav",
-      icon: Facebook,
-    },
-    {
-      label: "Instagram",
-      href: "https://instagram.com/thecybernav",
-      icon: Instagram,
-    },
+    { label: "Facebook", href: "https://facebook.com/thecybernav", icon: Facebook },
+    { label: "Instagram", href: "https://instagram.com/thecybernav", icon: Instagram },
     {
       label: "X",
       href: "https://x.com/thecybernav",
@@ -120,81 +109,46 @@ export const Footer: React.FC = () => {
   ];
 
   return (
-    <footer className="relative mt-0 overflow-hidden bg-[#060910]">
-      {/* Top gradient line */}
-      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-cyan-500/50 to-transparent" />
+    <footer className="relative mt-0 overflow-hidden bg-[#030303]">
+      {/* Top hairline */}
+      <div className="absolute top-0 start-0 end-0 h-px bg-[#161616]" />
 
-      {/* Background effects */}
+      {/* Background grid */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        {/* Grid pattern */}
         <div
           className="absolute inset-0 opacity-[0.02]"
           style={{
             backgroundImage: `
-              linear-gradient(rgba(6,182,212,0.3) 1px, transparent 1px),
-              linear-gradient(90deg, rgba(6,182,212,0.3) 1px, transparent 1px)
+              linear-gradient(rgba(255,255,255,0.06) 1px, transparent 1px),
+              linear-gradient(90deg, rgba(255,255,255,0.06) 1px, transparent 1px)
             `,
             backgroundSize: "60px 60px",
-          }}
-        />
-
-        {/* Ambient glows */}
-        <motion.div
-          className="absolute -top-40 left-1/4 w-96 h-96 bg-cyan-500/10 rounded-full blur-[120px]"
-          animate={{
-            opacity: [0.3, 0.5, 0.3],
-            scale: [1, 1.1, 1],
-          }}
-          transition={{
-            duration: 8,
-            repeat: Infinity,
-            ease: "easeInOut",
-          }}
-        />
-        <motion.div
-          className="absolute -bottom-40 right-1/4 w-96 h-96 bg-blue-500/10 rounded-full blur-[120px]"
-          animate={{
-            opacity: [0.3, 0.5, 0.3],
-            scale: [1, 1.1, 1],
-          }}
-          transition={{
-            duration: 8,
-            repeat: Infinity,
-            ease: "easeInOut",
-            delay: 4,
           }}
         />
       </div>
 
       <div className="relative max-w-7xl mx-auto px-6 pt-20 pb-12">
-        {/* Main content grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8">
           {/* Brand Column */}
           <FadeIn className="lg:col-span-1">
             <div className="space-y-6">
-              {/* Logo */}
-              <LocaleLink
-                href="/"
-                className="group inline-flex items-center gap-3"
-              >
-                <span className="text-xl font-bold bg-gradient-to-r from-white via-cyan-200 to-white bg-clip-text text-transparent">
+              <LocaleLink href="/" className="group inline-flex items-center gap-3">
+                <span className="text-xl font-bold tracking-[-0.03em] text-[#EFEFEF]">
                   thecybernav
                 </span>
               </LocaleLink>
 
-              {/* Description */}
-              <p className="text-zinc-500 text-sm leading-relaxed max-w-xs">
+              <p className="text-[#4A4A4A] text-sm leading-relaxed max-w-xs">
                 {footerT("description")}
               </p>
 
-              {/* Contact Info */}
               <div className="space-y-3">
                 <motion.a
                   href={`mailto:${footerT("email")}`}
                   whileHover={{ x: 4 }}
-                  className="flex items-center gap-3 text-sm text-zinc-400 hover:text-cyan-400 transition-colors group"
+                  className="flex items-center gap-3 text-sm text-[#4A4A4A] hover:text-[#EFEFEF] transition-colors duration-150 group"
                 >
-                  <div className="w-8 h-8 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center group-hover:border-cyan-500/30 transition-colors">
+                  <div className="w-8 h-8 rounded-[4px] bg-[#0E0E0E] border border-[#1E1E1E] flex items-center justify-center group-hover:border-[#404040] transition-colors duration-150">
                     <Mail className="w-4 h-4" />
                   </div>
                   <span>{footerT("email")}</span>
@@ -202,9 +156,9 @@ export const Footer: React.FC = () => {
 
                 <motion.div
                   whileHover={{ x: 4 }}
-                  className="flex items-center gap-3 text-sm text-zinc-400"
+                  className="flex items-center gap-3 text-sm text-[#4A4A4A]"
                 >
-                  <div className="w-8 h-8 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center">
+                  <div className="w-8 h-8 rounded-[4px] bg-[#0E0E0E] border border-[#1E1E1E] flex items-center justify-center">
                     <MapPin className="w-4 h-4" />
                   </div>
                   <span>{footerT("location")}</span>
@@ -216,7 +170,7 @@ export const Footer: React.FC = () => {
           {/* Quick Links */}
           <FadeIn delay={0.1}>
             <div className="space-y-6">
-              <h4 className="font-bold text-white">{footerT("quickLinks")}</h4>
+              <h4 className="font-semibold text-[#EFEFEF] tracking-[-0.01em]">{footerT("quickLinks")}</h4>
               <nav className="flex flex-col gap-1">
                 {footerLinks.map((link) => (
                   <FooterLink key={link.href} href={link.href}>
@@ -230,13 +184,10 @@ export const Footer: React.FC = () => {
           {/* Payment Methods */}
           <FadeIn delay={0.2}>
             <div className="space-y-6">
-              <h4 className="font-bold text-white">
+              <h4 className="font-semibold text-[#EFEFEF] tracking-[-0.01em]">
                 {footerT("paymentMethods")}
               </h4>
-              <FadeInStagger
-                className="grid grid-cols-2 gap-2"
-                staggerDelay={0.05}
-              >
+              <FadeInStagger className="grid grid-cols-2 gap-2" staggerDelay={0.05}>
                 {paymentMethods.map((method) => (
                   <FadeInStaggerItem key={method.label}>
                     <PaymentBadge icon={method.icon} label={method.label} />
@@ -249,23 +200,17 @@ export const Footer: React.FC = () => {
           {/* Social Links */}
           <FadeIn delay={0.3}>
             <div className="space-y-6">
-              <h4 className="font-bold text-white">{footerT("followUs")}</h4>
+              <h4 className="font-semibold text-[#EFEFEF] tracking-[-0.01em]">{footerT("followUs")}</h4>
               <div className="flex gap-3">
                 {socialLinks.map(({ href, label, icon }) => (
-                  <SocialLink
-                    key={label}
-                    href={href}
-                    label={label}
-                    icon={icon}
-                  />
+                  <SocialLink key={label} href={href} label={label} icon={icon} />
                 ))}
               </div>
 
-              {/* Newsletter hint or CTA */}
               <div className="pt-4">
                 <LocaleLink
                   href="/quote"
-                  className="group inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-cyan-500/10 to-blue-500/10 border border-cyan-500/20 text-sm text-cyan-400 hover:border-cyan-400/40 hover:shadow-[0_0_30px_rgba(6,182,212,0.2)] transition-all duration-300"
+                  className="group inline-flex items-center gap-2 px-5 py-3 rounded-[4px] bg-[#EFEFEF] text-[#080808] text-sm font-medium tracking-[0.02em] hover:bg-[#E8E8E8] transition-all duration-150"
                 >
                   <Sparkles className="w-4 h-4" />
                   <span>{footerT("instantQuote")}</span>
@@ -278,28 +223,21 @@ export const Footer: React.FC = () => {
 
         {/* Bottom bar */}
         <FadeIn delay={0.4}>
-          <div className="mt-16 pt-8 border-t border-white/5">
+          <div className="mt-16 pt-8 border-t border-[#161616]">
             <div className="flex flex-col md:flex-row justify-between items-center gap-6">
-              {/* Copyright */}
-              <p className="text-sm text-zinc-600 font-light">
+              <p className="text-sm text-[#272727] font-light">
                 {footerT("rights")}
               </p>
-
-              {/* Legal links */}
               <div className="flex items-center gap-8">
-                <FooterLink href="/privacy">
-                  {footerT("privacyPolicy")}
-                </FooterLink>
-                <FooterLink href="/terms">
-                  {footerT("termsOfService")}
-                </FooterLink>
+                <FooterLink href="/privacy">{footerT("privacyPolicy")}</FooterLink>
+                <FooterLink href="/terms">{footerT("termsOfService")}</FooterLink>
               </div>
             </div>
           </div>
         </FadeIn>
 
-        {/* Decorative bottom line */}
-        <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-1/2 h-px bg-gradient-to-r from-transparent via-cyan-500/30 to-transparent" />
+        {/* Bottom hairline */}
+        <div className="absolute bottom-0 start-1/2 -translate-x-1/2 w-1/2 h-px bg-[#161616]" />
       </div>
     </footer>
   );

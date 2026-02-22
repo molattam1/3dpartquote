@@ -52,7 +52,7 @@ export default async function DashboardPage() {
       {/* Page Title */}
       <div>
         <h1 className="text-2xl font-bold text-white">{t("title")}</h1>
-        <p className="text-zinc-400">
+        <p className="text-[#909090]">
           {t("welcome", { name: session.user.name || "" })}
         </p>
       </div>

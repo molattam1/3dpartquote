@@ -29,28 +29,60 @@ type ButtonProps = ButtonAsButton | ButtonAsLink;
 const getVariantClasses = (variant: ButtonVariant) => {
   switch (variant) {
     case "primary":
-      return "bg-blue-600 hover:bg-blue-700 text-white shadow-lg";
+      // Solid white · black text · crisp hover invert
+      return [
+        "bg-white text-[#080808]",
+        "border border-white",
+        "hover:bg-[#E8E8E8] hover:border-[#E8E8E8]",
+        "active:scale-[0.98]",
+        "font-medium tracking-[0.04em]",
+      ].join(" ");
+
     case "secondary":
-      return "bg-gray-200 hover:bg-gray-300 text-gray-800 border-2 border-gray-300";
+      // Transparent · thin white border · hover fill
+      return [
+        "bg-transparent text-[#EFEFEF]",
+        "border border-[#2A2A2A]",
+        "hover:border-[#484848] hover:bg-[#151515]",
+        "active:scale-[0.98]",
+        "font-medium tracking-[0.04em]",
+      ].join(" ");
+
     case "ghost":
-      return "bg-transparent hover:bg-gray-100 text-blue-600";
+      // Borderless · muted text · subtle hover
+      return [
+        "bg-transparent text-[#909090]",
+        "border border-transparent",
+        "hover:text-[#EFEFEF] hover:bg-[#0E0E0E]",
+        "active:scale-[0.98]",
+        "font-medium",
+      ].join(" ");
+
     case "danger":
-      return "bg-red-600 hover:bg-red-700 text-white";
+      // Functional red — kept minimal and monochrome-compatible
+      return [
+        "bg-transparent text-[#CC4444]",
+        "border border-[#2A1515]",
+        "hover:border-[#CC4444] hover:bg-[#100808]",
+        "active:scale-[0.98]",
+        "font-medium tracking-[0.02em]",
+      ].join(" ");
+
     default:
-      return "bg-blue-600 hover:bg-blue-700 text-white";
+      return "bg-white text-[#080808] border border-white hover:bg-[#E8E8E8]";
   }
 };
 
 const getSizeClasses = (size: ButtonSize) => {
   switch (size) {
     case "sm":
-      return "px-3 py-1.5 text-sm rounded-md";
+      return "px-3.5 py-1.5 text-xs rounded-[3px]";
     case "md":
-      return "px-4 py-2 text-base rounded-lg";
+      return "px-5 py-2.5 text-sm rounded-[4px]";
     case "lg":
-      return "px-8 py-3 text-lg rounded-lg font-semibold";
+      return "px-7 py-3 text-sm rounded-[4px]";
     default:
-      return "px-4 py-2 text-base rounded-lg";
+      return "px-5 py-2.5 text-sm rounded-[4px]";
   }
 };
 
@@ -63,22 +95,27 @@ export const Button = ({
   ...props
 }: ButtonProps) => {
   const isDisabled = isLoading || ("disabled" in props && props.disabled);
-  const classes = `inline-flex items-center justify-center ${getVariantClasses(
-    variant,
-  )} ${getSizeClasses(size)} transition-colors duration-150 ease-in-out ${
-    isDisabled ? "opacity-60 cursor-not-allowed" : "cursor-pointer"
-  } ${className}`;
+
+  const classes = [
+    "inline-flex items-center justify-center",
+    getVariantClasses(variant),
+    getSizeClasses(size),
+    "transition-all duration-150 ease-[cubic-bezier(0.2,0,0,1)]",
+    isDisabled ? "opacity-40 cursor-not-allowed pointer-events-none" : "cursor-pointer",
+    className,
+  ]
+    .filter(Boolean)
+    .join(" ");
 
   const content = isLoading ? (
-    <span className="flex items-center justify-center">
-      <div className="animate-spin h-5 w-5 border-2 border-white border-t-transparent rounded-full mr-2"></div>
-      Loading...
+    <span className="flex items-center justify-center gap-2">
+      <span className="h-3.5 w-3.5 border border-current border-t-transparent rounded-full animate-spin" />
+      <span className="tracking-[0.04em] text-xs uppercase">Loading</span>
     </span>
   ) : (
     children
   );
 
-  // Render as Link if href is provided
   if ("href" in props && props.href) {
     const { href, ...linkProps } = props;
     return (
@@ -88,7 +125,6 @@ export const Button = ({
     );
   }
 
-  // Render as button
   const buttonProps = props as ButtonAsButton;
   return (
     <button className={classes} disabled={isDisabled} {...buttonProps}>

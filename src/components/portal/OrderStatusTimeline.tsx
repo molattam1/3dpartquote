@@ -45,11 +45,11 @@ export function OrderStatusTimeline({
 
   if (currentStatus === "CANCELLED") {
     return (
-      <div className="flex items-center gap-3 p-4 rounded-xl bg-red-500/10 border border-red-500/20">
-        <XCircle className="w-6 h-6 text-red-400 shrink-0" />
+      <div className="flex items-center gap-3 p-4 rounded-[4px] bg-[#0E0808] border border-[#2A1515]">
+        <XCircle className="w-6 h-6 text-[#CC4444] shrink-0" />
         <div>
-          <p className="text-red-400 font-medium">{t("cancelled")}</p>
-          <p className="text-sm text-red-400/70">{t("cancelledNote")}</p>
+          <p className="text-[#CC4444] font-medium">{t("cancelled")}</p>
+          <p className="text-sm text-[#CC4444]/70">{t("cancelledNote")}</p>
         </div>
       </div>
     );
@@ -63,9 +63,9 @@ export function OrderStatusTimeline({
       <div className="hidden md:block">
         <div className="relative flex items-start justify-between">
           {/* Progress track */}
-          <div className="absolute top-5 left-0 right-0 h-0.5 bg-white/10">
+          <div className="absolute top-5 left-0 right-0 h-0.5 bg-[#1E1E1E]">
             <div
-              className="h-full bg-gradient-to-r from-cyan-500 to-blue-500 transition-all duration-700 ease-out"
+              className="h-full bg-[#EFEFEF] transition-all duration-700 ease-out"
               style={{
                 width:
                   currentIndex >= 0
@@ -95,10 +95,10 @@ export function OrderStatusTimeline({
                     transition-all duration-500
                     ${
                       isCompleted
-                        ? "bg-gradient-to-br from-cyan-500 to-blue-500 text-white shadow-lg shadow-cyan-500/30"
+                        ? "bg-[#EFEFEF] text-[#080808]"
                         : isCurrent
-                          ? "bg-gradient-to-br from-cyan-500 to-blue-500 text-white shadow-lg shadow-cyan-500/40 ring-4 ring-cyan-500/20"
-                          : "bg-white/5 border border-white/10 text-zinc-600"
+                          ? "bg-[#EFEFEF] text-[#080808] outline outline-4 outline-[#404040]"
+                          : "bg-[#151515] border border-[#2A2A2A] text-[#4A4A4A]"
                     }
                   `}
                 >
@@ -108,7 +108,7 @@ export function OrderStatusTimeline({
                     <Icon className="w-5 h-5" />
                   )}
                   {isCurrent && (
-                    <span className="absolute inset-0 rounded-full animate-ping bg-cyan-500/20" />
+                    <span className="absolute inset-0 rounded-full animate-ping bg-[#EFEFEF]/10" />
                   )}
                 </div>
 
@@ -118,10 +118,10 @@ export function OrderStatusTimeline({
                     mt-2.5 text-xs text-center font-medium leading-tight
                     ${
                       isCompleted
-                        ? "text-cyan-400"
+                        ? "text-[#909090]"
                         : isCurrent
-                          ? "text-white"
-                          : "text-zinc-600"
+                          ? "text-[#EFEFEF]"
+                          : "text-[#4A4A4A]"
                     }
                   `}
                 >
@@ -149,10 +149,10 @@ export function OrderStatusTimeline({
                     relative z-10 w-8 h-8 rounded-full flex items-center justify-center shrink-0
                     ${
                       isCompleted
-                        ? "bg-gradient-to-br from-cyan-500 to-blue-500 text-white"
+                        ? "bg-[#EFEFEF] text-[#080808]"
                         : isCurrent
-                          ? "bg-gradient-to-br from-cyan-500 to-blue-500 text-white ring-4 ring-cyan-500/20"
-                          : "bg-white/5 border border-white/10 text-zinc-600"
+                          ? "bg-[#EFEFEF] text-[#080808] outline outline-4 outline-[#404040]"
+                          : "bg-[#151515] border border-[#2A2A2A] text-[#4A4A4A]"
                     }
                   `}
                 >
@@ -167,8 +167,8 @@ export function OrderStatusTimeline({
                   <div
                     className={`w-0.5 h-6 ${
                       isCompleted
-                        ? "bg-gradient-to-b from-cyan-500 to-blue-500"
-                        : "bg-white/10"
+                        ? "bg-[#EFEFEF]"
+                        : "bg-[#1E1E1E]"
                     }`}
                   />
                 )}
@@ -180,10 +180,10 @@ export function OrderStatusTimeline({
                   pt-1.5 text-sm font-medium
                   ${
                     isCompleted
-                      ? "text-cyan-400"
+                      ? "text-[#909090]"
                       : isCurrent
-                        ? "text-white"
-                        : "text-zinc-600"
+                        ? "text-[#EFEFEF]"
+                        : "text-[#4A4A4A]"
                   }
                 `}
               >

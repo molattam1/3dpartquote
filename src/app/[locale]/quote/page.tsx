@@ -116,7 +116,7 @@ const ColorSelector = ({
   unavailableText: string;
 }) => (
   <div>
-    <label className="block text-sm font-medium text-zinc-300 mb-2">
+    <label className="block text-sm font-medium text-[#909090] mb-2">
       {label}
     </label>
     <div className="flex flex-wrap gap-2">
@@ -127,17 +127,17 @@ const ColorSelector = ({
             key={color.value}
             type="button"
             onClick={() => !disabled && onSelect(color.value)}
-            whileHover={disabled ? {} : { scale: 1.1 }}
+            whileHover={disabled ? {} : { scale: 1.05 }}
             whileTap={disabled ? {} : { scale: 0.95 }}
             className={`
-              w-10 h-10 rounded-xl flex items-center justify-center
-              border-2 transition-all duration-200
+              w-10 h-10 rounded-[4px] flex items-center justify-center
+              border-2 transition-all duration-150
               ${
                 disabled
                   ? "border-transparent opacity-30 cursor-not-allowed"
                   : selectedColor === color.value
-                    ? "border-cyan-400 shadow-[0_0_15px_rgba(6,182,212,0.4)]"
-                    : "border-transparent hover:border-white/30"
+                    ? "border-[#EFEFEF]"
+                    : "border-transparent hover:border-[#2A2A2A]"
               }
             `}
             title={
@@ -152,7 +152,7 @@ const ColorSelector = ({
         );
       })}
     </div>
-    <p className="text-xs text-zinc-500 mt-1.5">
+    <p className="text-xs text-[#4A4A4A] mt-1.5">
       {selectedLabel}: {colors.find((c) => c.value === selectedColor)?.label}
     </p>
   </div>
@@ -175,14 +175,14 @@ const QuoteSelect = ({
   isRTL?: boolean;
 }) => (
   <div>
-    <label className="block text-sm font-medium text-zinc-300 mb-1.5">
+    <label className="block text-sm font-medium text-[#909090] mb-1.5">
       {label}
     </label>
     <div className="relative">
       <select
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className={`w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white appearance-none cursor-pointer focus:outline-none focus:ring-2 focus:ring-cyan-500/50 focus:border-cyan-500/50 transition-all duration-200 ${
+        className={`w-full px-4 py-3 rounded-[4px] bg-[#0E0E0E] border border-[#2A2A2A] text-[#EFEFEF] appearance-none cursor-pointer focus:outline-none focus:border-[#404040] transition-colors duration-150 ${
           isRTL ? "pr-4 pl-10 text-right" : "pr-10 pl-4"
         }`}
       >
@@ -191,7 +191,7 @@ const QuoteSelect = ({
             key={option.value}
             value={option.value}
             disabled={option.available === false}
-            className="bg-zinc-900"
+            className="bg-[#0E0E0E]"
           >
             {option.label}
             {option.available === false ? ` (${unavailableText})` : ""}
@@ -201,7 +201,7 @@ const QuoteSelect = ({
 
       {/* Arrow */}
       <ChevronDown
-        className={`absolute top-1/2 w-4 h-4 text-zinc-400 pointer-events-none -translate-y-1/2 ${
+        className={`absolute top-1/2 w-4 h-4 text-[#4A4A4A] pointer-events-none -translate-y-1/2 ${
           isRTL ? "left-4 rotate-180" : "right-4"
         }`}
       />
@@ -229,8 +229,8 @@ const QuoteSlider = ({
 }) => (
   <div>
     <div className="flex items-center justify-between mb-1.5">
-      <label className="block text-sm font-medium text-zinc-300">{label}</label>
-      <span className="text-sm font-medium text-cyan-400">
+      <label className="block text-sm font-medium text-[#909090]">{label}</label>
+      <span className="text-sm font-medium text-[#EFEFEF] font-mono">
         {value}
         {unit}
       </span>
@@ -242,7 +242,7 @@ const QuoteSlider = ({
       min={min}
       max={max}
       step={step}
-      className="w-full h-2 rounded-lg appearance-none cursor-pointer bg-white/10 accent-cyan-500"
+      className="w-full h-1.5 rounded-full appearance-none cursor-pointer bg-[#2A2A2A] accent-[#EFEFEF]"
     />
   </div>
 );
@@ -258,7 +258,7 @@ const QuoteToggle = ({
   onChange: (checked: boolean) => void;
 }) => (
   <div className="flex items-center justify-between">
-    <label className="text-sm font-medium text-zinc-300 cursor-pointer">
+    <label className="text-sm font-medium text-[#909090] cursor-pointer">
       {label}
     </label>
     <button
@@ -268,14 +268,13 @@ const QuoteToggle = ({
       onClick={() => onChange(!checked)}
       className={`
         relative inline-flex h-6 w-11 items-center rounded-full
-        transition-colors duration-200 ease-in-out
-        focus:outline-none focus:ring-2 focus:ring-cyan-500/50 focus:ring-offset-2 focus:ring-offset-zinc-900
-        ${checked ? "bg-linear-to-r from-cyan-500 to-blue-500" : "bg-white/20"}
+        transition-colors duration-150 focus:outline-none
+        ${checked ? "bg-[#EFEFEF]" : "bg-[#2A2A2A]"}
       `}
     >
       <motion.span
         layout
-        className="inline-block h-4 w-4 rounded-full bg-white shadow-lg"
+        className={`inline-block h-4 w-4 rounded-full shadow-sm ${checked ? "bg-[#080808]" : "bg-[#909090]"}`}
         animate={{ x: checked ? 24 : 4 }}
         transition={{ type: "spring", stiffness: 500, damping: 30 }}
       />
@@ -746,23 +745,23 @@ export default function QuotePage() {
     <div className="min-h-screen pt-28 pb-16 px-4 relative overflow-hidden">
       {/* Background Effects */}
       <div className="fixed inset-0 pointer-events-none">
-        <div className="absolute top-1/4 -left-32 w-96 h-96 bg-cyan-500/10 rounded-full blur-[120px]" />
-        <div className="absolute bottom-1/4 -right-32 w-96 h-96 bg-blue-500/10 rounded-full blur-[120px]" />
+        <div className="absolute top-1/4 -left-32 w-96 h-96 bg-white/[0.02] rounded-full blur-[120px]" />
+        <div className="absolute bottom-1/4 -right-32 w-96 h-96 bg-white/[0.02] rounded-full blur-[120px]" />
       </div>
 
       <div className="max-w-6xl mx-auto relative z-10">
         {/* Header */}
         <FadeIn className="mb-8 text-center">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-cyan-500/10 to-blue-500/10 border border-cyan-500/20 mb-4">
-            <Sparkles className="w-4 h-4 text-cyan-400" />
-            <span className="text-sm text-cyan-400 font-medium">
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-[4px] bg-[#0E0E0E] border border-[#2A2A2A] mb-4">
+            <Sparkles className="w-4 h-4 text-[#909090]" />
+            <span className="text-xs text-[#909090] font-medium uppercase tracking-[0.06em]">
               {t("badge")}
             </span>
           </div>
-          <h1 className="text-3xl md:text-4xl font-bold text-white mb-2">
+          <h1 className="text-3xl md:text-4xl font-bold text-[#EFEFEF] mb-2">
             {t("title")}
           </h1>
-          <p className="text-zinc-400 text-base md:text-lg max-w-xl mx-auto">
+          <p className="text-[#909090] text-base md:text-lg max-w-xl mx-auto">
             {t("subtitle")}
           </p>
         </FadeIn>
@@ -773,10 +772,10 @@ export default function QuotePage() {
             {/* File Selection */}
             <FadeIn delay={0.1}>
               <div
-                className={`rounded-2xl border border-white/10 bg-white/[0.02] backdrop-blur-sm p-5 md:p-6 ${showFileSelector ? "relative z-20 overflow-visible" : ""}`}
+                className={`rounded-[6px] border border-[#1E1E1E] bg-[#0E0E0E] p-5 md:p-6 ${showFileSelector ? "relative z-20 overflow-visible" : ""}`}
               >
-                <h2 className="text-sm font-semibold text-white mb-4 flex items-center gap-2">
-                  <FileText className="w-4 h-4 text-cyan-400" />
+                <h2 className="text-sm font-semibold text-[#EFEFEF] mb-4 flex items-center gap-2">
+                  <FileText className="w-4 h-4 text-[#909090]" />
                   {t("sections.file")}
                 </h2>
 
@@ -784,17 +783,17 @@ export default function QuotePage() {
                   <motion.div
                     initial={{ opacity: 0, scale: 0.95 }}
                     animate={{ opacity: 1, scale: 1 }}
-                    className="flex items-center justify-between p-4 rounded-xl border border-cyan-500/20 bg-gradient-to-r from-cyan-500/5 to-blue-500/5"
+                    className="flex items-center justify-between p-4 rounded-[4px] border border-[#2A2A2A] bg-[#151515]"
                   >
                     <div className="flex items-center gap-3 min-w-0">
-                      <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-cyan-500/20 to-blue-500/20 flex items-center justify-center">
-                        <FileText className="w-5 h-5 text-cyan-400" />
+                      <div className="w-10 h-10 rounded-[3px] bg-[#1E1E1E] border border-[#2A2A2A] flex items-center justify-center">
+                        <FileText className="w-5 h-5 text-[#909090]" />
                       </div>
                       <div className="min-w-0">
-                        <p className="text-white text-sm font-medium truncate">
+                        <p className="text-[#EFEFEF] text-sm font-medium truncate">
                           {file?.name ?? selectedFileName}
                         </p>
-                        <p className="text-xs text-zinc-500">
+                        <p className="text-xs text-[#4A4A4A]">
                           {file
                             ? formatFileSize(file.size)
                             : t("file.fromLibrary")}
@@ -805,7 +804,7 @@ export default function QuotePage() {
                       whileHover={{ scale: 1.1 }}
                       whileTap={{ scale: 0.9 }}
                       onClick={removeFile}
-                      className="p-2 rounded-lg text-zinc-400 hover:text-white hover:bg-white/10 transition-colors"
+                      className="p-2 rounded-[3px] text-[#4A4A4A] hover:text-[#EFEFEF] hover:bg-[#1E1E1E] transition-colors"
                     >
                       <X className="w-4 h-4" />
                     </motion.button>
@@ -819,11 +818,11 @@ export default function QuotePage() {
                       onClick={() => inputRef.current?.click()}
                       whileHover={{ scale: 1.01 }}
                       className={`
-                        relative border-2 border-dashed rounded-xl p-8 text-center cursor-pointer transition-all duration-300
+                        relative border-2 border-dashed rounded-[6px] p-8 text-center cursor-pointer transition-all duration-150
                         ${
                           isDragging
-                            ? "border-cyan-400 bg-cyan-500/10"
-                            : "border-white/10 hover:border-cyan-500/50 hover:bg-white/[0.02]"
+                            ? "border-[#EFEFEF] bg-white/[0.03]"
+                            : "border-[#2A2A2A] hover:border-[#404040] hover:bg-[#151515]"
                         }
                       `}
                     >
@@ -836,14 +835,14 @@ export default function QuotePage() {
                       />
                       <motion.div
                         animate={isDragging ? { scale: 1.1, y: -5 } : {}}
-                        className="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-cyan-500/20 to-blue-500/20 flex items-center justify-center"
+                        className="w-16 h-16 mx-auto mb-4 rounded-[4px] bg-[#151515] border border-[#2A2A2A] flex items-center justify-center"
                       >
-                        <Upload className="w-8 h-8 text-cyan-400" />
+                        <Upload className="w-8 h-8 text-[#909090]" />
                       </motion.div>
-                      <p className="text-white font-medium mb-1">
+                      <p className="text-[#EFEFEF] font-medium mb-1">
                         {isDragging ? t("file.dropHere") : t("file.dragDrop")}
                       </p>
-                      <p className="text-sm text-zinc-500">
+                      <p className="text-sm text-[#4A4A4A]">
                         {t("file.orBrowse")}
                       </p>
                     </motion.div>
@@ -854,7 +853,7 @@ export default function QuotePage() {
                           whileHover={{ scale: 1.01 }}
                           whileTap={{ scale: 0.99 }}
                           onClick={() => setShowFileSelector(!showFileSelector)}
-                          className="w-full flex items-center justify-center gap-2 p-3 rounded-xl border border-white/10 text-zinc-400 hover:text-white hover:border-cyan-500/30 hover:bg-white/[0.02] transition-all text-sm"
+                          className="w-full flex items-center justify-center gap-2 p-3 rounded-[4px] border border-[#2A2A2A] text-[#4A4A4A] hover:text-[#EFEFEF] hover:border-[#404040] hover:bg-[#151515] transition-all duration-150 text-sm"
                         >
                           <FolderOpen className="w-4 h-4" />
                           <span>
@@ -868,23 +867,23 @@ export default function QuotePage() {
                               initial={{ opacity: 0, y: -10 }}
                               animate={{ opacity: 1, y: 0 }}
                               exit={{ opacity: 0, y: -10 }}
-                              className="absolute top-full left-0 right-0 mt-2 max-h-48 overflow-y-auto rounded-xl bg-zinc-900/95 backdrop-blur-xl border border-white/10 shadow-2xl z-50"
+                              className="absolute top-full left-0 right-0 mt-2 max-h-48 overflow-y-auto rounded-[4px] bg-[#0E0E0E] border border-[#2A2A2A] shadow-[0_8px_32px_rgba(0,0,0,0.6)] z-50"
                             >
                               {userFiles.map((userFile) => (
                                 <motion.button
                                   key={userFile.id}
                                   whileHover={{
-                                    backgroundColor: "rgba(255,255,255,0.05)",
+                                    backgroundColor: "#151515",
                                   }}
                                   onClick={() => handleSelectUserFile(userFile)}
                                   className="w-full flex items-center gap-3 p-3 transition-colors text-left"
                                 >
-                                  <FileText className="w-4 h-4 text-zinc-500 shrink-0" />
+                                  <FileText className="w-4 h-4 text-[#4A4A4A] shrink-0" />
                                   <div className="min-w-0 flex-1">
-                                    <p className="text-white text-sm truncate">
+                                    <p className="text-[#EFEFEF] text-sm truncate">
                                       {userFile.originalName}
                                     </p>
-                                    <p className="text-xs text-zinc-500">
+                                    <p className="text-xs text-[#4A4A4A]">
                                       {formatFileSize(userFile.size)}
                                     </p>
                                   </div>
@@ -899,10 +898,10 @@ export default function QuotePage() {
                     {session?.user &&
                       userFiles.length === 0 &&
                       !isLoadingFiles && (
-                        <p className="text-center text-xs text-zinc-500">
+                        <p className="text-center text-xs text-[#4A4A4A]">
                           <LocaleLink
                             href="/portal/files"
-                            className="text-cyan-400 hover:text-cyan-300 underline underline-offset-2"
+                            className="text-[#909090] hover:text-[#EFEFEF] underline underline-offset-2 transition-colors"
                           >
                             {t("file.uploadToLibrary")}
                           </LocaleLink>
@@ -915,9 +914,9 @@ export default function QuotePage() {
 
             {/* Print Settings */}
             <FadeIn delay={0.2}>
-              <div className="rounded-2xl border border-white/10 bg-white/[0.02] backdrop-blur-sm p-5 md:p-6">
-                <h2 className="text-sm font-semibold text-white mb-4 flex items-center gap-2">
-                  <Layers className="w-4 h-4 text-cyan-400" />
+              <div className="rounded-[6px] border border-[#1E1E1E] bg-[#0E0E0E] p-5 md:p-6">
+                <h2 className="text-sm font-semibold text-[#EFEFEF] mb-4 flex items-center gap-2">
+                  <Layers className="w-4 h-4 text-[#909090]" />
                   {t("sections.settings")}
                 </h2>
 
@@ -994,10 +993,10 @@ export default function QuotePage() {
                   initial={{ opacity: 0, y: -10 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -10 }}
-                  className="p-4 rounded-xl border border-red-500/20 bg-red-500/10 flex items-start gap-3"
+                  className="p-4 rounded-[4px] border border-[#2A1515] bg-[#100808] flex items-start gap-3"
                 >
-                  <AlertCircle className="w-5 h-5 text-red-400 shrink-0 mt-0.5" />
-                  <p className="text-sm text-red-300">{error}</p>
+                  <AlertCircle className="w-5 h-5 text-[#CC4444] shrink-0 mt-0.5" />
+                  <p className="text-sm text-[#CC4444]">{error}</p>
                 </motion.div>
               )}
             </AnimatePresence>
@@ -1009,10 +1008,10 @@ export default function QuotePage() {
                 <motion.div
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
-                  className="p-3 rounded-xl border border-yellow-500/20 bg-yellow-500/10 flex items-center gap-2"
+                  className="p-3 rounded-[4px] border border-[#2A2A2A] bg-[#151515] flex items-center gap-2"
                 >
-                  <Timer className="w-4 h-4 text-yellow-400" />
-                  <span className="text-sm text-yellow-300">
+                  <Timer className="w-4 h-4 text-[#909090]" />
+                  <span className="text-sm text-[#909090]">
                     {t("status.quotesRemaining", {
                       count: rateLimitInfo.remaining,
                     })}
@@ -1024,10 +1023,10 @@ export default function QuotePage() {
               <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
-                className="p-3 rounded-xl border border-white/10 bg-white/[0.02] flex items-center gap-2"
+                className="p-3 rounded-[4px] border border-[#2A2A2A] bg-[#0E0E0E] flex items-center gap-2"
               >
-                <Timer className="w-4 h-4 text-zinc-400" />
-                <span className="text-sm text-zinc-400">
+                <Timer className="w-4 h-4 text-[#4A4A4A]" />
+                <span className="text-sm text-[#4A4A4A]">
                   {t("status.pleaseWait", { seconds: rateLimitCountdown })}
                 </span>
               </motion.div>
@@ -1037,14 +1036,14 @@ export default function QuotePage() {
               <motion.div
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="p-5 rounded-xl border border-cyan-500/20 bg-gradient-to-r from-cyan-500/10 to-blue-500/10 text-center"
+                className="p-5 rounded-[4px] border border-[#2A2A2A] bg-[#0E0E0E] text-center"
               >
-                <p className="text-sm text-zinc-300 mb-3">
+                <p className="text-sm text-[#909090] mb-3">
                   {t("status.signInForMore")}
                 </p>
                 <LocaleLink
                   href="/signin"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-500 text-white text-sm font-medium hover:shadow-lg hover:shadow-cyan-500/25 transition-all"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-[4px] bg-[#EFEFEF] text-[#080808] text-sm font-medium hover:bg-[#E8E8E8] transition-colors duration-150"
                 >
                   {t("actions.signIn")}
                 </LocaleLink>
@@ -1057,19 +1056,19 @@ export default function QuotePage() {
                 <motion.div
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
-                  className="w-full p-4 rounded-xl bg-gradient-to-r from-cyan-500/10 to-blue-500/10 border border-cyan-500/20"
+                  className="w-full p-4 rounded-[4px] bg-[#0E0E0E] border border-[#2A2A2A]"
                 >
                   {/* Progress bar */}
-                  <div className="relative h-2 bg-white/10 rounded-full overflow-hidden mb-3">
+                  <div className="relative h-1.5 bg-[#1E1E1E] rounded-full overflow-hidden mb-3">
                     <motion.div
-                      className="absolute inset-y-0 left-0 bg-gradient-to-r from-cyan-500 to-blue-500 rounded-full"
+                      className="absolute inset-y-0 left-0 bg-[#EFEFEF] rounded-full"
                       initial={{ width: 0 }}
                       animate={{ width: `${analysisProgress}%` }}
                       transition={{ duration: 0.3, ease: "easeOut" }}
                     />
                     {/* Shimmer effect */}
                     <motion.div
-                      className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent"
+                      className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent"
                       animate={{ x: ["-100%", "100%"] }}
                       transition={{
                         duration: 1.5,
@@ -1088,13 +1087,13 @@ export default function QuotePage() {
                           repeat: Infinity,
                           ease: "linear",
                         }}
-                        className="w-4 h-4 border-2 border-cyan-400/30 border-t-cyan-400 rounded-full"
+                        className="w-4 h-4 border-2 border-[#2A2A2A] border-t-[#EFEFEF] rounded-full"
                       />
-                      <span className="text-sm text-zinc-300">
+                      <span className="text-sm text-[#909090]">
                         {analysisStage}
                       </span>
                     </div>
-                    <span className="text-sm font-medium text-cyan-400">
+                    <span className="text-sm font-medium text-[#EFEFEF] font-mono">
                       {analysisProgress}%
                     </span>
                   </div>
@@ -1110,14 +1109,14 @@ export default function QuotePage() {
                     (!session?.user && freeQuoteUsed)
                   }
                   className={`
-                    w-full py-4 rounded-xl font-semibold text-white transition-all duration-300
+                    w-full py-4 rounded-[4px] font-semibold transition-all duration-150
                     flex items-center justify-center gap-2
                     ${
                       (!file && !selectedFileId) ||
                       rateLimitCountdown > 0 ||
                       (!session?.user && freeQuoteUsed)
-                        ? "bg-zinc-800 cursor-not-allowed opacity-50"
-                        : "bg-gradient-to-r from-cyan-500 to-blue-500 hover:shadow-lg hover:shadow-cyan-500/25"
+                        ? "bg-[#151515] text-[#4A4A4A] cursor-not-allowed border border-[#2A2A2A]"
+                        : "bg-[#EFEFEF] text-[#080808] hover:bg-[#E8E8E8] active:scale-[0.98]"
                     }
                   `}
                 >
@@ -1136,11 +1135,11 @@ export default function QuotePage() {
             </FadeIn>
 
             {!session?.user && !freeQuoteUsed && !result && (
-              <p className="text-center text-xs text-zinc-500">
+              <p className="text-center text-xs text-[#4A4A4A]">
                 {t("status.freeQuoteAvailable")}{" "}
                 <LocaleLink
                   href="/signin"
-                  className="text-cyan-400 hover:text-cyan-300 underline underline-offset-2"
+                  className="text-[#909090] hover:text-[#EFEFEF] underline underline-offset-2 transition-colors"
                 >
                   {t("actions.signIn")}
                 </LocaleLink>{" "}
@@ -1151,11 +1150,11 @@ export default function QuotePage() {
 
           {/* Right Column - Quote Results */}
           <FadeIn delay={0.2} className="lg:sticky lg:top-28 lg:self-start">
-            <div className="rounded-2xl border border-white/10 bg-white/[0.02] backdrop-blur-sm overflow-hidden">
+            <div className="rounded-[6px] border border-[#1E1E1E] bg-[#0E0E0E] overflow-hidden">
               {/* Header */}
-              <div className="p-4 md:p-5 border-b border-white/10 flex items-center justify-between bg-gradient-to-r from-cyan-500/5 to-blue-500/5">
-                <h2 className="text-sm font-semibold text-white flex items-center gap-2">
-                  <Box className="w-4 h-4 text-cyan-400" />
+              <div className="p-4 md:p-5 border-b border-[#1E1E1E] flex items-center justify-between">
+                <h2 className="text-sm font-semibold text-[#EFEFEF] flex items-center gap-2">
+                  <Box className="w-4 h-4 text-[#909090]" />
                   {t("results.title")}
                 </h2>
                 {session?.user && data && (
@@ -1164,12 +1163,12 @@ export default function QuotePage() {
                     whileTap={{ scale: 0.95 }}
                     onClick={handleSaveQuote}
                     disabled={isSaved || isSaving}
-                    className="text-xs text-zinc-400 hover:text-cyan-400 transition-colors disabled:opacity-50 flex items-center gap-1.5 px-3 py-1.5 rounded-lg hover:bg-white/5"
+                    className="text-xs text-[#4A4A4A] hover:text-[#EFEFEF] transition-colors disabled:opacity-50 flex items-center gap-1.5 px-3 py-1.5 rounded-[3px] hover:bg-[#151515]"
                   >
                     {isSaved ? (
                       <>
-                        <Check className="w-3.5 h-3.5 text-green-400" />
-                        <span className="text-green-400">
+                        <Check className="w-3.5 h-3.5 text-[#EFEFEF]" />
+                        <span className="text-[#EFEFEF]">
                           {t("actions.saved")}
                         </span>
                       </>
@@ -1194,17 +1193,17 @@ export default function QuotePage() {
                     className="space-y-5"
                   >
                     {/* Price */}
-                    <div className="text-center py-6 rounded-xl bg-gradient-to-br from-cyan-500/10 to-blue-500/10 border border-cyan-500/20">
-                      <p className="text-xs text-zinc-400 mb-1 uppercase tracking-wider">
+                    <div className="text-center py-6 rounded-[4px] bg-[#151515] border border-[#2A2A2A]">
+                      <p className="text-xs text-[#4A4A4A] mb-1 uppercase tracking-[0.08em]">
                         {t("results.estimatedPrice")}
                       </p>
                       <motion.p
                         initial={{ scale: 0.5 }}
                         animate={{ scale: 1 }}
-                        className="text-5xl font-bold bg-gradient-to-r from-white to-cyan-200 bg-clip-text text-transparent"
+                        className="text-5xl font-bold text-[#EFEFEF] font-mono tracking-[-0.04em]"
                       >
                         {data.quoted_price_egp.toFixed(0)}
-                        <span className="text-xl text-zinc-400 ml-1 font-normal">
+                        <span className="text-xl text-[#4A4A4A] ms-1 font-normal font-sans">
                           EGP
                         </span>
                       </motion.p>
@@ -1217,19 +1216,19 @@ export default function QuotePage() {
                       onClick={handleAddToCart}
                       disabled={addedToCart}
                       className={`
-                        w-full py-3.5 rounded-xl font-semibold text-white transition-all duration-300
+                        w-full py-3.5 rounded-[4px] font-semibold transition-all duration-150
                         flex items-center justify-center gap-2.5 text-base
                         ${
                           addedToCart
-                            ? "bg-green-500/20 border border-green-500/30"
-                            : "bg-gradient-to-r from-cyan-500 to-blue-500 hover:shadow-lg hover:shadow-cyan-500/25"
+                            ? "bg-[#151515] border border-[#2A2A2A] text-[#EFEFEF]"
+                            : "bg-[#EFEFEF] text-[#080808] hover:bg-[#E8E8E8] active:scale-[0.98]"
                         }
                       `}
                     >
                       {addedToCart ? (
                         <>
-                          <Check className="w-5 h-5 text-green-400" />
-                          <span className="text-green-400">
+                          <Check className="w-5 h-5 text-[#EFEFEF]" />
+                          <span className="text-[#EFEFEF]">
                             {t("actions.addedToCart")}
                           </span>
                         </>
@@ -1245,30 +1244,30 @@ export default function QuotePage() {
                     <div className="grid grid-cols-2 gap-3">
                       <motion.div
                         whileHover={{ scale: 1.02 }}
-                        className="p-4 rounded-xl bg-white/[0.03] border border-white/5"
+                        className="p-4 rounded-[4px] bg-[#151515] border border-[#2A2A2A]"
                       >
                         <div className="flex items-center gap-2 mb-1">
-                          <Clock className="w-3.5 h-3.5 text-cyan-400" />
-                          <p className="text-xs text-zinc-500">
+                          <Clock className="w-3.5 h-3.5 text-[#4A4A4A]" />
+                          <p className="text-xs text-[#4A4A4A]">
                             {t("results.printTime")}
                           </p>
                         </div>
-                        <p className="text-sm font-semibold text-white">
+                        <p className="text-sm font-semibold text-[#EFEFEF] font-mono">
                           {data.estimated_print_time_formatted ||
                             formatTime(data.estimated_print_time_hours)}
                         </p>
                       </motion.div>
                       <motion.div
                         whileHover={{ scale: 1.02 }}
-                        className="p-4 rounded-xl bg-white/[0.03] border border-white/5"
+                        className="p-4 rounded-[4px] bg-[#151515] border border-[#2A2A2A]"
                       >
                         <div className="flex items-center gap-2 mb-1">
-                          <Box className="w-3.5 h-3.5 text-cyan-400" />
-                          <p className="text-xs text-zinc-500">
+                          <Box className="w-3.5 h-3.5 text-[#4A4A4A]" />
+                          <p className="text-xs text-[#4A4A4A]">
                             {t("results.material")}
                           </p>
                         </div>
-                        <p className="text-sm font-semibold text-white">
+                        <p className="text-sm font-semibold text-[#EFEFEF] font-mono">
                           {data.estimated_filament_weight_g.toFixed(0)}g{" "}
                           {data.print_settings.material}
                         </p>
@@ -1278,29 +1277,29 @@ export default function QuotePage() {
                     {/* Trust Signals */}
                     <div className="space-y-3 pt-1">
                       {/* Quality Guarantee */}
-                      <div className="flex items-center gap-3 p-3 rounded-xl bg-green-500/5 border border-green-500/10">
-                        <Shield className="w-5 h-5 text-green-400 shrink-0" />
-                        <p className="text-xs text-green-300/90">
+                      <div className="flex items-center gap-3 p-3 rounded-[4px] bg-[#0E0E0E] border border-[#2A2A2A]">
+                        <Shield className="w-5 h-5 text-[#EFEFEF] shrink-0" />
+                        <p className="text-xs text-[#909090]">
                           {t("results.qualityGuarantee")}
                         </p>
                       </div>
 
                       {/* Delivery */}
-                      <div className="flex items-center gap-3 p-3 rounded-xl bg-white/[0.02] border border-white/5">
-                        <Truck className="w-5 h-5 text-cyan-400 shrink-0" />
+                      <div className="flex items-center gap-3 p-3 rounded-[4px] bg-[#0E0E0E] border border-[#1E1E1E]">
+                        <Truck className="w-5 h-5 text-[#909090] shrink-0" />
                         <div>
-                          <p className="text-xs font-medium text-white">
+                          <p className="text-xs font-medium text-[#EFEFEF]">
                             {t("results.delivery")}
                           </p>
-                          <p className="text-xs text-zinc-500">
+                          <p className="text-xs text-[#4A4A4A]">
                             {t("results.deliveryNote")}
                           </p>
                         </div>
                       </div>
 
                       {/* What's Included */}
-                      <div className="p-3 rounded-xl bg-white/[0.02] border border-white/5">
-                        <p className="text-xs font-medium text-zinc-400 mb-2 uppercase tracking-wider">
+                      <div className="p-3 rounded-[4px] bg-[#0E0E0E] border border-[#1E1E1E]">
+                        <p className="text-xs font-medium text-[#4A4A4A] mb-2 uppercase tracking-[0.06em]">
                           {t("results.includes")}
                         </p>
                         <div className="space-y-1.5">
@@ -1311,8 +1310,8 @@ export default function QuotePage() {
                             t("results.includesSupport"),
                           ].map((item, i) => (
                             <div key={i} className="flex items-center gap-2">
-                              <CheckCircle2 className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
-                              <span className="text-xs text-zinc-300">
+                              <CheckCircle2 className="w-3.5 h-3.5 text-[#909090] shrink-0" />
+                              <span className="text-xs text-[#909090]">
                                 {item}
                               </span>
                             </div>
@@ -1326,7 +1325,7 @@ export default function QuotePage() {
                       (data.has_errors && data.error_messages.length > 0)) && (
                       <div className="space-y-2">
                         {!data.is_manifold && (
-                          <div className="p-3 rounded-xl text-xs text-yellow-300 bg-yellow-500/10 border border-yellow-500/20 flex items-start gap-2">
+                          <div className="p-3 rounded-[4px] text-xs text-[#909090] bg-[#151515] border border-[#2A2A2A] flex items-start gap-2">
                             <AlertCircle className="w-4 h-4 mt-0.5 shrink-0" />
                             <span>{t("warnings.nonManifold")}</span>
                           </div>
@@ -1335,7 +1334,7 @@ export default function QuotePage() {
                           data.error_messages.map((msg, i) => (
                             <div
                               key={i}
-                              className="p-3 rounded-xl text-xs text-yellow-300 bg-yellow-500/10 border border-yellow-500/20 flex items-start gap-2"
+                              className="p-3 rounded-[4px] text-xs text-[#909090] bg-[#151515] border border-[#2A2A2A] flex items-start gap-2"
                             >
                               <AlertCircle className="w-4 h-4 mt-0.5 shrink-0" />
                               <span>{msg}</span>
@@ -1346,10 +1345,10 @@ export default function QuotePage() {
 
                     {/* Sign in prompt */}
                     {!session?.user && (
-                      <p className="text-xs text-zinc-500 text-center">
+                      <p className="text-xs text-[#4A4A4A] text-center">
                         <LocaleLink
                           href="/signin"
-                          className="text-cyan-400 hover:text-cyan-300 underline underline-offset-2"
+                          className="text-[#909090] hover:text-[#EFEFEF] underline underline-offset-2 transition-colors"
                         >
                           {t("actions.signIn")}
                         </LocaleLink>{" "}
@@ -1369,11 +1368,11 @@ export default function QuotePage() {
                         repeat: Infinity,
                         ease: "easeInOut",
                       }}
-                      className="w-20 h-20 rounded-2xl bg-gradient-to-br from-cyan-500/10 to-blue-500/10 mx-auto mb-4 flex items-center justify-center"
+                      className="w-20 h-20 rounded-[6px] bg-[#151515] border border-[#2A2A2A] mx-auto mb-4 flex items-center justify-center"
                     >
-                      <Box className="w-8 h-8 text-zinc-600" />
+                      <Box className="w-8 h-8 text-[#2A2A2A]" />
                     </motion.div>
-                    <p className="text-sm text-zinc-500">
+                    <p className="text-sm text-[#4A4A4A]">
                       {isAnalyzing
                         ? t("status.analyzing")
                         : t("status.uploadToStart")}

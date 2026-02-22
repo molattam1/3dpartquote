@@ -20,10 +20,10 @@ const NavLink: React.FC<{
     <LocaleLink
       href={href}
       onClick={onClick}
-      className="relative whitespace-nowrap text-zinc-400 hover:text-white transition-colors duration-300 py-2 group text-sm tracking-wide font-light"
+      className="relative whitespace-nowrap text-[#909090] hover:text-[#EFEFEF] transition-colors duration-150 py-2 group text-sm tracking-wide font-light"
     >
       {children}
-      <span className="absolute bottom-0 left-0 w-0 h-[1px] bg-gradient-to-r from-cyan-400 to-blue-400 transition-all duration-300 group-hover:w-full" />
+      <span className="absolute bottom-0 start-0 w-0 h-[1px] bg-[#EFEFEF] transition-all duration-200 group-hover:w-full" />
     </LocaleLink>
   );
 };
@@ -36,15 +36,15 @@ const MobileNavLink: React.FC<{
 }> = ({ href, children, onClick, delay }) => {
   return (
     <motion.div
-      initial={{ opacity: 0, x: -20 }}
+      initial={{ opacity: 0, x: -16 }}
       animate={{ opacity: 1, x: 0 }}
-      exit={{ opacity: 0, x: -20 }}
-      transition={{ duration: 0.3, delay }}
+      exit={{ opacity: 0, x: -16 }}
+      transition={{ duration: 0.25, delay, ease: [0.2, 0, 0, 1] }}
     >
       <LocaleLink
         href={href}
         onClick={onClick}
-        className="block px-4 py-3 text-zinc-300 hover:text-white hover:bg-white/5 rounded-lg transition-all duration-300 text-base font-light tracking-wide"
+        className="block px-4 py-3 text-[#909090] hover:text-[#EFEFEF] hover:bg-[#151515] rounded-[4px] transition-all duration-150 text-base font-light tracking-wide"
       >
         {children}
       </LocaleLink>
@@ -61,7 +61,6 @@ export const Header: React.FC = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
 
-  // Handle scroll effect
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 20);
@@ -70,7 +69,6 @@ export const Header: React.FC = () => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Close menu on escape
   useEffect(() => {
     const handleEscape = (e: KeyboardEvent) => {
       if (e.key === "Escape") setIsMenuOpen(false);
@@ -79,7 +77,6 @@ export const Header: React.FC = () => {
     return () => window.removeEventListener("keydown", handleEscape);
   }, []);
 
-  // Prevent body scroll when menu is open
   useEffect(() => {
     if (isMenuOpen) {
       document.body.style.overflow = "hidden";
@@ -103,41 +100,22 @@ export const Header: React.FC = () => {
       <motion.div
         initial={{ y: -100, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.6, ease: [0.25, 0.4, 0.25, 1] }}
+        transition={{ duration: 0.5, ease: [0.2, 0, 0, 1] }}
         className="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[95%] max-w-5xl"
       >
         <header
-          className={`relative flex items-center justify-between px-6 lg:px-8 py-3 rounded-2xl transition-all duration-500 ${
+          className={`relative flex items-center justify-between px-6 lg:px-8 py-3 rounded-[8px] transition-all duration-300 ${
             isScrolled
-              ? "bg-[#0a0f18]/90 backdrop-blur-2xl border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.5),0_0_0_1px_rgba(6,182,212,0.1)]"
-              : "bg-white/5 backdrop-blur-2xl border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.4),inset_0_1px_0_rgba(255,255,255,0.1)]"
+              ? "bg-[#080808]/95 border border-[#2A2A2A] shadow-[0_8px_32px_rgba(0,0,0,0.6)]"
+              : "bg-[#080808]/70 border border-[#1E1E1E] shadow-[0_4px_16px_rgba(0,0,0,0.4)]"
           }`}
         >
-          {/* Animated border gradient */}
-          <div className="absolute inset-0 rounded-2xl overflow-hidden pointer-events-none">
-            <motion.div
-              className="absolute inset-0 opacity-0 hover:opacity-100 transition-opacity duration-500"
-              style={{
-                background:
-                  "linear-gradient(90deg, transparent, rgba(6,182,212,0.1), transparent)",
-              }}
-              animate={{
-                x: ["-100%", "100%"],
-              }}
-              transition={{
-                duration: 3,
-                repeat: Infinity,
-                ease: "linear",
-              }}
-            />
-          </div>
-
           {/* Logo */}
           <LocaleLink
             href="/"
             className="relative z-10 group flex items-center gap-2"
           >
-            <span className="text-lg font-bold bg-gradient-to-r from-white via-cyan-200 to-white bg-clip-text text-transparent">
+            <span className="text-lg font-bold tracking-[-0.03em] text-[#EFEFEF]">
               thecybernav
             </span>
           </LocaleLink>
@@ -151,11 +129,11 @@ export const Header: React.FC = () => {
             ))}
           </nav>
 
-          {/* Mobile Menu Button - Center */}
+          {/* Mobile Menu Button */}
           <motion.button
             whileTap={{ scale: 0.95 }}
             onClick={() => setIsMenuOpen(!isMenuOpen)}
-            className="lg:hidden relative z-10 p-2 rounded-xl bg-white/5 border border-white/10 text-white hover:bg-white/10 transition-colors"
+            className="lg:hidden relative z-10 p-2 rounded-[4px] bg-[#0E0E0E] border border-[#2A2A2A] text-[#909090] hover:text-[#EFEFEF] hover:border-[#404040] transition-all duration-150"
             aria-label="Toggle menu"
           >
             <AnimatePresence mode="wait">
@@ -165,7 +143,7 @@ export const Header: React.FC = () => {
                   initial={{ rotate: -90, opacity: 0 }}
                   animate={{ rotate: 0, opacity: 1 }}
                   exit={{ rotate: 90, opacity: 0 }}
-                  transition={{ duration: 0.2 }}
+                  transition={{ duration: 0.15 }}
                 >
                   <X className="w-5 h-5" />
                 </motion.div>
@@ -175,7 +153,7 @@ export const Header: React.FC = () => {
                   initial={{ rotate: 90, opacity: 0 }}
                   animate={{ rotate: 0, opacity: 1 }}
                   exit={{ rotate: -90, opacity: 0 }}
-                  transition={{ duration: 0.2 }}
+                  transition={{ duration: 0.15 }}
                 >
                   <Menu className="w-5 h-5" />
                 </motion.div>
@@ -183,21 +161,20 @@ export const Header: React.FC = () => {
             </AnimatePresence>
           </motion.button>
 
-          {/* Right Section: Account & Locale */}
+          {/* Right Section */}
           <div className="hidden lg:flex items-center gap-6">
-            {/* Account Section */}
             <div className="flex items-center gap-3">
               {/* Cart Icon */}
               <LocaleLink
                 href="/portal/cart"
-                className="relative flex items-center justify-center w-9 h-9 rounded-xl bg-white/5 border border-white/10 text-zinc-400 hover:text-white hover:border-cyan-500/30 hover:bg-white/10 transition-all duration-300"
+                className="relative flex items-center justify-center w-9 h-9 rounded-[4px] bg-[#0E0E0E] border border-[#2A2A2A] text-[#909090] hover:text-[#EFEFEF] hover:border-[#404040] transition-all duration-150"
               >
-                <ShoppingBag className="w-4.5 h-4.5" />
+                <ShoppingBag className="w-4 h-4" />
                 {totalItems > 0 && (
                   <motion.span
                     initial={{ scale: 0 }}
                     animate={{ scale: 1 }}
-                    className="absolute -top-1.5 -end-1.5 bg-gradient-to-r from-cyan-500 to-blue-500 text-white text-[10px] font-bold rounded-full min-w-[18px] h-[18px] flex items-center justify-center px-1 shadow-lg shadow-cyan-500/30"
+                    className="absolute -top-1.5 -end-1.5 bg-[#EFEFEF] text-[#080808] text-[10px] font-bold rounded-full min-w-[18px] h-[18px] flex items-center justify-center px-1"
                   >
                     {totalItems > 9 ? "9+" : totalItems}
                   </motion.span>
@@ -207,7 +184,7 @@ export const Header: React.FC = () => {
               {isAuthenticated ? (
                 <LocaleLink
                   href="/portal/dashboard"
-                  className="flex items-center justify-center w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-500/20 to-blue-500/20 border border-cyan-500/20 overflow-hidden transition-all duration-300 hover:border-cyan-400/50 hover:shadow-[0_0_20px_rgba(6,182,212,0.3)]"
+                  className="flex items-center justify-center w-9 h-9 rounded-[4px] bg-[#151515] border border-[#2A2A2A] overflow-hidden transition-all duration-150 hover:border-[#404040]"
                 >
                   {session?.user?.image ? (
                     <Image
@@ -218,7 +195,7 @@ export const Header: React.FC = () => {
                       className="w-full h-full object-cover"
                     />
                   ) : (
-                    <span className="text-cyan-400 text-sm font-semibold">
+                    <span className="text-[#EFEFEF] text-sm font-semibold">
                       {session?.user?.name?.charAt(0).toUpperCase() || "U"}
                     </span>
                   )}
@@ -226,7 +203,7 @@ export const Header: React.FC = () => {
               ) : (
                 <LocaleLink
                   href="/signin"
-                  className="px-4 py-2 text-sm font-medium rounded-xl bg-gradient-to-r from-cyan-500 to-blue-500 text-white shadow-lg shadow-cyan-500/25 hover:shadow-cyan-500/40 transition-all duration-300 hover:scale-105"
+                  className="px-4 py-2 text-sm font-medium rounded-[4px] bg-[#EFEFEF] text-[#080808] border border-[#EFEFEF] hover:bg-[#E8E8E8] hover:border-[#E8E8E8] transition-all duration-150 tracking-[0.02em]"
                 >
                   {headerT("signIn")}
                 </LocaleLink>
@@ -234,48 +211,43 @@ export const Header: React.FC = () => {
             </div>
 
             {/* Divider */}
-            <div className="w-px h-6 bg-gradient-to-b from-transparent via-white/20 to-transparent" />
+            <div className="w-px h-5 bg-[#1E1E1E]" />
 
-            {/* Locale Switcher */}
             <LocaleSwitcher />
           </div>
         </header>
       </motion.div>
 
-      {/* Mobile Menu Overlay */}
+      {/* Mobile Menu */}
       <AnimatePresence>
         {isMenuOpen && (
           <>
-            {/* Backdrop */}
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.3 }}
+              transition={{ duration: 0.2 }}
               onClick={() => setIsMenuOpen(false)}
-              className="fixed inset-0 z-40 bg-black/60 backdrop-blur-sm lg:hidden"
+              className="fixed inset-0 z-40 bg-[#080808]/80 lg:hidden"
             />
 
-            {/* Menu Panel */}
             <motion.div
-              initial={{ opacity: 0, y: -20, scale: 0.95 }}
+              initial={{ opacity: 0, y: -12, scale: 0.97 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: -20, scale: 0.95 }}
-              transition={{ duration: 0.3, ease: [0.25, 0.4, 0.25, 1] }}
+              exit={{ opacity: 0, y: -12, scale: 0.97 }}
+              transition={{ duration: 0.2, ease: [0.2, 0, 0, 1] }}
               className="fixed top-24 left-1/2 -translate-x-1/2 z-50 w-[90%] max-w-sm lg:hidden"
             >
-              <div className="relative overflow-hidden rounded-2xl bg-[#0a0f18]/95 backdrop-blur-2xl border border-white/10 shadow-[0_20px_60px_rgba(0,0,0,0.5),0_0_0_1px_rgba(6,182,212,0.1)]">
-                {/* Glow effect */}
-                <div className="absolute top-0 left-1/2 -translate-x-1/2 w-32 h-32 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none" />
+              <div className="relative overflow-hidden rounded-[6px] bg-[#080808] border border-[#1E1E1E] shadow-[0_20px_60px_rgba(0,0,0,0.8)]">
 
                 {/* Navigation Links */}
-                <nav className="relative p-4 space-y-1">
+                <nav className="relative p-3 space-y-0.5">
                   {navLinks.map((link, index) => (
                     <MobileNavLink
                       key={link.href}
                       href={link.href}
                       onClick={() => setIsMenuOpen(false)}
-                      delay={index * 0.05}
+                      delay={index * 0.04}
                     >
                       {link.label}
                     </MobileNavLink>
@@ -284,22 +256,22 @@ export const Header: React.FC = () => {
 
                 {/* Cart Link - Mobile */}
                 <motion.div
-                  initial={{ opacity: 0, x: -20 }}
+                  initial={{ opacity: 0, x: -16 }}
                   animate={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.3, delay: navLinks.length * 0.05 }}
-                  className="px-4 pb-1"
+                  transition={{ duration: 0.25, delay: navLinks.length * 0.04 }}
+                  className="px-3 pb-1"
                 >
                   <LocaleLink
                     href="/portal/cart"
                     onClick={() => setIsMenuOpen(false)}
-                    className="flex items-center justify-between px-4 py-3 text-zinc-300 hover:text-white hover:bg-white/5 rounded-lg transition-all duration-300"
+                    className="flex items-center justify-between px-4 py-3 text-[#909090] hover:text-[#EFEFEF] hover:bg-[#151515] rounded-[4px] transition-all duration-150"
                   >
                     <span className="flex items-center gap-3 text-base font-light tracking-wide">
                       <ShoppingBag className="w-5 h-5" />
                       {headerT("cart")}
                     </span>
                     {totalItems > 0 && (
-                      <span className="bg-gradient-to-r from-cyan-500 to-blue-500 text-white text-xs font-bold rounded-full min-w-[20px] h-5 flex items-center justify-center px-1.5">
+                      <span className="bg-[#EFEFEF] text-[#080808] text-xs font-bold rounded-full min-w-[20px] h-5 flex items-center justify-center px-1.5">
                         {totalItems}
                       </span>
                     )}
@@ -307,29 +279,29 @@ export const Header: React.FC = () => {
                 </motion.div>
 
                 {/* Divider */}
-                <div className="mx-4 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
+                <div className="mx-3 h-px bg-[#1E1E1E]" />
 
                 {/* Auth Section */}
-                <div className="p-4">
+                <div className="p-3">
                   {isAuthenticated ? (
                     <motion.div
-                      initial={{ opacity: 0, y: 10 }}
+                      initial={{ opacity: 0, y: 8 }}
                       animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: 0.2 }}
+                      transition={{ delay: 0.15 }}
                     >
                       <LocaleLink
                         href="/portal/dashboard"
                         onClick={() => setIsMenuOpen(false)}
-                        className="flex items-center gap-3 px-4 py-3 rounded-xl bg-gradient-to-r from-cyan-500/10 to-blue-500/10 border border-cyan-500/20"
+                        className="flex items-center gap-3 px-4 py-3 rounded-[4px] bg-[#151515] border border-[#2A2A2A] hover:border-[#404040] transition-all duration-150"
                       >
-                        <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-cyan-400 to-blue-500 flex items-center justify-center text-white font-semibold">
+                        <div className="w-9 h-9 rounded-[3px] bg-[#0E0E0E] border border-[#2A2A2A] flex items-center justify-center text-[#EFEFEF] font-semibold text-sm">
                           {session?.user?.name?.charAt(0).toUpperCase() || "U"}
                         </div>
                         <div>
-                          <p className="text-white font-medium">
+                          <p className="text-[#EFEFEF] font-medium text-sm">
                             {session?.user?.name || headerT("user")}
                           </p>
-                          <p className="text-xs text-zinc-400">
+                          <p className="text-xs text-[#4A4A4A]">
                             {headerT("viewDashboard")}
                           </p>
                         </div>
@@ -337,14 +309,14 @@ export const Header: React.FC = () => {
                     </motion.div>
                   ) : (
                     <motion.div
-                      initial={{ opacity: 0, y: 10 }}
+                      initial={{ opacity: 0, y: 8 }}
                       animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: 0.2 }}
+                      transition={{ delay: 0.15 }}
                     >
                       <LocaleLink
                         href="/signin"
                         onClick={() => setIsMenuOpen(false)}
-                        className="block w-full py-3 text-center text-sm font-medium text-white rounded-xl bg-gradient-to-r from-cyan-500 to-blue-500 shadow-lg shadow-cyan-500/25"
+                        className="block w-full py-2.5 text-center text-sm font-medium text-[#080808] rounded-[4px] bg-[#EFEFEF] border border-[#EFEFEF] hover:bg-[#E8E8E8] transition-all duration-150 tracking-[0.02em]"
                       >
                         {headerT("signIn")}
                       </LocaleLink>
@@ -352,14 +324,14 @@ export const Header: React.FC = () => {
                   )}
                 </div>
 
-                {/* Locale Switcher - Mobile variant */}
-                <div className="p-4 pt-2">
+                {/* Locale Switcher */}
+                <div className="p-3 pt-1">
                   <motion.div
-                    initial={{ opacity: 0, y: 10 }}
+                    initial={{ opacity: 0, y: 8 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.25 }}
+                    transition={{ delay: 0.2 }}
                   >
-                    <p className="text-xs text-zinc-500 text-center mb-3 uppercase tracking-wider">
+                    <p className="text-[10px] text-[#4A4A4A] text-center mb-2.5 uppercase tracking-[0.12em]">
                       {headerT("language")}
                     </p>
                     <LocaleSwitcher variant="mobile" />

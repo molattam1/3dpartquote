@@ -17,9 +17,9 @@ export function FadeIn({
   children,
   className = "",
   delay = 0,
-  duration = 0.5,
+  duration = 0.45,
   direction = "up",
-  distance = 30,
+  distance = 16,
   once = true,
 }: FadeInProps) {
   const directions = {
@@ -42,7 +42,7 @@ export function FadeIn({
       transition: {
         duration,
         delay,
-        ease: [0.25, 0.4, 0.25, 1],
+        ease: [0.2, 0, 0, 1],
       },
     },
   };
@@ -95,7 +95,7 @@ export function FadeInStaggerItem({
   children,
   className = "",
   direction = "up",
-  distance = 30,
+  distance = 16,
 }: {
   children: ReactNode;
   className?: string;
@@ -123,8 +123,8 @@ export function FadeInStaggerItem({
           x: 0,
           y: 0,
           transition: {
-            duration: 0.5,
-            ease: [0.25, 0.4, 0.25, 1],
+            duration: 0.45,
+            ease: [0.2, 0, 0, 1],
           },
         },
       }}

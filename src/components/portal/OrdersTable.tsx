@@ -50,7 +50,7 @@ export function OrdersTable({ orders, showViewAll = false }: OrdersTableProps) {
 
   if (orders.length === 0) {
     return (
-      <div className="text-center py-8 text-zinc-500">
+      <div className="text-center py-8 text-[#4A4A4A]">
         {t("noOrders")}
       </div>
     );
@@ -74,7 +74,7 @@ export function OrdersTable({ orders, showViewAll = false }: OrdersTableProps) {
               <TableCell>
                 <LocaleLink
                   href={`/portal/orders/${order.id}`}
-                  className="text-blue-400 hover:text-blue-300 transition-colors"
+                  className="text-[#EFEFEF] hover:text-[#EFEFEF] transition-colors"
                 >
                   {order.orderNumber}
                 </LocaleLink>
@@ -98,7 +98,7 @@ export function OrdersTable({ orders, showViewAll = false }: OrdersTableProps) {
         <div className="mt-4 text-center">
           <LocaleLink
             href="/portal/orders"
-            className="text-sm text-blue-400 hover:text-blue-300 transition-colors"
+            className="text-sm text-[#909090] hover:text-[#EFEFEF] transition-colors"
           >
             {t("viewAll")}
           </LocaleLink>

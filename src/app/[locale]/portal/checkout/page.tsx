@@ -41,7 +41,7 @@ export default async function CheckoutPage() {
       {/* Page Title */}
       <div>
         <h1 className="text-2xl font-bold text-white">{t("title")}</h1>
-        <p className="text-zinc-400">{t("subtitle")}</p>
+        <p className="text-[#909090]">{t("subtitle")}</p>
       </div>
 
       {/* Checkout Form */}

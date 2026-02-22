@@ -114,12 +114,12 @@ export function FileUploader({
         onDrop={handleDrop}
         onClick={() => inputRef.current?.click()}
         className={`
-          relative border-2 border-dashed rounded-xl p-8 text-center cursor-pointer
+          relative border-2 border-dashed rounded-[6px] p-8 text-center cursor-pointer
           transition-all duration-200
           ${
             isDragging
-              ? "border-blue-500 bg-blue-500/10"
-              : "border-white/20 hover:border-white/40 hover:bg-white/5"
+              ? "border-[#404040] bg-[#151515]"
+              : "border-[#2A2A2A] hover:border-[#404040] hover:bg-[#151515]"
           }
         `}
       >
@@ -133,21 +133,21 @@ export function FileUploader({
         />
         <Upload
           className={`w-12 h-12 mx-auto mb-4 ${
-            isDragging ? "text-blue-400" : "text-zinc-500"
+            isDragging ? "text-[#EFEFEF]" : "text-[#4A4A4A]"
           }`}
         />
-        <p className="text-white font-medium mb-1">
+        <p className="text-[#EFEFEF] font-medium mb-1">
           {isDragging ? t("dropHere") : t("dragDrop")}
         </p>
-        <p className="text-sm text-zinc-500">
+        <p className="text-sm text-[#4A4A4A]">
           {t("orBrowse")}
         </p>
-        <p className="text-xs text-zinc-600 mt-2">{t("maxSize", { size: maxSize })}</p>
+        <p className="text-xs text-[#272727] mt-2">{t("maxSize", { size: maxSize })}</p>
       </div>
 
       {/* Error Message */}
       {error && (
-        <div className="p-3 rounded-lg bg-red-500/10 border border-red-500/20 text-red-400 text-sm">
+        <div className="p-3 rounded-[4px] bg-[#0E0808] border border-[#2A1515] text-[#CC4444] text-sm">
           {error}
         </div>
       )}
@@ -158,18 +158,18 @@ export function FileUploader({
           {selectedFiles.map((file, index) => (
             <div
               key={index}
-              className="flex items-center justify-between p-3 rounded-lg bg-white/5 border border-white/10"
+              className="flex items-center justify-between p-3 rounded-[4px] bg-[#151515] border border-[#1E1E1E]"
             >
               <div className="flex items-center gap-3">
-                <FileText className="w-5 h-5 text-blue-400" />
+                <FileText className="w-5 h-5 text-[#909090]" />
                 <div>
-                  <p className="text-sm text-white">{file.name}</p>
-                  <p className="text-xs text-zinc-500">{formatSize(file.size)}</p>
+                  <p className="text-sm text-[#EFEFEF]">{file.name}</p>
+                  <p className="text-xs text-[#4A4A4A]">{formatSize(file.size)}</p>
                 </div>
               </div>
               <button
                 onClick={() => removeFile(index)}
-                className="p-1 rounded text-zinc-500 hover:text-red-400 transition-colors"
+                className="p-1 rounded-[3px] text-[#4A4A4A] hover:text-[#CC4444] transition-colors"
               >
                 <X className="w-4 h-4" />
               </button>

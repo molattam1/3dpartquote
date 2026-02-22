@@ -26,8 +26,8 @@ export default async function AdminUsersPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-white">Users</h1>
-        <p className="text-zinc-400">{users.length} registered users</p>
+        <h1 className="text-2xl font-bold text-[#EFEFEF]">Users</h1>
+        <p className="text-[#909090]">{users.length} registered users</p>
       </div>
 
       <Card>
@@ -36,7 +36,7 @@ export default async function AdminUsersPage() {
         </CardHeader>
         <CardContent>
           {users.length === 0 ? (
-            <p className="text-zinc-500 text-center py-8">No users yet</p>
+            <p className="text-[#4A4A4A] text-center py-8">No users yet</p>
           ) : (
             <Table>
               <TableHeader>
@@ -53,7 +53,7 @@ export default async function AdminUsersPage() {
               <TableBody>
                 {users.map((user) => (
                   <TableRow key={user.id}>
-                    <TableCell className="text-white font-medium">
+                    <TableCell className="text-[#EFEFEF] font-medium">
                       {user.name || "N/A"}
                     </TableCell>
                     <TableCell>{user.email}</TableCell>
@@ -63,11 +63,11 @@ export default async function AdminUsersPage() {
                       {user.preferredLocale || "en"}
                     </TableCell>
                     <TableCell>
-                      <span className="inline-flex items-center justify-center w-7 h-7 rounded-full bg-amber-500/10 text-amber-400 text-xs font-medium border border-amber-500/20">
+                      <span className="inline-flex items-center justify-center w-7 h-7 rounded-full bg-[#151515] text-[#909090] text-xs font-medium border border-[#2A2A2A]">
                         {user._count.orders}
                       </span>
                     </TableCell>
-                    <TableCell className="text-zinc-400">
+                    <TableCell className="text-[#909090]">
                       {user.createdAt.toLocaleDateString("en", {
                         month: "short",
                         day: "numeric",

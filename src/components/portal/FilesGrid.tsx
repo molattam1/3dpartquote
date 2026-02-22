@@ -50,7 +50,7 @@ export function FilesGrid({ files, onDelete, onView, onDownload }: FilesGridProp
 
   if (files.length === 0) {
     return (
-      <div className="text-center py-12 text-zinc-500">
+      <div className="text-center py-12 text-[#4A4A4A]">
         <FileText className="w-12 h-12 mx-auto mb-4 opacity-50" />
         <p>{t("noFiles")}</p>
         <p className="text-sm mt-1">{t("noFilesDescription")}</p>
@@ -61,27 +61,27 @@ export function FilesGrid({ files, onDelete, onView, onDownload }: FilesGridProp
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
       {files.map((file) => (
-        <Card key={file.id} className="group hover:border-white/20 transition-colors">
+        <Card key={file.id} className="group hover:border-[#404040] transition-colors">
           <CardContent className="p-4">
             {/* File Icon & Format */}
             <div className="flex items-start justify-between mb-3">
-              <div className="p-3 rounded-lg bg-blue-500/10 border border-blue-500/20">
-                <FileText className="w-6 h-6 text-blue-400" />
+              <div className="p-3 rounded-[4px] bg-[#151515] border border-[#2A2A2A]">
+                <FileText className="w-6 h-6 text-[#909090]" />
               </div>
               {file.format && (
-                <span className="text-xs font-medium text-zinc-500 uppercase">
+                <span className="text-xs font-medium text-[#4A4A4A] uppercase">
                   {file.format}
                 </span>
               )}
             </div>
 
             {/* File Name */}
-            <h3 className="text-sm font-medium text-white truncate mb-1" title={file.originalName}>
+            <h3 className="text-sm font-medium text-[#EFEFEF] truncate mb-1" title={file.originalName}>
               {file.originalName}
             </h3>
 
             {/* File Info */}
-            <div className="space-y-1 text-xs text-zinc-500 mb-4">
+            <div className="space-y-1 text-xs text-[#4A4A4A] mb-4">
               <p>{formatSize(file.size)}</p>
               {formatDimensions(file) && <p>{formatDimensions(file)}</p>}
               <p>{formatDate(file.createdAt)}</p>
@@ -92,7 +92,7 @@ export function FilesGrid({ files, onDelete, onView, onDownload }: FilesGridProp
               {onView && (
                 <button
                   onClick={() => onView(file.id)}
-                  className="p-2 rounded-lg text-zinc-400 hover:text-white hover:bg-white/5 transition-colors"
+                  className="p-2 rounded-[4px] text-[#909090] hover:text-[#EFEFEF] hover:bg-[#151515] transition-colors"
                   title={t("view")}
                 >
                   <Eye className="w-4 h-4" />
@@ -101,7 +101,7 @@ export function FilesGrid({ files, onDelete, onView, onDownload }: FilesGridProp
               {onDownload && (
                 <button
                   onClick={() => onDownload(file.id)}
-                  className="p-2 rounded-lg text-zinc-400 hover:text-white hover:bg-white/5 transition-colors"
+                  className="p-2 rounded-[4px] text-[#909090] hover:text-[#EFEFEF] hover:bg-[#151515] transition-colors"
                   title={t("download")}
                 >
                   <Download className="w-4 h-4" />
@@ -110,7 +110,7 @@ export function FilesGrid({ files, onDelete, onView, onDownload }: FilesGridProp
               {onDelete && (
                 <button
                   onClick={() => onDelete(file.id)}
-                  className="p-2 rounded-lg text-zinc-400 hover:text-red-400 hover:bg-red-500/10 transition-colors"
+                  className="p-2 rounded-[4px] text-[#909090] hover:text-[#CC4444] hover:bg-[#0E0808] transition-colors"
                   title={t("delete")}
                 >
                   <Trash2 className="w-4 h-4" />

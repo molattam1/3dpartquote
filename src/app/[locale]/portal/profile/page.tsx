@@ -69,7 +69,7 @@ export default function ProfilePage() {
   if (isLoading || !session?.user) {
     return (
       <div className="flex items-center justify-center min-h-[400px]">
-        <div className="text-zinc-400">{t("loading")}</div>
+        <div className="text-[#909090]">{t("loading")}</div>
       </div>
     );
   }
@@ -79,7 +79,7 @@ export default function ProfilePage() {
       {/* Page Title */}
       <div>
         <h1 className="text-2xl font-bold text-white">{t("title")}</h1>
-        <p className="text-zinc-400">{t("subtitle")}</p>
+        <p className="text-[#909090]">{t("subtitle")}</p>
       </div>
 
       {/* Profile Form */}

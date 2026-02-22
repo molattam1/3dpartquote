@@ -21,74 +21,49 @@ interface MaterialsSectionProps {
   materials: Material[];
 }
 
-export function MaterialsSection({
-  title,
-  subtitle,
-  materials,
-}: MaterialsSectionProps) {
+export function MaterialsSection({ title, subtitle, materials }: MaterialsSectionProps) {
   return (
     <section className="relative py-32 overflow-hidden">
-      {/* Background */}
-      <div className="absolute inset-0 bg-gradient-to-b from-[#0B0F14] via-[#080c12] to-[#0B0F14]" />
+      <div className="absolute inset-0 bg-[#080808]" />
 
       <div className="relative z-10 max-w-6xl mx-auto px-6">
-        {/* Header */}
         <div className="text-center mb-20">
           <FadeIn delay={0.1}>
-            <h2 className="text-4xl sm:text-5xl font-bold text-white mb-4">
+            <h2 className="text-4xl sm:text-5xl font-bold text-[#EFEFEF] mb-4 tracking-[-0.03em]">
               {title}
             </h2>
           </FadeIn>
           <FadeIn delay={0.2}>
-            <p className="text-lg text-zinc-400 max-w-2xl mx-auto">
-              {subtitle}
-            </p>
+            <p className="text-lg text-[#909090] max-w-2xl mx-auto">{subtitle}</p>
           </FadeIn>
         </div>
 
-        {/* Materials Grid */}
-        <FadeInStagger
-          className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6"
-          staggerDelay={0.1}
-        >
+        <FadeInStagger className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6" staggerDelay={0.08}>
           {materials.map((material, index) => (
             <FadeInStaggerItem key={index}>
               <motion.div
-                className="group relative rounded-2xl overflow-hidden"
-                whileHover={{ y: -8 }}
-                transition={{ duration: 0.3 }}
+                className="group relative rounded-[6px] overflow-hidden bg-[#0E0E0E] border border-[#1E1E1E]"
+                whileHover={{ y: -3, borderColor: "#404040" }}
+                transition={{ duration: 0.2, ease: [0.2, 0, 0, 1] }}
               >
-                {/* Card background with gradient border effect */}
-                <div className="absolute inset-0 rounded-2xl bg-gradient-to-b from-white/10 to-transparent p-px">
-                  <div className="absolute inset-px rounded-2xl bg-[#0a0f18]" />
-                </div>
-
                 <div className="relative p-6">
-                  {/* Material color indicator */}
+                  {/* Material color indicator — 2px hairline, no glow */}
                   <div
-                    className="w-full h-2 rounded-full mb-6 transition-all duration-300 group-hover:shadow-[0_0_20px]"
-                    style={{
-                      backgroundColor: material.color,
-                      boxShadow: `0 0 0 ${material.color}`,
-                    }}
+                    className="w-full h-[2px] rounded-full mb-6"
+                    style={{ backgroundColor: material.color }}
                   />
 
-                  {/* Content */}
-                  <h3 className="text-xl font-bold text-white mb-2">
+                  <h3 className="text-lg font-bold text-[#EFEFEF] mb-2 tracking-[-0.02em]">
                     {material.name}
                   </h3>
-                  <p className="text-zinc-400 text-sm mb-4 leading-relaxed">
+                  <p className="text-[#4A4A4A] text-sm mb-4 leading-relaxed">
                     {material.description}
                   </p>
 
-                  {/* Properties */}
                   <ul className="space-y-2">
                     {material.properties.map((property, i) => (
-                      <li
-                        key={i}
-                        className="flex items-center gap-2 text-sm text-zinc-500"
-                      >
-                        <Check className="w-4 h-4 text-cyan-400 flex-shrink-0" />
+                      <li key={i} className="flex items-center gap-2 text-sm text-[#909090]">
+                        <Check className="w-3.5 h-3.5 text-[#909090] flex-shrink-0" />
                         {property}
                       </li>
                     ))}

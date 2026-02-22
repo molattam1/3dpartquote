@@ -89,7 +89,7 @@ export const TableHead = React.forwardRef<HTMLTableCellElement, TableHeadProps>(
     return (
       <th
         ref={ref}
-        className={`px-4 py-3 text-xs font-medium text-zinc-400 uppercase tracking-wider ${className}`}
+        className={`px-4 py-3 text-xs font-medium text-[#909090] uppercase tracking-wider ${className}`}
         {...props}
       >
         {children}
@@ -109,7 +109,7 @@ export const TableCell = React.forwardRef<HTMLTableCellElement, TableCellProps>(
     return (
       <td
         ref={ref}
-        className={`px-4 py-3 text-sm text-zinc-300 ${className}`}
+        className={`px-4 py-3 text-sm text-[#EFEFEF] ${className}`}
         {...props}
       >
         {children}

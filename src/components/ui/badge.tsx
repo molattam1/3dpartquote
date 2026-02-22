@@ -12,15 +12,19 @@ interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
 const getVariantClasses = (variant: BadgeVariant) => {
   switch (variant) {
     case "success":
-      return "bg-green-500/10 text-green-400 border-green-500/20";
+      // Bright border = positive completion
+      return "bg-[#0E0E0E] text-[#EFEFEF] border-[#404040]";
     case "warning":
-      return "bg-yellow-500/10 text-yellow-400 border-yellow-500/20";
+      // Muted = caution / in-progress
+      return "bg-[#0E0E0E] text-[#909090] border-[#2A2A2A]";
     case "danger":
-      return "bg-red-500/10 text-red-400 border-red-500/20";
+      // Dim red tint = destructive / error
+      return "bg-[#100808] text-[#CC4444] border-[#2A1515]";
     case "info":
-      return "bg-blue-500/10 text-blue-400 border-blue-500/20";
+      // Neutral info
+      return "bg-[#0E0E0E] text-[#909090] border-[#2A2A2A]";
     default:
-      return "bg-zinc-500/10 text-zinc-400 border-zinc-500/20";
+      return "bg-[#0E0E0E] text-[#4A4A4A] border-[#1E1E1E]";
   }
 };
 
@@ -30,8 +34,8 @@ export const Badge = React.forwardRef<HTMLSpanElement, BadgeProps>(
       <span
         ref={ref}
         className={`
-          inline-flex items-center px-2.5 py-0.5 rounded-full
-          text-xs font-medium border
+          inline-flex items-center px-2.5 py-0.5 rounded-[3px]
+          text-xs font-medium border tracking-[0.04em]
           ${getVariantClasses(variant)}
           ${className}
         `}
@@ -45,7 +49,6 @@ export const Badge = React.forwardRef<HTMLSpanElement, BadgeProps>(
 
 Badge.displayName = "Badge";
 
-// Helper function to get badge variant from order/quote status
 export function getOrderStatusVariant(status: string): BadgeVariant {
   switch (status) {
     case "DELIVERED":

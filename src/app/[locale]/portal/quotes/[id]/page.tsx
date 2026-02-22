@@ -65,7 +65,7 @@ export default async function QuoteDetailPage({
       {/* Back Link */}
       <LocaleLink
         href="/portal/quotes"
-        className="inline-flex items-center gap-2 text-zinc-400 hover:text-white transition-colors"
+        className="inline-flex items-center gap-2 text-[#909090] hover:text-[#EFEFEF] transition-colors"
       >
         <ArrowLeft className="w-4 h-4" />
         {t("backToQuotes")}
@@ -74,15 +74,15 @@ export default async function QuoteDetailPage({
       {/* Header */}
       <div className="flex items-start justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-white">{quote.quoteNumber}</h1>
-          <p className="text-zinc-400">
+          <h1 className="text-2xl font-bold text-[#EFEFEF]">{quote.quoteNumber}</h1>
+          <p className="text-[#909090]">
             {t("createdOn", { date: formatDate(quote.createdAt) })}
           </p>
         </div>
         <div className="text-end">
           <QuoteStatusBadge status={statusT(quote.status)} />
           {isExpired && quote.status === "DRAFT" && (
-            <p className="text-sm text-red-400 mt-1">{t("expired")}</p>
+            <p className="text-sm text-[#CC4444] mt-1">{t("expired")}</p>
           )}
         </div>
       </div>
@@ -114,28 +114,28 @@ export default async function QuoteDetailPage({
         <CardContent>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             <div>
-              <p className="text-sm text-zinc-500">{t("totalAmount")}</p>
-              <p className="text-2xl font-bold text-cyan-400">
+              <p className="text-sm text-[#4A4A4A]">{t("totalAmount")}</p>
+              <p className="text-2xl font-bold text-[#EFEFEF]">
                 {quote.totalAmount.toFixed(2)} {quote.currency}
               </p>
             </div>
             <div>
-              <p className="text-sm text-zinc-500">{t("items")}</p>
-              <p className="text-2xl font-bold text-white">
+              <p className="text-sm text-[#4A4A4A]">{t("items")}</p>
+              <p className="text-2xl font-bold text-[#EFEFEF]">
                 {quote.items.length}
               </p>
             </div>
             <div>
-              <p className="text-sm text-zinc-500">{t("validUntil")}</p>
+              <p className="text-sm text-[#4A4A4A]">{t("validUntil")}</p>
               <p
-                className={`text-lg font-medium ${isExpired ? "text-red-400" : "text-white"}`}
+                className={`text-lg font-medium ${isExpired ? "text-[#CC4444]" : "text-[#EFEFEF]"}`}
               >
                 {formatDate(quote.validUntil)}
               </p>
             </div>
             <div>
-              <p className="text-sm text-zinc-500">{t("status")}</p>
-              <p className="text-lg font-medium text-white">
+              <p className="text-sm text-[#4A4A4A]">{t("status")}</p>
+              <p className="text-lg font-medium text-[#EFEFEF]">
                 {statusT(quote.status)}
               </p>
             </div>
@@ -152,23 +152,23 @@ export default async function QuoteDetailPage({
           {quote.items.map((item) => (
             <div
               key={item.id}
-              className="p-4 rounded-lg bg-white/5 border border-white/10"
+              className="p-4 rounded-[4px] bg-[#0E0E0E] border border-[#1E1E1E]"
             >
               <div className="flex items-start justify-between mb-4">
                 <div>
-                  <h3 className="text-lg font-medium text-white">
+                  <h3 className="text-lg font-medium text-[#EFEFEF]">
                     {item.fileName}
                   </h3>
-                  <p className="text-sm text-zinc-400">
+                  <p className="text-sm text-[#909090]">
                     {item.material} | {item.color} | {item.infill}% {t("infill")} | {item.layerHeight}
                     mm {t("layer")}
                   </p>
                 </div>
                 <div className="text-end">
-                  <p className="text-lg font-bold text-cyan-400">
+                  <p className="text-lg font-bold text-[#EFEFEF]">
                     {item.totalPrice.toFixed(2)} {quote.currency}
                   </p>
-                  <p className="text-sm text-zinc-500">{t("qty", { count: item.quantity })}</p>
+                  <p className="text-sm text-[#4A4A4A]">{t("qty", { count: item.quantity })}</p>
                 </div>
               </div>
             </div>
@@ -183,7 +183,7 @@ export default async function QuoteDetailPage({
             <CardTitle>{t("notes")}</CardTitle>
           </CardHeader>
           <CardContent>
-            <p className="text-zinc-300">{quote.notes}</p>
+            <p className="text-[#909090]">{quote.notes}</p>
           </CardContent>
         </Card>
       )}

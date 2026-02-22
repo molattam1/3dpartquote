@@ -50,27 +50,21 @@ const ServiceCard = ({
     <motion.div
       whileHover={available ? { y: -5, scale: 1.02 } : {}}
       className={`
-        relative rounded-2xl border overflow-hidden transition-all duration-300
+        relative rounded-[6px] border overflow-hidden transition-all duration-300
         ${
           highlight
-            ? "border-cyan-500/30 bg-gradient-to-br from-cyan-500/10 via-blue-500/5 to-transparent"
-            : "border-white/10 bg-white/[0.02]"
+            ? "border-[#2A2A2A] bg-[#0E0E0E]"
+            : "border-[#1E1E1E] bg-[#080808]"
         }
         ${!available ? "opacity-75" : ""}
       `}
     >
-      {/* Highlight glow effect */}
-      {highlight && (
-        <div className="absolute -top-24 -right-24 w-48 h-48 bg-cyan-500/20 rounded-full blur-3xl pointer-events-none" />
-      )}
-
       {/* Coming Soon / Available Badge */}
       <div className="absolute top-4 ltr:right-4 rtl:left-4">
-        {" "}
         {available ? (
           <span></span>
         ) : (
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-yellow-500/20 border border-yellow-500/30 text-yellow-400 text-xs font-medium">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#151515] border border-[#2A2A2A] text-[#909090] text-xs font-medium">
             <Clock className="w-3 h-3" />
             {comingSoonText}
           </span>
@@ -81,24 +75,24 @@ const ServiceCard = ({
         {/* Icon */}
         <div
           className={`
-          w-14 h-14 rounded-xl flex items-center justify-center mb-5
+          w-14 h-14 rounded-[4px] flex items-center justify-center mb-5
           ${
             highlight
-              ? "bg-gradient-to-br from-cyan-500/20 to-blue-500/20 border border-cyan-500/20"
-              : "bg-white/5 border border-white/10"
+              ? "bg-[#151515] border border-[#2A2A2A]"
+              : "bg-[#0E0E0E] border border-[#1E1E1E]"
           }
         `}
         >
           <Icon
-            className={`w-7 h-7 ${highlight ? "text-cyan-400" : "text-zinc-400"}`}
+            className={`w-7 h-7 ${highlight ? "text-[#EFEFEF]" : "text-[#909090]"}`}
           />
         </div>
 
         {/* Title */}
-        <h3 className="text-xl font-semibold text-white mb-3">{title}</h3>
+        <h3 className="text-xl font-semibold text-[#EFEFEF] mb-3">{title}</h3>
 
         {/* Description */}
-        <p className="text-zinc-400 text-sm leading-relaxed mb-5">
+        <p className="text-[#909090] text-sm leading-relaxed mb-5">
           {description}
         </p>
 
@@ -107,10 +101,10 @@ const ServiceCard = ({
           {features.map((feature, index) => (
             <li
               key={index}
-              className="flex items-center gap-2 text-sm text-zinc-300"
+              className="flex items-center gap-2 text-sm text-[#909090]"
             >
               <div
-                className={`w-1.5 h-1.5 rounded-full ${highlight ? "bg-cyan-400" : "bg-zinc-500"}`}
+                className={`w-1.5 h-1.5 rounded-full ${highlight ? "bg-[#EFEFEF]" : "bg-[#4A4A4A]"}`}
               />
               {feature}
             </li>
@@ -121,7 +115,7 @@ const ServiceCard = ({
         {available && ctaLink ? (
           <LocaleLink
             href={ctaLink}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-500 text-white text-sm font-medium hover:shadow-lg hover:shadow-cyan-500/25 transition-all group"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-[4px] bg-[#EFEFEF] text-[#080808] text-sm font-medium transition-all group hover:bg-[#909090]"
           >
             {ctaText}
             <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1 rtl:rotate-180" />
@@ -129,7 +123,7 @@ const ServiceCard = ({
         ) : (
           <button
             disabled
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-zinc-800 text-zinc-500 text-sm font-medium cursor-not-allowed"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-[4px] bg-[#151515] text-[#4A4A4A] text-sm font-medium cursor-not-allowed"
           >
             {comingSoonText}
           </button>
@@ -147,11 +141,11 @@ const FeatureBadge = ({
   icon: React.ElementType;
   text: string;
 }) => (
-  <div className="flex items-center gap-3 px-4 py-3 rounded-xl bg-white/[0.03] border border-white/5">
-    <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-cyan-500/20 to-blue-500/20 flex items-center justify-center">
-      <Icon className="w-5 h-5 text-cyan-400" />
+  <div className="flex items-center gap-3 px-4 py-3 rounded-[4px] bg-[#0E0E0E] border border-[#1E1E1E]">
+    <div className="w-10 h-10 rounded-[4px] bg-[#151515] flex items-center justify-center">
+      <Icon className="w-5 h-5 text-[#909090]" />
     </div>
-    <span className="text-sm text-zinc-300">{text}</span>
+    <span className="text-sm text-[#909090]">{text}</span>
   </div>
 );
 
@@ -235,27 +229,20 @@ export default function ServicesPage() {
   ];
 
   return (
-    <div className="min-h-screen pt-28 pb-16 px-4 relative overflow-hidden">
-      {/* Background Effects */}
-      <div className="fixed inset-0 pointer-events-none">
-        <div className="absolute top-1/4 -left-32 w-96 h-96 bg-cyan-500/10 rounded-full blur-[120px]" />
-        <div className="absolute bottom-1/4 -right-32 w-96 h-96 bg-blue-500/10 rounded-full blur-[120px]" />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-purple-500/5 rounded-full blur-[150px]" />
-      </div>
-
+    <div className="min-h-screen pt-28 pb-16 px-4 relative overflow-hidden bg-[#030303]">
       <div className="max-w-6xl mx-auto relative z-10">
         {/* Header */}
         <FadeIn className="text-center mb-16">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-cyan-500/10 to-blue-500/10 border border-cyan-500/20 mb-6">
-            <Sparkles className="w-4 h-4 text-cyan-400" />
-            <span className="text-sm text-cyan-400 font-medium">
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#0E0E0E] border border-[#2A2A2A] mb-6">
+            <Sparkles className="w-4 h-4 text-[#909090]" />
+            <span className="text-sm text-[#909090] font-medium">
               {t("badge")}
             </span>
           </div>
-          <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">
+          <h1 className="text-4xl md:text-5xl font-bold text-[#EFEFEF] mb-4">
             {t("title")}
           </h1>
-          <p className="text-zinc-400 text-lg max-w-2xl mx-auto">
+          <p className="text-[#909090] text-lg max-w-2xl mx-auto">
             {t("subtitle")}
           </p>
         </FadeIn>
@@ -293,28 +280,25 @@ export default function ServicesPage() {
 
         {/* CTA Section */}
         <FadeIn delay={0.4} className="mt-20">
-          <div className="relative rounded-2xl border border-cyan-500/20 bg-gradient-to-br from-cyan-500/10 via-blue-500/5 to-transparent p-8 md:p-12 text-center overflow-hidden">
-            {/* Background glow */}
-            <div className="absolute top-0 left-1/2 -translate-x-1/2 w-64 h-64 bg-cyan-500/20 rounded-full blur-[100px] pointer-events-none" />
-
+          <div className="relative rounded-[6px] border border-[#2A2A2A] bg-[#0E0E0E] p-8 md:p-12 text-center overflow-hidden">
             <div className="relative z-10">
-              <h2 className="text-2xl md:text-3xl font-bold text-white mb-4">
+              <h2 className="text-2xl md:text-3xl font-bold text-[#EFEFEF] mb-4">
                 {t("cta.title")}
               </h2>
-              <p className="text-zinc-400 max-w-xl mx-auto mb-8">
+              <p className="text-[#909090] max-w-xl mx-auto mb-8">
                 {t("cta.description")}
               </p>
               <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
                 <LocaleLink
                   href="/quote"
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-500 text-white font-medium hover:shadow-lg hover:shadow-cyan-500/25 transition-all group"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-[4px] bg-[#EFEFEF] text-[#080808] font-medium transition-all group hover:bg-[#909090]"
                 >
                   {t("cta.primary")}
                   <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
                 </LocaleLink>
                 <LocaleLink
                   href="/contact"
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-white/10 text-zinc-300 hover:bg-white/5 hover:border-white/20 transition-all"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-[4px] border border-[#2A2A2A] text-[#909090] hover:bg-[#0E0E0E] hover:border-[#404040] transition-all"
                 >
                   {t("cta.secondary")}
                 </LocaleLink>
@@ -326,11 +310,11 @@ export default function ServicesPage() {
         {/* Notification Section */}
         <FadeIn delay={0.5} className="mt-12">
           <div className="text-center">
-            <p className="text-zinc-500 text-sm">
+            <p className="text-[#4A4A4A] text-sm">
               {t("notification.text")}{" "}
               <LocaleLink
                 href="/contact"
-                className="text-cyan-400 hover:text-cyan-300 underline underline-offset-2"
+                className="text-[#909090] hover:text-[#EFEFEF] underline underline-offset-2"
               >
                 {t("notification.link")}
               </LocaleLink>

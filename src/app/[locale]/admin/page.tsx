@@ -44,8 +44,8 @@ export default async function AdminDashboardPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-white">Admin Dashboard</h1>
-        <p className="text-zinc-400">Overview of your platform</p>
+        <h1 className="text-2xl font-bold text-[#EFEFEF]">Admin Dashboard</h1>
+        <p className="text-[#909090]">Overview of your platform</p>
       </div>
 
       {/* Stats Grid */}
@@ -74,14 +74,14 @@ export default async function AdminDashboardPage() {
           <CardTitle>Recent Orders</CardTitle>
           <LocaleLink
             href="/admin/orders"
-            className="text-sm text-amber-400 hover:text-amber-300 transition-colors"
+            className="text-sm text-[#909090] hover:text-[#EFEFEF] transition-colors"
           >
             View all
           </LocaleLink>
         </CardHeader>
         <CardContent>
           {recentOrders.length === 0 ? (
-            <p className="text-zinc-500 text-center py-8">No orders yet</p>
+            <p className="text-[#4A4A4A] text-center py-8">No orders yet</p>
           ) : (
             <Table>
               <TableHeader>
@@ -100,17 +100,17 @@ export default async function AdminDashboardPage() {
                     <TableCell>
                       <LocaleLink
                         href={`/admin/orders/${order.id}`}
-                        className="text-amber-400 hover:text-amber-300 font-medium transition-colors"
+                        className="text-[#EFEFEF] hover:text-[#909090] font-medium transition-colors"
                       >
                         {order.orderNumber}
                       </LocaleLink>
                     </TableCell>
                     <TableCell>
                       <div>
-                        <p className="text-white">
+                        <p className="text-[#EFEFEF]">
                           {order.user.name || "N/A"}
                         </p>
-                        <p className="text-xs text-zinc-500">
+                        <p className="text-xs text-[#4A4A4A]">
                           {order.user.email}
                         </p>
                       </div>
@@ -124,7 +124,7 @@ export default async function AdminDashboardPage() {
                     <TableCell>
                       {order.totalAmount.toFixed(2)} {order.currency}
                     </TableCell>
-                    <TableCell className="text-zinc-400">
+                    <TableCell className="text-[#909090]">
                       {order.createdAt.toLocaleDateString("en", {
                         month: "short",
                         day: "numeric",

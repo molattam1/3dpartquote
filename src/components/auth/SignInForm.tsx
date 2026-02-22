@@ -80,7 +80,7 @@ export function SignInForm() {
         <CardTitle as="h1" className="text-center text-2xl">
           {t("title")}
         </CardTitle>
-        <p className="text-center text-sm text-zinc-400 mt-1">
+        <p className="text-center text-sm text-[#909090] mt-1">
           {t("subtitle")}
         </p>
       </CardHeader>
@@ -92,7 +92,7 @@ export function SignInForm() {
             type="button"
             onClick={() => handleOAuthSignIn("google")}
             disabled={isLoading}
-            className="w-full flex items-center justify-center gap-3 px-4 py-2.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-white transition-colors disabled:opacity-50"
+            className="w-full flex items-center justify-center gap-3 px-4 py-2.5 rounded-[4px] bg-[#151515] hover:bg-[#1E1E1E] border border-[#2A2A2A] text-[#EFEFEF] transition-colors disabled:opacity-50"
           >
             <svg className="w-5 h-5" viewBox="0 0 24 24">
               <path
@@ -119,7 +119,7 @@ export function SignInForm() {
             type="button"
             onClick={() => handleOAuthSignIn("github")}
             disabled={isLoading}
-            className="w-full flex items-center justify-center gap-3 px-4 py-2.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-white transition-colors disabled:opacity-50"
+            className="w-full flex items-center justify-center gap-3 px-4 py-2.5 rounded-[4px] bg-[#151515] hover:bg-[#1E1E1E] border border-[#2A2A2A] text-[#EFEFEF] transition-colors disabled:opacity-50"
           >
             <Github className="w-5 h-5" />
             {t("continueWithGitHub")}
@@ -129,10 +129,10 @@ export function SignInForm() {
         {/* Divider */}
         <div className="relative mb-6">
           <div className="absolute inset-0 flex items-center">
-            <div className="w-full border-t border-white/10" />
+            <div className="w-full border-t border-[#1E1E1E]" />
           </div>
           <div className="relative flex justify-center text-sm">
-            <span className="px-3 bg-[#0f172a] text-zinc-500">
+            <span className="px-3 bg-[#0E0E0E] text-[#4A4A4A]">
               {t("orContinueWithEmail")}
             </span>
           </div>
@@ -140,7 +140,7 @@ export function SignInForm() {
 
         {/* Email/Password Form */}
         {(error || formError) && (
-          <div className="mb-4 p-3 rounded-lg bg-red-500/10 border border-red-500/20 text-red-400 text-sm">
+          <div className="mb-4 p-3 rounded-[4px] bg-[#0E0808] border border-[#2A1515] text-[#CC4444] text-sm">
             {formError || t("errorAuth")}
           </div>
         )}
@@ -167,11 +167,11 @@ export function SignInForm() {
             disabled={isLoading}
           />
 
-          <p className="text-xs text-zinc-500">
+          <p className="text-xs text-[#4A4A4A]">
             {t("termsAgreement.prefix")}{" "}
-            <LocaleLink href="/terms" className="text-blue-400 hover:text-blue-300 underline">{t("termsAgreement.terms")}</LocaleLink>
+            <LocaleLink href="/terms" className="text-[#EFEFEF] hover:text-[#EFEFEF] underline">{t("termsAgreement.terms")}</LocaleLink>
             {" "}{t("termsAgreement.and")}{" "}
-            <LocaleLink href="/privacy" className="text-blue-400 hover:text-blue-300 underline">{t("termsAgreement.privacy")}</LocaleLink>
+            <LocaleLink href="/privacy" className="text-[#EFEFEF] hover:text-[#EFEFEF] underline">{t("termsAgreement.privacy")}</LocaleLink>
           </p>
 
           <Button type="submit" isLoading={isLoading} className="w-full">
@@ -181,11 +181,11 @@ export function SignInForm() {
       </CardContent>
 
       <CardFooter className="flex justify-center">
-        <p className="text-sm text-zinc-400">
+        <p className="text-sm text-[#909090]">
           {t("noAccount")}{" "}
           <LocaleLink
             href="/signup"
-            className="text-blue-400 hover:text-blue-300 transition-colors"
+            className="text-[#EFEFEF] hover:text-[#EFEFEF] transition-colors"
           >
             {t("signUpLink")}
           </LocaleLink>

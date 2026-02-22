@@ -21,76 +21,62 @@ interface HowItWorksSectionProps {
 
 const icons = [Upload, Settings, Printer];
 
-export function HowItWorksSection({
-  title,
-  subtitle,
-  steps,
-}: HowItWorksSectionProps) {
+export function HowItWorksSection({ title, subtitle, steps }: HowItWorksSectionProps) {
   return (
     <section id="how-it-works" className="relative py-32 overflow-hidden">
-      {/* Background gradient */}
-      <div className="absolute inset-0 bg-gradient-to-b from-[#0B0F14] via-[#0a1020] to-[#0B0F14]" />
+      <div className="absolute inset-0 bg-[#080808]" />
 
-      {/* Subtle grid */}
+      {/* Subtle dot grid */}
       <div
-        className="absolute inset-0 opacity-[0.02]"
+        className="absolute inset-0 opacity-[0.015]"
         style={{
-          backgroundImage: `radial-gradient(circle at center, rgba(6, 182, 212, 0.3) 1px, transparent 1px)`,
-          backgroundSize: "30px 30px",
+          backgroundImage: `radial-gradient(circle at center, rgba(255,255,255,0.4) 1px, transparent 1px)`,
+          backgroundSize: "32px 32px",
         }}
       />
 
       <div className="relative z-10 max-w-6xl mx-auto px-6">
-        {/* Header */}
         <div className="text-center mb-20">
           <FadeIn delay={0.1}>
-            <h2 className="text-4xl sm:text-5xl font-bold text-white mb-4">
+            <h2 className="text-4xl sm:text-5xl font-bold text-[#EFEFEF] mb-4 tracking-[-0.03em]">
               {title}
             </h2>
           </FadeIn>
           <FadeIn delay={0.2}>
-            <p className="text-lg text-zinc-400 max-w-2xl mx-auto">
-              {subtitle}
-            </p>
+            <p className="text-lg text-[#909090] max-w-2xl mx-auto">{subtitle}</p>
           </FadeIn>
         </div>
 
-        {/* Steps */}
-        <FadeInStagger
-          className="grid md:grid-cols-3 gap-8 lg:gap-12"
-          staggerDelay={0.15}
-        >
+        <FadeInStagger className="grid md:grid-cols-3 gap-8 lg:gap-12" staggerDelay={0.12}>
           {steps.map((step, index) => {
             const Icon = icons[index];
             return (
               <FadeInStaggerItem key={index}>
                 <motion.div
                   className="relative group"
-                  whileHover={{ y: -8 }}
-                  transition={{ duration: 0.3 }}
+                  whileHover={{ y: -4 }}
+                  transition={{ duration: 0.2, ease: [0.2, 0, 0, 1] }}
                 >
                   {/* Connector line */}
                   {index < steps.length - 1 && (
-                    <div className="hidden md:block absolute top-16 left-[60%] w-full h-px bg-gradient-to-r from-cyan-500/50 to-transparent" />
+                    <div className="hidden md:block absolute top-16 start-[60%] w-full h-px bg-[#1E1E1E]" />
                   )}
 
-                  {/* Card */}
-                  <div className="relative p-8 rounded-2xl bg-white/[0.02] border border-white/5 backdrop-blur-sm transition-all duration-500 group-hover:bg-white/[0.05] group-hover:border-cyan-500/20 group-hover:shadow-[0_0_40px_rgba(6,182,212,0.1)]">
+                  <div className="relative p-8 rounded-[6px] bg-[#0E0E0E] border border-[#1E1E1E] transition-all duration-200 group-hover:border-[#404040]">
                     {/* Step Number */}
-                    <div className="absolute -top-4 -right-2 w-10 h-10 rounded-full bg-gradient-to-br from-cyan-400 to-cyan-600 flex items-center justify-center text-black font-bold text-sm shadow-lg shadow-cyan-500/30">
+                    <div className="absolute -top-3.5 -end-2 w-8 h-8 rounded-[3px] bg-[#EFEFEF] flex items-center justify-center text-[#080808] font-bold text-xs">
                       {index + 1}
                     </div>
 
                     {/* Icon */}
-                    <div className="w-16 h-16 rounded-xl bg-gradient-to-br from-cyan-500/20 to-blue-500/10 flex items-center justify-center mb-6 transition-transform duration-300 group-hover:scale-110">
-                      <Icon className="w-8 h-8 text-cyan-400" />
+                    <div className="w-14 h-14 rounded-[4px] bg-[#151515] border border-[#2A2A2A] flex items-center justify-center mb-6">
+                      <Icon className="w-7 h-7 text-[#909090]" />
                     </div>
 
-                    {/* Content */}
-                    <h3 className="text-xl font-semibold text-white mb-3">
+                    <h3 className="text-lg font-semibold text-[#EFEFEF] mb-3 tracking-[-0.01em]">
                       {step.title}
                     </h3>
-                    <p className="text-zinc-400 leading-relaxed">
+                    <p className="text-[#4A4A4A] leading-relaxed text-sm">
                       {step.description}
                     </p>
                   </div>

@@ -17,9 +17,9 @@ export function TextReveal({ children, className = "", delay = 0 }: TextRevealPr
         whileInView={{ y: 0 }}
         viewport={{ once: true }}
         transition={{
-          duration: 0.8,
+          duration: 0.7,
           delay,
-          ease: [0.25, 0.4, 0.25, 1],
+          ease: [0.2, 0, 0, 1],
         }}
       >
         {children}
@@ -44,14 +44,14 @@ export function TypewriterText({
       {words.map((word, i) => (
         <motion.span
           key={i}
-          className="inline-block mr-[0.25em]"
-          initial={{ opacity: 0, y: 20 }}
+          className="inline-block me-[0.25em]"
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{
             duration: 0.4,
             delay: delay + i * 0.05,
-            ease: [0.25, 0.4, 0.25, 1],
+            ease: [0.2, 0, 0, 1],
           }}
         >
           {word}
@@ -61,15 +61,16 @@ export function TypewriterText({
   );
 }
 
+/** White shimmer — strictly grayscale from-white via-[#909090] to-white */
 export function GradientTextShimmer({ children, className = "" }: { children: ReactNode; className?: string }) {
   return (
     <motion.span
-      className={`bg-gradient-to-r from-white via-cyan-200 to-white bg-clip-text text-transparent bg-[length:200%_auto] ${className}`}
+      className={`bg-[linear-gradient(90deg,#EFEFEF,#909090,#EFEFEF)] bg-clip-text text-transparent bg-[length:200%_auto] ${className}`}
       animate={{
         backgroundPosition: ["0% center", "200% center"],
       }}
       transition={{
-        duration: 3,
+        duration: 3.5,
         repeat: Infinity,
         ease: "linear",
       }}

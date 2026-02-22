@@ -23,7 +23,6 @@ export const LocaleSwitcher: React.FC<LocaleSwitcherProps> = ({ variant = "defau
   const currentLocale = params.locale as Locale;
   const locales = Object.values(localeInfo);
 
-  // Close dropdown when clicking outside
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
@@ -42,14 +41,12 @@ export const LocaleSwitcher: React.FC<LocaleSwitcherProps> = ({ variant = "defau
 
   const handleLocaleChange = (newLocale: string) => {
     if (newLocale === currentLocale) return;
-
     setOpen(false);
     startTransition(() => {
       router.replace(pathname, { locale: newLocale });
     });
   };
 
-  // Mobile variant - horizontal list
   if (variant === "mobile") {
     return (
       <div className="flex flex-wrap justify-center gap-2">
@@ -61,13 +58,13 @@ export const LocaleSwitcher: React.FC<LocaleSwitcherProps> = ({ variant = "defau
               onClick={() => handleLocaleChange(locale.code)}
               disabled={isPending}
               className={`
-                px-3 py-2 rounded-lg text-sm font-medium tracking-wide
-                transition-all duration-200 cursor-pointer
+                px-3 py-2 rounded-[3px] text-sm font-medium tracking-wide
+                transition-all duration-150 cursor-pointer
                 ${isActive
-                  ? "bg-cyan-500/20 text-cyan-400 border border-cyan-500/30"
-                  : "bg-white/5 text-zinc-400 border border-white/10 hover:bg-white/10 hover:text-white hover:border-white/20"
+                  ? "bg-[#EFEFEF] text-[#080808] border border-[#EFEFEF]"
+                  : "bg-[#0E0E0E] text-[#909090] border border-[#2A2A2A] hover:bg-[#151515] hover:text-[#EFEFEF] hover:border-[#404040]"
                 }
-                disabled:opacity-50
+                disabled:opacity-40
               `}
             >
               {locale.label}
@@ -78,10 +75,8 @@ export const LocaleSwitcher: React.FC<LocaleSwitcherProps> = ({ variant = "defau
     );
   }
 
-  // Default variant - dropdown
   return (
     <div ref={dropdownRef} className="relative inline-flex">
-      {/* Trigger Button */}
       <button
         onClick={() => setOpen((v) => !v)}
         disabled={isPending}
@@ -89,38 +84,37 @@ export const LocaleSwitcher: React.FC<LocaleSwitcherProps> = ({ variant = "defau
         aria-expanded={open}
         className="
           group inline-flex items-center gap-2 px-3 py-2
-          rounded-xl bg-white/5 border border-white/10
-          text-sm font-medium tracking-wide text-zinc-300
-          hover:bg-white/10 hover:text-white hover:border-white/20
-          transition-all duration-200 cursor-pointer
-          disabled:opacity-50 disabled:cursor-not-allowed
+          rounded-[4px] bg-[#0E0E0E] border border-[#2A2A2A]
+          text-sm font-medium tracking-wide text-[#909090]
+          hover:bg-[#151515] hover:text-[#EFEFEF] hover:border-[#404040]
+          transition-all duration-150 cursor-pointer
+          disabled:opacity-40 disabled:cursor-not-allowed
         "
       >
-        <Globe className="w-4 h-4 text-zinc-400 group-hover:text-cyan-400 transition-colors" />
+        <Globe className="w-4 h-4 text-[#4A4A4A] group-hover:text-[#909090] transition-colors duration-150" />
         <span>{localeInfo[currentLocale]?.label}</span>
         <ChevronDown
           className={`
-            w-3.5 h-3.5 text-zinc-500 transition-transform duration-200
+            w-3.5 h-3.5 text-[#4A4A4A] transition-transform duration-150
             ${open ? "rotate-180" : ""}
           `}
         />
       </button>
 
-      {/* Dropdown Menu */}
       <AnimatePresence>
         {open && (
           <motion.div
-            initial={{ opacity: 0, y: -8, scale: 0.95 }}
+            initial={{ opacity: 0, y: -6, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -8, scale: 0.95 }}
-            transition={{ duration: 0.15, ease: "easeOut" }}
+            exit={{ opacity: 0, y: -6, scale: 0.97 }}
+            transition={{ duration: 0.12, ease: [0.2, 0, 0, 1] }}
             className="
-              absolute right-0 top-full mt-2 z-[100]
-              min-w-[140px] p-1.5
-              rounded-xl
-              bg-[#0a0f18]/95 backdrop-blur-xl
-              border border-white/10
-              shadow-[0_10px_40px_rgba(0,0,0,0.5)]
+              absolute end-0 top-full mt-1.5 z-[100]
+              min-w-[140px] p-1
+              rounded-[4px]
+              bg-[#0E0E0E]
+              border border-[#1E1E1E]
+              shadow-[0_8px_24px_rgba(0,0,0,0.6)]
             "
           >
             {locales.map((locale) => {
@@ -131,12 +125,12 @@ export const LocaleSwitcher: React.FC<LocaleSwitcherProps> = ({ variant = "defau
                   key={locale.code}
                   onClick={() => handleLocaleChange(locale.code)}
                   className={`
-                    w-full px-3 py-2.5 rounded-lg text-left
+                    w-full px-3 py-2.5 rounded-[3px] text-start
                     text-sm font-medium tracking-wide
-                    transition-all duration-150 cursor-pointer
+                    transition-all duration-100 cursor-pointer
                     ${isActive
-                      ? "bg-cyan-500/15 text-cyan-400"
-                      : "text-zinc-300 hover:bg-white/10 hover:text-white"
+                      ? "bg-[#151515] text-[#EFEFEF]"
+                      : "text-[#909090] hover:bg-[#151515] hover:text-[#EFEFEF]"
                     }
                   `}
                 >

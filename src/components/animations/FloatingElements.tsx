@@ -9,19 +9,19 @@ export function FloatingCube({ className = "", delay = 0 }: { className?: string
       className={`absolute ${className}`}
       initial={{ opacity: 0, scale: 0.8 }}
       animate={{
-        opacity: [0.4, 0.7, 0.4],
-        scale: [1, 1.1, 1],
+        opacity: [0.2, 0.4, 0.2],
+        scale: [1, 1.05, 1],
         rotate: [0, 180, 360],
         y: [0, -20, 0],
       }}
       transition={{
-        duration: 8,
+        duration: 10,
         delay,
         repeat: Infinity,
         ease: "easeInOut",
       }}
     >
-      <div className="w-16 h-16 border border-cyan-500/30 bg-gradient-to-br from-cyan-500/10 to-transparent backdrop-blur-sm rotate-45" />
+      <div className="w-16 h-16 border border-[#2A2A2A] bg-[#0E0E0E] rotate-45" />
     </motion.div>
   );
 }
@@ -32,19 +32,19 @@ export function FloatingSphere({ className = "", delay = 0, size = 24 }: { class
       className={`absolute ${className}`}
       initial={{ opacity: 0 }}
       animate={{
-        opacity: [0.3, 0.6, 0.3],
-        scale: [1, 1.2, 1],
+        opacity: [0.1, 0.25, 0.1],
+        scale: [1, 1.15, 1],
         y: [0, -30, 0],
       }}
       transition={{
-        duration: 6,
+        duration: 8,
         delay,
         repeat: Infinity,
         ease: "easeInOut",
       }}
     >
       <div
-        className="rounded-full bg-gradient-to-br from-cyan-400/40 to-blue-500/20 blur-sm"
+        className="rounded-full bg-white/[0.04] blur-sm"
         style={{ width: size, height: size }}
       />
     </motion.div>
@@ -56,17 +56,17 @@ export function GlowOrb({ className = "", delay = 0 }: { className?: string; del
     <motion.div
       className={`absolute ${className}`}
       animate={{
-        opacity: [0.2, 0.5, 0.2],
-        scale: [1, 1.3, 1],
+        opacity: [0.04, 0.1, 0.04],
+        scale: [1, 1.2, 1],
       }}
       transition={{
-        duration: 4,
+        duration: 6,
         delay,
         repeat: Infinity,
         ease: "easeInOut",
       }}
     >
-      <div className="w-64 h-64 rounded-full bg-cyan-500/20 blur-3xl" />
+      <div className="w-64 h-64 rounded-full bg-white/[0.04] blur-3xl" />
     </motion.div>
   );
 }
@@ -75,16 +75,16 @@ export function GridPattern() {
   return (
     <div className="absolute inset-0 overflow-hidden pointer-events-none">
       <div
-        className="absolute inset-0 opacity-[0.02]"
+        className="absolute inset-0 opacity-[0.025]"
         style={{
           backgroundImage: `
-            linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px)
+            linear-gradient(rgba(255,255,255,0.08) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255,255,255,0.08) 1px, transparent 1px)
           `,
           backgroundSize: '50px 50px',
         }}
       />
-      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#0B0F14]" />
+      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#080808]" />
     </div>
   );
 }
@@ -96,13 +96,13 @@ export function ParticleField() {
 
   useEffect(() => {
     setParticles(
-      Array.from({ length: 30 }, (_, i) => ({
+      Array.from({ length: 20 }, (_, i) => ({
         id: i,
         x: Math.random() * 100,
         y: Math.random() * 100,
-        size: Math.random() * 3 + 1,
-        duration: Math.random() * 3 + 4,
-        delay: Math.random() * 2,
+        size: Math.random() * 2 + 1,
+        duration: Math.random() * 4 + 5,
+        delay: Math.random() * 3,
       }))
     );
   }, []);
@@ -112,7 +112,7 @@ export function ParticleField() {
       {particles.map((particle) => (
         <motion.div
           key={particle.id}
-          className="absolute rounded-full bg-cyan-400/30"
+          className="absolute rounded-full bg-white/[0.15]"
           style={{
             left: `${particle.x}%`,
             top: `${particle.y}%`,
@@ -120,9 +120,9 @@ export function ParticleField() {
             height: particle.size,
           }}
           animate={{
-            opacity: [0, 0.8, 0],
+            opacity: [0, 0.5, 0],
             scale: [0, 1, 0],
-            y: [0, -50],
+            y: [0, -40],
           }}
           transition={{
             duration: particle.duration,

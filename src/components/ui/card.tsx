@@ -4,20 +4,26 @@ import * as React from "react";
 
 interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
   children: React.ReactNode;
+  /** Apply hover lift + border intensification */
+  interactive?: boolean;
 }
 
 export const Card = React.forwardRef<HTMLDivElement, CardProps>(
-  ({ children, className = "", ...props }, ref) => {
+  ({ children, className = "", interactive = false, ...props }, ref) => {
     return (
       <div
         ref={ref}
-        className={`
-          rounded-xl
-          bg-white/5 backdrop-blur-xl
-          border border-white/10
-          shadow-[0_8px_32px_rgba(0,0,0,0.3),inset_0_1px_0_rgba(255,255,255,0.05)]
-          ${className}
-        `}
+        className={[
+          "rounded-[6px]",
+          "bg-[#0E0E0E]",
+          "border border-[#1E1E1E]",
+          interactive
+            ? "transition-all duration-200 ease-[cubic-bezier(0.2,0,0,1)] hover:-translate-y-[3px] hover:border-[#404040]"
+            : "",
+          className,
+        ]
+          .filter(Boolean)
+          .join(" ")}
         {...props}
       >
         {children}
@@ -37,7 +43,7 @@ export const CardHeader = React.forwardRef<HTMLDivElement, CardHeaderProps>(
     return (
       <div
         ref={ref}
-        className={`px-6 py-4 border-b border-white/10 ${className}`}
+        className={`px-6 py-4 border-b border-[#1E1E1E] ${className}`}
         {...props}
       >
         {children}
@@ -58,7 +64,7 @@ export const CardTitle = React.forwardRef<HTMLHeadingElement, CardTitleProps>(
     return (
       <Tag
         ref={ref}
-        className={`text-lg font-semibold text-white ${className}`}
+        className={`text-base font-semibold text-[#EFEFEF] tracking-[-0.01em] ${className}`}
         {...props}
       >
         {children}
@@ -94,7 +100,7 @@ export const CardFooter = React.forwardRef<HTMLDivElement, CardFooterProps>(
     return (
       <div
         ref={ref}
-        className={`px-6 py-4 border-t border-white/10 ${className}`}
+        className={`px-6 py-4 border-t border-[#1E1E1E] ${className}`}
         {...props}
       >
         {children}

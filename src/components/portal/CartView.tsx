@@ -43,11 +43,11 @@ export function CartView() {
       <Card>
         <CardContent className="py-12">
           <div className="text-center">
-            <ShoppingBag className="w-16 h-16 mx-auto mb-4 text-zinc-600" />
-            <h2 className="text-xl font-semibold text-white mb-2">
+            <ShoppingBag className="w-16 h-16 mx-auto mb-4 text-[#272727]" />
+            <h2 className="text-xl font-semibold text-[#EFEFEF] mb-2">
               {t("empty")}
             </h2>
-            <p className="text-zinc-400 mb-6">
+            <p className="text-[#909090] mb-6">
               {t("emptyDescription")}
             </p>
             <LocaleLink href="/portal/quotes">
@@ -80,7 +80,7 @@ export function CartView() {
           <CardTitle>{t("cartItems", { count: items.length })}</CardTitle>
           <button
             onClick={clearCart}
-            className="text-sm text-red-400 hover:text-red-300 transition-colors"
+            className="text-sm text-[#CC4444] hover:text-[#CC4444] transition-colors"
           >
             {t("clearAll")}
           </button>
@@ -89,16 +89,16 @@ export function CartView() {
           {items.map((item) => (
             <div
               key={item.id}
-              className="flex items-start gap-4 p-4 rounded-lg bg-white/5 border border-white/10"
+              className="flex items-start gap-4 p-4 rounded-[4px] bg-[#151515] border border-[#1E1E1E]"
             >
               {/* Item Details */}
               <div className="flex-1">
-                <h3 className="text-lg font-medium text-white">{item.fileName}</h3>
-                <p className="text-sm text-zinc-400 mt-1">
+                <h3 className="text-lg font-medium text-[#EFEFEF]">{item.fileName}</h3>
+                <p className="text-sm text-[#909090] mt-1">
                   {item.material} | {item.color}
                 </p>
                 {item.infill && item.layerHeight && (
-                  <p className="text-sm text-zinc-500">
+                  <p className="text-sm text-[#4A4A4A]">
                     {item.infill}% {t("infill")} | {item.layerHeight}mm {t("layer")}
                   </p>
                 )}
@@ -109,16 +109,16 @@ export function CartView() {
                 <button
                   onClick={() => updateQuantity(item.id, item.quantity - 1)}
                   disabled={item.quantity <= 1}
-                  className="p-1.5 rounded bg-white/10 text-white hover:bg-white/20 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                  className="p-1.5 rounded-[3px] bg-[#1E1E1E] text-[#EFEFEF] hover:bg-[#2A2A2A] disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
                 >
                   <Minus className="w-4 h-4" />
                 </button>
-                <span className="w-8 text-center text-white font-medium">
+                <span className="w-8 text-center text-[#EFEFEF] font-medium">
                   {item.quantity}
                 </span>
                 <button
                   onClick={() => updateQuantity(item.id, item.quantity + 1)}
-                  className="p-1.5 rounded bg-white/10 text-white hover:bg-white/20 transition-colors"
+                  className="p-1.5 rounded-[3px] bg-[#1E1E1E] text-[#EFEFEF] hover:bg-[#2A2A2A] transition-colors"
                 >
                   <Plus className="w-4 h-4" />
                 </button>
@@ -126,10 +126,10 @@ export function CartView() {
 
               {/* Price */}
               <div className="text-end">
-                <p className="text-lg font-bold from-white to-cyan-200">
+                <p className="text-lg font-bold text-[#EFEFEF]">
                   {formatPrice(item.unitPrice * item.quantity)}
                 </p>
-                <p className="text-sm text-zinc-500">
+                <p className="text-sm text-[#4A4A4A]">
                   {item.unitPrice.toFixed(2)} {t("each")}
                 </p>
               </div>
@@ -137,7 +137,7 @@ export function CartView() {
               {/* Remove Button */}
               <button
                 onClick={() => removeItem(item.id)}
-                className="p-2 text-zinc-500 hover:text-red-400 transition-colors"
+                className="p-2 text-[#4A4A4A] hover:text-[#CC4444] transition-colors"
               >
                 <Trash2 className="w-5 h-5" />
               </button>
@@ -153,18 +153,18 @@ export function CartView() {
         </CardHeader>
         <CardContent>
           <div className="space-y-3">
-            <div className="flex justify-between text-zinc-400">
+            <div className="flex justify-between text-[#909090]">
               <span>{t("subtotal")}</span>
               <span>{formatPrice(totalPrice)}</span>
             </div>
-            <div className="flex justify-between text-zinc-400">
+            <div className="flex justify-between text-[#909090]">
               <span>{t("shipping")}</span>
               <span>{t("shippingNote")}</span>
             </div>
-            <div className="border-t border-white/10 pt-3">
-              <div className="flex justify-between text-white text-lg font-bold">
+            <div className="border-t border-[#1E1E1E] pt-3">
+              <div className="flex justify-between text-[#EFEFEF] text-lg font-bold">
                 <span>{t("total")}</span>
-                <span className="from-white to-cyan-200">{formatPrice(totalPrice)}</span>
+                <span>{formatPrice(totalPrice)}</span>
               </div>
             </div>
           </div>

@@ -67,7 +67,7 @@ export default async function AdminOrderDetailPage({
       {/* Back Link */}
       <LocaleLink
         href="/admin/orders"
-        className="inline-flex items-center gap-2 text-zinc-400 hover:text-white transition-colors"
+        className="inline-flex items-center gap-2 text-[#909090] hover:text-[#EFEFEF] transition-colors"
       >
         <ArrowLeft className="w-4 h-4" />
         Back to Orders
@@ -76,8 +76,8 @@ export default async function AdminOrderDetailPage({
       {/* Header */}
       <div className="flex items-start justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-white">{order.orderNumber}</h1>
-          <p className="text-zinc-400">
+          <h1 className="text-2xl font-bold text-[#EFEFEF]">{order.orderNumber}</h1>
+          <p className="text-[#909090]">
             Placed on {formatDate(order.createdAt)}
           </p>
         </div>
@@ -97,25 +97,25 @@ export default async function AdminOrderDetailPage({
             <CardContent>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                 <div>
-                  <p className="text-sm text-zinc-500">Total Amount</p>
-                  <p className="text-2xl font-bold text-cyan-400">
+                  <p className="text-sm text-[#4A4A4A]">Total Amount</p>
+                  <p className="text-2xl font-bold text-[#EFEFEF]">
                     {order.totalAmount.toFixed(2)} {order.currency}
                   </p>
                 </div>
                 <div>
-                  <p className="text-sm text-zinc-500">Items</p>
-                  <p className="text-2xl font-bold text-white">
+                  <p className="text-sm text-[#4A4A4A]">Items</p>
+                  <p className="text-2xl font-bold text-[#EFEFEF]">
                     {order.items.length}
                   </p>
                 </div>
                 <div>
-                  <p className="text-sm text-zinc-500">Payment Method</p>
-                  <p className="text-lg font-medium text-white">
+                  <p className="text-sm text-[#4A4A4A]">Payment Method</p>
+                  <p className="text-lg font-medium text-[#EFEFEF]">
                     {order.paymentMethod.replace("_", " ")}
                   </p>
                 </div>
                 <div>
-                  <p className="text-sm text-zinc-500">Payment Status</p>
+                  <p className="text-sm text-[#4A4A4A]">Payment Status</p>
                   <Badge
                     variant={
                       order.paymentStatus === "PAID"
@@ -141,25 +141,25 @@ export default async function AdminOrderDetailPage({
               {order.items.map((item) => (
                 <div
                   key={item.id}
-                  className="p-4 rounded-lg bg-white/5 border border-white/10"
+                  className="p-4 rounded-[4px] bg-[#0E0E0E] border border-[#1E1E1E]"
                 >
                   <div className="flex items-start justify-between mb-4">
                     <div>
-                      <h3 className="text-lg font-medium text-white">
+                      <h3 className="text-lg font-medium text-[#EFEFEF]">
                         {item.fileName}
                       </h3>
-                      <p className="text-sm text-zinc-400">
+                      <p className="text-sm text-[#909090]">
                         {item.material} | {item.color}
                       </p>
-                      <p className="text-sm text-zinc-500">
+                      <p className="text-sm text-[#4A4A4A]">
                         {item.infill}% infill | {item.layerHeight}mm layer
                       </p>
                     </div>
                     <div className="text-end">
-                      <p className="text-lg font-bold text-cyan-400">
+                      <p className="text-lg font-bold text-[#EFEFEF]">
                         {item.totalPrice.toFixed(2)} {order.currency}
                       </p>
-                      <p className="text-sm text-zinc-500">
+                      <p className="text-sm text-[#4A4A4A]">
                         Qty: {item.quantity}
                       </p>
                     </div>
@@ -167,19 +167,19 @@ export default async function AdminOrderDetailPage({
 
                   <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                     <div className="flex items-center gap-2">
-                      <Box className="w-4 h-4 text-blue-400" />
+                      <Box className="w-4 h-4 text-[#909090]" />
                       <div>
-                        <p className="text-xs text-zinc-500">Unit Price</p>
-                        <p className="text-sm text-white">
+                        <p className="text-xs text-[#4A4A4A]">Unit Price</p>
+                        <p className="text-sm text-[#EFEFEF]">
                           {item.unitPrice.toFixed(2)} {order.currency}
                         </p>
                       </div>
                     </div>
                     <div className="flex items-center gap-2">
-                      <Layers className="w-4 h-4 text-purple-400" />
+                      <Layers className="w-4 h-4 text-[#909090]" />
                       <div>
-                        <p className="text-xs text-zinc-500">Quantity</p>
-                        <p className="text-sm text-white">{item.quantity}</p>
+                        <p className="text-xs text-[#4A4A4A]">Quantity</p>
+                        <p className="text-sm text-[#EFEFEF]">{item.quantity}</p>
                       </div>
                     </div>
                   </div>
@@ -195,7 +195,7 @@ export default async function AdminOrderDetailPage({
                 <CardTitle>Order Notes</CardTitle>
               </CardHeader>
               <CardContent>
-                <p className="text-zinc-300">{order.notes}</p>
+                <p className="text-[#909090]">{order.notes}</p>
               </CardContent>
             </Card>
           )}
@@ -226,25 +226,25 @@ export default async function AdminOrderDetailPage({
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="flex items-start gap-3">
-                <User className="w-5 h-5 text-zinc-500 mt-0.5" />
+                <User className="w-5 h-5 text-[#4A4A4A] mt-0.5" />
                 <div>
-                  <p className="text-sm text-zinc-500">Name</p>
-                  <p className="text-white">{order.user.name || "N/A"}</p>
+                  <p className="text-sm text-[#4A4A4A]">Name</p>
+                  <p className="text-[#EFEFEF]">{order.user.name || "N/A"}</p>
                 </div>
               </div>
               <div className="flex items-start gap-3">
-                <Mail className="w-5 h-5 text-zinc-500 mt-0.5" />
+                <Mail className="w-5 h-5 text-[#4A4A4A] mt-0.5" />
                 <div>
-                  <p className="text-sm text-zinc-500">Email</p>
-                  <p className="text-white">{order.user.email}</p>
+                  <p className="text-sm text-[#4A4A4A]">Email</p>
+                  <p className="text-[#EFEFEF]">{order.user.email}</p>
                 </div>
               </div>
               {order.user.phone && (
                 <div className="flex items-start gap-3">
-                  <Phone className="w-5 h-5 text-zinc-500 mt-0.5" />
+                  <Phone className="w-5 h-5 text-[#4A4A4A] mt-0.5" />
                   <div>
-                    <p className="text-sm text-zinc-500">Phone</p>
-                    <p className="text-white">{order.user.phone}</p>
+                    <p className="text-sm text-[#4A4A4A]">Phone</p>
+                    <p className="text-[#EFEFEF]">{order.user.phone}</p>
                   </div>
                 </div>
               )}
@@ -261,24 +261,24 @@ export default async function AdminOrderDetailPage({
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="flex items-start gap-3">
-                <User className="w-5 h-5 text-zinc-500 mt-0.5" />
+                <User className="w-5 h-5 text-[#4A4A4A] mt-0.5" />
                 <div>
-                  <p className="text-sm text-zinc-500">Name</p>
-                  <p className="text-white">{order.shippingName || "N/A"}</p>
+                  <p className="text-sm text-[#4A4A4A]">Name</p>
+                  <p className="text-[#EFEFEF]">{order.shippingName || "N/A"}</p>
                 </div>
               </div>
               <div className="flex items-start gap-3">
-                <Phone className="w-5 h-5 text-zinc-500 mt-0.5" />
+                <Phone className="w-5 h-5 text-[#4A4A4A] mt-0.5" />
                 <div>
-                  <p className="text-sm text-zinc-500">Phone</p>
-                  <p className="text-white">{order.shippingPhone || "N/A"}</p>
+                  <p className="text-sm text-[#4A4A4A]">Phone</p>
+                  <p className="text-[#EFEFEF]">{order.shippingPhone || "N/A"}</p>
                 </div>
               </div>
               <div className="flex items-start gap-3">
-                <MapPin className="w-5 h-5 text-zinc-500 mt-0.5" />
+                <MapPin className="w-5 h-5 text-[#4A4A4A] mt-0.5" />
                 <div>
-                  <p className="text-sm text-zinc-500">Address</p>
-                  <p className="text-white">{order.shippingAddress || "N/A"}</p>
+                  <p className="text-sm text-[#4A4A4A]">Address</p>
+                  <p className="text-[#EFEFEF]">{order.shippingAddress || "N/A"}</p>
                 </div>
               </div>
             </CardContent>
@@ -294,13 +294,13 @@ export default async function AdminOrderDetailPage({
             </CardHeader>
             <CardContent className="space-y-3">
               <div className="flex justify-between">
-                <span className="text-zinc-500">Method</span>
-                <span className="text-white">
+                <span className="text-[#4A4A4A]">Method</span>
+                <span className="text-[#EFEFEF]">
                   {order.paymentMethod.replace("_", " ")}
                 </span>
               </div>
               <div className="flex justify-between">
-                <span className="text-zinc-500">Status</span>
+                <span className="text-[#4A4A4A]">Status</span>
                 <Badge
                   variant={
                     order.paymentStatus === "PAID"
@@ -315,8 +315,8 @@ export default async function AdminOrderDetailPage({
               </div>
               {order.paymentRef && (
                 <div className="flex justify-between">
-                  <span className="text-zinc-500">Reference</span>
-                  <span className="text-white font-mono">
+                  <span className="text-[#4A4A4A]">Reference</span>
+                  <span className="text-[#EFEFEF] font-mono">
                     {order.paymentRef}
                   </span>
                 </div>

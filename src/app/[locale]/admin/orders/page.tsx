@@ -30,8 +30,8 @@ export default async function AdminOrdersPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-white">All Orders</h1>
-        <p className="text-zinc-400">{orders.length} total orders</p>
+        <h1 className="text-2xl font-bold text-[#EFEFEF]">All Orders</h1>
+        <p className="text-[#909090]">{orders.length} total orders</p>
       </div>
 
       <Card>
@@ -40,7 +40,7 @@ export default async function AdminOrdersPage() {
         </CardHeader>
         <CardContent>
           {orders.length === 0 ? (
-            <p className="text-zinc-500 text-center py-8">No orders yet</p>
+            <p className="text-[#4A4A4A] text-center py-8">No orders yet</p>
           ) : (
             <Table>
               <TableHeader>
@@ -60,17 +60,17 @@ export default async function AdminOrdersPage() {
                     <TableCell>
                       <LocaleLink
                         href={`/admin/orders/${order.id}`}
-                        className="text-amber-400 hover:text-amber-300 font-medium transition-colors"
+                        className="text-[#EFEFEF] hover:text-[#909090] font-medium transition-colors"
                       >
                         {order.orderNumber}
                       </LocaleLink>
                     </TableCell>
                     <TableCell>
                       <div>
-                        <p className="text-white">
+                        <p className="text-[#EFEFEF]">
                           {order.user.name || "N/A"}
                         </p>
-                        <p className="text-xs text-zinc-500">
+                        <p className="text-xs text-[#4A4A4A]">
                           {order.user.email}
                         </p>
                       </div>
@@ -86,7 +86,7 @@ export default async function AdminOrdersPage() {
                     </TableCell>
                     <TableCell>
                       <div>
-                        <p className="text-white text-xs">
+                        <p className="text-[#EFEFEF] text-xs">
                           {order.paymentMethod.replace("_", " ")}
                         </p>
                         <Badge
@@ -103,7 +103,7 @@ export default async function AdminOrdersPage() {
                         </Badge>
                       </div>
                     </TableCell>
-                    <TableCell className="text-zinc-400">
+                    <TableCell className="text-[#909090]">
                       {order.createdAt.toLocaleDateString("en", {
                         month: "short",
                         day: "numeric",

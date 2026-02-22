@@ -162,11 +162,11 @@ export function VerifyEmailForm() {
     return (
       <Card className="w-full max-w-md mx-auto">
         <CardContent className="pt-6">
-          <p className="text-center text-zinc-400">
+          <p className="text-center text-[#909090]">
             No email address provided.{" "}
             <LocaleLink
               href="/signup"
-              className="text-blue-400 hover:text-blue-300"
+              className="text-[#EFEFEF] hover:text-[#EFEFEF]"
             >
               Go to Sign Up
             </LocaleLink>
@@ -182,21 +182,21 @@ export function VerifyEmailForm() {
         <CardTitle as="h1" className="text-center text-2xl">
           Verify Your Email
         </CardTitle>
-        <p className="text-center text-sm text-zinc-400 mt-1">
+        <p className="text-center text-sm text-[#909090] mt-1">
           Enter the 6-digit code sent to
         </p>
-        <p className="text-center text-sm text-white font-medium">{email}</p>
+        <p className="text-center text-sm text-[#EFEFEF] font-medium">{email}</p>
       </CardHeader>
 
       <CardContent>
         {formError && (
-          <div className="mb-4 p-3 rounded-lg bg-red-500/10 border border-red-500/20 text-red-400 text-sm">
+          <div className="mb-4 p-3 rounded-[4px] bg-[#0E0808] border border-[#2A1515] text-[#CC4444] text-sm">
             {formError}
           </div>
         )}
 
         {successMessage && (
-          <div className="mb-4 p-3 rounded-lg bg-green-500/10 border border-green-500/20 text-green-400 text-sm">
+          <div className="mb-4 p-3 rounded-[4px] bg-[#0E0E0E] border border-[#2A2A2A] text-[#EFEFEF] text-sm">
             {successMessage}
           </div>
         )}
@@ -223,7 +223,7 @@ export function VerifyEmailForm() {
                 onChange={(e) => handleCodeChange(index, e.target.value)}
                 onKeyDown={(e) => handleKeyDown(index, e)}
                 disabled={isLoading}
-                className="w-12 h-14 text-center text-2xl font-mono rounded-lg bg-white/5 border border-white/10 text-white focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500/50 transition-all disabled:opacity-50"
+                className="w-12 h-14 text-center text-2xl font-mono rounded-[4px] bg-[#151515] border border-[#2A2A2A] text-[#EFEFEF] focus:outline-none focus:border-[#404040] transition-all disabled:opacity-50"
               />
             ))}
           </div>
@@ -239,7 +239,7 @@ export function VerifyEmailForm() {
             type="button"
             onClick={handleResend}
             disabled={isResending || resendCooldown > 0}
-            className="text-sm text-blue-400 hover:text-blue-300 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+            className="text-sm text-[#909090] hover:text-[#EFEFEF] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {isResending
               ? "Sending..."
@@ -251,11 +251,11 @@ export function VerifyEmailForm() {
       </CardContent>
 
       <CardFooter className="flex justify-center">
-        <p className="text-sm text-zinc-400">
+        <p className="text-sm text-[#909090]">
           Wrong email?{" "}
           <LocaleLink
             href="/signup"
-            className="text-blue-400 hover:text-blue-300 transition-colors"
+            className="text-[#EFEFEF] hover:text-[#EFEFEF] transition-colors"
           >
             Sign up again
           </LocaleLink>

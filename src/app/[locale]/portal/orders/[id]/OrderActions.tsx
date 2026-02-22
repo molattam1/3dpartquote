@@ -65,14 +65,14 @@ export function OrderActions({
   return (
     <div className="space-y-3">
       {error && (
-        <div className="p-3 rounded-lg bg-red-500/10 border border-red-500/20 text-red-400 text-sm">
+        <div className="p-3 rounded-[4px] bg-[#100808] border border-[#2A1515] text-[#CC4444] text-sm">
           {error}
         </div>
       )}
 
       {showConfirm ? (
-        <div className="p-4 rounded-lg bg-red-500/10 border border-red-500/20">
-          <p className="text-white mb-3">
+        <div className="p-4 rounded-[4px] bg-[#100808] border border-[#2A1515]">
+          <p className="text-[#EFEFEF] mb-3">
             {t("confirmMessage")}
           </p>
           <div className="flex gap-3">

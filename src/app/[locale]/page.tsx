@@ -108,7 +108,7 @@ export default async function Home({ params }: PageProps) {
           t("materials.items.0.properties.1"),
           t("materials.items.0.properties.2"),
         ],
-        color: "#22c55e",
+        color: "#EFEFEF",
       },
       {
         name: t("materials.items.1.name"),
@@ -118,7 +118,7 @@ export default async function Home({ params }: PageProps) {
           t("materials.items.1.properties.1"),
           t("materials.items.1.properties.2"),
         ],
-        color: "#3b82f6",
+        color: "#909090",
       },
       {
         name: t("materials.items.2.name"),
@@ -128,7 +128,7 @@ export default async function Home({ params }: PageProps) {
           t("materials.items.2.properties.1"),
           t("materials.items.2.properties.2"),
         ],
-        color: "#8b5cf6",
+        color: "#4A4A4A",
       },
       {
         name: t("materials.items.3.name"),
@@ -138,7 +138,7 @@ export default async function Home({ params }: PageProps) {
           t("materials.items.3.properties.1"),
           t("materials.items.3.properties.2"),
         ],
-        color: "#f59e0b",
+        color: "#2A2A2A",
       },
     ],
   };

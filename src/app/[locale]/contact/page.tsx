@@ -96,22 +96,18 @@ export default function ContactPage() {
   ];
 
   return (
-    <div className="relative overflow-hidden bg-gradient-to-br from-[#0B0F14] via-[#0E1422] to-black">
+    <div className="relative overflow-hidden bg-[#030303]">
       {/* Hero Section */}
       <section className="relative min-h-[60vh] flex items-center justify-center overflow-hidden">
         <GridPattern />
         <ParticleField />
-        <GlowOrb className="top-1/4 left-1/4" delay={0} />
-        <GlowOrb className="bottom-1/4 right-1/4" delay={2} />
-
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_0%,#0B0F14_70%)]" />
 
         <div className="relative z-10 max-w-5xl mx-auto px-6 text-center pt-32 pb-20">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-300 text-sm mb-8"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#0E0E0E] border border-[#2A2A2A] text-[#909090] text-sm mb-8"
           >
             <Sparkles className="w-4 h-4" />
             <span>{t("badge")}</span>
@@ -121,18 +117,16 @@ export default function ContactPage() {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.3 }}
-            className="text-5xl sm:text-6xl md:text-7xl font-bold leading-[1.1] tracking-tight mb-6"
+            className="text-5xl sm:text-6xl md:text-7xl font-bold leading-[1.1] tracking-tight mb-6 text-[#EFEFEF]"
           >
-            <span className="bg-gradient-to-r from-white via-cyan-200 to-white bg-clip-text text-transparent">
-              {t("hero.title")}
-            </span>
+            {t("hero.title")}
           </motion.h1>
 
           <motion.p
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.5 }}
-            className="max-w-3xl mx-auto text-lg text-zinc-400 leading-relaxed"
+            className="max-w-3xl mx-auto text-lg text-[#909090] leading-relaxed"
           >
             {t("hero.subtitle")}
           </motion.p>
@@ -141,8 +135,7 @@ export default function ContactPage() {
 
       {/* Contact Info + Form Section */}
       <section className="relative py-24 overflow-hidden">
-        <div className="absolute inset-0 bg-[#0B0F14]" />
-        <div className="absolute top-1/2 left-0 -translate-y-1/2 w-[600px] h-[600px] bg-cyan-500/5 rounded-full blur-3xl" />
+        <div className="absolute inset-0 bg-[#080808]" />
 
         <div className="relative z-10 max-w-6xl mx-auto px-6">
           <div className="grid lg:grid-cols-5 gap-8">
@@ -153,17 +146,16 @@ export default function ContactPage() {
                   const Icon = card.icon;
                   const cardContent = (
                     <motion.div
-                      className="group relative p-6 rounded-2xl bg-gradient-to-b from-white/[0.03] to-transparent border border-white/5 transition-all duration-500 hover:border-cyan-500/30"
+                      className="group relative p-6 rounded-[6px] bg-[#0E0E0E] border border-[#1E1E1E] transition-all duration-500 hover:border-[#404040]"
                       whileHover={{ scale: 1.02 }}
                     >
-                      <div className="absolute inset-0 rounded-2xl bg-gradient-to-b from-cyan-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                       <div className="relative flex items-start gap-4">
-                        <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-cyan-500/20 to-blue-500/10 flex items-center justify-center shrink-0 transition-all duration-300 group-hover:shadow-[0_0_30px_rgba(6,182,212,0.3)]">
-                          <Icon className="w-6 h-6 text-cyan-400" />
+                        <div className="w-12 h-12 rounded-[4px] bg-[#151515] flex items-center justify-center shrink-0 transition-all duration-300">
+                          <Icon className="w-6 h-6 text-[#909090]" />
                         </div>
                         <div>
-                          <p className="text-sm text-zinc-500 mb-1">{card.label}</p>
-                          <p className="text-white font-medium">{card.value}</p>
+                          <p className="text-sm text-[#4A4A4A] mb-1">{card.label}</p>
+                          <p className="text-[#EFEFEF] font-medium">{card.value}</p>
                         </div>
                       </div>
                     </motion.div>
@@ -187,14 +179,12 @@ export default function ContactPage() {
             {/* Contact Form - Right Column */}
             <div className="lg:col-span-3">
               <FadeIn delay={0.2}>
-                <div className="relative p-8 rounded-2xl bg-gradient-to-b from-white/[0.03] to-transparent border border-white/5">
-                  <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-cyan-500/5 via-transparent to-blue-500/5 opacity-50" />
-
+                <div className="relative p-8 rounded-[6px] bg-[#0E0E0E] border border-[#1E1E1E]">
                   <div className="relative">
-                    <h2 className="text-2xl font-bold text-white mb-2">
+                    <h2 className="text-2xl font-bold text-[#EFEFEF] mb-2">
                       {t("form.title")}
                     </h2>
-                    <p className="text-zinc-400 mb-8">
+                    <p className="text-[#909090] mb-8">
                       {t("form.subtitle")}
                     </p>
 
@@ -204,18 +194,18 @@ export default function ContactPage() {
                         animate={{ opacity: 1, scale: 1 }}
                         className="flex flex-col items-center justify-center py-12 text-center"
                       >
-                        <div className="w-16 h-16 rounded-full bg-green-500/20 flex items-center justify-center mb-4">
-                          <CheckCircle className="w-8 h-8 text-green-400" />
+                        <div className="w-16 h-16 rounded-full bg-[#0E0E0E] border border-[#404040] flex items-center justify-center mb-4">
+                          <CheckCircle className="w-8 h-8 text-[#EFEFEF]" />
                         </div>
-                        <h3 className="text-xl font-semibold text-white mb-2">
+                        <h3 className="text-xl font-semibold text-[#EFEFEF] mb-2">
                           {t("form.success")}
                         </h3>
-                        <p className="text-zinc-400">
+                        <p className="text-[#909090]">
                           {t("form.successDescription")}
                         </p>
                         <button
                           onClick={() => setStatus("idle")}
-                          className="mt-6 text-cyan-400 hover:text-cyan-300 transition-colors text-sm"
+                          className="mt-6 text-[#909090] hover:text-[#EFEFEF] transition-colors text-sm"
                         >
                           {t("form.send")}
                         </button>
@@ -258,7 +248,7 @@ export default function ContactPage() {
                         </div>
 
                         <div className="w-full">
-                          <label className="block text-sm font-medium text-zinc-300 mb-1.5">
+                          <label className="block text-sm font-medium text-[#909090] mb-1.5">
                             {t("form.message")}
                           </label>
                           <textarea
@@ -267,33 +257,33 @@ export default function ContactPage() {
                             onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                             rows={5}
                             className={`
-                              w-full px-4 py-2.5 rounded-lg
-                              bg-white/5 backdrop-blur-sm
-                              border border-white/10
-                              text-white placeholder-zinc-500
-                              focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500/50
+                              w-full px-4 py-2.5 rounded-[4px]
+                              bg-[#0E0E0E]
+                              border border-[#2A2A2A]
+                              text-[#EFEFEF] placeholder-[#4A4A4A]
+                              focus:outline-none focus:border-[#404040]
                               transition-all duration-200 resize-none
-                              ${validationErrors.message ? "border-red-500/50 focus:ring-red-500/50 focus:border-red-500/50" : ""}
+                              ${validationErrors.message ? "border-[#2A1515] focus:border-[#CC4444]" : ""}
                             `}
                           />
                           {validationErrors.message && (
-                            <p className="mt-1.5 text-sm text-red-400">{validationErrors.message}</p>
+                            <p className="mt-1.5 text-sm text-[#CC4444]">{validationErrors.message}</p>
                           )}
                         </div>
 
                         {error && (
-                          <p className="text-sm text-red-400">{error}</p>
+                          <p className="text-sm text-[#CC4444]">{error}</p>
                         )}
 
                         <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
                           <button
                             type="submit"
                             disabled={status === "loading"}
-                            className="w-full flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-gradient-to-r from-cyan-500 to-blue-500 text-white font-semibold shadow-[0_0_30px_rgba(6,182,212,0.3)] hover:shadow-[0_0_50px_rgba(6,182,212,0.5)] transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
+                            className="w-full flex items-center justify-center gap-2 px-6 py-3 rounded-[4px] bg-[#EFEFEF] text-[#080808] font-semibold transition-all duration-300 hover:bg-[#909090] disabled:opacity-50 disabled:cursor-not-allowed"
                           >
                             {status === "loading" ? (
                               <>
-                                <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                                <div className="w-5 h-5 border-2 border-[#2A2A2A] border-t-[#EFEFEF] rounded-full animate-spin" />
                                 {t("form.sending")}
                               </>
                             ) : (
@@ -316,57 +306,32 @@ export default function ContactPage() {
 
       {/* CTA Section */}
       <section className="relative py-32 overflow-hidden">
-        <div className="absolute inset-0 bg-[#0B0F14]" />
-
-        <div className="absolute inset-0 overflow-hidden">
-          <motion.div
-            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full"
-            style={{
-              background: "radial-gradient(circle, rgba(6,182,212,0.15) 0%, transparent 70%)",
-            }}
-            animate={{
-              scale: [1, 1.2, 1],
-              opacity: [0.5, 0.8, 0.5],
-            }}
-            transition={{
-              duration: 4,
-              repeat: Infinity,
-              ease: "easeInOut",
-            }}
-          />
-        </div>
+        <div className="absolute inset-0 bg-[#030303]" />
 
         <div className="relative z-10 max-w-4xl mx-auto px-6">
           <FadeIn>
-            <div className="relative rounded-3xl overflow-hidden">
-              <div className="absolute inset-0 bg-gradient-to-b from-cyan-500/10 to-blue-500/5" />
-              <div className="absolute inset-0 bg-[#0a0f18]/80 backdrop-blur-xl" />
-
-              <div className="absolute inset-0 rounded-3xl p-px bg-gradient-to-b from-cyan-500/30 to-transparent">
-                <div className="absolute inset-px rounded-3xl bg-[#0a0f18]" />
-              </div>
-
+            <div className="relative rounded-[6px] overflow-hidden border border-[#2A2A2A] bg-[#0E0E0E]">
               <div className="relative p-12 md:p-16 text-center">
                 <motion.div
-                  className="absolute top-8 right-8 text-cyan-400/30"
+                  className="absolute top-8 right-8 text-[#2A2A2A]"
                   animate={{ rotate: 360 }}
                   transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
                 >
                   <Sparkles className="w-8 h-8" />
                 </motion.div>
                 <motion.div
-                  className="absolute bottom-8 left-8 text-cyan-400/30"
+                  className="absolute bottom-8 left-8 text-[#2A2A2A]"
                   animate={{ rotate: -360 }}
                   transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
                 >
                   <Sparkles className="w-6 h-6" />
                 </motion.div>
 
-                <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-6">
+                <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#EFEFEF] mb-6">
                   {t("cta.title")}
                 </h2>
 
-                <p className="text-lg text-zinc-400 mb-10 max-w-2xl mx-auto leading-relaxed">
+                <p className="text-lg text-[#909090] mb-10 max-w-2xl mx-auto leading-relaxed">
                   {t("cta.description")}
                 </p>
 
@@ -376,7 +341,7 @@ export default function ContactPage() {
                       href="/quote"
                       variant="primary"
                       size="lg"
-                      className="group relative bg-cyan-400 text-black font-semibold shadow-[0_0_40px_rgba(61,242,255,0.4)] transition-all duration-300 hover:bg-cyan-300 hover:shadow-[0_0_60px_rgba(61,242,255,0.6)]"
+                      className="group relative bg-[#EFEFEF] text-[#080808] font-semibold transition-all duration-300 hover:bg-[#909090]"
                     >
                       {t("cta.primary")}
                       <ArrowRight className="w-5 h-5 ms-2 transition-transform group-hover:translate-x-1" />
@@ -388,7 +353,7 @@ export default function ContactPage() {
                       href="/services"
                       variant="secondary"
                       size="lg"
-                      className="border border-white/10 bg-white/5 text-zinc-200 backdrop-blur transition-all duration-300 hover:bg-white/10 hover:border-white/20"
+                      className="border border-[#2A2A2A] bg-[#0E0E0E] text-[#909090] transition-all duration-300 hover:bg-[#151515] hover:border-[#404040]"
                     >
                       <Eye className="w-5 h-5 me-2" />
                       {t("cta.secondary")}

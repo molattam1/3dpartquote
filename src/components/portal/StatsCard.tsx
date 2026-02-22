@@ -43,9 +43,9 @@ export function StatsCard({
 }: StatsCardProps) {
   const Icon = iconMap[icon];
   const changeColors = {
-    positive: "text-green-400",
-    negative: "text-red-400",
-    neutral: "text-zinc-400",
+    positive: "text-[#EFEFEF]",
+    negative: "text-[#CC4444]",
+    neutral: "text-[#909090]",
   };
 
   return (
@@ -53,16 +53,16 @@ export function StatsCard({
       <CardContent className="p-6">
         <div className="flex items-start justify-between">
           <div>
-            <p className="text-sm text-zinc-400 mb-1">{title}</p>
-            <p className="text-2xl font-bold text-white">{value}</p>
+            <p className="text-sm text-[#909090] mb-1">{title}</p>
+            <p className="text-2xl font-bold text-[#EFEFEF]">{value}</p>
             {change && (
               <p className={`text-sm mt-1 ${changeColors[changeType]}`}>
                 {change}
               </p>
             )}
           </div>
-          <div className="p-3 rounded-lg bg-blue-500/10 border border-blue-500/20">
-            <Icon className="w-6 h-6 text-blue-400" />
+          <div className="p-3 rounded-[4px] bg-[#151515] border border-[#2A2A2A]">
+            <Icon className="w-6 h-6 text-[#909090]" />
           </div>
         </div>
       </CardContent>

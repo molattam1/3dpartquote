@@ -1,0 +1,47 @@
+# TheCyberNav
+
+> TheCyberNav is Egypt's first 3D printing service with instant automated online quoting — upload a file, get a price in seconds, no back-and-forth required. We offer FDM 3D printing services in Egypt, serving consumers, hobbyists, engineers, and businesses across the MENA region.
+
+## Services
+
+- [FDM 3D Printing](https://thecybernav.com/en/services): Fused deposition modeling using PLA+, ABS, PETG, PETG-CF and specialty engineering filaments
+- [Instant Online Quote](https://thecybernav.com/en/quote): Upload STL file and receive automated pricing instantly. Other formats (OBJ, 3MF, STEP) and complex assemblies are accepted but require manual review.
+- [Rapid Prototyping](https://thecybernav.com/en/services): Fast turnaround prototyping for engineers and product developers in Egypt
+- [Custom Manufacturing](https://thecybernav.com/en/services): Small-batch production runs for businesses and entrepreneurs
+
+## How It Works
+
+- [Get a Quote](https://thecybernav.com/en/quote): Upload STL file, configure material and settings, receive instant price
+- [Place an Order](https://thecybernav.com/en/portal/cart): Review quote, add to cart, and checkout with cash, mobile payment, or card
+- [Track Your Order](https://thecybernav.com/en/portal/orders): Monitor order status from printing through delivery
+
+## Materials
+
+- [Materials Overview](https://thecybernav.com/en/services): PLA (standard), ABS (heat-resistant), PETG (flexible/durable), specialty filaments
+- PLA: Best for general use, prototypes, display models — most affordable option
+- ABS: Higher temperature resistance, suitable for functional parts
+- PETG: Chemical resistance, semi-flexible, good for mechanical components
+
+## Pricing
+
+- [Instant Quote Tool](https://thecybernav.com/en/quote): Pricing calculated automatically from model volume, material, and infill percentage
+- Payment methods: Cash on Delivery, Vodafone Cash, InstaPay, Online Card Payment
+- Currency: EGP (Egyptian Pound)
+- No hidden fees — price shown at quote is final price
+
+## Shipping
+
+- Delivery available across all Egyptian governorates via Wassalha courier
+- Delivery fees vary by governorate (EGP 85–145)
+- Express direct delivery option available via WhatsApp coordination
+
+## Company
+
+- [About TheCyberNav](https://thecybernav.com/en/about): Cairo-based 3D printing startup, serving Egypt and MENA region
+- [Contact Us](https://thecybernav.com/en/contact): Reach our team for custom orders, B2B inquiries, or technical questions
+- [Customer Portal](https://thecybernav.com/en/portal/dashboard): Manage quotes, orders, and uploaded files
+
+## Legal
+
+- [Privacy Policy](https://thecybernav.com/en/privacy): Data handling and privacy practices
+- [Terms of Service](https://thecybernav.com/en/terms): Service terms and conditions

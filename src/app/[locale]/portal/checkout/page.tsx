@@ -2,6 +2,7 @@ import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { getTranslations } from "next-intl/server";
+import Script from "next/script";
 import { CheckoutForm } from "@/components/portal/CheckoutForm";
 
 export const metadata = {
@@ -37,6 +38,12 @@ export default async function CheckoutPage() {
   );
 
   return (
+    <>
+      {/* PaySky Lightbox — loaded only on the checkout page */}
+      <Script
+        src="https://red3.paysky.io:3011/LB/js/Lightbox.js"
+        strategy="afterInteractive"
+      />
     <div className="space-y-6">
       {/* Page Title */}
       <div>
@@ -59,5 +66,6 @@ export default async function CheckoutPage() {
         hasSavedAddress={hasSavedAddress}
       />
     </div>
+    </>
   );
 }

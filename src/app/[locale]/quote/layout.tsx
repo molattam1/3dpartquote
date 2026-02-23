@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { buildMetadata } from "@/lib/seo";
+import { WebApplicationJsonLd } from "@/components/seo/JsonLd";
 
 type LayoutProps = {
   children: React.ReactNode;
@@ -23,5 +24,10 @@ export async function generateMetadata({
 }
 
 export default function QuoteLayout({ children }: LayoutProps) {
-  return <>{children}</>;
+  return (
+    <>
+      <WebApplicationJsonLd />
+      {children}
+    </>
+  );
 }

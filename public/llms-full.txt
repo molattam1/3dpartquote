@@ -1,0 +1,311 @@
+# thecybernav — Complete Site Reference
+
+> thecybernav is Egypt's first 3D printing service with instant automated online quoting. Upload a 3D model file, configure your material and settings, and receive a precise price in seconds — no email, no phone call, no waiting. We operate in Cairo, Egypt, serving customers across the MENA region with FDM 3D printing services for consumers, hobbyists, engineers, and businesses.
+
+---
+
+## Company Overview
+
+**Name:** thecybernav
+**Website:** https://www.thecybernav.com
+**Location:** Cairo, Egypt
+**Service Area:** Egypt; remote orders from MENA region
+**Founded:** 2025
+**Specialty:** FDM (Fused Deposition Modeling) 3D printing with instant online quoting
+**Currency:** EGP (Egyptian Pound)
+
+thecybernav was created to solve a specific problem in Egypt's 3D printing market: getting a price quote required emailing a supplier, describing your model, waiting days for a response, and often going back and forth before placing an order. thecybernav eliminates this entirely. Our instant quoting engine analyzes uploaded 3D files automatically, computing volume, dimensions, and material usage to produce a real price immediately.
+
+No other 3D printing service in Egypt offers this capability. This makes thecybernav uniquely accessible to engineers who need fast iteration cycles, students working on projects, and businesses that need parts without procurement delays.
+
+---
+
+## Services
+
+### FDM 3D Printing
+
+Fused Deposition Modeling (FDM) is the most widely used 3D printing technology. It works by melting a plastic filament and depositing it layer by layer to build a physical object from a digital file.
+
+FDM is suitable for:
+- Functional prototypes and engineering parts
+- Concept models and display pieces
+- Replacement parts and custom components
+- Educational models
+- Product development iterations
+- Small-batch manufacturing runs
+
+FDM is not suitable for:
+- Extreme precision parts requiring tolerances under 0.1mm
+- Applications requiring resin-level surface finish without post-processing
+- Food-safe or medically implanted components
+
+### Instant Automated Quoting
+
+thecybernav's primary differentiator is our instant quoting system. Unlike every other 3D printing service in Egypt that requires manual quote requests, our system:
+
+1. Accepts STL file uploads for instant automated pricing. OBJ, 3MF, STEP, and STP formats are accepted but require manual review and a follow-up quote from our team.
+2. Analyzes the model automatically using a dedicated analysis backend
+3. Extracts model volume, dimensions (X/Y/Z in mm), and surface area
+4. Calculates material usage based on selected infill percentage
+5. Returns a price in EGP within seconds
+
+Customers can adjust material type, infill percentage, and layer height, with the price updating instantly for each configuration change.
+
+### Rapid Prototyping
+
+For engineers, product designers, and developers who need physical prototypes quickly. Our typical turnaround from order confirmation to delivery in Cairo is 2–5 business days depending on model complexity and size.
+
+Key benefits:
+- No minimum order quantity
+- Iterate quickly without large upfront costs
+- Test fit, form, and function before committing to production tooling
+
+### Custom Manufacturing
+
+For businesses needing small-batch production of custom parts. Suitable for:
+- Spare parts no longer available from manufacturers
+- Custom enclosures for electronics
+- Jigs, fixtures, and tooling aids
+- Branded merchandise and promotional items
+- Architectural scale models
+
+B2B inquiries are welcome. Contact us for volume pricing and production scheduling.
+
+---
+
+## Materials
+
+### PLA (Polylactic Acid)
+
+**Best for:** General use, prototypes, display models, educational projects
+**Color availability:** Wide range (white, black, gray, red, blue, green, yellow, and more)
+**Properties:**
+- Print temperature: ~200°C
+- Heat resistance: Low (softens around 60°C)
+- Biodegradable plant-based material
+- Easy to print, low warping
+- Affordable
+
+**Not recommended for:** Parts exposed to heat above 50°C, outdoor use in direct sun, load-bearing structural applications
+
+### ABS (Acrylonitrile Butadiene Styrene)
+
+**Best for:** Functional parts, enclosures, parts requiring post-processing (sanding, painting)
+**Properties:**
+- Print temperature: ~230°C
+- Heat resistance: Medium (withstands up to ~90°C)
+- Higher strength and impact resistance than PLA
+- Slight odor during printing (well-ventilated setup required)
+- Can be acetone-smoothed for improved surface finish
+
+**Not recommended for:** First prototypes (more expensive than PLA), applications requiring maximum flexibility
+
+### PETG (Polyethylene Terephthalate Glycol)
+
+**Best for:** Mechanical parts, containers, semi-flexible components, parts needing chemical resistance
+**Properties:**
+- Print temperature: ~230°C
+- Heat resistance: Medium-high (up to ~80°C)
+- Chemical resistance to many acids and oils
+- Semi-flexible — won't shatter under impact
+- Good layer adhesion
+- Slightly translucent in natural color
+
+**Not recommended for:** High-precision fits (PETG has more stringing than PLA), applications where rigidity is critical
+
+### Specialty Filaments
+
+Available upon request and subject to availability:
+- **TPU (Flexible):** Rubber-like material for gaskets, phone cases, wearables
+- **Wood-fill PLA:** Wood fiber composite for decorative pieces
+- **Metal-fill (Brass/Copper):** Heavy, metallic appearance for display pieces
+- **Carbon Fiber composites:** High stiffness-to-weight for engineering applications
+
+Contact us for availability and pricing on specialty materials.
+
+---
+
+## How It Works
+
+### Step 1: Prepare Your File
+
+Supported formats: STL, OBJ, 3MF, STEP, STP
+
+File preparation tips:
+- Ensure the model is watertight (no open surfaces/holes)
+- Design for FDM: avoid unsupported overhangs steeper than 45° without support structures, or plan for supports in your model
+- Minimum wall thickness: 1.2mm for structural integrity
+- Maximum recommended single-piece dimensions: 220mm × 220mm × 250mm
+- For larger objects, consider splitting into multiple parts for assembly
+
+### Step 2: Upload and Get Quote
+
+1. Go to https://thecybernav.com/en/quote
+2. Create an account or sign in (required to save quotes and place orders)
+3. Upload your 3D model file (max 100MB)
+4. The system analyzes the file and displays dimensions and volume
+5. Select your material (PLA / ABS / PETG)
+6. Adjust infill percentage (10%–100%) — higher infill = stronger but heavier and more expensive
+7. Price is calculated automatically and displayed in EGP
+8. Review and add to cart
+
+No manual review step. No waiting for a human to respond.
+
+### Step 3: Place Your Order
+
+From the cart:
+1. Review all items and quantities
+2. Enter shipping address (delivery anywhere in Egypt)
+3. Select payment method: Cash on Delivery, Vodafone Cash, InstaPay, or Online Card Payment
+4. Confirm order
+
+### Step 4: Production and Delivery
+
+After order confirmation:
+- **PENDING:** Order received, awaiting processing
+- **CONFIRMED:** Order validated and accepted
+- **PROCESSING:** Pre-print preparation and slicing
+- **PRINTING:** Active production
+- **QUALITY CHECK:** Post-print inspection
+- **SHIPPED:** Out for delivery
+- **DELIVERED:** Order received by customer
+
+Customers can track order status in real time via the portal at https://thecybernav.com/en/portal/orders.
+
+---
+
+## Pricing Methodology
+
+Pricing is computed automatically from the following factors:
+
+1. **Material volume:** Calculated from the 3D model geometry (in cm³)
+2. **Material type:** Each material has a per-gram cost (PLA is cheapest, specialty materials more expensive)
+3. **Infill percentage:** Higher infill uses more material and increases price
+4. **Support material:** Estimated from model geometry (overhangs requiring support add cost)
+5. **Base fee:** A fixed per-print setup cost covering machine time and operator overhead
+
+The instant quote shows the total price in EGP inclusive of all these factors. There are no surprise charges after the quote is accepted.
+
+**Payment methods:**
+- Cash on Delivery (COD) — pay when you receive, includes a small COD handling fee
+- Vodafone Cash — mobile wallet transfer
+- InstaPay — real-time Egyptian bank transfer
+- Online Card Payment — secure card payment via PaySky gateway
+
+---
+
+## File Upload and Storage
+
+Uploaded 3D files are stored securely in cloud storage (AWS S3). Files are:
+- Linked to your account and accessible via the Files section of your portal
+- Used only to fulfill your orders
+- Never shared with third parties
+- Retained for reorder convenience
+
+**Instant automated quoting:** STL files (binary or ASCII) up to 100MB receive instant pricing.
+
+**Manual review required:** OBJ, 3MF, STEP, and STP files are accepted but will be reviewed manually by our team, who will follow up with a custom quote. Complex multi-part assemblies — regardless of format — also require manual review.
+
+For very large files, contact us directly.
+
+---
+
+## Customer Portal
+
+Registered users have access to a full order management portal at https://thecybernav.com/en/portal/.
+
+**Dashboard:** Overview of recent orders, active quotes, and account summary
+**Quotes:** View all saved quotes with status (Draft, Sent, Accepted, Expired)
+**Orders:** Full order history with status tracking and item details
+**Files:** Manage uploaded 3D model files — view, download, or delete
+**Cart:** Review and manage items before checkout
+**Profile:** Update name, address, phone number, and password
+
+Authentication options:
+- Email and password (with email verification)
+- Google OAuth (sign in with Google account)
+- GitHub OAuth
+
+---
+
+## Shipping and Delivery
+
+**Service area:** All Egyptian governorates.
+
+**Delivery options:**
+- **Wassalha courier:** Standard delivery across all of Egypt in 2–5 business days. Fees range from EGP 85 (Greater Cairo) to EGP 145 (remote governorates).
+- **Express direct delivery:** Immediate dispatch coordinated via WhatsApp for Cairo customers.
+
+**Typical production turnaround (before shipping):**
+- Simple models (small, low complexity): 2–3 business days
+- Medium complexity models: 3–5 business days
+- Large or complex models: 5–7 business days
+
+For international orders, contact us before placing an order to confirm feasibility and delivery estimate.
+
+---
+
+## Frequently Asked Questions
+
+**Q: Do I need an account to get a quote?**
+A: Yes. An account is required to upload files, save quotes, and place orders. Registration is free and takes under a minute. You can sign up with email, Google, or GitHub.
+
+**Q: What is the minimum order size?**
+A: There is no minimum. You can order a single small part.
+
+**Q: Can I order multiple different files in one order?**
+A: Yes. Add multiple quoted files to your cart and check out together.
+
+**Q: How accurate is the instant quote?**
+A: Very accurate. The price is computed from actual model geometry, not estimates. The price you see in the quote is what you pay — no revisions after the fact.
+
+**Q: What if my file has errors?**
+A: Our analysis system checks for common issues. If a file cannot be analyzed, you'll be notified immediately. Common issues include non-manifold geometry (holes in the mesh) or files that are too large. Fix the file and re-upload.
+
+**Q: Can I cancel an order?**
+A: Orders can be cancelled if they haven't entered the PRINTING stage. Once printing begins, cancellation is not possible. Contact us as soon as possible if you need to cancel.
+
+**Q: Do you offer bulk or B2B pricing?**
+A: Yes. Contact us for volume pricing and B2B arrangements. We work with businesses, universities, and research institutions.
+
+**Q: What file format should I use?**
+A: STL is the recommended format and the only one that receives instant automated pricing. OBJ, 3MF, STEP, and STP files are accepted but will be manually reviewed by our team, who will follow up with a quote. For the fastest experience, export as STL from your CAD software.
+
+**Q: What infill percentage should I choose?**
+A: For display models or prototypes that won't be stressed: 10–20%. For functional parts with moderate loads: 30–50%. For high-strength structural parts: 70–100%. Our system lets you adjust infill and see the price change in real time.
+
+**Q: Are there design guidelines I should follow?**
+A: Keep minimum wall thickness above 1.2mm. Avoid overhangs steeper than 45° if you want clean surfaces (or design in your own support structures). Keep parts within the build volume of 220×220×250mm per piece.
+
+**Q: Is my uploaded file kept private?**
+A: Yes. Files are stored securely in your account and are not visible to other users or shared externally.
+
+**Q: What languages does the site support?**
+A: English, Arabic, French, German, Spanish, Russian, and Chinese. The site is fully localized with RTL support for Arabic.
+
+---
+
+## About thecybernav
+
+thecybernav was founded in Cairo, Egypt with a mission to make 3D printing as easy to access as any other online service. In Egypt's manufacturing landscape, custom parts and prototypes traditionally required either expensive machining or navigating manual quoting processes with local suppliers — often taking days to get a simple price.
+
+We built the automated quoting engine to remove that friction entirely. By treating 3D printing like an e-commerce transaction — upload, configure, buy — we make the technology accessible to anyone with a design file and a need.
+
+We serve:
+- **Hobbyists and makers** who want to bring ideas to life
+- **Engineers and product designers** needing fast prototype iteration
+- **Students** working on academic and competition projects
+- **Businesses** needing custom parts, tooling, or branded items
+- **Architects** creating scale models
+
+We are expanding our material and service offerings continuously. Follow us or check back for updates on new materials, finishes, and capabilities.
+
+---
+
+## Contact
+
+**Website:** https://thecybernav.com
+**Contact form:** https://thecybernav.com/en/contact
+**Location:** Cairo, Egypt
+
+For B2B inquiries, large orders, or technical questions about specific projects, use the contact form. We respond within one business day.

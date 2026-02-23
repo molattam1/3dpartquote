@@ -5,7 +5,11 @@
       "quote": "عرض سعر فوري",
       "services": "خدماتنا",
       "about": "معاييرنا",
-      "contact": "تواصل معنا"
+      "contact": "تواصل معنا",
+      "blog": "المدونة",
+      "faq": "الأسئلة الشائعة",
+      "materials": "المواد",
+      "howItWorks": "كيف يعمل"
     },
     "footer": {
       "quickLinks": "روابط سريعة",
@@ -15,13 +19,13 @@
       "paymentMethods": "طرق دفع آمنة",
       "vodafoneCash": "فودافون كاش",
       "instapay": "إنستاباي",
-      "bankTransfer": "تحويل بنكي",
       "cash": "الدفع عند الاستلام",
       "followUs": "تابع أعمالنا",
       "privacyPolicy": "سياسة الخصوصية",
       "termsOfService": "شروط الخدمة",
       "email": "support@thecybernav.com",
-      "rights": "© 2026 thecybernav. تصنيع دقيق يصل إليك."
+      "rights": "© 2026 thecybernav. تصنيع دقيق يصل إليك.",
+      "cardPayment": "دفع بالبطاقة"
     },
     "actions": {
       "submit": "تأكيد ومتابعة",
@@ -137,10 +141,26 @@
     },
     "stats": {
       "items": [
-        { "value": 1000, "suffix": "+", "label": "مشروع صناعي" },
-        { "value": 500, "suffix": "+", "label": "عميل محترف" },
-        { "value": 99, "suffix": "%", "label": "دقة في التنفيذ" },
-        { "value": 24, "suffix": "س", "label": "متوسط وقت الإنتاج" }
+        {
+          "value": 1000,
+          "suffix": "+",
+          "label": "مشروع صناعي"
+        },
+        {
+          "value": 500,
+          "suffix": "+",
+          "label": "عميل محترف"
+        },
+        {
+          "value": 99,
+          "suffix": "%",
+          "label": "دقة في التنفيذ"
+        },
+        {
+          "value": 24,
+          "suffix": "س",
+          "label": "متوسط وقت الإنتاج"
+        }
       ]
     },
     "testimonials": {
@@ -301,10 +321,22 @@
       "title": "الأرقام وراء الثقة",
       "subtitle": "قياس التزامنا تجاه السوق المصري.",
       "stats": [
-        { "value": "1000+", "label": "مشروع تم تسليمه" },
-        { "value": "500+", "label": "عميل مؤسسي" },
-        { "value": "99%", "label": "معدل الاحتفاظ بالعملاء" },
-        { "value": "24س", "label": "سرعة الإنتاج" }
+        {
+          "value": "1000+",
+          "label": "مشروع تم تسليمه"
+        },
+        {
+          "value": "500+",
+          "label": "عميل مؤسسي"
+        },
+        {
+          "value": "99%",
+          "label": "معدل الاحتفاظ بالعملاء"
+        },
+        {
+          "value": "24س",
+          "label": "سرعة الإنتاج"
+        }
       ]
     },
     "cta": {
@@ -337,7 +369,11 @@
       "supports": "هياكل الدعم",
       "color": "لون القطعة",
       "selected": "تم الاختيار",
-      "unavailable": "غير متوفر حالياً"
+      "unavailable": "غير متوفر حالياً",
+      "materialGuide": {
+        "hint": "لست متأكداً من اختيار المادة المناسبة؟",
+        "link": "اطّلع على دليل المواد ←"
+      }
     },
     "materials": {
       "pla+": "PLA+ - تشطيب ممتاز وصلابة عالية",
@@ -758,7 +794,8 @@
       "paymentMethods": {
         "CASH": "الدفع عند الاستلام",
         "VODAFONE_CASH": "فودافون كاش",
-        "INSTAPAY": "إنستاباي"
+        "INSTAPAY": "إنستاباي",
+        "PAYSKY": "باي سكاي"
       },
       "paymentStatuses": {
         "PENDING": "بانتظار الدفع",
@@ -811,7 +848,9 @@
         "VODAFONE_CASH": "فودافون كاش",
         "VODAFONE_CASH_DESC": "تحويل فوري عبر المحفظة الإلكترونية",
         "INSTAPAY": "إنستاباي",
-        "INSTAPAY_DESC": "تحويل بنكي مصري فوري وآمن"
+        "INSTAPAY_DESC": "تحويل بنكي مصري فوري وآمن",
+        "PAYSKY": "الدفع أونلاين بالبطاقة",
+        "PAYSKY_DESC": "ادفع بأمان ببطاقتك المصرفية أو الائتمانية"
       },
       "paymentDisclaimer": "فريق الدعم سيتحقق من تفاصيل التحويل لإدخال مشروعك في الإنتاج.",
       "paymentInstructions": {
@@ -845,7 +884,11 @@
       "errorEmptyCart": "لا توجد قطع في السلة",
       "errorRequiredFields": "يرجى استكمال جميع الحقول المطلوبة",
       "errorCreateOrder": "خطأ في النظام أثناء إنشاء الطلب",
-      "errorGeneric": "حدث خطأ. يرجى المحاولة مرة أخرى."
+      "errorGeneric": "حدث خطأ. يرجى المحاولة مرة أخرى.",
+      "payskyNotice": "ستفتح نافذة دفع آمنة. بيانات بطاقتك تُعالَج مباشرةً بواسطة PaySky ولا تُحفظ على خوادمنا.",
+      "payskyError": "فشلت عملية الدفع. حاول مرةً أخرى أو اختر طريقة دفع مختلفة.",
+      "payskyCanceled": "تم إلغاء عملية الدفع.",
+      "payskyScriptError": "فشل تحميل بوابة الدفع. يُرجى تحديث الصفحة وإعادة المحاولة."
     },
     "files": {
       "title": "مكتبة التصاميم",
@@ -1061,70 +1104,492 @@
   },
   "seo": {
     "home": {
-      "title": "ذا سايبرناف | أسعار الطباعة ثلاثية الأبعاد الفورية في مصر",
+      "title": "thecybernav | أسعار الطباعة ثلاثية الأبعاد الفورية في مصر",
       "description": "احصل على عرض سعر فوري لطباعتك ثلاثية الأبعاد. طباعة FDM صناعية عالية الجودة مع توصيل سريع في جميع أنحاء مصر. أول عرض مجاني بدون حساب."
     },
     "quote": {
-      "title": "عرض سعر فوري للطباعة ثلاثية الأبعاد | ذا سايبرناف",
+      "title": "عرض سعر فوري للطباعة ثلاثية الأبعاد | thecybernav",
       "description": "احصل على سعر فوري لنموذجك ثلاثي الأبعاد في ثوانٍ. ارفع ملف STL، اختر المادة والإعدادات، واطلب في دقائق. طباعة FDM في مصر."
     },
     "about": {
-      "title": "معاييرنا | ذا سايبرناف",
-      "description": "ذا سايبرناف هو شريكك الصناعي الأول في مصر للطباعة ثلاثية الأبعاد. دقة في التصنيع وضمانات بدون مخاطر وتسليم سريع في كل طلب."
+      "title": "معاييرنا | thecybernav",
+      "description": "thecybernav هو شريكك الصناعي الأول في مصر للطباعة ثلاثية الأبعاد. دقة في التصنيع وضمانات بدون مخاطر وتسليم سريع في كل طلب."
     },
     "services": {
-      "title": "خدمات الطباعة ثلاثية الأبعاد | ذا سايبرناف",
+      "title": "خدمات الطباعة ثلاثية الأبعاد | thecybernav",
       "description": "طباعة FDM والراتنج، والمعالجة اللاحقة، ونمذجة ثلاثية الأبعاد مخصصة، والإنتاج بالجملة. خدمات تصنيع صناعية في مصر."
     },
     "contact": {
-      "title": "تواصل معنا | ذا سايبرناف",
-      "description": "تواصل مع فريق ذا سايبرناف للدعم الفني أو عروض الأسعار المخصصة أو الاستفسارات. مقرنا في القاهرة الجديدة، مصر."
+      "title": "تواصل معنا | thecybernav",
+      "description": "تواصل مع فريق thecybernav للدعم الفني أو عروض الأسعار المخصصة أو الاستفسارات. مقرنا في القاهرة الجديدة، مصر."
     },
     "signin": {
-      "title": "تسجيل الدخول | ذا سايبرناف",
+      "title": "تسجيل الدخول | thecybernav",
       "description": "سجّل دخولك لإدارة طلباتك وعروض أسعارك ومكتبة ملفات CAD الخاصة بك."
     },
     "signup": {
-      "title": "إنشاء حساب | ذا سايبرناف",
-      "description": "انضم إلى ذا سايبرناف للحصول على عروض أسعار غير محدودة، تتبع الطلبات، ومكتبة ملفات شخصية. التسجيل مجاني."
+      "title": "إنشاء حساب | thecybernav",
+      "description": "انضم إلى thecybernav للحصول على عروض أسعار غير محدودة، تتبع الطلبات، ومكتبة ملفات شخصية. التسجيل مجاني."
     },
     "privacy": {
-      "title": "سياسة الخصوصية | ذا سايبرناف",
+      "title": "سياسة الخصوصية | thecybernav",
       "description": "تعرّف على كيفية جمع واستخدام وحماية بياناتك الشخصية وفق معايير حماية البيانات المصرية."
     },
     "terms": {
-      "title": "شروط الخدمة | ذا سايبرناف",
+      "title": "شروط الخدمة | thecybernav",
       "description": "اقرأ شروط وأحكام استخدام خدمات الطباعة ثلاثية الأبعاد والطلب والتصنيع والتوصيل في مصر."
     },
     "portal": {
       "dashboard": {
-        "title": "لوحة التحكم | ذا سايبرناف",
+        "title": "لوحة التحكم | thecybernav",
         "description": "لوحة تحكم الطباعة ثلاثية الأبعاد الشخصية — عرض الطلبات والعروض وإحصاءات الحساب."
       },
       "orders": {
-        "title": "طلباتي | ذا سايبرناف",
+        "title": "طلباتي | thecybernav",
         "description": "عرض وتتبع طلبات الطباعة ثلاثية الأبعاد."
       },
       "quotes": {
-        "title": "عروض أسعاري | ذا سايبرناف",
+        "title": "عروض أسعاري | thecybernav",
         "description": "عرض وإدارة عروض الأسعار المحفوظة."
       },
       "cart": {
-        "title": "عربة التسوق | ذا سايبرناف",
+        "title": "عربة التسوق | thecybernav",
         "description": "راجع عناصر الطباعة قبل الدفع."
       },
       "checkout": {
-        "title": "الدفع | ذا سايبرناف",
+        "title": "الدفع | thecybernav",
         "description": "أتمم طلب الطباعة ثلاثية الأبعاد."
       },
       "files": {
-        "title": "ملفاتي | ذا سايبرناف",
+        "title": "ملفاتي | thecybernav",
         "description": "إدارة ملفات النماذج ثلاثية الأبعاد المرفوعة."
       },
       "profile": {
-        "title": "إعدادات الحساب | ذا سايبرناف",
-        "description": "إدارة إعدادات حسابك في ذا سايبرناف."
+        "title": "إعدادات الحساب | thecybernav",
+        "description": "إدارة إعدادات حسابك في thecybernav."
       }
+    },
+    "faq": {
+      "title": "الأسئلة الشائعة — إجابات حول الطباعة ثلاثية الأبعاد | thecybernav",
+      "description": "اعثر على إجابات لأكثر الأسئلة شيوعاً حول الطباعة ثلاثية الأبعاد في مصر — المواد والتسعير وصيغ الملفات والتوصيل."
+    },
+    "materials": {
+      "title": "دليل مواد الطباعة ثلاثية الأبعاد — PLA+, ABS, PETG, PETG-CF | thecybernav",
+      "description": "دليل شامل لمواد طباعة FDM المتاحة في مصر. قارن بين PLA+ وABS وPETG وPETG-CF لتطبيقك."
+    },
+    "howItWorks": {
+      "title": "كيف يعمل النظام — عروض أسعار الطباعة ثلاثية الأبعاد الفورية في مصر | thecybernav",
+      "description": "تعرّف على كيفية الحصول على عرض سعر فوري للطباعة ثلاثية الأبعاد في مصر. ارفع ملف STL وكوّن الإعدادات واطلب خلال دقائق."
+    },
+    "blog": {
+      "title": "مدونة الطباعة ثلاثية الأبعاد | thecybernav",
+      "description": "أدلة تقنية ومقارنات مواد ورؤى صناعية حول الطباعة ثلاثية الأبعاد في مصر."
+    }
+  },
+  "faq": {
+    "badge": "مركز المساعدة",
+    "title": "الأسئلة الشائعة",
+    "subtitle": "كل ما تحتاج معرفته حول خدمة الطباعة ثلاثية الأبعاد الخاصة بنا في مصر.",
+    "categories": {
+      "all": "الكل",
+      "general": "عام",
+      "pricing": "التسعير وعروض الأسعار",
+      "materials": "المواد",
+      "files": "إعداد الملفات",
+      "orders": "الطلبات والتوصيل",
+      "b2b": "الأعمال والشركات"
+    },
+    "items": [
+      {
+        "question": "ما هي thecybernav؟",
+        "answer": "thecybernav هي خدمة الطباعة ثلاثية الأبعاد الصناعية الرائدة في مصر. نقدم عروض أسعار فورية مؤتمتة بالكامل، وطباعة بتقنية FDM باستخدام مواد هندسية عالية الجودة، مع توصيل سريع إلى جميع أنحاء الجمهورية.",
+        "category": "general"
+      },
+      {
+        "question": "هل أحتاج إلى إنشاء حساب للحصول على عرض سعر؟",
+        "answer": "لا. عرض السعر الأول مجاني بالكامل ولا يتطلب تسجيلًا. يمكنك إنشاء حساب مجاني لحفظ عروض الأسعار، وتتبع الطلبات، والوصول إلى مكتبة ملفات CAD الخاصة بك.",
+        "category": "general"
+      },
+      {
+        "question": "أين يقع مقركم وهل تقومون بالتوصيل إلى جميع أنحاء مصر؟",
+        "answer": "نحن مقرنا في القاهرة الجديدة، القاهرة. نقوم بالتوصيل إلى جميع محافظات مصر عبر شركة Wassalha للشحن، كما نوفر شحنًا مباشرًا سريعًا للمشاريع العاجلة بالتنسيق عبر واتساب.",
+        "category": "general"
+      },
+      {
+        "question": "ما هي مدة التنفيذ المتوقعة؟",
+        "answer": "يتم إنتاج وشحن معظم الطلبات خلال 24–48 ساعة من تأكيد الدفع. قد تستغرق المشاريع الأكبر أو الأكثر تعقيدًا وقتًا أطول — ونحرص دائمًا على توضيح الجدول الزمني قبل بدء الإنتاج.",
+        "category": "general"
+      },
+      {
+        "question": "كيف يتم احتساب السعر؟",
+        "answer": "يقوم نظامنا بتحليل نموذجك ثلاثي الأبعاد المرفوع وحساب استهلاك المادة، ومواد الدعم، ووقت تشغيل الماكينة، وتكلفة العمل. السعر المعروض هو السعر النهائي — ثابت وواضح دون أي رسوم خفية.",
+        "category": "pricing"
+      },
+      {
+        "question": "هل سعر عرض السعر الفوري مضمون؟",
+        "answer": "نعم. السعر الذي يظهر في أداة عرض السعر هو السعر الذي ستدفعه. ما لم تقم بتغيير إعدادات المادة أو نسبة الحشو أو ارتفاع الطبقة، يظل السعر ثابتًا.",
+        "category": "pricing"
+      },
+      {
+        "question": "ما هي طرق الدفع المتاحة؟",
+        "answer": "نقبل الدفع عند الاستلام (COD)، ومحفظة فودافون كاش، والتحويل البنكي عبر InstaPay. جميع الأسعار بالجنيه المصري (EGP).",
+        "category": "pricing"
+      },
+      {
+        "question": "هل تقدمون خصومات على الطلبات الكبيرة؟",
+        "answer": "نعم. تتوفر خصومات للكميات الكبيرة عند تجاوز عدد معين من القطع. تواصل معنا مباشرة أو استخدم نموذج التواصل للحصول على عرض سعر مخصص للشركات.",
+        "category": "pricing"
+      },
+      {
+        "question": "ما هي المواد التي توفرونها؟",
+        "answer": "نوفر PLA+ (مناسب للنماذج الأولية التفصيلية)، وABS (مقاوم للحرارة والصدمات)، وPETG (للقطع الميكانيكية المقاومة للمواد الكيميائية)، وPETG-CF (مدعم بألياف الكربون لصلابة وقوة قصوى).",
+        "category": "materials"
+      },
+      {
+        "question": "أي مادة يجب أن أختار؟",
+        "answer": "استخدم PLA+ للنماذج الأولية ونماذج العرض. استخدم ABS للقطع التي تحتاج إلى مقاومة للحرارة أو معالجة لاحقة. استخدم PETG للقطع الميكانيكية الوظيفية. استخدم PETG-CF للتطبيقات الصناعية الحاملة للأحمال. يمكن لفريقنا الهندسي مساعدتك في الاختيار.",
+        "category": "materials"
+      },
+      {
+        "question": "هل يمكنكم الطباعة بألوان متعددة؟",
+        "answer": "نعم. نوفر مجموعة من الألوان لكل مادة. اختر اللون المفضل لديك في أداة عرض السعر. يرجى ملاحظة أن PETG-CF متوفر باللون الأسود فقط بسبب تركيبته المدعمة بألياف الكربون.",
+        "category": "materials"
+      },
+      {
+        "question": "ما هي صيغ الملفات التي تقبلونها؟",
+        "answer": "يقبل نظام عرض السعر الفوري ملفات STL. كما نقبل ملفات OBJ و3MF وSTEP عبر المراجعة اليدوية. تعد صيغة STL الأكثر شيوعًا ومدعومة من جميع برامج CAD الرئيسية.",
+        "category": "files"
+      },
+      {
+        "question": "كيف يجب أن أجهز ملف STL الخاص بي؟",
+        "answer": "تأكد من أن النموذج مغلق بالكامل (بدون فتحات)، وقم بالتصدير بدقة متوسطة أو عالية، واضبط القياس بالمليمتر، وأزل أي هندسة داخلية غير قابلة للطباعة. توضح صفحة الدليل لدينا العملية كاملة.",
+        "category": "files"
+      },
+      {
+        "question": "ما هو الحد الأقصى لحجم الطباعة؟",
+        "answer": "حجم الطباعة القياسي لدينا هو 256×256×256 مم. بالنسبة للقطع الأكبر، يمكننا تقسيم النموذج وطباعة الأجزاء بشكل منفصل. تواصل معنا لمناقشة أفضل حل للقطع كبيرة الحجم.",
+        "category": "files"
+      },
+      {
+        "question": "كيف يمكنني تتبع طلبي؟",
+        "answer": "قم بتسجيل الدخول إلى لوحة التحكم الخاصة بك لرؤية حالة الطلب في الوقت الفعلي — من مرحلة الإنتاج مرورًا بفحص الجودة وحتى الشحن. ستتلقى أيضًا تحديثات عبر البريد الإلكتروني عند كل مرحلة.",
+        "category": "orders"
+      },
+      {
+        "question": "هل يمكنني إلغاء الطلب بعد تقديمه؟",
+        "answer": "نعم، ولكن فقط خلال فترة قصيرة بعد تقديم الطلب (قبل بدء الإنتاج). بمجرد دخول القطع إلى قائمة الطباعة، قد لا يكون الإلغاء ممكنًا. تحقق من صفحة تفاصيل الطلب لمعرفة خيار الإلغاء.",
+        "category": "orders"
+      },
+      {
+        "question": "ماذا يحدث إذا كانت القطعة معيبة؟",
+        "answer": "إذا لم تستوفِ أي قطعة معايير الدقة أو مواصفات المادة المعلنة لدينا، نقوم بإعادة طباعتها دون أي تكلفة إضافية. ضمان الجودة لدينا مطلق — إذا لم تكن النتيجة صحيحة، سنقوم بتصحيحها.",
+        "category": "orders"
+      },
+      {
+        "question": "هل تقدمون خدمات للشركات أو إنتاج بكميات كبيرة؟",
+        "answer": "نعم. نوفر إنتاجًا على دفعات، وتخصيص ماكينات مخصصة، وجداول تسليم مرحلية للشركات. تواصل معنا للحصول على اتفاقية مخصصة وتسعير خاص بالكميات.",
+        "category": "b2b"
+      }
+    ],
+    "cta": {
+      "title": "هل لا تزال لديك أسئلة؟",
+      "description": "فريقنا الهندسي متاح للإجابة عن أي استفسارات تتعلق بمشروعك.",
+      "button": "تواصل معنا"
+    }
+  },
+  "materials": {
+    "badge": "دليل المواد",
+    "title": "مواد الطباعة ثلاثية الأبعاد",
+    "subtitle": "فهم كل مادة يساعدك على اتخاذ القرار الصحيح لتطبيقك. قارن الخصائص وحالات الاستخدام والقيود.",
+    "comparison": {
+      "title": "مقارنة المواد",
+      "subtitle": "خصائص جنباً إلى جنب لجميع مواد FDM الأربعة.",
+      "property": "الخاصية",
+      "printTemp": "درجة طباعة",
+      "heatResistance": "مقاومة الحرارة",
+      "strength": "قوة الشد",
+      "shrinkage": "الانكماش",
+      "finish": "جودة السطح",
+      "difficulty": "صعوبة الطباعة"
+    },
+    "items": [
+      {
+        "name": "PLA+",
+        "tagline": "Enhanced PLA for superior finish and rigidity",
+        "description": "PLA+ (enhanced polylactic acid) is derived from renewable resources and is the easiest material to print. It produces excellent surface quality and dimensional accuracy.",
+        "printTemp": "200-220C",
+        "heatResistance": "~60C",
+        "strength": "~60 MPa",
+        "shrinkage": "Minimal",
+        "finish": "Excellent",
+        "difficulty": "Easy",
+        "useCases": [
+          "Detailed prototypes",
+          "Scale models",
+          "Consumer product mockups",
+          "Exhibition parts",
+          "Low-stress assemblies"
+        ],
+        "limitations": [
+          "Not suitable for high-temperature environments",
+          "Lower impact resistance than ABS"
+        ],
+        "color": "#E8E8E8"
+      },
+      {
+        "name": "ABS",
+        "tagline": "Industrial-standard for heat resistance and toughness",
+        "description": "ABS (acrylonitrile butadiene styrene) is the material used in LEGO bricks and automotive dashboards. It offers superior heat resistance and can be acetone-smoothed to near-injection-mold surface quality.",
+        "printTemp": "230-250C",
+        "heatResistance": "~98C",
+        "strength": "~40 MPa",
+        "shrinkage": "High",
+        "finish": "Good",
+        "difficulty": "Moderate",
+        "useCases": [
+          "Electronic enclosures",
+          "Automotive components",
+          "Heat-exposed parts",
+          "Parts requiring acetone smoothing",
+          "Impact-resistant housings"
+        ],
+        "limitations": [
+          "Requires enclosed printer to prevent warping",
+          "Emits fumes — requires ventilation"
+        ],
+        "color": "#C0C0C0"
+      },
+      {
+        "name": "PETG",
+        "tagline": "Professional structural balance — easy to print",
+        "description": "PETG (polyethylene terephthalate glycol) combines the ease of PLA+ with the toughness and chemical resistance of ABS. The go-to material for functional mechanical parts.",
+        "printTemp": "230-245C",
+        "heatResistance": "~80C",
+        "strength": "~50 MPa",
+        "shrinkage": "Very Low",
+        "finish": "Good (glossy)",
+        "difficulty": "Easy",
+        "useCases": [
+          "Mechanical parts",
+          "Waterproof containers",
+          "Outdoor fixtures",
+          "Medical prototypes",
+          "Chemical-resistant parts"
+        ],
+        "limitations": [
+          "Slight stringing if print settings are not optimized",
+          "Softer surface than ABS"
+        ],
+        "color": "#909090"
+      },
+      {
+        "name": "PETG-CF",
+        "tagline": "Carbon fiber-reinforced for maximum rigidity",
+        "description": "PETG-CF (carbon fiber reinforced PETG) is our premium engineering material. Chopped carbon fibers increase stiffness by 2-3x compared to standard PETG while reducing weight.",
+        "printTemp": "240-260C",
+        "heatResistance": "~85C",
+        "strength": "~70 MPa",
+        "shrinkage": "Negligible",
+        "finish": "Matte (premium)",
+        "difficulty": "Moderate",
+        "useCases": [
+          "Drone frames",
+          "Robotics components",
+          "Structural brackets",
+          "Jigs and fixtures",
+          "Load-bearing parts"
+        ],
+        "limitations": [
+          "Available in black only",
+          "Abrasive to standard nozzles — requires hardened steel"
+        ],
+        "color": "#1E1E1E"
+      }
+    ],
+    "designGuidelines": {
+      "title": "إرشادات التصميم",
+      "subtitle": "اتبع هذه المبادئ للحصول على أفضل النتائج من خدمة الطباعة FDM.",
+      "items": [
+        {
+          "title": "Wall Thickness",
+          "description": "Minimum recommended wall thickness is 1.2mm (3 perimeters at 0.4mm nozzle). Thinner walls may print but can be structurally weak."
+        },
+        {
+          "title": "Overhangs",
+          "description": "Overhangs beyond 45 degrees require support structures. Design parts with self-supporting angles where possible to reduce support material costs."
+        },
+        {
+          "title": "Holes and Tolerances",
+          "description": "For holes that will receive bolts or press-fit inserts, design 0.2-0.3mm oversized to account for FDM shrinkage."
+        },
+        {
+          "title": "Layer Orientation",
+          "description": "FDM parts are strongest when the load is applied perpendicular to layer lines. Consider the print orientation when designing for structural strength."
+        }
+      ]
+    },
+    "useCases": "حالات الاستخدام",
+    "limitations": "القيود والمحدودية",
+    "blog": {
+      "label": "دليل تفصيلي",
+      "title": "PLA vs ABS vs PETG: دليل مواد الطباعة ثلاثية الأبعاد الشامل",
+      "readMore": "اقرأ الدليل"
+    },
+    "cta": {
+      "title": "هل أنت مستعد للطلب؟",
+      "description": "ارفع نموذجك ثلاثي الأبعاد الآن واحصل على سعر فوري للمادة التي اخترتها.",
+      "button": "احصل على عرض سعر فوري"
+    }
+  },
+  "howItWorks": {
+    "badge": "The Process",
+    "title": "How It Works",
+    "subtitle": "From 3D model file to finished physical part — our process is fast, transparent, and fully automated.",
+    "steps": [
+      {
+        "number": "01",
+        "title": "Prepare Your File",
+        "description": "Export your 3D model as an STL file from any CAD tool. Ensure the model is watertight, scaled in millimeters, and free of internal geometry errors.",
+        "details": [
+          "Supported formats: STL, OBJ, 3MF, STEP",
+          "Scale: millimeters",
+          "Recommended: medium or high resolution export",
+          "Max size: 256x256x256 mm"
+        ]
+      },
+      {
+        "number": "02",
+        "title": "Upload & Analyze",
+        "description": "Drag and drop your file onto our quote engine. Our automated system instantly analyzes geometry, calculates volume, detects printability issues, and generates a price.",
+        "details": [
+          "Analysis completes in seconds",
+          "Detects non-manifold geometry",
+          "Calculates exact material volume",
+          "No account required for first quote"
+        ]
+      },
+      {
+        "number": "03",
+        "title": "Configure Specifications",
+        "description": "Select your material, infill density, layer height, and color. Each change instantly recalculates the price. The quote is fixed with no hidden costs at checkout.",
+        "details": [
+          "4 engineering materials available",
+          "Infill: 15% to 100%",
+          "Layer height: 0.1mm to 0.3mm",
+          "Multiple colors per material"
+        ]
+      },
+      {
+        "number": "04",
+        "title": "Place Your Order",
+        "description": "Add the item to your cart, provide delivery details, and choose your payment method. We accept Cash on Delivery, Vodafone Cash, and InstaPay.",
+        "details": [
+          "Cash on Delivery (COD)",
+          "Vodafone Cash",
+          "InstaPay",
+          "Nationwide delivery via Wassalha"
+        ]
+      },
+      {
+        "number": "05",
+        "title": "Production & Delivery",
+        "description": "Your order enters our manufacturing queue immediately after payment confirmation. We print, inspect, and dispatch most orders within 24-48 hours.",
+        "details": [
+          "Production starts within hours",
+          "Multi-point QA inspection",
+          "Impact-resistant packaging",
+          "Real-time order tracking"
+        ]
+      }
+    ],
+    "fileFormats": {
+      "title": "Supported File Formats",
+      "subtitle": "Our engine works best with STL, but we support the most common 3D file formats.",
+      "items": [
+        {
+          "format": "STL",
+          "description": "The standard format for 3D printing. Exported by all CAD tools. Recommended for instant quoting."
+        },
+        {
+          "format": "OBJ",
+          "description": "Wavefront OBJ format — good for models with multiple surface regions."
+        },
+        {
+          "format": "3MF",
+          "description": "Modern 3D Manufacturing Format — supports full print settings metadata."
+        },
+        {
+          "format": "STEP",
+          "description": "CAD exchange format. For assemblies and precise engineering models."
+        }
+      ]
+    },
+    "infillGuide": {
+      "title": "Infill Density Guide",
+      "subtitle": "Choose the right infill for your application.",
+      "items": [
+        {
+          "value": "15%",
+          "label": "Lightweight",
+          "description": "Decorative parts, non-structural models"
+        },
+        {
+          "value": "25%",
+          "label": "Standard",
+          "description": "General purpose parts, low-stress use"
+        },
+        {
+          "value": "50%",
+          "label": "Structural",
+          "description": "Mechanical parts, moderate load"
+        },
+        {
+          "value": "75%",
+          "label": "Heavy-Duty",
+          "description": "High-stress structural components"
+        },
+        {
+          "value": "100%",
+          "label": "Solid",
+          "description": "Maximum strength, tooling, load-bearing"
+        }
+      ]
+    },
+    "faq": {
+      "title": "Common Questions",
+      "items": [
+        {
+          "question": "Do I need an account?",
+          "answer": "No. Your first quote is free and requires no registration. Create a free account to save quotes and track orders."
+        },
+        {
+          "question": "How accurate is the instant price?",
+          "answer": "The price shown is the final price. Our algorithm calculates exact material usage and machine time. It does not change at checkout."
+        },
+        {
+          "question": "What if my file has errors?",
+          "answer": "Our system flags non-manifold geometry. For files with complex issues, our engineering team reviews them manually and contacts you."
+        }
+      ]
+    },
+    "cta": {
+      "title": "Start Your First Quote",
+      "description": "Upload your STL and get a fixed price in seconds. No account required.",
+      "button": "Get Instant Quote"
+    }
+  },
+  "blog": {
+    "badge": "قاعدة المعرفة",
+    "title": "رؤى الطباعة ثلاثية الأبعاد",
+    "subtitle": "أدلة تقنية ومقارنات مواد ورؤى صناعية من فريق هندسة thecybernav.",
+    "readMore": "اقرأ المقال",
+    "readTime": "قراءة {minutes} دقيقة",
+    "backToBlog": "العودة إلى المدونة",
+    "cta": {
+      "title": "هل أنت مستعد لتطبيق هذه المعرفة؟",
+      "description": "ارفع نموذجك ثلاثي الأبعاد واحصل على عرض سعر فوري بناءً على المادة والإعدادات التي تعلمتها.",
+      "button": "احصل على عرض سعر فوري",
+      "materialsGuide": "عرض دليل المواد"
     }
   }
 }

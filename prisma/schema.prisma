@@ -269,6 +269,7 @@ enum PaymentMethod {
   CASH
   VODAFONE_CASH
   INSTAPAY
+  PAYSKY
 }
 
 enum DeliveryMethod {

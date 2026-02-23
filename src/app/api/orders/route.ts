@@ -3,7 +3,7 @@ import { getServerSession } from "next-auth";
 import { z } from "zod";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
-import { sendOrderConfirmation, sendAdminOrderNotification } from "@/lib/email";
+import { sendOrderConfirmation, sendCardInvoice, sendAdminOrderNotification } from "@/lib/email";
 import type { OrderStatus } from "@prisma/client";
 
 const VALID_ORDER_STATUSES: OrderStatus[] = [
@@ -30,9 +30,11 @@ const orderItemSchema = z.object({
 
 const createOrderSchema = z.object({
   items: z.array(orderItemSchema).min(1, "At least one item is required"),
-  paymentMethod: z.enum(["CASH", "VODAFONE_CASH", "INSTAPAY"]),
+  paymentMethod: z.enum(["CASH", "VODAFONE_CASH", "INSTAPAY", "PAYSKY"]),
   deliveryMethod: z.enum(["BOSTA", "EXPRESS"]).optional().default("BOSTA"),
   deliveryFee: z.number().min(0).optional().default(0),
+  codFee: z.number().min(0).optional().default(0),
+  paymentRef: z.string().optional(),
   shippingName: z.string().min(1, "Name is required"),
   shippingPhone: z.string().min(1, "Phone is required"),
   shippingAddress: z.string().min(1, "Address is required"),
@@ -72,18 +74,20 @@ export async function POST(request: NextRequest) {
       paymentMethod,
       deliveryMethod,
       deliveryFee,
+      codFee,
+      paymentRef,
       shippingName,
       shippingPhone,
       shippingAddress,
       notes,
     } = validation.data;
 
-    // Calculate total (items + delivery fee)
+    // Calculate total (items + delivery fee + COD fee if applicable)
     const itemsTotal = items.reduce(
       (sum, item) => sum + item.unitPrice * item.quantity,
       0
     );
-    const totalAmount = itemsTotal + deliveryFee;
+    const totalAmount = itemsTotal + deliveryFee + codFee;
 
     // Create order with items in a transaction
     const order = await prisma.order.create({
@@ -94,7 +98,8 @@ export async function POST(request: NextRequest) {
         totalAmount,
         currency: "EGP",
         paymentMethod,
-        paymentStatus: "PENDING",
+        paymentStatus: paymentMethod === "PAYSKY" ? "PAID" : "PENDING",
+        paymentRef: paymentRef || null,
         deliveryMethod,
         deliveryFee,
         shippingName,
@@ -123,21 +128,56 @@ export async function POST(request: NextRequest) {
       },
     });
 
-    // Send order confirmation email to customer (non-blocking)
-    sendOrderConfirmation(order.user.email, {
-      customerName: order.user.name || "Customer",
-      orderNumber: order.orderNumber,
-      items: order.items.map((item) => ({
-        name: item.fileName,
-        quantity: item.quantity,
-        price: item.totalPrice,
-      })),
-      totalAmount: order.totalAmount,
-      currency: order.currency,
-    }).catch((err) => console.error("Failed to send order confirmation:", err));
+    // Send confirmation/invoice email to customer (non-blocking)
+    const emailPromise = paymentMethod === "PAYSKY"
+      ? sendCardInvoice(order.user.email, {
+          customerName: order.user.name || "Customer",
+          customerEmail: order.user.email,
+          customerPhone: shippingPhone,
+          orderNumber: order.orderNumber,
+          orderDate: order.createdAt.toLocaleString("en-US", {
+            dateStyle: "long",
+            timeStyle: "short",
+          }),
+          shippingAddress,
+          paymentRef: paymentRef || order.orderNumber,
+          items: order.items.map((item) => ({
+            name: item.fileName,
+            material: item.material,
+            color: item.color,
+            infill: item.infill ?? 20,
+            layerHeight: item.layerHeight ?? 0.2,
+            quantity: item.quantity,
+            unitPrice: item.unitPrice,
+            totalPrice: item.totalPrice,
+          })),
+          subtotal: order.items.reduce((sum, item) => sum + item.totalPrice, 0),
+          deliveryFee,
+          totalAmount: order.totalAmount,
+          currency: order.currency,
+        })
+      : sendOrderConfirmation(order.user.email, {
+          customerName: order.user.name || "Customer",
+          orderNumber: order.orderNumber,
+          items: order.items.map((item) => ({
+            name: item.fileName,
+            quantity: item.quantity,
+            price: item.totalPrice,
+          })),
+          totalAmount: order.totalAmount,
+          currency: order.currency,
+        });
 
-    // Send notification to admin (non-blocking)
-    sendAdminOrderNotification({
+    emailPromise
+      .then((result) => {
+        if (!result.success) {
+          console.error(`[email] Failed to send order email for ${order.orderNumber}:`, result.error);
+        }
+      })
+      .catch((err) => console.error(`[email] Exception sending order email for ${order.orderNumber}:`, err));
+
+    // Send admin notification after a short delay to avoid hitting Resend's 2 req/sec limit
+    setTimeout(() => sendAdminOrderNotification({
       orderNumber: order.orderNumber,
       customerName: order.user.name || "Customer",
       customerEmail: order.user.email,
@@ -160,7 +200,7 @@ export async function POST(request: NextRequest) {
         dateStyle: "medium",
         timeStyle: "short",
       }),
-    }).catch((err) => console.error("Failed to send admin notification:", err));
+    }).catch((err) => console.error("Failed to send admin notification:", err)), 1500);
 
     return NextResponse.json(
       {

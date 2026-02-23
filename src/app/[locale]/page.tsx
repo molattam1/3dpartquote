@@ -238,7 +238,7 @@ export default async function Home({ params }: PageProps) {
       <FeaturesSection {...featuresData} />
       <MaterialsSection {...materialsData} />
       {/* <StatsSection {...statsData} /> */}
-      <TestimonialsSection {...testimonialsData} />
+      {/* <TestimonialsSection {...testimonialsData} /> */}
       <FAQSection {...faqData} />
       <CTASection {...ctaData} />
     </div>

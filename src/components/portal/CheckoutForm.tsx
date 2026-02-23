@@ -3,14 +3,36 @@
 import * as React from "react";
 import { useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
-import { Banknote, Smartphone, Wallet, Check, ArrowLeft, Truck, Zap, AlertTriangle } from "lucide-react";
+import { Banknote, Smartphone, Wallet, CreditCard, Check, ArrowLeft, Truck, Zap, AlertTriangle } from "lucide-react";
+
+// PaySky Lightbox global — injected via <Script> in the checkout page
+declare global {
+  interface Window {
+    Lightbox: {
+      Checkout: {
+        configure: {
+          MID: string;
+          TID: string;
+          AmountTrxn: string;
+          SecureHash: string;
+          MerchantReference: string;
+          TrxDateTime: string;
+          completeCallback: (data: Record<string, unknown>) => void;
+          errorCallback: (error: string) => void;
+          cancelCallback: () => void;
+        };
+        showLightbox: () => void;
+      };
+    };
+  }
+}
 import { useCart } from "@/components/providers/CartProvider";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { LocaleLink } from "@/components/ui/LocaleLink";
 
-type PaymentMethod = "CASH" | "VODAFONE_CASH" | "INSTAPAY";
+type PaymentMethod = "CASH" | "VODAFONE_CASH" | "INSTAPAY" | "PAYSKY";
 type DeliveryMethod = "BOSTA" | "EXPRESS";
 
 const GOVERNORATE_DELIVERY_FEES: Record<string, number> = {
@@ -160,6 +182,13 @@ export function CheckoutForm({ userProfile, hasSavedAddress }: CheckoutFormProps
       icon: Wallet,
       available: true,
     },
+    {
+      id: "PAYSKY" as const,
+      name: t("paymentMethods.PAYSKY"),
+      description: t("paymentMethods.PAYSKY_DESC"),
+      icon: CreditCard,
+      available: true,
+    },
   ];
 
   const bostaFee = formData.addressCity
@@ -188,6 +217,44 @@ export function CheckoutForm({ userProfile, hasSavedAddress }: CheckoutFormProps
   const codFee = paymentMethod === "CASH" ? COD_FEE : 0;
   const orderTotal = totalPrice + selectedDeliveryFee + codFee;
 
+  // Shared helper: create order record in DB
+  const createOrder = React.useCallback(async (extraFields?: { paymentRef?: string }) => {
+    const response = await fetch("/api/orders", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        items: items.map((item) => ({
+          fileId: item.fileId,
+          fileName: item.fileName,
+          material: item.material,
+          color: item.color,
+          quantity: item.quantity,
+          unitPrice: item.unitPrice,
+          infill: item.infill,
+          layerHeight: item.layerHeight,
+        })),
+        paymentMethod,
+        deliveryMethod,
+        deliveryFee: selectedDeliveryFee,
+        codFee,
+        shippingName: formData.name,
+        shippingPhone: formData.phone,
+        shippingAddress: buildShippingAddress(),
+        notes: formData.notes || null,
+        ...extraFields,
+      }),
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || t("errorCreateOrder"));
+    }
+
+    clearCart();
+    router.push(`/${locale}/portal/orders/${data.order.id}?success=true`);
+  }, [items, paymentMethod, deliveryMethod, selectedDeliveryFee, codFee, formData, locale, clearCart, router, t]); // eslint-disable-line react-hooks/exhaustive-deps
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
@@ -204,47 +271,84 @@ export function CheckoutForm({ userProfile, hasSavedAddress }: CheckoutFormProps
     setIsSubmitting(true);
     setError(null);
 
-    try {
-      const response = await fetch("/api/orders", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          items: items.map((item) => ({
-            fileId: item.fileId,
-            fileName: item.fileName,
-            material: item.material,
-            color: item.color,
-            quantity: item.quantity,
-            unitPrice: item.unitPrice,
-            infill: item.infill,
-            layerHeight: item.layerHeight,
-          })),
-          paymentMethod,
-          deliveryMethod,
-          deliveryFee: selectedDeliveryFee,
-          codFee,
-          shippingName: formData.name,
-          shippingPhone: formData.phone,
-          shippingAddress: buildShippingAddress(),
-          notes: formData.notes || null,
-        }),
-      });
+    // ── PaySky card payment: get secure hash from server, then show Lightbox ──
+    if (paymentMethod === "PAYSKY") {
+      try {
+        if (!window.Lightbox) {
+          setError(t("payskyScriptError"));
+          setIsSubmitting(false);
+          return;
+        }
 
-      const data = await response.json();
+        // Amount in piasters (1 EGP = 100 piasters)
+        const amountInPiasters = Math.round(orderTotal * 100).toString();
+        const merchantRef = `MMI-${Date.now()}-${Math.random().toString(36).substring(2, 7).toUpperCase()}`;
 
-      if (!response.ok) {
-        setError(data.error || t("errorCreateOrder"));
+        const hashRes = await fetch("/api/paysky/secure-hash", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ amount: amountInPiasters, merchantRef }),
+        });
+
+        if (!hashRes.ok) {
+          const err = await hashRes.json();
+          setError(err.error || t("errorGeneric"));
+          setIsSubmitting(false);
+          return;
+        }
+
+        const { secureHash, mid, tid, trxDateTime } = await hashRes.json();
+
+        // Flag to prevent cancelCallback from firing after a successful payment.
+        // PaySky fires cancelCallback when the lightbox closes regardless of outcome.
+        let paymentCompleted = false;
+
+        window.Lightbox.Checkout.configure = {
+          MID: mid,
+          TID: tid,
+          AmountTrxn: amountInPiasters,
+          SecureHash: secureHash,
+          MerchantReference: merchantRef,
+          TrxDateTime: trxDateTime,
+          completeCallback: async (data) => {
+            paymentCompleted = true;
+            const paymentRef =
+              (data?.TransactionId as string) ||
+              (data?.transactionId as string) ||
+              merchantRef;
+            try {
+              await createOrder({ paymentRef });
+            } catch (err) {
+              setError(err instanceof Error ? err.message : t("errorGeneric"));
+              setIsSubmitting(false);
+            }
+          },
+          errorCallback: (error) => {
+            if (paymentCompleted) return;
+            setError(error || t("payskyError"));
+            setIsSubmitting(false);
+          },
+          cancelCallback: () => {
+            if (paymentCompleted) return;
+            setError(t("payskyCanceled"));
+            setIsSubmitting(false);
+          },
+        };
+
+        window.Lightbox.Checkout.showLightbox();
+        // isSubmitting stays true while the lightbox is open
+      } catch {
+        setError(t("errorGeneric"));
         setIsSubmitting(false);
-        return;
       }
+      return;
+    }
 
-      // Clear cart after successful order
-      clearCart();
-
-      // Redirect to order confirmation page
-      router.push(`/${locale}/portal/orders/${data.order.id}?success=true`);
-    } catch {
-      setError(t("errorGeneric"));
+    // ── Standard payment methods ──
+    try {
+      await createOrder();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : t("errorGeneric"));
       setIsSubmitting(false);
     }
   };
@@ -566,6 +670,14 @@ export function CheckoutForm({ userProfile, hasSavedAddress }: CheckoutFormProps
                 <div className="flex items-start gap-3 p-3 rounded-[4px] bg-[#151515] border border-[#2A2A2A]">
                   <AlertTriangle className="w-5 h-5 text-[#909090] shrink-0 mt-0.5" />
                   <p className="text-sm text-[#909090]">{t("codFeeNotice", { fee: formatPrice(COD_FEE) })}</p>
+                </div>
+              )}
+
+              {/* PaySky Notice */}
+              {paymentMethod === "PAYSKY" && (
+                <div className="flex items-start gap-3 p-3 rounded-[4px] bg-[#151515] border border-[#2A2A2A]">
+                  <CreditCard className="w-5 h-5 text-[#909090] shrink-0 mt-0.5" />
+                  <p className="text-sm text-[#909090]">{t("payskyNotice")}</p>
                 </div>
               )}
             </CardContent>

@@ -22,6 +22,7 @@ import {
   Shield,
   Truck,
   CheckCircle2,
+  BookOpen,
 } from "lucide-react";
 import { LocaleLink } from "@/components/ui/LocaleLink";
 import { FadeIn } from "@/components/animations/FadeIn";
@@ -935,6 +936,20 @@ export default function QuotePage() {
                     options={MATERIALS}
                     unavailableText={t("settings.unavailable")}
                   />
+
+                  {/* Material guide hint */}
+                  <div className="flex items-center gap-2 px-3 py-2 rounded-[4px] bg-[#151515] border border-[#2A2A2A]">
+                    <BookOpen className="w-3.5 h-3.5 text-[#4A4A4A] shrink-0" />
+                    <p className="text-xs text-[#4A4A4A]">
+                      {t("settings.materialGuide.hint")}{" "}
+                      <LocaleLink
+                        href="/materials"
+                        className="text-[#909090] hover:text-[#EFEFEF] underline underline-offset-2 transition-colors duration-150"
+                      >
+                        {t("settings.materialGuide.link")}
+                      </LocaleLink>
+                    </p>
+                  </div>
 
                   <QuoteSlider
                     label={t("settings.infill")}

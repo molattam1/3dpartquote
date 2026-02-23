@@ -14,34 +14,50 @@ interface SendEmailOptions {
   html: string;
 }
 
-export async function sendEmailViaResend({
-  to,
-  subject,
-  html,
-}: SendEmailOptions) {
+const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+
+export async function sendEmailViaResend(
+  { to, subject, html }: SendEmailOptions,
+  retries = 3,
+): Promise<{ success: boolean; error?: unknown }> {
   if (!resend) {
     console.warn("Resend API key not configured, skipping email send");
     return { success: false, error: "Resend not configured" };
   }
 
-  try {
-    const { error } = await resend.emails.send({
-      from: `${FROM_NAME} <${FROM_EMAIL}>`,
-      to,
-      subject,
-      html,
-    });
+  for (let attempt = 1; attempt <= retries; attempt++) {
+    try {
+      const { error } = await resend.emails.send({
+        from: `${FROM_NAME} <${FROM_EMAIL}>`,
+        to,
+        subject,
+        html,
+      });
 
-    if (error) {
-      console.error("Resend error:", error);
+      if (!error) return { success: true };
+
+      // Retry on rate limit with exponential backoff
+      const isRateLimit =
+        (error as { statusCode?: number }).statusCode === 429;
+
+      if (isRateLimit && attempt < retries) {
+        await sleep(1000 * attempt);
+        continue;
+      }
+
+      console.error(`Resend error (attempt ${attempt}):`, error);
       return { success: false, error };
+    } catch (err) {
+      if (attempt < retries) {
+        await sleep(1000 * attempt);
+        continue;
+      }
+      console.error(`Resend exception (attempt ${attempt}):`, err);
+      return { success: false, error: err };
     }
-
-    return { success: true };
-  } catch (error) {
-    console.error("Resend error:", error);
-    return { success: false, error };
   }
+
+  return { success: false, error: "Max retries reached" };
 }
 
 export async function sendVerificationEmail(

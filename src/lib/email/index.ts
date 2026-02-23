@@ -7,6 +7,7 @@ import {
   passwordResetEmail,
   adminNewOrderEmail,
   contactFormEmail,
+  cardInvoiceEmail,
 } from "./templates";
 import { getEmailTranslations } from "@i18n/get-dictionary";
 import type { OrderStatus } from "@prisma/client";
@@ -135,6 +136,39 @@ export async function sendContactForm(data: {
     to: adminEmail,
     subject: `New Contact Message - ${data.subject}`,
     html: contactFormEmail(data),
+  });
+}
+
+export async function sendCardInvoice(
+  to: string,
+  data: {
+    customerName: string;
+    customerEmail: string;
+    customerPhone: string;
+    orderNumber: string;
+    orderDate: string;
+    shippingAddress: string;
+    paymentRef: string;
+    items: Array<{
+      name: string;
+      material: string;
+      color: string;
+      infill: number;
+      layerHeight: number;
+      quantity: number;
+      unitPrice: number;
+      totalPrice: number;
+    }>;
+    subtotal: number;
+    deliveryFee: number;
+    totalAmount: number;
+    currency: string;
+  }
+) {
+  return sendEmailViaResend({
+    to,
+    subject: `Payment Confirmed & Invoice — ${data.orderNumber}`,
+    html: cardInvoiceEmail(data),
   });
 }
 

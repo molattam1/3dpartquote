@@ -89,7 +89,7 @@ const ServiceCard = ({
         </div>
 
         {/* Title */}
-        <h3 className="text-xl font-semibold text-[#EFEFEF] mb-3">{title}</h3>
+        <h2 className="text-xl font-semibold text-[#EFEFEF] mb-3">{title}</h2>
 
         {/* Description */}
         <p className="text-[#909090] text-sm leading-relaxed mb-5">

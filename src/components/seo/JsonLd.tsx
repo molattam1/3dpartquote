@@ -45,24 +45,18 @@ export function OrganizationJsonLd() {
         },
         geo: {
           "@type": "GeoCoordinates",
-          latitude: 30.0300,
-          longitude: 31.4800,
+          latitude: 30.03,
+          longitude: 31.48,
         },
         openingHoursSpecification: {
           "@type": "OpeningHoursSpecification",
-          dayOfWeek: [
-            "Monday",
-            "Tuesday",
-            "Wednesday",
-            "Thursday",
-            "Sunday",
-          ],
+          dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Sunday"],
           opens: "09:00",
           closes: "22:00",
         },
-        priceRange: "EGP",
-        currenciesAccepted: "EGP",
-        paymentAccepted: "Cash, Vodafone Cash, Bank Transfer",
+        priceRange: "$$",
+        currenciesAccepted: ["EGP"],
+        paymentAccepted: "Cash, Vodafone Cash, Instapay, Online Card",
         areaServed: {
           "@type": "Country",
           name: "Egypt",
@@ -214,6 +208,144 @@ export function ServiceJsonLd() {
         },
       ],
     },
+  };
+
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+    />
+  );
+}
+
+/**
+ * WebApplication JSON-LD schema for the quote page.
+ */
+export function WebApplicationJsonLd() {
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    name: "thecybernav Instant 3D Printing Quote Tool",
+    url: `${APP_URL}/en/quote`,
+    applicationCategory: "BusinessApplication",
+    operatingSystem: "Any",
+    offers: {
+      "@type": "Offer",
+      price: "0",
+      priceCurrency: "EGP",
+      description: "Free instant 3D printing quote — no account required",
+    },
+    provider: { "@id": `${APP_URL}/#organization` },
+    description:
+      "Upload an STL file and receive an automated 3D printing price in seconds. Choose material, infill, and layer height. No registration needed for your first quote.",
+  };
+
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+    />
+  );
+}
+
+/**
+ * HowTo JSON-LD schema for the how-it-works page.
+ */
+export function HowToJsonLd({
+  steps,
+}: {
+  steps: { name: string; text: string }[];
+}) {
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    name: "How to Get an Instant 3D Printing Quote in Egypt",
+    description:
+      "Follow these steps to upload your 3D model, configure your print settings, and receive an instant price from thecybernav.",
+    step: steps.map((step, index) => ({
+      "@type": "HowToStep",
+      position: index + 1,
+      name: step.name,
+      text: step.text,
+    })),
+    tool: [
+      { "@type": "HowToTool", name: "STL, OBJ, 3MF, or STEP file" },
+      { "@type": "HowToTool", name: "Web browser" },
+    ],
+    supply: [{ "@type": "HowToSupply", name: "3D model file" }],
+  };
+
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+    />
+  );
+}
+
+/**
+ * Article JSON-LD schema for blog posts.
+ */
+export function ArticleJsonLd({
+  title,
+  description,
+  slug,
+  datePublished,
+}: {
+  title: string;
+  description: string;
+  slug: string;
+  datePublished: string;
+}) {
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: title,
+    description,
+    url: `${APP_URL}/en/blog/${slug}`,
+    datePublished,
+    dateModified: datePublished,
+    author: {
+      "@type": "Organization",
+      name: "thecybernav",
+      url: APP_URL,
+    },
+    publisher: { "@id": `${APP_URL}/#organization` },
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": `${APP_URL}/en/blog/${slug}`,
+    },
+  };
+
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+    />
+  );
+}
+
+/**
+ * ItemList JSON-LD schema for the materials page.
+ */
+export function ItemListJsonLd({
+  materials,
+}: {
+  materials: { name: string; description: string; url: string }[];
+}) {
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "3D Printing Materials — thecybernav",
+    description:
+      "Available FDM 3D printing materials including PLA+, ABS, PETG, and PETG-CF.",
+    itemListElement: materials.map((material, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: material.name,
+      description: material.description,
+      url: material.url,
+    })),
   };
 
   return (

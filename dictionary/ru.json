@@ -5,7 +5,11 @@
       "quote": "Мгновенный расчёт",
       "services": "Возможности",
       "about": "Стандарты",
-      "contact": "Контакт"
+      "contact": "Контакт",
+      "blog": "Блог",
+      "faq": "FAQ",
+      "materials": "Материалы",
+      "howItWorks": "Как это работает"
     },
     "footer": {
       "quickLinks": "Быстрые ссылки",
@@ -15,13 +19,13 @@
       "paymentMethods": "Защищённые платежи",
       "vodafoneCash": "Vodafone Cash",
       "instapay": "InstaPay",
-      "bankTransfer": "Банковский перевод",
       "cash": "Наложенный платёж",
       "followUs": "Следите за нашей работой",
       "privacyPolicy": "Политика конфиденциальности",
       "termsOfService": "Условия использования",
       "email": "support@thecybernav.com",
-      "rights": "© 2026 thecybernav. Точное производство. Доставлено."
+      "rights": "© 2026 thecybernav. Точное производство. Доставлено.",
+      "cardPayment": "Оплата картой"
     },
     "actions": {
       "submit": "Подтвердить и продолжить",
@@ -141,10 +145,26 @@
     },
     "stats": {
       "items": [
-        { "value": 1000, "suffix": "+", "label": "Промышленных проектов" },
-        { "value": 500, "suffix": "+", "label": "Профессиональных клиентов" },
-        { "value": 99, "suffix": "%", "label": "Точность изготовления" },
-        { "value": 24, "suffix": "ч", "label": "Среднее время производства" }
+        {
+          "value": 1000,
+          "suffix": "+",
+          "label": "Промышленных проектов"
+        },
+        {
+          "value": 500,
+          "suffix": "+",
+          "label": "Профессиональных клиентов"
+        },
+        {
+          "value": 99,
+          "suffix": "%",
+          "label": "Точность изготовления"
+        },
+        {
+          "value": 24,
+          "suffix": "ч",
+          "label": "Среднее время производства"
+        }
       ]
     },
     "testimonials": {
@@ -305,10 +325,22 @@
       "title": "Цифры, стоящие за доверием",
       "subtitle": "Измеримое выражение нашей приверженности египетскому рынку.",
       "stats": [
-        { "value": "1000+", "label": "Выполненных проектов" },
-        { "value": "500+", "label": "Корпоративных клиентов" },
-        { "value": "99%", "label": "Уровень удержания" },
-        { "value": "24ч", "label": "Скорость производства" }
+        {
+          "value": "1000+",
+          "label": "Выполненных проектов"
+        },
+        {
+          "value": "500+",
+          "label": "Корпоративных клиентов"
+        },
+        {
+          "value": "99%",
+          "label": "Уровень удержания"
+        },
+        {
+          "value": "24ч",
+          "label": "Скорость производства"
+        }
       ]
     },
     "cta": {
@@ -341,7 +373,11 @@
       "supports": "Поддерживающие структуры",
       "color": "Цвет детали",
       "selected": "Выбрано",
-      "unavailable": "Нет в наличии"
+      "unavailable": "Нет в наличии",
+      "materialGuide": {
+        "hint": "Не уверены, какой материал выбрать?",
+        "link": "Посмотреть руководство по материалам →"
+      }
     },
     "materials": {
       "pla+": "PLA+ — превосходный финиш, высокая жёсткость",
@@ -760,9 +796,10 @@
       "status": "Статус транзакции",
       "reference": "ID транзакции",
       "paymentMethods": {
-        "CASH": "Наложенный платёж",
-        "VODAFONE_CASH": "Кошелёк Vodafone Cash",
-        "INSTAPAY": "Мгновенный перевод InstaPay"
+        "CASH": "оплата при доставке",
+        "VODAFONE_CASH": "Vodafone Cash",
+        "INSTAPAY": "InstaPay",
+        "PAYSKY": "PaySky"
       },
       "paymentStatuses": {
         "PENDING": "Ожидает оплаты",
@@ -815,7 +852,9 @@
         "VODAFONE_CASH": "Vodafone Cash",
         "VODAFONE_CASH_DESC": "Мгновенный перевод через мобильный кошелёк",
         "INSTAPAY": "InstaPay",
-        "INSTAPAY_DESC": "Защищённый банковский перевод в реальном времени"
+        "INSTAPAY_DESC": "Защищённый банковский перевод в реальном времени",
+        "PAYSKY": "Онлайн-оплата картой",
+        "PAYSKY_DESC": "Безопасная оплата дебетовой или кредитной картой"
       },
       "paymentDisclaimer": "Наша служба поддержки проверит реквизиты перевода для передачи проекта в производство.",
       "paymentInstructions": {
@@ -849,7 +888,11 @@
       "errorEmptyCart": "В очереди не найдено позиций",
       "errorRequiredFields": "Пожалуйста, заполните все обязательные поля",
       "errorCreateOrder": "Системная ошибка при запуске производства",
-      "errorGeneric": "Ошибка передачи данных. Пожалуйста, повторите попытку."
+      "errorGeneric": "Ошибка передачи данных. Пожалуйста, повторите попытку.",
+      "payskyNotice": "Откроется защищённое окно оплаты. Данные вашей карты обрабатываются напрямую PaySky и никогда не хранятся на наших серверах.",
+      "payskyError": "Платёж не прошёл. Повторите попытку или выберите другой способ оплаты.",
+      "payskyCanceled": "Платёж отменён.",
+      "payskyScriptError": "Платёжный шлюз не загрузился. Обновите страницу и попробуйте снова."
     },
     "files": {
       "title": "Библиотека CAD",
@@ -1129,6 +1172,428 @@
         "title": "Настройки аккаунта | thecybernav",
         "description": "Управление настройками вашего аккаунта thecybernav."
       }
+    },
+    "faq": {
+      "title": "FAQ — Ответы на вопросы о 3D-печати | thecybernav",
+      "description": "Найдите ответы на самые распространённые вопросы о 3D-печати в Египте — материалы, цены, форматы файлов и доставка."
+    },
+    "materials": {
+      "title": "Руководство по материалам для 3D-печати — PLA+, ABS, PETG, PETG-CF | thecybernav",
+      "description": "Полное руководство по материалам для FDM 3D-печати в Египте. Сравните PLA+, ABS, PETG и PETG-CF для вашего применения."
+    },
+    "howItWorks": {
+      "title": "Как это работает — Мгновенные котировки 3D-печати в Египте | thecybernav",
+      "description": "Узнайте, как получить мгновенную котировку 3D-печати в Египте. Загрузите STL-файл, настройте параметры и сделайте заказ за минуты."
+    },
+    "blog": {
+      "title": "Блог и руководства по 3D-печати | thecybernav",
+      "description": "Технические руководства, сравнение материалов и отраслевые аналитические материалы по 3D-печати в Египте."
+    }
+  },
+  "faq": {
+    "badge": "Центр помощи",
+    "title": "Часто задаваемые вопросы",
+    "subtitle": "Все, что вам нужно знать о нашей услуге 3D-печати в Египте.",
+    "categories": {
+      "all": "Все",
+      "general": "Общие",
+      "pricing": "Цены и расчет",
+      "materials": "Материалы",
+      "files": "Подготовка файлов",
+      "orders": "Заказы и доставка",
+      "b2b": "B2B и оптовые заказы"
+    },
+    "items": [
+      {
+        "question": "Что такое thecybernav?",
+        "answer": "thecybernav — ведущий сервис промышленной 3D-печати в Египте. Мы предлагаем полностью автоматические мгновенные расчёты, FDM-печать инженерными материалами и быструю доставку по всей стране.",
+        "category": "general"
+      },
+      {
+        "question": "Нужен ли аккаунт для получения расчёта?",
+        "answer": "Нет. Ваш первый расчёт полностью бесплатен и не требует регистрации. Создайте бесплатный аккаунт, чтобы сохранять расчёты, отслеживать заказы и получить доступ к личной библиотеке CAD-файлов.",
+        "category": "general"
+      },
+      {
+        "question": "Где вы находитесь и доставляете ли по всему Египту?",
+        "answer": "Мы находимся в Новом Каире, Каир. Доставляем во все египетские губернаторства через курьера Wassalha и предлагаем экспресс-доставку для срочных проектов с координацией через WhatsApp.",
+        "category": "general"
+      },
+      {
+        "question": "Каков срок выполнения заказа?",
+        "answer": "Большинство заказов производятся и отправляются в течение 24–48 часов после подтверждения оплаты. Более крупные или сложные проекты могут занять больше времени — мы всегда заранее сообщаем сроки до начала производства.",
+        "category": "general"
+      },
+      {
+        "question": "Как рассчитывается цена?",
+        "answer": "Наш алгоритм анализирует загруженную 3D-модель и учитывает расход материала, поддерживающий материал, время работы машины и трудозатраты. Показанная цена является окончательной — фиксированной и прозрачной, без скрытых сборов.",
+        "category": "pricing"
+      },
+      {
+        "question": "Гарантируется ли цена мгновенного расчёта?",
+        "answer": "Да. Цена, которую вы видите в инструменте расчёта, — это цена, которую вы платите. Если вы не изменяете материал, заполнение или высоту слоя, расчёт фиксируется.",
+        "category": "pricing"
+      },
+      {
+        "question": "Какие способы оплаты вы принимаете?",
+        "answer": "Мы принимаем наложенный платеж (COD), мобильный кошелёк Vodafone Cash и банковский перевод InstaPay. Все цены указаны в египетских фунтах (EGP).",
+        "category": "pricing"
+      },
+      {
+        "question": "Предоставляете ли вы скидки на крупные заказы?",
+        "answer": "Да. Доступны оптовые скидки для заказов выше определенного объёма. Свяжитесь с нами напрямую или используйте контактную форму для индивидуального B2B предложения.",
+        "category": "pricing"
+      },
+      {
+        "question": "Какие материалы вы предлагаете?",
+        "answer": "Мы предлагаем PLA+ (идеально для детализированных прототипов), ABS (термостойкий и ударопрочный), PETG (химически стойкие механические детали) и PETG-CF (усиленный углеродным волокном для максимальной жёсткости и прочности).",
+        "category": "materials"
+      },
+      {
+        "question": "Какой материал выбрать?",
+        "answer": "Используйте PLA+ для прототипов и презентационных моделей. ABS — для деталей, требующих термостойкости или последующей обработки. PETG — для функциональных механических деталей. PETG-CF — для промышленных несущих конструкций. Наша инженерная команда может дать рекомендации.",
+        "category": "materials"
+      },
+      {
+        "question": "Можно ли печатать несколькими цветами?",
+        "answer": "Да. Мы предлагаем различные цвета для каждого материала. Выберите предпочтительный цвет в инструменте расчёта. Обратите внимание, что PETG-CF доступен только в черном цвете из-за углеродного волокна.",
+        "category": "materials"
+      },
+      {
+        "question": "Какие форматы файлов вы принимаете?",
+        "answer": "Наш инструмент мгновенного расчёта принимает файлы STL. Мы также принимаем OBJ, 3MF и STEP через ручную проверку. STL — самый распространённый формат, поддерживаемый всеми основными CAD-программами.",
+        "category": "files"
+      },
+      {
+        "question": "Как подготовить STL-файл?",
+        "answer": "Убедитесь, что ваша модель герметична (нет открытых оболочек), экспортируйте в среднем или высоком разрешении, масштабируйте в миллиметрах и удалите внутреннюю геометрию, которую нельзя напечатать. Полный процесс описан на нашей странице руководства.",
+        "category": "files"
+      },
+      {
+        "question": "Какой максимальный размер печати?",
+        "answer": "Стандартный объем печати — 256×256×256 мм. Для крупных деталей мы можем разделить модель и печатать по частям. Свяжитесь с нами, чтобы обсудить оптимальный способ печати больших деталей.",
+        "category": "files"
+      },
+      {
+        "question": "Как отслеживать мой заказ?",
+        "answer": "Войдите в панель управления, чтобы видеть статус заказа в реальном времени — от производства и проверки качества до отправки. Также вы будете получать уведомления по электронной почте на каждом этапе.",
+        "category": "orders"
+      },
+      {
+        "question": "Можно ли отменить заказ после оформления?",
+        "answer": "Да, но только в короткий промежуток после оформления (до начала производства). После того как детали поступают в очередь на печать, отмена может быть невозможна. Проверьте страницу деталей заказа для опции отмены.",
+        "category": "orders"
+      },
+      {
+        "question": "Что делать, если деталь дефектная?",
+        "answer": "Если деталь не соответствует заявленным допускам или спецификациям материала, мы перепечатаем её бесплатно. Наша гарантия качества абсолютна — если что-то не так, мы исправим.",
+        "category": "orders"
+      },
+      {
+        "question": "Предоставляете ли вы услуги B2B или оптового производства?",
+        "answer": "Да. Мы предлагаем пакетное производство, выделение машин под заказ и поэтапные графики поставки для бизнеса. Свяжитесь с нами для индивидуального B2B соглашения и оптовых цен.",
+        "category": "b2b"
+      }
+    ],
+    "cta": {
+      "title": "Остались вопросы?",
+      "description": "Наша инженерная команда готова ответить на любые вопросы о вашем проекте.",
+      "button": "Связаться с нами"
+    }
+  },
+  "materials": {
+    "badge": "Руководство по материалам",
+    "title": "Материалы для 3D-печати",
+    "subtitle": "Понимание каждого материала поможет вам сделать правильный выбор для вашего применения. Сравните свойства, варианты применения и ограничения.",
+    "comparison": {
+      "title": "Сравнение материалов",
+      "subtitle": "Свойства всех четырёх FDM-материалов в сравнении.",
+      "property": "Свойство",
+      "printTemp": "Темп. печати",
+      "heatResistance": "Теплостойкость",
+      "strength": "Прочность на растяжение",
+      "shrinkage": "Усадка",
+      "finish": "Качество поверхности",
+      "difficulty": "Сложность печати"
+    },
+    "items": [
+      {
+        "name": "PLA+",
+        "tagline": "Enhanced PLA for superior finish and rigidity",
+        "description": "PLA+ (enhanced polylactic acid) is derived from renewable resources and is the easiest material to print. It produces excellent surface quality and dimensional accuracy.",
+        "printTemp": "200-220C",
+        "heatResistance": "~60C",
+        "strength": "~60 MPa",
+        "shrinkage": "Minimal",
+        "finish": "Excellent",
+        "difficulty": "Easy",
+        "useCases": [
+          "Detailed prototypes",
+          "Scale models",
+          "Consumer product mockups",
+          "Exhibition parts",
+          "Low-stress assemblies"
+        ],
+        "limitations": [
+          "Not suitable for high-temperature environments",
+          "Lower impact resistance than ABS"
+        ],
+        "color": "#E8E8E8"
+      },
+      {
+        "name": "ABS",
+        "tagline": "Industrial-standard for heat resistance and toughness",
+        "description": "ABS (acrylonitrile butadiene styrene) is the material used in LEGO bricks and automotive dashboards. It offers superior heat resistance and can be acetone-smoothed to near-injection-mold surface quality.",
+        "printTemp": "230-250C",
+        "heatResistance": "~98C",
+        "strength": "~40 MPa",
+        "shrinkage": "High",
+        "finish": "Good",
+        "difficulty": "Moderate",
+        "useCases": [
+          "Electronic enclosures",
+          "Automotive components",
+          "Heat-exposed parts",
+          "Parts requiring acetone smoothing",
+          "Impact-resistant housings"
+        ],
+        "limitations": [
+          "Requires enclosed printer to prevent warping",
+          "Emits fumes — requires ventilation"
+        ],
+        "color": "#C0C0C0"
+      },
+      {
+        "name": "PETG",
+        "tagline": "Professional structural balance — easy to print",
+        "description": "PETG (polyethylene terephthalate glycol) combines the ease of PLA+ with the toughness and chemical resistance of ABS. The go-to material for functional mechanical parts.",
+        "printTemp": "230-245C",
+        "heatResistance": "~80C",
+        "strength": "~50 MPa",
+        "shrinkage": "Very Low",
+        "finish": "Good (glossy)",
+        "difficulty": "Easy",
+        "useCases": [
+          "Mechanical parts",
+          "Waterproof containers",
+          "Outdoor fixtures",
+          "Medical prototypes",
+          "Chemical-resistant parts"
+        ],
+        "limitations": [
+          "Slight stringing if print settings are not optimized",
+          "Softer surface than ABS"
+        ],
+        "color": "#909090"
+      },
+      {
+        "name": "PETG-CF",
+        "tagline": "Carbon fiber-reinforced for maximum rigidity",
+        "description": "PETG-CF (carbon fiber reinforced PETG) is our premium engineering material. Chopped carbon fibers increase stiffness by 2-3x compared to standard PETG while reducing weight.",
+        "printTemp": "240-260C",
+        "heatResistance": "~85C",
+        "strength": "~70 MPa",
+        "shrinkage": "Negligible",
+        "finish": "Matte (premium)",
+        "difficulty": "Moderate",
+        "useCases": [
+          "Drone frames",
+          "Robotics components",
+          "Structural brackets",
+          "Jigs and fixtures",
+          "Load-bearing parts"
+        ],
+        "limitations": [
+          "Available in black only",
+          "Abrasive to standard nozzles — requires hardened steel"
+        ],
+        "color": "#1E1E1E"
+      }
+    ],
+    "designGuidelines": {
+      "title": "Рекомендации по проектированию",
+      "subtitle": "Следуйте этим принципам для достижения наилучших результатов с нашим сервисом FDM-печати.",
+      "items": [
+        {
+          "title": "Wall Thickness",
+          "description": "Minimum recommended wall thickness is 1.2mm (3 perimeters at 0.4mm nozzle). Thinner walls may print but can be structurally weak."
+        },
+        {
+          "title": "Overhangs",
+          "description": "Overhangs beyond 45 degrees require support structures. Design parts with self-supporting angles where possible to reduce support material costs."
+        },
+        {
+          "title": "Holes and Tolerances",
+          "description": "For holes that will receive bolts or press-fit inserts, design 0.2-0.3mm oversized to account for FDM shrinkage."
+        },
+        {
+          "title": "Layer Orientation",
+          "description": "FDM parts are strongest when the load is applied perpendicular to layer lines. Consider the print orientation when designing for structural strength."
+        }
+      ]
+    },
+    "useCases": "Варианты применения",
+    "limitations": "Ограничения",
+    "blog": {
+      "label": "Подробное руководство",
+      "title": "PLA vs ABS vs PETG: Полное руководство по материалам",
+      "readMore": "Читать руководство"
+    },
+    "cta": {
+      "title": "Готовы сделать заказ?",
+      "description": "Загрузите вашу 3D-модель сейчас и получите мгновенную цену для выбранного материала.",
+      "button": "Получить мгновенный расчёт"
+    }
+  },
+  "howItWorks": {
+    "badge": "The Process",
+    "title": "How It Works",
+    "subtitle": "From 3D model file to finished physical part — our process is fast, transparent, and fully automated.",
+    "steps": [
+      {
+        "number": "01",
+        "title": "Prepare Your File",
+        "description": "Export your 3D model as an STL file from any CAD tool. Ensure the model is watertight, scaled in millimeters, and free of internal geometry errors.",
+        "details": [
+          "Supported formats: STL, OBJ, 3MF, STEP",
+          "Scale: millimeters",
+          "Recommended: medium or high resolution export",
+          "Max size: 256x256x256 mm"
+        ]
+      },
+      {
+        "number": "02",
+        "title": "Upload & Analyze",
+        "description": "Drag and drop your file onto our quote engine. Our automated system instantly analyzes geometry, calculates volume, detects printability issues, and generates a price.",
+        "details": [
+          "Analysis completes in seconds",
+          "Detects non-manifold geometry",
+          "Calculates exact material volume",
+          "No account required for first quote"
+        ]
+      },
+      {
+        "number": "03",
+        "title": "Configure Specifications",
+        "description": "Select your material, infill density, layer height, and color. Each change instantly recalculates the price. The quote is fixed with no hidden costs at checkout.",
+        "details": [
+          "4 engineering materials available",
+          "Infill: 15% to 100%",
+          "Layer height: 0.1mm to 0.3mm",
+          "Multiple colors per material"
+        ]
+      },
+      {
+        "number": "04",
+        "title": "Place Your Order",
+        "description": "Add the item to your cart, provide delivery details, and choose your payment method. We accept Cash on Delivery, Vodafone Cash, and InstaPay.",
+        "details": [
+          "Cash on Delivery (COD)",
+          "Vodafone Cash",
+          "InstaPay",
+          "Nationwide delivery via Wassalha"
+        ]
+      },
+      {
+        "number": "05",
+        "title": "Production & Delivery",
+        "description": "Your order enters our manufacturing queue immediately after payment confirmation. We print, inspect, and dispatch most orders within 24-48 hours.",
+        "details": [
+          "Production starts within hours",
+          "Multi-point QA inspection",
+          "Impact-resistant packaging",
+          "Real-time order tracking"
+        ]
+      }
+    ],
+    "fileFormats": {
+      "title": "Supported File Formats",
+      "subtitle": "Our engine works best with STL, but we support the most common 3D file formats.",
+      "items": [
+        {
+          "format": "STL",
+          "description": "The standard format for 3D printing. Exported by all CAD tools. Recommended for instant quoting."
+        },
+        {
+          "format": "OBJ",
+          "description": "Wavefront OBJ format — good for models with multiple surface regions."
+        },
+        {
+          "format": "3MF",
+          "description": "Modern 3D Manufacturing Format — supports full print settings metadata."
+        },
+        {
+          "format": "STEP",
+          "description": "CAD exchange format. For assemblies and precise engineering models."
+        }
+      ]
+    },
+    "infillGuide": {
+      "title": "Infill Density Guide",
+      "subtitle": "Choose the right infill for your application.",
+      "items": [
+        {
+          "value": "15%",
+          "label": "Lightweight",
+          "description": "Decorative parts, non-structural models"
+        },
+        {
+          "value": "25%",
+          "label": "Standard",
+          "description": "General purpose parts, low-stress use"
+        },
+        {
+          "value": "50%",
+          "label": "Structural",
+          "description": "Mechanical parts, moderate load"
+        },
+        {
+          "value": "75%",
+          "label": "Heavy-Duty",
+          "description": "High-stress structural components"
+        },
+        {
+          "value": "100%",
+          "label": "Solid",
+          "description": "Maximum strength, tooling, load-bearing"
+        }
+      ]
+    },
+    "faq": {
+      "title": "Common Questions",
+      "items": [
+        {
+          "question": "Do I need an account?",
+          "answer": "No. Your first quote is free and requires no registration. Create a free account to save quotes and track orders."
+        },
+        {
+          "question": "How accurate is the instant price?",
+          "answer": "The price shown is the final price. Our algorithm calculates exact material usage and machine time. It does not change at checkout."
+        },
+        {
+          "question": "What if my file has errors?",
+          "answer": "Our system flags non-manifold geometry. For files with complex issues, our engineering team reviews them manually and contacts you."
+        }
+      ]
+    },
+    "cta": {
+      "title": "Start Your First Quote",
+      "description": "Upload your STL and get a fixed price in seconds. No account required.",
+      "button": "Get Instant Quote"
+    }
+  },
+  "blog": {
+    "badge": "База знаний",
+    "title": "Обзоры 3D-печати",
+    "subtitle": "Технические руководства, сравнения материалов и отраслевые обзоры от инженерной команды thecybernav.",
+    "readMore": "Читать статью",
+    "readTime": "{minutes} мин. чтения",
+    "backToBlog": "Вернуться в блог",
+    "cta": {
+      "title": "Готовы применить эти знания?",
+      "description": "Загрузите вашу 3D-модель и получите мгновенное предложение на основе изученного материала и настроек.",
+      "button": "Получить мгновенный расчёт",
+      "materialsGuide": "Смотреть руководство по материалам"
     }
   }
 }

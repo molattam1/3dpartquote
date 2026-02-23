@@ -91,6 +91,8 @@ export const Header: React.FC = () => {
   const navLinks = [
     { href: "/quote", label: navT("quote") },
     { href: "/services", label: navT("services") },
+    { href: "/blog", label: navT("blog") },
+    { href: "/faq", label: navT("faq") },
     { href: "/about", label: navT("about") },
     { href: "/contact", label: navT("contact") },
   ];
@@ -115,8 +117,8 @@ export const Header: React.FC = () => {
             href="/"
             className="relative z-10 group flex items-center gap-2"
           >
-            <span className="text-lg font-bold tracking-[-0.03em] text-[#EFEFEF]">
-              thecybernav
+            <span className="text-lg tracking-[-0.03em] text-[#EFEFEF]">
+              the<span className="font-bold">cyber</span>nav
             </span>
           </LocaleLink>
 
@@ -239,7 +241,6 @@ export const Header: React.FC = () => {
               className="fixed top-24 left-1/2 -translate-x-1/2 z-50 w-[90%] max-w-sm lg:hidden"
             >
               <div className="relative overflow-hidden rounded-[6px] bg-[#080808] border border-[#1E1E1E] shadow-[0_20px_60px_rgba(0,0,0,0.8)]">
-
                 {/* Navigation Links */}
                 <nav className="relative p-3 space-y-0.5">
                   {navLinks.map((link, index) => (

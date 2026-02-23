@@ -6,12 +6,13 @@ import { LocaleLink } from "@/components/ui/LocaleLink";
 import {
   Instagram,
   Facebook,
+  Linkedin,
   Mail,
   MapPin,
   Sparkles,
   CreditCard,
   Smartphone,
-  Building2,
+  Wallet,
   Banknote,
   ArrowUpRight,
 } from "lucide-react";
@@ -83,13 +84,25 @@ export const Footer: React.FC = () => {
   const footerLinks = [
     { href: "/quote", label: navT("quote") },
     { href: "/services", label: navT("services") },
+    { href: "/materials", label: navT("materials") },
+    { href: "/how-it-works", label: navT("howItWorks") },
+    { href: "/blog", label: navT("blog") },
+    { href: "/faq", label: navT("faq") },
     { href: "/about", label: navT("about") },
     { href: "/contact", label: navT("contact") },
   ];
 
   const socialLinks = [
-    { label: "Facebook", href: "https://facebook.com/thecybernav", icon: Facebook },
-    { label: "Instagram", href: "https://instagram.com/thecybernav", icon: Instagram },
+    {
+      label: "Facebook",
+      href: "https://facebook.com/thecybernav",
+      icon: Facebook,
+    },
+    {
+      label: "Instagram",
+      href: "https://instagram.com/thecybernav",
+      icon: Instagram,
+    },
     {
       label: "X",
       href: "https://x.com/thecybernav",
@@ -99,13 +112,34 @@ export const Footer: React.FC = () => {
         </svg>
       ),
     },
+    {
+      label: "LinkedIn",
+      href: "https://linkedin.com/company/thecybernav",
+      icon: Linkedin,
+    },
+    {
+      label: "TikTok",
+      href: "https://tiktok.com/@thecybernav",
+      icon: ({ className }: { className?: string }) => (
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="16"
+          height="16"
+          fill="currentColor"
+          className={className}
+          viewBox="0 0 16 16"
+        >
+          <path d="M9 0h1.98c.144.715.54 1.617 1.235 2.512C12.895 3.389 13.797 4 15 4v2c-1.753 0-3.07-.814-4-1.829V11a5 5 0 1 1-5-5v2a3 3 0 1 0 3 3z" />
+        </svg>
+      ),
+    },
   ];
 
   const paymentMethods = [
-    { icon: Smartphone, label: footerT("vodafoneCash") },
-    { icon: CreditCard, label: footerT("instapay") },
-    { icon: Building2, label: footerT("bankTransfer") },
     { icon: Banknote, label: footerT("cash") },
+    { icon: Smartphone, label: footerT("vodafoneCash") },
+    { icon: Wallet, label: footerT("instapay") },
+    { icon: CreditCard, label: footerT("cardPayment") },
   ];
 
   return (
@@ -132,9 +166,12 @@ export const Footer: React.FC = () => {
           {/* Brand Column */}
           <FadeIn className="lg:col-span-1">
             <div className="space-y-6">
-              <LocaleLink href="/" className="group inline-flex items-center gap-3">
-                <span className="text-xl font-bold tracking-[-0.03em] text-[#EFEFEF]">
-                  thecybernav
+              <LocaleLink
+                href="/"
+                className="group inline-flex items-center gap-3"
+              >
+                <span className="text-lg tracking-[-0.03em] text-[#EFEFEF]">
+                  the<span className="font-bold">cyber</span>nav
                 </span>
               </LocaleLink>
 
@@ -170,7 +207,9 @@ export const Footer: React.FC = () => {
           {/* Quick Links */}
           <FadeIn delay={0.1}>
             <div className="space-y-6">
-              <h4 className="font-semibold text-[#EFEFEF] tracking-[-0.01em]">{footerT("quickLinks")}</h4>
+              <h4 className="font-semibold text-[#EFEFEF] tracking-[-0.01em]">
+                {footerT("quickLinks")}
+              </h4>
               <nav className="flex flex-col gap-1">
                 {footerLinks.map((link) => (
                   <FooterLink key={link.href} href={link.href}>
@@ -187,7 +226,10 @@ export const Footer: React.FC = () => {
               <h4 className="font-semibold text-[#EFEFEF] tracking-[-0.01em]">
                 {footerT("paymentMethods")}
               </h4>
-              <FadeInStagger className="grid grid-cols-2 gap-2" staggerDelay={0.05}>
+              <FadeInStagger
+                className="grid grid-cols-2 gap-2"
+                staggerDelay={0.05}
+              >
                 {paymentMethods.map((method) => (
                   <FadeInStaggerItem key={method.label}>
                     <PaymentBadge icon={method.icon} label={method.label} />
@@ -200,10 +242,17 @@ export const Footer: React.FC = () => {
           {/* Social Links */}
           <FadeIn delay={0.3}>
             <div className="space-y-6">
-              <h4 className="font-semibold text-[#EFEFEF] tracking-[-0.01em]">{footerT("followUs")}</h4>
+              <h4 className="font-semibold text-[#EFEFEF] tracking-[-0.01em]">
+                {footerT("followUs")}
+              </h4>
               <div className="flex gap-3">
                 {socialLinks.map(({ href, label, icon }) => (
-                  <SocialLink key={label} href={href} label={label} icon={icon} />
+                  <SocialLink
+                    key={label}
+                    href={href}
+                    label={label}
+                    icon={icon}
+                  />
                 ))}
               </div>
 
@@ -229,8 +278,12 @@ export const Footer: React.FC = () => {
                 {footerT("rights")}
               </p>
               <div className="flex items-center gap-8">
-                <FooterLink href="/privacy">{footerT("privacyPolicy")}</FooterLink>
-                <FooterLink href="/terms">{footerT("termsOfService")}</FooterLink>
+                <FooterLink href="/privacy">
+                  {footerT("privacyPolicy")}
+                </FooterLink>
+                <FooterLink href="/terms">
+                  {footerT("termsOfService")}
+                </FooterLink>
               </div>
             </div>
           </div>

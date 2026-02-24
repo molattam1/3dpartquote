@@ -8,7 +8,34 @@ const contactSchema = z.object({
   phone: z.string().optional(),
   subject: z.string().min(3, "Subject must be at least 3 characters"),
   message: z.string().min(10, "Message must be at least 10 characters"),
+  website: z.string().optional(), // honeypot field
+  recaptchaToken: z.string().optional(),
 });
+
+async function verifyRecaptcha(token: string): Promise<boolean> {
+  const secretKey = process.env.RECAPTCHA_SECRET_KEY;
+  if (!secretKey) {
+    console.warn("RECAPTCHA_SECRET_KEY not configured, skipping verification");
+    return true;
+  }
+
+  try {
+    const response = await fetch(
+      "https://www.google.com/recaptcha/api/siteverify",
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams({ secret: secretKey, response: token }),
+      }
+    );
+    const data = await response.json();
+    // Require a score >= 0.5 (0 = bot, 1 = human)
+    return data.success && data.score >= 0.5;
+  } catch (error) {
+    console.error("reCAPTCHA verification error:", error);
+    return false;
+  }
+}
 
 export async function POST(request: NextRequest) {
   try {
@@ -22,7 +49,32 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const result = await sendContactForm(validation.data);
+    const { website, recaptchaToken, ...contactData } = validation.data;
+
+    // Honeypot check — bots fill hidden fields, real users never do
+    if (website) {
+      // Return 200 silently so the bot doesn't know it was detected
+      return NextResponse.json({ success: true });
+    }
+
+    // reCAPTCHA v3 verification
+    if (process.env.RECAPTCHA_SECRET_KEY) {
+      if (!recaptchaToken) {
+        return NextResponse.json(
+          { error: "Verification required" },
+          { status: 400 }
+        );
+      }
+      const isHuman = await verifyRecaptcha(recaptchaToken);
+      if (!isHuman) {
+        return NextResponse.json(
+          { error: "Verification failed. Please try again." },
+          { status: 400 }
+        );
+      }
+    }
+
+    const result = await sendContactForm(contactData);
 
     if (!result.success) {
       return NextResponse.json(

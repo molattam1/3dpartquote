@@ -91,7 +91,6 @@ export const metadata: Metadata = {
   },
   manifest: "/manifest.json",
   alternates: {
-    canonical: APP_URL,
     languages: {
       en: `${APP_URL}/en`,
       ar: `${APP_URL}/ar`,
@@ -100,6 +99,7 @@ export const metadata: Metadata = {
       es: `${APP_URL}/es`,
       ru: `${APP_URL}/ru`,
       zh: `${APP_URL}/zh`,
+      "x-default": `${APP_URL}/en`,
     },
   },
   verification: {
@@ -139,7 +139,6 @@ export default async function RootLayout({
       <head>
         <meta name="theme-color" content="#0B0F14" />
         <meta name="color-scheme" content="dark" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
       </head>
       <body className="flex flex-col min-h-screen">
         <GoogleAnalytics />

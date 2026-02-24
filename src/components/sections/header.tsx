@@ -169,6 +169,7 @@ export const Header: React.FC = () => {
               {/* Cart Icon */}
               <LocaleLink
                 href="/portal/cart"
+                aria-label={headerT("cart")}
                 className="relative flex items-center justify-center w-9 h-9 rounded-[4px] bg-[#0E0E0E] border border-[#2A2A2A] text-[#909090] hover:text-[#EFEFEF] hover:border-[#404040] transition-all duration-150"
               >
                 <ShoppingBag className="w-4 h-4" />

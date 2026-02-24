@@ -1,17 +1,25 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import {
-  HeroSection,
-  HowItWorksSection,
-  FeaturesSection,
-  MaterialsSection,
-  StatsSection,
-  TestimonialsSection,
-  FAQSection,
-  CTASection,
-} from "@/components/home";
+import dynamic from "next/dynamic";
+import { HeroSection } from "@/components/home/HeroSection";
 import { FaqJsonLd } from "@/components/seo/JsonLd";
 import { buildMetadata } from "@/lib/seo";
+
+const HowItWorksSection = dynamic(() =>
+  import("@/components/home/HowItWorksSection").then((m) => m.HowItWorksSection)
+);
+const FeaturesSection = dynamic(() =>
+  import("@/components/home/FeaturesSection").then((m) => m.FeaturesSection)
+);
+const MaterialsSection = dynamic(() =>
+  import("@/components/home/MaterialsSection").then((m) => m.MaterialsSection)
+);
+const FAQSection = dynamic(() =>
+  import("@/components/home/FAQSection").then((m) => m.FAQSection)
+);
+const CTASection = dynamic(() =>
+  import("@/components/home/CTASection").then((m) => m.CTASection)
+);
 
 type PageProps = {
   params: Promise<{ locale: string }>;

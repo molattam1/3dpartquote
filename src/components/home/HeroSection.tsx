@@ -47,9 +47,9 @@ export function HeroSection({
       <div className="relative z-10 max-w-5xl mx-auto px-6 text-center pt-32 pb-20">
         {/* Badge */}
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45, delay: 0.2, ease: [0.2, 0, 0, 1] }}
+          initial={{ y: 10 }}
+          animate={{ y: 0 }}
+          transition={{ duration: 0.45, ease: [0.2, 0, 0, 1] }}
           className="inline-flex items-center gap-2 px-4 py-2 rounded-[4px] bg-[#0E0E0E] border border-[#2A2A2A] text-[#909090] text-sm mb-8 tracking-[0.06em] uppercase"
         >
           <Sparkles className="w-3.5 h-3.5" />
@@ -58,9 +58,9 @@ export function HeroSection({
 
         {/* Title */}
         <motion.h1
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.3, ease: [0.2, 0, 0, 1] }}
+          initial={{ y: 10 }}
+          animate={{ y: 0 }}
+          transition={{ duration: 0.6, ease: [0.2, 0, 0, 1] }}
           className="text-5xl sm:text-6xl md:text-7xl font-bold leading-[1.03] tracking-[-0.04em] mb-6 text-[#EFEFEF]"
         >
           {title}
@@ -68,9 +68,9 @@ export function HeroSection({
 
         {/* Subtitle */}
         <motion.p
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.45, ease: [0.2, 0, 0, 1] }}
+          initial={{ y: 8 }}
+          animate={{ y: 0 }}
+          transition={{ duration: 0.5, delay: 0.05, ease: [0.2, 0, 0, 1] }}
           className="text-xl sm:text-2xl text-[#909090] mb-6"
         >
           {subtitle}
@@ -78,9 +78,9 @@ export function HeroSection({
 
         {/* Description */}
         <motion.p
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.55, ease: [0.2, 0, 0, 1] }}
+          initial={{ y: 8 }}
+          animate={{ y: 0 }}
+          transition={{ duration: 0.5, delay: 0.1, ease: [0.2, 0, 0, 1] }}
           className="max-w-2xl mx-auto text-lg text-[#4A4A4A] mb-10 leading-relaxed"
         >
           {description}
@@ -88,9 +88,9 @@ export function HeroSection({
 
         {/* CTAs */}
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.65, ease: [0.2, 0, 0, 1] }}
+          initial={{ y: 8 }}
+          animate={{ y: 0 }}
+          transition={{ duration: 0.5, delay: 0.15, ease: [0.2, 0, 0, 1] }}
           className="flex flex-col sm:flex-row gap-4 justify-center"
         >
           <Button

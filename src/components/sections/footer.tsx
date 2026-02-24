@@ -207,9 +207,9 @@ export const Footer: React.FC = () => {
           {/* Quick Links */}
           <FadeIn delay={0.1}>
             <div className="space-y-6">
-              <h4 className="font-semibold text-[#EFEFEF] tracking-[-0.01em]">
+              <h3 className="font-semibold text-[#EFEFEF] tracking-[-0.01em]">
                 {footerT("quickLinks")}
-              </h4>
+              </h3>
               <nav className="flex flex-col gap-1">
                 {footerLinks.map((link) => (
                   <FooterLink key={link.href} href={link.href}>
@@ -223,9 +223,9 @@ export const Footer: React.FC = () => {
           {/* Payment Methods */}
           <FadeIn delay={0.2}>
             <div className="space-y-6">
-              <h4 className="font-semibold text-[#EFEFEF] tracking-[-0.01em]">
+              <h3 className="font-semibold text-[#EFEFEF] tracking-[-0.01em]">
                 {footerT("paymentMethods")}
-              </h4>
+              </h3>
               <FadeInStagger
                 className="grid grid-cols-2 gap-2"
                 staggerDelay={0.05}
@@ -242,9 +242,9 @@ export const Footer: React.FC = () => {
           {/* Social Links */}
           <FadeIn delay={0.3}>
             <div className="space-y-6">
-              <h4 className="font-semibold text-[#EFEFEF] tracking-[-0.01em]">
+              <h3 className="font-semibold text-[#EFEFEF] tracking-[-0.01em]">
                 {footerT("followUs")}
-              </h4>
+              </h3>
               <div className="flex gap-3">
                 {socialLinks.map(({ href, label, icon }) => (
                   <SocialLink

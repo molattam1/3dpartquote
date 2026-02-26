@@ -41,7 +41,7 @@ export default async function CheckoutPage() {
     <>
       {/* PaySky Lightbox — loaded only on the checkout page */}
       <Script
-        src="https://red3.paysky.io:3011/LB/js/Lightbox.js"
+        src="https://cube.paysky.io:6006/js/LightBox.js?v=1.1"
         strategy="afterInteractive"
       />
     <div className="space-y-6">

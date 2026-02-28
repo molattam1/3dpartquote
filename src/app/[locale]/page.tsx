@@ -20,6 +20,12 @@ const FAQSection = dynamic(() =>
 const CTASection = dynamic(() =>
   import("@/components/home/CTASection").then((m) => m.CTASection)
 );
+const StatsSection = dynamic(() =>
+  import("@/components/home/StatsSection").then((m) => m.StatsSection)
+);
+const TestimonialsSection = dynamic(() =>
+  import("@/components/home/TestimonialsSection").then((m) => m.TestimonialsSection)
+);
 
 type PageProps = {
   params: Promise<{ locale: string }>;
@@ -52,6 +58,7 @@ export default async function Home({ params }: PageProps) {
     ctaPrimary: t("hero.cta.primary"),
     ctaSecondary: t("hero.cta.secondary"),
     badge: t("hero.badge"),
+    startingFrom: t("hero.startingFrom"),
   };
 
   const howItWorksData = {
@@ -117,6 +124,7 @@ export default async function Home({ params }: PageProps) {
           t("materials.items.0.properties.2"),
         ],
         color: "#EFEFEF",
+        bestFor: t("materials.items.0.bestFor"),
       },
       {
         name: t("materials.items.1.name"),
@@ -127,6 +135,7 @@ export default async function Home({ params }: PageProps) {
           t("materials.items.1.properties.2"),
         ],
         color: "#909090",
+        bestFor: t("materials.items.1.bestFor"),
       },
       {
         name: t("materials.items.2.name"),
@@ -137,6 +146,7 @@ export default async function Home({ params }: PageProps) {
           t("materials.items.2.properties.2"),
         ],
         color: "#4A4A4A",
+        bestFor: t("materials.items.2.bestFor"),
       },
       {
         name: t("materials.items.3.name"),
@@ -147,6 +157,7 @@ export default async function Home({ params }: PageProps) {
           t("materials.items.3.properties.2"),
         ],
         color: "#2A2A2A",
+        bestFor: t("materials.items.3.bestFor"),
       },
     ],
   };
@@ -229,6 +240,10 @@ export default async function Home({ params }: PageProps) {
         question: t("faq.items.5.question"),
         answer: t("faq.items.5.answer"),
       },
+      {
+        question: t("faq.items.6.question"),
+        answer: t("faq.items.6.answer"),
+      },
     ],
   };
 
@@ -236,6 +251,7 @@ export default async function Home({ params }: PageProps) {
     title: t("cta.title"),
     description: t("cta.description"),
     buttonText: t("cta.button"),
+    trustNote: t("cta.trustNote"),
   };
 
   return (
@@ -245,8 +261,8 @@ export default async function Home({ params }: PageProps) {
       <HowItWorksSection {...howItWorksData} />
       <FeaturesSection {...featuresData} />
       <MaterialsSection {...materialsData} />
-      {/* <StatsSection {...statsData} /> */}
-      {/* <TestimonialsSection {...testimonialsData} /> */}
+      <StatsSection {...statsData} />
+      <TestimonialsSection {...testimonialsData} />
       <FAQSection {...faqData} />
       <CTASection {...ctaData} />
     </div>

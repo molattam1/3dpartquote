@@ -13,6 +13,7 @@ interface Material {
   description: string;
   properties: string[];
   color: string;
+  bestFor: string;
 }
 
 interface MaterialsSectionProps {
@@ -60,7 +61,7 @@ export function MaterialsSection({ title, subtitle, materials }: MaterialsSectio
                     {material.description}
                   </p>
 
-                  <ul className="space-y-2">
+                  <ul className="space-y-2 mb-4">
                     {material.properties.map((property, i) => (
                       <li key={i} className="flex items-center gap-2 text-sm text-[#909090]">
                         <Check className="w-3.5 h-3.5 text-[#909090] flex-shrink-0" />
@@ -68,6 +69,10 @@ export function MaterialsSection({ title, subtitle, materials }: MaterialsSectio
                       </li>
                     ))}
                   </ul>
+
+                  <p className="text-xs text-[#4A4A4A] border-t border-[#1E1E1E] pt-3 leading-relaxed">
+                    {material.bestFor}
+                  </p>
                 </div>
               </motion.div>
             </FadeInStaggerItem>

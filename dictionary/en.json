@@ -48,9 +48,10 @@
       "description": "Upload your STL and get a definitive quote in seconds. No waiting for emails. No pricing guesswork. Just high-precision manufacturing delivered to your door in Egypt.",
       "cta": {
         "primary": "Get Your Instant Quote",
-        "secondary": "View Our Standards"
+        "secondary": "See Sample Prints"
       },
-      "badge": "Egypt’s Fastest Quote Engine"
+      "badge": "Egypt’s Fastest Quote Engine",
+      "startingFrom": "Prints from 80 EGP · No minimums"
     },
     "howItWorks": {
       "title": "From File to Finished Part",
@@ -58,7 +59,7 @@
       "steps": [
         {
           "title": "Upload & Analyze",
-          "description": "Drag and drop your STL. Our engine instantly analyzes geometry for printability and cost."
+          "description": "Drag and drop your STL. Our engine instantly analyzes geometry for printability and cost — your quote is ready in under 10 seconds."
         },
         {
           "title": "Select Specifications",
@@ -66,7 +67,7 @@
         },
         {
           "title": "Precision Production",
-          "description": "Once confirmed, your project enters our high-end production queue for immediate execution."
+          "description": "Once confirmed, your project enters our production queue. Most orders are dispatched within 24–48 hours."
         }
       ]
     },
@@ -111,7 +112,8 @@
             "High Detail",
             "Superior Finish",
             "Dimensionally Accurate"
-          ]
+          ],
+          "bestFor": "Best for: prototypes, display models & visual mockups"
         },
         {
           "name": "ABS",
@@ -120,7 +122,8 @@
             "Impact Resistant",
             "Heat Stable",
             "Post-Process Ready"
-          ]
+          ],
+          "bestFor": "Best for: heat-exposed & impact-resistant functional parts"
         },
         {
           "name": "PETG",
@@ -129,7 +132,8 @@
             "Chemical Resistant",
             "Structural Strength",
             "Weatherproof"
-          ]
+          ],
+          "bestFor": "Best for: outdoor, structural & mechanical assemblies"
         },
         {
           "name": "PETG-CF",
@@ -139,7 +143,8 @@
             "Zero Warping",
             "Industrial Matte Finish",
             "Extreme Durability"
-          ]
+          ],
+          "bestFor": "Best for: industrial end-use parts & professional tooling"
         }
       ]
     },
@@ -218,13 +223,18 @@
         {
           "question": "Is my intellectual property safe?",
           "answer": "Your designs are strictly confidential. We utilize secure servers and never share your files with third parties. Your IP remains yours."
+        },
+        {
+          "question": "Is there a minimum order quantity?",
+          "answer": "None at all. We print single parts with no minimums. Order exactly one part or a thousand — the quote process and pricing are identical either way."
         }
       ]
     },
     "cta": {
-      "title": "Ready to Start Production?",
-      "description": "Upload your model now and experience the new standard of 3D printing in Egypt.",
-      "button": "Get My Instant Quote Now"
+      "title": "Your Quote is 10 Seconds Away",
+      "description": "Upload your STL and get a fixed, transparent price instantly. No emails, no negotiations, no surprises.",
+      "button": "Get My Instant Quote Now",
+      "trustNote": "No account required · No minimums · Fixed pricing"
     }
   },
   "about": {

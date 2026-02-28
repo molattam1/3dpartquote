@@ -10,12 +10,14 @@ interface CTASectionProps {
   title: string;
   description: string;
   buttonText: string;
+  trustNote: string;
 }
 
 export function CTASection({
   title,
   description,
   buttonText,
+  trustNote,
 }: CTASectionProps) {
   return (
     <section className="relative py-32 overflow-hidden">
@@ -50,6 +52,8 @@ export function CTASection({
               {buttonText}
               <ArrowRight className="w-5 h-5 ms-2 transition-transform duration-150 group-hover:translate-x-1" />
             </Button>
+
+            <p className="mt-5 text-sm text-[#4A4A4A]">{trustNote}</p>
           </motion.div>
         </FadeIn>
       </div>

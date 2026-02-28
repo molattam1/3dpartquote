@@ -48,25 +48,26 @@
       "description": "Déposez votre STL et obtenez un devis définitif en quelques secondes. Sans attente, sans approximation tarifaire. Une fabrication haute précision livrée directement chez vous en Égypte.",
       "cta": {
         "primary": "Obtenir Mon Devis Instantané",
-        "secondary": "Découvrir Nos Exigences"
+        "secondary": "Voir des Impressions"
       },
-      "badge": "Le Moteur de Devis le Plus Rapide d'Égypte"
+      "badge": "Le Moteur de Devis le Plus Rapide d'Égypte",
+      "startingFrom": "À partir de 80 EGP · Sans minimum de commande"
     },
     "howItWorks": {
       "title": "Du Fichier à la Pièce Finie",
       "subtitle": "Notre processus simplifié élimine les frictions de la fabrication traditionnelle.",
       "steps": [
         {
-          "title": "Dépôt et Analyse",
-          "description": "Glissez-déposez votre STL. Notre moteur analyse instantanément la géométrie pour évaluer l'imprimabilité et calculer le coût."
+          "title": "Déposer & Analyser",
+          "description": "Glissez-déposez votre STL. Notre moteur analyse instantanément la géométrie pour la faisabilité et le coût — votre devis est prêt en moins de 10 secondes."
         },
         {
-          "title": "Définition des Spécifications",
-          "description": "Personnalisez votre pièce. Choisissez parmi des matériaux de grade industriel, la densité de remplissage et les finitions sur mesure."
+          "title": "Sélectionner les Spécifications",
+          "description": "Personnalisez votre pièce. Choisissez parmi des matériaux d'ingénierie, la densité de remplissage et des finitions sur mesure."
         },
         {
           "title": "Production de Précision",
-          "description": "Une fois validé, votre projet intègre notre file de production haut de gamme pour une exécution immédiate."
+          "description": "Une fois confirmé, votre projet entre dans notre file de production. La plupart des commandes sont expédiées sous 24 à 48 heures."
         }
       ]
     },
@@ -111,7 +112,8 @@
             "Haute Définition",
             "Finition Supérieure",
             "Dimensionnellement Stable"
-          ]
+          ],
+          "bestFor": "Idéal pour : prototypes, maquettes et modèles d'exposition"
         },
         {
           "name": "ABS",
@@ -120,7 +122,8 @@
             "Résistant aux Chocs",
             "Stable Thermiquement",
             "Post-Traitement Facilité"
-          ]
+          ],
+          "bestFor": "Idéal pour : pièces fonctionnelles résistantes à la chaleur et aux chocs"
         },
         {
           "name": "PETG",
@@ -129,7 +132,8 @@
             "Résistant aux Produits Chimiques",
             "Résistance Structurelle",
             "Résistant aux Intempéries"
-          ]
+          ],
+          "bestFor": "Idéal pour : assemblages mécaniques, structurels et extérieurs"
         },
         {
           "name": "PETG-CF",
@@ -139,7 +143,8 @@
             "Zéro Gauchissement",
             "Finition Mate Industrielle",
             "Durabilité Exceptionnelle"
-          ]
+          ],
+          "bestFor": "Idéal pour : pièces industrielles finales et outillage professionnel"
         }
       ]
     },
@@ -218,13 +223,18 @@
         {
           "question": "Mes fichiers et ma propriété intellectuelle sont-ils protégés ?",
           "answer": "Vos conceptions sont strictement confidentielles. Nous utilisons des serveurs sécurisés et ne partageons jamais vos fichiers avec des tiers. Votre propriété intellectuelle vous appartient."
+        },
+        {
+          "question": "Y a-t-il une quantité minimale de commande ?",
+          "answer": "Pas du tout. Nous imprimons des pièces uniques sans minimum. Commandez une pièce ou un millier — le processus et la tarification sont identiques dans les deux cas."
         }
       ]
     },
     "cta": {
-      "title": "Prêt à Lancer la Production ?",
-      "description": "Déposez votre modèle maintenant et découvrez le nouveau standard de l'impression 3D en Égypte.",
-      "button": "Obtenir Mon Devis Maintenant"
+      "title": "Votre Devis en 10 Secondes",
+      "description": "Déposez votre STL et obtenez un prix fixe et transparent instantanément. Pas d'e-mails, pas de négociations, pas de surprises.",
+      "button": "Obtenir Mon Devis Maintenant",
+      "trustNote": "Sans compte requis · Sans minimum · Prix fixe"
     }
   },
   "about": {

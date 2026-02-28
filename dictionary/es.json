@@ -48,9 +48,10 @@
       "description": "Sube tu archivo STL y obtén una cotización definitiva en segundos. Sin esperar correos. Sin adivinar precios. Solo fabricación de alta precisión entregada en tu puerta, en Egipto.",
       "cta": {
         "primary": "Obtener Cotización Instantánea",
-        "secondary": "Ver Nuestros Estándares"
+        "secondary": "Ver Muestras de Impresión"
       },
-      "badge": "El Motor de Cotización más Rápido de Egipto"
+      "badge": "El Motor de Cotización más Rápido de Egipto",
+      "startingFrom": "Desde 80 EGP · Sin pedido mínimo"
     },
     "howItWorks": {
       "title": "Del Archivo a la Pieza Terminada",
@@ -58,15 +59,15 @@
       "steps": [
         {
           "title": "Subir y Analizar",
-          "description": "Arrastra y suelta tu archivo STL. Nuestro motor analiza al instante la geometría para evaluar imprimibilidad y costo."
+          "description": "Arrastra y suelta tu STL. Nuestro motor analiza instantáneamente la geometría para verificar imprimibilidad y coste — tu cotización está lista en menos de 10 segundos."
         },
         {
           "title": "Seleccionar Especificaciones",
-          "description": "Personaliza tu pieza. Elige entre materiales de ingeniería, densidad de relleno y acabados a medida."
+          "description": "Personaliza tu pieza. Elige entre materiales de ingeniería, densidad de relleno y acabados personalizados."
         },
         {
           "title": "Producción de Precisión",
-          "description": "Una vez confirmado, tu proyecto entra de inmediato en nuestra línea de producción de alto nivel."
+          "description": "Una vez confirmado, tu proyecto entra en nuestra cola de producción. La mayoría de los pedidos se envían en 24–48 horas."
         }
       ]
     },
@@ -111,7 +112,8 @@
             "Alta Definición",
             "Acabado Superior",
             "Dimensionalmente Preciso"
-          ]
+          ],
+          "bestFor": "Ideal para: prototipos, modelos de exhibición y maquetas visuales"
         },
         {
           "name": "ABS",
@@ -120,7 +122,8 @@
             "Resistente a Impactos",
             "Térmicamente Estable",
             "Apto para Postproceso"
-          ]
+          ],
+          "bestFor": "Ideal para: piezas funcionales resistentes al calor y al impacto"
         },
         {
           "name": "PETG",
@@ -129,7 +132,8 @@
             "Resistente a Químicos",
             "Resistencia Estructural",
             "A Prueba de Intemperie"
-          ]
+          ],
+          "bestFor": "Ideal para: ensamblajes mecánicos, estructurales y para exteriores"
         },
         {
           "name": "PETG-CF",
@@ -139,7 +143,8 @@
             "Sin Deformaciones",
             "Acabado Mate Industrial",
             "Durabilidad Extrema"
-          ]
+          ],
+          "bestFor": "Ideal para: piezas industriales finales y herramientas profesionales"
         }
       ]
     },
@@ -218,13 +223,18 @@
         {
           "question": "¿Está protegida mi propiedad intelectual?",
           "answer": "Tus diseños son estrictamente confidenciales. Usamos servidores seguros y nunca compartimos tus archivos con terceros. Tu propiedad intelectual sigue siendo tuya."
+        },
+        {
+          "question": "¿Hay una cantidad mínima de pedido?",
+          "answer": "En absoluto. Imprimimos piezas individuales sin mínimos. Pide una pieza o mil — el proceso de cotización y los precios son idénticos en ambos casos."
         }
       ]
     },
     "cta": {
-      "title": "¿Listo para Comenzar la Producción?",
-      "description": "Sube tu modelo ahora y experimenta el nuevo estándar de la impresión 3D en Egipto.",
-      "button": "Obtener Mi Cotización Instantánea Ahora"
+      "title": "Tu Cotización en 10 Segundos",
+      "description": "Sube tu STL y obtén un precio fijo y transparente al instante. Sin correos, sin negociaciones, sin sorpresas.",
+      "button": "Obtener Mi Cotización Ahora",
+      "trustNote": "Sin cuenta requerida · Sin mínimos · Precio fijo"
     }
   },
   "about": {

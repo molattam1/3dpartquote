@@ -48,9 +48,10 @@
       "description": "Laden Sie Ihre STL-Datei hoch und erhalten Sie in Sekunden ein verbindliches Angebot. Kein Warten auf E-Mails. Keine Preisunsicherheiten. Nur hochpräzise Fertigung – direkt zu Ihnen nach Ägypten geliefert.",
       "cta": {
         "primary": "Sofortangebot anfordern",
-        "secondary": "Unsere Standards entdecken"
+        "secondary": "Druckmuster ansehen"
       },
-      "badge": "Ägyptens schnellste Angebotsmaschine"
+      "badge": "Ägyptens schnellste Angebotsmaschine",
+      "startingFrom": "Ab 80 EGP · Keine Mindestbestellmenge"
     },
     "howItWorks": {
       "title": "Vom Dateiupload zum fertigen Bauteil",
@@ -58,15 +59,15 @@
       "steps": [
         {
           "title": "Hochladen & Analysieren",
-          "description": "STL-Datei einfach hineinziehen. Unser System analysiert sofort die Geometrie auf Druckbarkeit und Kosten."
+          "description": "Ziehen Sie Ihre STL-Datei per Drag & Drop. Unser System analysiert sofort die Geometrie auf Druckbarkeit und Kosten — Ihr Angebot ist in unter 10 Sekunden fertig."
         },
         {
-          "title": "Spezifikationen festlegen",
-          "description": "Gestalten Sie Ihr Bauteil individuell. Wählen Sie aus technischen Werkstoffen, Füllgrade und gewünschter Oberfläche."
+          "title": "Spezifikationen auswählen",
+          "description": "Passen Sie Ihr Bauteil an. Wählen Sie aus technischen Materialien, Füllgrad und individuellen Oberflächen."
         },
         {
-          "title": "Präzisionsproduktion",
-          "description": "Nach Auftragsbestätigung wird Ihr Projekt sofort in unsere hochwertige Produktionslinie eingereiht."
+          "title": "Präzisionsfertigung",
+          "description": "Nach der Bestätigung kommt Ihr Projekt in unsere Produktionswarteschlange. Die meisten Aufträge werden innerhalb von 24–48 Stunden versandt."
         }
       ]
     },
@@ -111,7 +112,8 @@
             "Hohe Detailtreue",
             "Edle Oberfläche",
             "Maßhaltig"
-          ]
+          ],
+          "bestFor": "Ideal für: Prototypen, Ausstellungsmodelle & visuelle Mockups"
         },
         {
           "name": "ABS",
@@ -120,7 +122,8 @@
             "Schlagfest",
             "Thermostabil",
             "Nachbearbeitbar"
-          ]
+          ],
+          "bestFor": "Ideal für: hitze- und schlagfeste Funktionsteile"
         },
         {
           "name": "PETG",
@@ -129,7 +132,8 @@
             "Chemikalienbeständig",
             "Strukturell belastbar",
             "Witterungsbeständig"
-          ]
+          ],
+          "bestFor": "Ideal für: strukturelle, mechanische & Outdoor-Baugruppen"
         },
         {
           "name": "PETG-CF",
@@ -139,7 +143,8 @@
             "Verzugsfreie Fertigung",
             "Industrielles Mattfinish",
             "Außergewöhnliche Belastbarkeit"
-          ]
+          ],
+          "bestFor": "Ideal für: industrielle Endverbrauchsteile & professionelles Werkzeug"
         }
       ]
     },
@@ -218,13 +223,18 @@
         {
           "question": "Ist mein geistiges Eigentum geschützt?",
           "answer": "Ihre Designs sind streng vertraulich. Wir nutzen sichere Server und geben Ihre Dateien niemals an Dritte weiter. Ihr geistiges Eigentum bleibt ausschließlich in Ihrem Besitz."
+        },
+        {
+          "question": "Gibt es eine Mindestbestellmenge?",
+          "answer": "Nein. Wir drucken einzelne Teile ohne Mindestmenge. Bestellen Sie ein Teil oder tausend — Prozess und Preisgestaltung sind in beiden Fällen identisch."
         }
       ]
     },
     "cta": {
-      "title": "Bereit, mit der Produktion zu starten?",
-      "description": "Laden Sie Ihr Modell jetzt hoch und erleben Sie den neuen Standard des 3D-Drucks in Ägypten.",
-      "button": "Jetzt Sofortangebot einholen"
+      "title": "Ihr Angebot in 10 Sekunden",
+      "description": "Laden Sie Ihre STL-Datei hoch und erhalten Sie sofort einen festen, transparenten Preis. Keine E-Mails, keine Verhandlungen, keine Überraschungen.",
+      "button": "Jetzt Angebot anfordern",
+      "trustNote": "Kein Konto erforderlich · Keine Mindestmenge · Festpreise"
     }
   },
   "about": {

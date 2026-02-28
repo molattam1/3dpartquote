@@ -107,12 +107,20 @@
         {
           "name": "PLA+",
           "description": "Erhöhte Zähigkeit für detailreiche Prototypen und hochauflösende Modelle.",
-          "properties": ["Hohe Detailtreue", "Edle Oberfläche", "Maßhaltig"]
+          "properties": [
+            "Hohe Detailtreue",
+            "Edle Oberfläche",
+            "Maßhaltig"
+          ]
         },
         {
           "name": "ABS",
           "description": "Industriestandard für Funktionsteile mit Anforderungen an Hitzebeständigkeit und Robustheit.",
-          "properties": ["Schlagfest", "Thermostabil", "Nachbearbeitbar"]
+          "properties": [
+            "Schlagfest",
+            "Thermostabil",
+            "Nachbearbeitbar"
+          ]
         },
         {
           "name": "PETG",
@@ -1311,93 +1319,93 @@
     "items": [
       {
         "name": "PLA+",
-        "tagline": "Enhanced PLA for superior finish and rigidity",
-        "description": "PLA+ (enhanced polylactic acid) is derived from renewable resources and is the easiest material to print. It produces excellent surface quality and dimensional accuracy.",
-        "printTemp": "200-220C",
-        "heatResistance": "~60C",
+        "tagline": "Verbessertes PLA für überlegene Oberfläche und Steifigkeit",
+        "description": "PLA+ (verbessertes Polylactid) wird aus nachwachsenden Rohstoffen gewonnen und ist das am einfachsten zu druckende Material. Es erzeugt hervorragende Oberflächenqualität und Maßgenauigkeit und ist damit die erste Wahl für detaillierte Prototypen und Präsentationsmodelle.",
+        "printTemp": "200–220 °C",
+        "heatResistance": "~60 °C",
         "strength": "~60 MPa",
         "shrinkage": "Minimal",
-        "finish": "Excellent",
-        "difficulty": "Easy",
+        "finish": "Ausgezeichnet",
+        "difficulty": "Einfach",
         "useCases": [
-          "Detailed prototypes",
-          "Scale models",
-          "Consumer product mockups",
-          "Exhibition parts",
-          "Low-stress assemblies"
+          "Detaillierte Prototypen",
+          "Maßstabsmodelle",
+          "Konsumprodukt-Mockups",
+          "Ausstellungsteile",
+          "Baugruppen mit geringer Belastung"
         ],
         "limitations": [
-          "Not suitable for high-temperature environments",
-          "Lower impact resistance than ABS"
+          "Nicht geeignet für Hochtemperaturumgebungen",
+          "Geringere Schlagfestigkeit als ABS"
         ],
         "color": "#E8E8E8"
       },
       {
         "name": "ABS",
-        "tagline": "Industrial-standard for heat resistance and toughness",
-        "description": "ABS (acrylonitrile butadiene styrene) is the material used in LEGO bricks and automotive dashboards. It offers superior heat resistance and can be acetone-smoothed to near-injection-mold surface quality.",
-        "printTemp": "230-250C",
-        "heatResistance": "~98C",
+        "tagline": "Industriestandard für Wärmebeständigkeit und Zähigkeit",
+        "description": "ABS (Acrylnitril-Butadien-Styrol) ist das Material von LEGO-Steinen und Armaturenbrettern. Es bietet überlegene Wärmebeständigkeit und kann mit Aceton auf nahezu Spritzguss-Oberflächenqualität geglättet werden. Erfordert eine geschlossene Druckkammer.",
+        "printTemp": "230–250 °C",
+        "heatResistance": "~98 °C",
         "strength": "~40 MPa",
-        "shrinkage": "High",
-        "finish": "Good",
-        "difficulty": "Moderate",
+        "shrinkage": "Hoch",
+        "finish": "Gut",
+        "difficulty": "Mittel",
         "useCases": [
-          "Electronic enclosures",
-          "Automotive components",
-          "Heat-exposed parts",
-          "Parts requiring acetone smoothing",
-          "Impact-resistant housings"
+          "Elektronikgehäuse",
+          "Automobilkomponenten",
+          "Wärmebeanspruchte Teile",
+          "Teile für Acetonglättung",
+          "Stoßfeste Gehäuse"
         ],
         "limitations": [
-          "Requires enclosed printer to prevent warping",
-          "Emits fumes — requires ventilation"
+          "Erfordert geschlossenen Drucker zur Verhinderung von Verzug",
+          "Gibt Dämpfe ab — erfordert Belüftung"
         ],
         "color": "#C0C0C0"
       },
       {
         "name": "PETG",
-        "tagline": "Professional structural balance — easy to print",
-        "description": "PETG (polyethylene terephthalate glycol) combines the ease of PLA+ with the toughness and chemical resistance of ABS. The go-to material for functional mechanical parts.",
-        "printTemp": "230-245C",
-        "heatResistance": "~80C",
+        "tagline": "Professionelle strukturelle Balance — einfach zu drucken",
+        "description": "PETG (Polyethylenterephthalat-Glykol) kombiniert die Leichtigkeit von PLA+ mit der Zähigkeit und Chemikalienbeständigkeit von ABS. Das bevorzugte Material für funktionale mechanische Teile, die täglichem Gebrauch, Feuchtigkeit oder mildem Chemikalienkontakt standhalten müssen.",
+        "printTemp": "230–245 °C",
+        "heatResistance": "~80 °C",
         "strength": "~50 MPa",
-        "shrinkage": "Very Low",
-        "finish": "Good (glossy)",
-        "difficulty": "Easy",
+        "shrinkage": "Sehr gering",
+        "finish": "Gut (glänzend)",
+        "difficulty": "Einfach",
         "useCases": [
-          "Mechanical parts",
-          "Waterproof containers",
-          "Outdoor fixtures",
-          "Medical prototypes",
-          "Chemical-resistant parts"
+          "Mechanische Teile",
+          "Wasserdichte Behälter",
+          "Außenbefestigungen",
+          "Medizinische Prototypen",
+          "Chemikalienbeständige Teile"
         ],
         "limitations": [
-          "Slight stringing if print settings are not optimized",
-          "Softer surface than ABS"
+          "Leichtes Fädeln bei nicht optimierten Druckeinstellungen",
+          "Weichere Oberfläche als ABS"
         ],
         "color": "#909090"
       },
       {
         "name": "PETG-CF",
-        "tagline": "Carbon fiber-reinforced for maximum rigidity",
-        "description": "PETG-CF (carbon fiber reinforced PETG) is our premium engineering material. Chopped carbon fibers increase stiffness by 2-3x compared to standard PETG while reducing weight.",
-        "printTemp": "240-260C",
-        "heatResistance": "~85C",
+        "tagline": "Kohlefaserverstärkt für maximale Steifigkeit",
+        "description": "PETG-CF (kohlefaserverstärktes PETG) ist unser Premium-Ingenieurfasermaterial. Gehackte Kohlenstofffasern erhöhen die Steifigkeit um das 2–3-fache gegenüber Standard-PETG bei gleichzeitiger Gewichtsreduzierung. Liefert eine professionelle matte schwarze Oberfläche ohne Verzug, selbst bei großen Teilen.",
+        "printTemp": "240–260 °C",
+        "heatResistance": "~85 °C",
         "strength": "~70 MPa",
-        "shrinkage": "Negligible",
-        "finish": "Matte (premium)",
-        "difficulty": "Moderate",
+        "shrinkage": "Vernachlässigbar",
+        "finish": "Matt (Premium)",
+        "difficulty": "Mittel",
         "useCases": [
-          "Drone frames",
-          "Robotics components",
-          "Structural brackets",
-          "Jigs and fixtures",
-          "Load-bearing parts"
+          "Drohnenrahmen",
+          "Robotikkomponenten",
+          "Strukturelle Halterungen",
+          "Vorrichtungen und Halterungen",
+          "Tragende Teile"
         ],
         "limitations": [
-          "Available in black only",
-          "Abrasive to standard nozzles — requires hardened steel"
+          "Nur in Schwarz erhältlich",
+          "Abrasiv für Standarddüsen — erfordert gehärteten Stahl"
         ],
         "color": "#1E1E1E"
       }
@@ -1407,20 +1415,20 @@
       "subtitle": "Befolgen Sie diese Grundsätze für beste Ergebnisse mit unserem FDM-Druckservice.",
       "items": [
         {
-          "title": "Wall Thickness",
-          "description": "Minimum recommended wall thickness is 1.2mm (3 perimeters at 0.4mm nozzle). Thinner walls may print but can be structurally weak."
+          "title": "Wandstärke",
+          "description": "Die empfohlene Mindestwandstärke beträgt 1,2 mm (3 Perimeter bei 0,4-mm-Düse). Dünnere Wände lassen sich zwar drucken, können aber strukturell schwach sein."
         },
         {
-          "title": "Overhangs",
-          "description": "Overhangs beyond 45 degrees require support structures. Design parts with self-supporting angles where possible to reduce support material costs."
+          "title": "Überhänge",
+          "description": "Überhänge über 45° erfordern Stützstrukturen. Konstruieren Sie Teile mit selbsttragenden Winkeln, wo möglich, um die Kosten für Stützmaterial zu reduzieren."
         },
         {
-          "title": "Holes and Tolerances",
-          "description": "For holes that will receive bolts or press-fit inserts, design 0.2-0.3mm oversized to account for FDM shrinkage."
+          "title": "Löcher und Toleranzen",
+          "description": "Für Löcher, die Schrauben oder Einpressverbindungen aufnehmen sollen, 0,2–0,3 mm zu groß dimensionieren, um das FDM-Schwinden auszugleichen. Vertikale Löcher drucken genauer als horizontale."
         },
         {
-          "title": "Layer Orientation",
-          "description": "FDM parts are strongest when the load is applied perpendicular to layer lines. Consider the print orientation when designing for structural strength."
+          "title": "Schichtausrichtung",
+          "description": "FDM-Teile sind am stärksten, wenn die Last senkrecht zu den Schichtlinien aufgebracht wird. Berücksichtigen Sie die Druckausrichtung beim Design für strukturelle Festigkeit."
         }
       ]
     },

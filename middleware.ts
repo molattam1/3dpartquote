@@ -3,6 +3,7 @@ import type { NextRequest } from "next/server";
 import { getToken } from "next-auth/jwt";
 import createIntlMiddleware from "next-intl/middleware";
 import { routing } from "@/lib/i18n/routing";
+import { locales, defaultLocale } from "@/lib/i18n/config";
 
 const intlMiddleware = createIntlMiddleware(routing);
 
@@ -42,9 +43,22 @@ export default async function middleware(request: NextRequest) {
     secureCookie: secureCookies,
   });
 
-  // Extract locale from pathname (e.g., /en/portal -> en)
-  const pathnameWithoutLocale = pathname.replace(/^\/[a-z]{2}/, "") || "/";
-  const locale = pathname.match(/^\/([a-z]{2})/)?.[1] || "en";
+  // Extract locale from pathname.
+  // With localePrefix "always", every valid URL has a locale segment first:
+  //   /en/portal → locale=en, pathnameWithoutLocale=/portal
+  //   /ar/portal → locale=ar, pathnameWithoutLocale=/portal
+  // Paths without a recognised locale prefix (e.g. bare /portal before intl
+  // middleware redirects) fall back to the default locale for auth checks.
+  const segments = pathname.split("/");
+  const firstSegment = segments[1] ?? "";
+  const locale = locales.includes(firstSegment as (typeof locales)[number])
+    ? firstSegment
+    : defaultLocale;
+  const pathnameWithoutLocale = locales.includes(
+    firstSegment as (typeof locales)[number]
+  )
+    ? "/" + segments.slice(2).join("/") || "/"
+    : pathname;
 
   // Check if route is protected
   const isProtectedRoute = protectedRoutes.some((route) =>
@@ -86,14 +100,18 @@ export default async function middleware(request: NextRequest) {
 
   // Redirect authenticated users from auth routes to portal
   if (isAuthRoute && token) {
-    return NextResponse.redirect(new URL(`/${locale}/portal/dashboard`, request.url));
+    return NextResponse.redirect(
+      new URL(`/${locale}/portal/dashboard`, request.url)
+    );
   }
 
   // Allow verified users to skip verify-email page
   if (isUnverifiedAllowedRoute && token) {
     const emailVerified = token.emailVerified as string | null | undefined;
     if (emailVerified) {
-      return NextResponse.redirect(new URL(`/${locale}/portal/dashboard`, request.url));
+      return NextResponse.redirect(
+        new URL(`/${locale}/portal/dashboard`, request.url)
+      );
     }
   }
 

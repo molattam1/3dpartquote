@@ -107,7 +107,11 @@
         {
           "name": "PLA+",
           "description": "صلابة محسّنة للنماذج التفصيلية والمجسمات عالية الدقة.",
-          "properties": ["تفاصيل دقيقة", "تشطيب ممتاز", "ثبات أبعاد عالي"]
+          "properties": [
+            "تفاصيل دقيقة",
+            "تشطيب ممتاز",
+            "ثبات أبعاد عالي"
+          ]
         },
         {
           "name": "ABS",
@@ -1315,93 +1319,93 @@
     "items": [
       {
         "name": "PLA+",
-        "tagline": "Enhanced PLA for superior finish and rigidity",
-        "description": "PLA+ (enhanced polylactic acid) is derived from renewable resources and is the easiest material to print. It produces excellent surface quality and dimensional accuracy.",
-        "printTemp": "200-220C",
-        "heatResistance": "~60C",
+        "tagline": "PLA محسّن لتشطيب فائق وصلابة عالية",
+        "description": "PLA+ (حمض البولي لاكتيك المحسّن) مشتق من مصادر متجددة وهو أسهل مادة للطباعة. يُنتج جودة سطح ممتازة ودقة أبعاد عالية، مما يجعله الخيار الأمثل للنماذج الأولية التفصيلية ونماذج العرض.",
+        "printTemp": "200–220°C",
+        "heatResistance": "~60°C",
         "strength": "~60 MPa",
-        "shrinkage": "Minimal",
-        "finish": "Excellent",
-        "difficulty": "Easy",
+        "shrinkage": "ضئيل",
+        "finish": "ممتاز",
+        "difficulty": "سهل",
         "useCases": [
-          "Detailed prototypes",
-          "Scale models",
-          "Consumer product mockups",
-          "Exhibition parts",
-          "Low-stress assemblies"
+          "نماذج أولية تفصيلية",
+          "نماذج مصغّرة",
+          "نماذج محاكاة المنتجات الاستهلاكية",
+          "قطع المعارض",
+          "تجميعات منخفضة الإجهاد"
         ],
         "limitations": [
-          "Not suitable for high-temperature environments",
-          "Lower impact resistance than ABS"
+          "غير مناسب للبيئات عالية الحرارة",
+          "مقاومة صدمات أقل من ABS"
         ],
         "color": "#E8E8E8"
       },
       {
         "name": "ABS",
-        "tagline": "Industrial-standard for heat resistance and toughness",
-        "description": "ABS (acrylonitrile butadiene styrene) is the material used in LEGO bricks and automotive dashboards. It offers superior heat resistance and can be acetone-smoothed to near-injection-mold surface quality.",
-        "printTemp": "230-250C",
-        "heatResistance": "~98C",
+        "tagline": "المعيار الصناعي لمقاومة الحرارة والمتانة",
+        "description": "ABS (أكريلونيتريل بوتادين ستيرين) هو المادة المستخدمة في مكعبات LEGO ولوحات السيارات. يوفر مقاومة حرارية فائقة ويمكن تنعيمه بالأسيتون للوصول إلى جودة سطح قريبة من الحقن. يتطلب بيئة طباعة مغلقة.",
+        "printTemp": "230–250°C",
+        "heatResistance": "~98°C",
         "strength": "~40 MPa",
-        "shrinkage": "High",
-        "finish": "Good",
-        "difficulty": "Moderate",
+        "shrinkage": "عالٍ",
+        "finish": "جيد",
+        "difficulty": "متوسط",
         "useCases": [
-          "Electronic enclosures",
-          "Automotive components",
-          "Heat-exposed parts",
-          "Parts requiring acetone smoothing",
-          "Impact-resistant housings"
+          "علب إلكترونية",
+          "مكونات السيارات",
+          "قطع معرّضة للحرارة",
+          "قطع تتطلب التنعيم بالأسيتون",
+          "هياكل مقاومة للصدمات"
         ],
         "limitations": [
-          "Requires enclosed printer to prevent warping",
-          "Emits fumes — requires ventilation"
+          "يتطلب طابعة مغلقة لمنع التشوه",
+          "يُصدر أبخرة — يتطلب تهوية"
         ],
         "color": "#C0C0C0"
       },
       {
         "name": "PETG",
-        "tagline": "Professional structural balance — easy to print",
-        "description": "PETG (polyethylene terephthalate glycol) combines the ease of PLA+ with the toughness and chemical resistance of ABS. The go-to material for functional mechanical parts.",
-        "printTemp": "230-245C",
-        "heatResistance": "~80C",
+        "tagline": "توازن هيكلي احترافي — سهل الطباعة",
+        "description": "PETG (بولي إيثيلين تيريفثاليت غليكول) يجمع سهولة PLA+ مع متانة ABS ومقاومته الكيميائية. هو الخيار المفضل للقطع الميكانيكية الوظيفية التي يجب أن تتحمل الاستخدام اليومي والرطوبة أو التعرض الكيميائي الخفيف.",
+        "printTemp": "230–245°C",
+        "heatResistance": "~80°C",
         "strength": "~50 MPa",
-        "shrinkage": "Very Low",
-        "finish": "Good (glossy)",
-        "difficulty": "Easy",
+        "shrinkage": "منخفض جداً",
+        "finish": "جيد (لامع)",
+        "difficulty": "سهل",
         "useCases": [
-          "Mechanical parts",
-          "Waterproof containers",
-          "Outdoor fixtures",
-          "Medical prototypes",
-          "Chemical-resistant parts"
+          "قطع ميكانيكية",
+          "حاويات مقاومة للماء",
+          "تركيبات خارجية",
+          "نماذج طبية",
+          "قطع مقاومة للمواد الكيميائية"
         ],
         "limitations": [
-          "Slight stringing if print settings are not optimized",
-          "Softer surface than ABS"
+          "خيوط طفيفة إذا لم تُحسَّن إعدادات الطباعة",
+          "سطح أكثر ليونة من ABS"
         ],
         "color": "#909090"
       },
       {
         "name": "PETG-CF",
-        "tagline": "Carbon fiber-reinforced for maximum rigidity",
-        "description": "PETG-CF (carbon fiber reinforced PETG) is our premium engineering material. Chopped carbon fibers increase stiffness by 2-3x compared to standard PETG while reducing weight.",
-        "printTemp": "240-260C",
-        "heatResistance": "~85C",
+        "tagline": "مُعزَّز بألياف الكربون لأقصى صلابة",
+        "description": "PETG-CF (PETG مُعزَّز بألياف الكربون) هو مادتنا الهندسية المتميزة. تزيد ألياف الكربون المقطّعة من الصلابة بمقدار 2-3 أضعاف مقارنةً بـ PETG القياسي مع تقليل الوزن. يُقدّم تشطيباً مطفياً احترافياً مع انعدام التشوه حتى على القطع الكبيرة.",
+        "printTemp": "240–260°C",
+        "heatResistance": "~85°C",
         "strength": "~70 MPa",
-        "shrinkage": "Negligible",
-        "finish": "Matte (premium)",
-        "difficulty": "Moderate",
+        "shrinkage": "لا يُذكر",
+        "finish": "مطفي (متميز)",
+        "difficulty": "متوسط",
         "useCases": [
-          "Drone frames",
-          "Robotics components",
-          "Structural brackets",
-          "Jigs and fixtures",
-          "Load-bearing parts"
+          "هياكل الطائرات المسيّرة",
+          "مكونات الروبوتيكس",
+          "حوامل هيكلية",
+          "جيوت وتجهيزات",
+          "قطع تحمل الأحمال"
         ],
         "limitations": [
-          "Available in black only",
-          "Abrasive to standard nozzles — requires hardened steel"
+          "متاح باللون الأسود فقط",
+          "كاشط للفوهات القياسية — يتطلب فولاذاً مصلّباً"
         ],
         "color": "#1E1E1E"
       }
@@ -1411,20 +1415,20 @@
       "subtitle": "اتبع هذه المبادئ للحصول على أفضل النتائج من خدمة الطباعة FDM.",
       "items": [
         {
-          "title": "Wall Thickness",
-          "description": "Minimum recommended wall thickness is 1.2mm (3 perimeters at 0.4mm nozzle). Thinner walls may print but can be structurally weak."
+          "title": "سُمك الجدار",
+          "description": "الحد الأدنى الموصى به لسُمك الجدار هو 1.2 مم (3 محيطات بفوهة 0.4 مم). الجدران الأرق قد تُطبع لكنها قد تكون ضعيفة هيكلياً."
         },
         {
-          "title": "Overhangs",
-          "description": "Overhangs beyond 45 degrees require support structures. Design parts with self-supporting angles where possible to reduce support material costs."
+          "title": "البروزات",
+          "description": "البروزات التي تتجاوز 45 درجة تتطلب هياكل دعم. صمّم القطع بزوايا ذاتية الدعم حيثما أمكن لتقليل تكاليف مواد الدعم."
         },
         {
-          "title": "Holes and Tolerances",
-          "description": "For holes that will receive bolts or press-fit inserts, design 0.2-0.3mm oversized to account for FDM shrinkage."
+          "title": "الثقوب والتفاوتات",
+          "description": "للثقوب التي ستستقبل براغي أو إدخالات مضغوطة، صمّم بزيادة 0.2–0.3 مم لتعويض انكماش FDM. الثقوب الرأسية أكثر دقة من الأفقية."
         },
         {
-          "title": "Layer Orientation",
-          "description": "FDM parts are strongest when the load is applied perpendicular to layer lines. Consider the print orientation when designing for structural strength."
+          "title": "اتجاه الطبقات",
+          "description": "قطع FDM أقوى عندما يُطبَّق الحمل بشكل عمودي على خطوط الطبقات. ضع في اعتبارك اتجاه الطباعة عند التصميم للقوة الهيكلية."
         }
       ]
     },

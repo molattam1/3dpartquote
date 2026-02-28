@@ -1319,93 +1319,93 @@
     "items": [
       {
         "name": "PLA+",
-        "tagline": "Enhanced PLA for superior finish and rigidity",
-        "description": "PLA+ (enhanced polylactic acid) is derived from renewable resources and is the easiest material to print. It produces excellent surface quality and dimensional accuracy.",
-        "printTemp": "200-220C",
-        "heatResistance": "~60C",
-        "strength": "~60 MPa",
-        "shrinkage": "Minimal",
-        "finish": "Excellent",
-        "difficulty": "Easy",
+        "tagline": "Улучшенный PLA для превосходной поверхности и жёсткости",
+        "description": "PLA+ (улучшенная полимолочная кислота) получается из возобновляемых ресурсов и является самым простым материалом для печати. Обеспечивает отличное качество поверхности и точность размеров, что делает его лучшим выбором для детальных прототипов и презентационных моделей.",
+        "printTemp": "200–220 °C",
+        "heatResistance": "~60 °C",
+        "strength": "~60 МПа",
+        "shrinkage": "Минимальная",
+        "finish": "Отличное",
+        "difficulty": "Простой",
         "useCases": [
-          "Detailed prototypes",
-          "Scale models",
-          "Consumer product mockups",
-          "Exhibition parts",
-          "Low-stress assemblies"
+          "Детальные прототипы",
+          "Масштабные модели",
+          "Макеты потребительских товаров",
+          "Выставочные детали",
+          "Сборки с низкой нагрузкой"
         ],
         "limitations": [
-          "Not suitable for high-temperature environments",
-          "Lower impact resistance than ABS"
+          "Не подходит для высокотемпературных сред",
+          "Меньшая ударопрочность, чем у ABS"
         ],
         "color": "#E8E8E8"
       },
       {
         "name": "ABS",
-        "tagline": "Industrial-standard for heat resistance and toughness",
-        "description": "ABS (acrylonitrile butadiene styrene) is the material used in LEGO bricks and automotive dashboards. It offers superior heat resistance and can be acetone-smoothed to near-injection-mold surface quality.",
-        "printTemp": "230-250C",
-        "heatResistance": "~98C",
-        "strength": "~40 MPa",
-        "shrinkage": "High",
-        "finish": "Good",
-        "difficulty": "Moderate",
+        "tagline": "Промышленный стандарт для теплостойкости и прочности",
+        "description": "ABS (акрилонитрил-бутадиен-стирол) — материал кубиков LEGO и автомобильных панелей приборов. Обеспечивает превосходную теплостойкость и может быть отполирован ацетоном до качества поверхности, близкого к литью под давлением. Требует закрытого пространства для печати.",
+        "printTemp": "230–250 °C",
+        "heatResistance": "~98 °C",
+        "strength": "~40 МПа",
+        "shrinkage": "Высокая",
+        "finish": "Хорошее",
+        "difficulty": "Средний",
         "useCases": [
-          "Electronic enclosures",
-          "Automotive components",
-          "Heat-exposed parts",
-          "Parts requiring acetone smoothing",
-          "Impact-resistant housings"
+          "Корпуса электроники",
+          "Автомобильные компоненты",
+          "Детали, подвергаемые нагреву",
+          "Детали, требующие полировки ацетоном",
+          "Ударопрочные корпуса"
         ],
         "limitations": [
-          "Requires enclosed printer to prevent warping",
-          "Emits fumes — requires ventilation"
+          "Требует закрытого принтера для предотвращения деформации",
+          "Выделяет пары — требует вентиляции"
         ],
         "color": "#C0C0C0"
       },
       {
         "name": "PETG",
-        "tagline": "Professional structural balance — easy to print",
-        "description": "PETG (polyethylene terephthalate glycol) combines the ease of PLA+ with the toughness and chemical resistance of ABS. The go-to material for functional mechanical parts.",
-        "printTemp": "230-245C",
-        "heatResistance": "~80C",
-        "strength": "~50 MPa",
-        "shrinkage": "Very Low",
-        "finish": "Good (glossy)",
-        "difficulty": "Easy",
+        "tagline": "Профессиональный структурный баланс — простой в печати",
+        "description": "PETG (полиэтилентерефталат гликоль) сочетает простоту PLA+ с прочностью и химической стойкостью ABS. Идеальный материал для функциональных механических деталей, которые должны выдерживать ежедневное использование, влажность или воздействие химических веществ.",
+        "printTemp": "230–245 °C",
+        "heatResistance": "~80 °C",
+        "strength": "~50 МПа",
+        "shrinkage": "Очень низкая",
+        "finish": "Хорошее (глянцевое)",
+        "difficulty": "Простой",
         "useCases": [
-          "Mechanical parts",
-          "Waterproof containers",
-          "Outdoor fixtures",
-          "Medical prototypes",
-          "Chemical-resistant parts"
+          "Механические детали",
+          "Водонепроницаемые контейнеры",
+          "Наружные крепления",
+          "Медицинские прототипы",
+          "Детали, стойкие к химическим веществам"
         ],
         "limitations": [
-          "Slight stringing if print settings are not optimized",
-          "Softer surface than ABS"
+          "Незначительное натягивание нитей при неоптимальных настройках печати",
+          "Более мягкая поверхность, чем у ABS"
         ],
         "color": "#909090"
       },
       {
         "name": "PETG-CF",
-        "tagline": "Carbon fiber-reinforced for maximum rigidity",
-        "description": "PETG-CF (carbon fiber reinforced PETG) is our premium engineering material. Chopped carbon fibers increase stiffness by 2-3x compared to standard PETG while reducing weight.",
-        "printTemp": "240-260C",
-        "heatResistance": "~85C",
-        "strength": "~70 MPa",
-        "shrinkage": "Negligible",
-        "finish": "Matte (premium)",
-        "difficulty": "Moderate",
+        "tagline": "Армированный углеволокном для максимальной жёсткости",
+        "description": "PETG-CF (PETG, армированный углеродным волокном) — наш премиальный инженерный материал. Рубленые углеродные волокна увеличивают жёсткость в 2–3 раза по сравнению со стандартным PETG при снижении веса. Обеспечивает профессиональное матовое чёрное покрытие без деформаций даже на крупных деталях.",
+        "printTemp": "240–260 °C",
+        "heatResistance": "~85 °C",
+        "strength": "~70 МПа",
+        "shrinkage": "Незначительная",
+        "finish": "Матовое (премиум)",
+        "difficulty": "Средний",
         "useCases": [
-          "Drone frames",
-          "Robotics components",
-          "Structural brackets",
-          "Jigs and fixtures",
-          "Load-bearing parts"
+          "Рамы дронов",
+          "Компоненты робототехники",
+          "Несущие кронштейны",
+          "Приспособления и оснастка",
+          "Нагруженные детали"
         ],
         "limitations": [
-          "Available in black only",
-          "Abrasive to standard nozzles — requires hardened steel"
+          "Доступен только в чёрном цвете",
+          "Абразивен для стандартных сопел — требует закалённой стали"
         ],
         "color": "#1E1E1E"
       }
@@ -1415,20 +1415,20 @@
       "subtitle": "Следуйте этим принципам для достижения наилучших результатов с нашим сервисом FDM-печати.",
       "items": [
         {
-          "title": "Wall Thickness",
-          "description": "Minimum recommended wall thickness is 1.2mm (3 perimeters at 0.4mm nozzle). Thinner walls may print but can be structurally weak."
+          "title": "Толщина стенки",
+          "description": "Минимальная рекомендуемая толщина стенки — 1,2 мм (3 периметра при сопле 0,4 мм). Более тонкие стенки можно напечатать, но они могут быть структурно слабыми."
         },
         {
-          "title": "Overhangs",
-          "description": "Overhangs beyond 45 degrees require support structures. Design parts with self-supporting angles where possible to reduce support material costs."
+          "title": "Нависания",
+          "description": "Нависания более 45° требуют опорных структур. По возможности проектируйте детали с самонесущими углами, чтобы снизить стоимость опорного материала."
         },
         {
-          "title": "Holes and Tolerances",
-          "description": "For holes that will receive bolts or press-fit inserts, design 0.2-0.3mm oversized to account for FDM shrinkage."
+          "title": "Отверстия и допуски",
+          "description": "Для отверстий под болты или запрессовочные вставки проектируйте с увеличением на 0,2–0,3 мм для компенсации усадки FDM. Вертикальные отверстия печатаются точнее горизонтальных."
         },
         {
-          "title": "Layer Orientation",
-          "description": "FDM parts are strongest when the load is applied perpendicular to layer lines. Consider the print orientation when designing for structural strength."
+          "title": "Ориентация слоёв",
+          "description": "Детали FDM наиболее прочны, когда нагрузка прилагается перпендикулярно линиям слоёв. При проектировании на прочность учитывайте ориентацию печати."
         }
       ]
     },

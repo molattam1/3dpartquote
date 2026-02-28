@@ -107,22 +107,39 @@
         {
           "name": "PLA+",
           "description": "增强韧性，适用于高精细原型和高分辨率模型。",
-          "properties": ["高细节还原", "卓越表面质量", "尺寸精准"]
+          "properties": [
+            "高细节还原",
+            "卓越表面质量",
+            "尺寸精准"
+          ]
         },
         {
           "name": "ABS",
           "description": "功能性零件的工业标准材料，具备优异的耐热性和耐用性。",
-          "properties": ["抗冲击", "热稳定", "易于后处理"]
+          "properties": [
+            "抗冲击",
+            "热稳定",
+            "易于后处理"
+          ]
         },
         {
           "name": "PETG",
           "description": "兼顾强度与适度柔韧性的机械零件首选材料。",
-          "properties": ["耐化学腐蚀", "结构强度高", "耐候性强"]
+          "properties": [
+            "耐化学腐蚀",
+            "结构强度高",
+            "耐候性强"
+          ]
         },
         {
           "name": "PETG-CF",
           "description": "碳纤维增强材料，极致刚性，呈现高端哑光工业外观。",
-          "properties": ["超高刚性", "零翘曲", "工业哑光表面", "极强耐久性"]
+          "properties": [
+            "超高刚性",
+            "零翘曲",
+            "工业哑光表面",
+            "极强耐久性"
+          ]
         }
       ]
     },
@@ -1302,93 +1319,93 @@
     "items": [
       {
         "name": "PLA+",
-        "tagline": "Enhanced PLA for superior finish and rigidity",
-        "description": "PLA+ (enhanced polylactic acid) is derived from renewable resources and is the easiest material to print. It produces excellent surface quality and dimensional accuracy.",
-        "printTemp": "200-220C",
-        "heatResistance": "~60C",
+        "tagline": "增强型PLA，提供卓越表面和刚性",
+        "description": "PLA+（增强型聚乳酸）来源于可再生资源，是最容易打印的材料。它能产生出色的表面质量和尺寸精度，是精细原型和展示模型的首选。",
+        "printTemp": "200–220°C",
+        "heatResistance": "~60°C",
         "strength": "~60 MPa",
-        "shrinkage": "Minimal",
-        "finish": "Excellent",
-        "difficulty": "Easy",
+        "shrinkage": "极小",
+        "finish": "优秀",
+        "difficulty": "简单",
         "useCases": [
-          "Detailed prototypes",
-          "Scale models",
-          "Consumer product mockups",
-          "Exhibition parts",
-          "Low-stress assemblies"
+          "精细原型",
+          "比例模型",
+          "消费品样机",
+          "展览零件",
+          "低应力组件"
         ],
         "limitations": [
-          "Not suitable for high-temperature environments",
-          "Lower impact resistance than ABS"
+          "不适合高温环境",
+          "冲击韧性低于ABS"
         ],
         "color": "#E8E8E8"
       },
       {
         "name": "ABS",
-        "tagline": "Industrial-standard for heat resistance and toughness",
-        "description": "ABS (acrylonitrile butadiene styrene) is the material used in LEGO bricks and automotive dashboards. It offers superior heat resistance and can be acetone-smoothed to near-injection-mold surface quality.",
-        "printTemp": "230-250C",
-        "heatResistance": "~98C",
+        "tagline": "热阻和韧性的工业标准",
+        "description": "ABS（丙烯腈-丁二烯-苯乙烯）是乐高积木和汽车仪表板使用的材料。它具有卓越的耐热性，可用丙酮抛光至接近注塑模具的表面质量。需要封闭打印环境。",
+        "printTemp": "230–250°C",
+        "heatResistance": "~98°C",
         "strength": "~40 MPa",
-        "shrinkage": "High",
-        "finish": "Good",
-        "difficulty": "Moderate",
+        "shrinkage": "高",
+        "finish": "良好",
+        "difficulty": "中等",
         "useCases": [
-          "Electronic enclosures",
-          "Automotive components",
-          "Heat-exposed parts",
-          "Parts requiring acetone smoothing",
-          "Impact-resistant housings"
+          "电子外壳",
+          "汽车部件",
+          "高温暴露零件",
+          "需要丙酮抛光的零件",
+          "耐冲击外壳"
         ],
         "limitations": [
-          "Requires enclosed printer to prevent warping",
-          "Emits fumes — requires ventilation"
+          "需要封闭式打印机以防止翘曲",
+          "会产生烟雾——需要通风"
         ],
         "color": "#C0C0C0"
       },
       {
         "name": "PETG",
-        "tagline": "Professional structural balance — easy to print",
-        "description": "PETG (polyethylene terephthalate glycol) combines the ease of PLA+ with the toughness and chemical resistance of ABS. The go-to material for functional mechanical parts.",
-        "printTemp": "230-245C",
-        "heatResistance": "~80C",
+        "tagline": "专业结构平衡——易于打印",
+        "description": "PETG（聚对苯二甲酸乙二醇酯-乙二醇）结合了PLA+的易用性与ABS的韧性和耐化学性。是功能性机械零件的首选材料，可承受日常使用、湿度或轻度化学腐蚀。",
+        "printTemp": "230–245°C",
+        "heatResistance": "~80°C",
         "strength": "~50 MPa",
-        "shrinkage": "Very Low",
-        "finish": "Good (glossy)",
-        "difficulty": "Easy",
+        "shrinkage": "极低",
+        "finish": "良好（光泽）",
+        "difficulty": "简单",
         "useCases": [
-          "Mechanical parts",
-          "Waterproof containers",
-          "Outdoor fixtures",
-          "Medical prototypes",
-          "Chemical-resistant parts"
+          "机械零件",
+          "防水容器",
+          "户外固定件",
+          "医疗原型",
+          "耐化学腐蚀零件"
         ],
         "limitations": [
-          "Slight stringing if print settings are not optimized",
-          "Softer surface than ABS"
+          "打印设置未优化时可能出现拉丝",
+          "表面硬度低于ABS"
         ],
         "color": "#909090"
       },
       {
         "name": "PETG-CF",
-        "tagline": "Carbon fiber-reinforced for maximum rigidity",
-        "description": "PETG-CF (carbon fiber reinforced PETG) is our premium engineering material. Chopped carbon fibers increase stiffness by 2-3x compared to standard PETG while reducing weight.",
-        "printTemp": "240-260C",
-        "heatResistance": "~85C",
+        "tagline": "碳纤维增强，刚性最大化",
+        "description": "PETG-CF（碳纤维增强PETG）是我们的高端工程材料。短切碳纤维将刚度提升至标准PETG的2–3倍，同时减轻重量。即使在大型零件上也能实现专业哑光黑色表面，零翘曲。",
+        "printTemp": "240–260°C",
+        "heatResistance": "~85°C",
         "strength": "~70 MPa",
-        "shrinkage": "Negligible",
-        "finish": "Matte (premium)",
-        "difficulty": "Moderate",
+        "shrinkage": "可忽略",
+        "finish": "哑光（高端）",
+        "difficulty": "中等",
         "useCases": [
-          "Drone frames",
-          "Robotics components",
-          "Structural brackets",
-          "Jigs and fixtures",
-          "Load-bearing parts"
+          "无人机框架",
+          "机器人组件",
+          "结构支架",
+          "夹具和固定装置",
+          "承重零件"
         ],
         "limitations": [
-          "Available in black only",
-          "Abrasive to standard nozzles — requires hardened steel"
+          "仅提供黑色",
+          "对标准喷嘴有磨损——需要硬化钢喷嘴"
         ],
         "color": "#1E1E1E"
       }
@@ -1398,20 +1415,20 @@
       "subtitle": "遵循这些原则，从我们的FDM打印服务中获得最佳效果。",
       "items": [
         {
-          "title": "Wall Thickness",
-          "description": "Minimum recommended wall thickness is 1.2mm (3 perimeters at 0.4mm nozzle). Thinner walls may print but can be structurally weak."
+          "title": "壁厚",
+          "description": "最低推荐壁厚为1.2毫米（0.4毫米喷嘴3圈）。壁厚较薄可以打印，但结构可能较弱。"
         },
         {
-          "title": "Overhangs",
-          "description": "Overhangs beyond 45 degrees require support structures. Design parts with self-supporting angles where possible to reduce support material costs."
+          "title": "悬垂",
+          "description": "超过45度的悬垂需要支撑结构。尽可能将零件设计为自支撑角度，以减少支撑材料成本。"
         },
         {
-          "title": "Holes and Tolerances",
-          "description": "For holes that will receive bolts or press-fit inserts, design 0.2-0.3mm oversized to account for FDM shrinkage."
+          "title": "孔和公差",
+          "description": "对于将接受螺栓或压配插入物的孔，设计时放大0.2–0.3毫米以补偿FDM收缩。垂直孔比水平孔打印更精确。"
         },
         {
-          "title": "Layer Orientation",
-          "description": "FDM parts are strongest when the load is applied perpendicular to layer lines. Consider the print orientation when designing for structural strength."
+          "title": "层方向",
+          "description": "FDM零件在载荷垂直于层线方向施加时最强。设计结构强度时应考虑打印方向。"
         }
       ]
     },

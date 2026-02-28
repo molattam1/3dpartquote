@@ -3,7 +3,7 @@
 A 3D printing instant quote and order management platform built with Next.js 16, serving customers who need on-demand 3D printing services. Users upload 3D model files (STL), get instant pricing quotes, and manage orders through a customer portal.
 
 **Currency**: EGP (Egyptian Pound)
-**Payment Methods**: Cash, Vodafone Cash, XPay
+**Payment Methods**: Cash, Vodafone Cash, Instapay, Online Card
 **Package Manager**: pnpm
 
 ---

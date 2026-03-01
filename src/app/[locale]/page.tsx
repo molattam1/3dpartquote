@@ -6,25 +6,29 @@ import { FaqJsonLd } from "@/components/seo/JsonLd";
 import { buildMetadata } from "@/lib/seo";
 
 const HowItWorksSection = dynamic(() =>
-  import("@/components/home/HowItWorksSection").then((m) => m.HowItWorksSection)
+  import("@/components/home/HowItWorksSection").then(
+    (m) => m.HowItWorksSection,
+  ),
 );
 const FeaturesSection = dynamic(() =>
-  import("@/components/home/FeaturesSection").then((m) => m.FeaturesSection)
+  import("@/components/home/FeaturesSection").then((m) => m.FeaturesSection),
 );
 const MaterialsSection = dynamic(() =>
-  import("@/components/home/MaterialsSection").then((m) => m.MaterialsSection)
+  import("@/components/home/MaterialsSection").then((m) => m.MaterialsSection),
 );
 const FAQSection = dynamic(() =>
-  import("@/components/home/FAQSection").then((m) => m.FAQSection)
+  import("@/components/home/FAQSection").then((m) => m.FAQSection),
 );
 const CTASection = dynamic(() =>
-  import("@/components/home/CTASection").then((m) => m.CTASection)
+  import("@/components/home/CTASection").then((m) => m.CTASection),
 );
 const StatsSection = dynamic(() =>
-  import("@/components/home/StatsSection").then((m) => m.StatsSection)
+  import("@/components/home/StatsSection").then((m) => m.StatsSection),
 );
 const TestimonialsSection = dynamic(() =>
-  import("@/components/home/TestimonialsSection").then((m) => m.TestimonialsSection)
+  import("@/components/home/TestimonialsSection").then(
+    (m) => m.TestimonialsSection,
+  ),
 );
 
 type PageProps = {
@@ -261,8 +265,8 @@ export default async function Home({ params }: PageProps) {
       <HowItWorksSection {...howItWorksData} />
       <FeaturesSection {...featuresData} />
       <MaterialsSection {...materialsData} />
-      <StatsSection {...statsData} />
-      <TestimonialsSection {...testimonialsData} />
+      {/* <StatsSection {...statsData} /> */}
+      {/* <TestimonialsSection {...testimonialsData} /> */}
       <FAQSection {...faqData} />
       <CTASection {...ctaData} />
     </div>

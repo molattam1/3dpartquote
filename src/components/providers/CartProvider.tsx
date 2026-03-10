@@ -61,7 +61,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   }, [items, isHydrated]);
 
   const addItem = React.useCallback((item: Omit<CartItem, "id">) => {
-    const id = crypto.randomUUID();
+    const id = crypto.randomUUID?.() ?? Math.random().toString(36).slice(2) + Date.now().toString(36);
     setItems((prev) => [...prev, { ...item, id }]);
 
     // Track add to cart event

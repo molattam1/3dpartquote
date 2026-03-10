@@ -778,7 +778,19 @@
       "addressApartment": "رقم الشقة / المكتب",
       "addressApartmentPlaceholder": "مثال: شقة 12",
       "success": "تم تحديث بيانات الحساب بنجاح",
-      "saveChanges": "حفظ التغييرات"
+      "saveChanges": "حفظ التغييرات",
+      "studentVerification": "خصم الطلاب",
+      "studentVerificationDesc": "ارفع بطاقة طالبك للحصول على خصم {percent}% على جميع طلباتك.",
+      "studentPending": "قيد المراجعة",
+      "studentPendingDesc": "تم إرسال بطاقة طالبك وهي قيد المراجعة. سيتم تفعيل الخصم بعد الموافقة.",
+      "studentVerified": "خصم الطلاب مفعّل",
+      "studentVerifiedDesc": "تم التحقق من وضعك كطالب. يُطبَّق خصم {percent}% تلقائيًا على جميع طلباتك.",
+      "uploadStudentId": "رفع بطاقة الطالب",
+      "uploadStudentIdHint": "الصيغ المقبولة: JPG أو PNG أو WebP أو PDF (الحد الأقصى 5MB)",
+      "uploading": "جارٍ الرفع...",
+      "uploadSuccess": "تم إرسال بطاقة الطالب. قيد المراجعة.",
+      "uploadError": "فشل الرفع. يرجى المحاولة مرة أخرى.",
+      "replaceStudentId": "استبدال البطاقة"
     },
     "orderDetail": {
       "backToOrders": "الرجوع لقائمة الطلبات",
@@ -902,7 +914,14 @@
       "payskyNotice": "ستفتح نافذة دفع آمنة. بيانات بطاقتك تُعالَج مباشرةً بواسطة PaySky ولا تُحفظ على خوادمنا.",
       "payskyError": "فشلت عملية الدفع. حاول مرةً أخرى أو اختر طريقة دفع مختلفة.",
       "payskyCanceled": "تم إلغاء عملية الدفع.",
-      "payskyScriptError": "فشل تحميل بوابة الدفع. يُرجى تحديث الصفحة وإعادة المحاولة."
+      "payskyScriptError": "فشل تحميل بوابة الدفع. يُرجى تحديث الصفحة وإعادة المحاولة.",
+      "promoCodePlaceholder": "لديك كود خصم؟",
+      "applyPromo": "تفعيل",
+      "promoDiscount": "خصم {code}",
+      "studentDiscount": "خصم الطلاب",
+      "firstTimeDiscount": "خصم الطلب الأول",
+      "autoDiscountStudent": "خصم {percent}% للطلاب مفعّل",
+      "autoDiscountFirst": "خصم {percent}% على الطلب الأول مفعّل"
     },
     "files": {
       "title": "مكتبة التصاميم",

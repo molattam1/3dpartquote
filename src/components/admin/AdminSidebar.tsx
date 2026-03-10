@@ -7,6 +7,8 @@ import {
   LayoutDashboard,
   ShoppingCart,
   Users,
+  Tag,
+  GraduationCap,
   LogOut,
   ChevronsRight,
   ChevronsLeft,
@@ -20,6 +22,8 @@ const navItems = [
   { href: "/admin", label: "Dashboard", icon: LayoutDashboard, exact: true },
   { href: "/admin/orders", label: "Orders", icon: ShoppingCart },
   { href: "/admin/users", label: "Users", icon: Users },
+  { href: "/admin/promo-codes", label: "Promo Codes", icon: Tag },
+  { href: "/admin/student-verifications", label: "Student IDs", icon: GraduationCap },
 ];
 
 interface AdminSidebarProps {

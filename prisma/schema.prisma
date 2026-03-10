@@ -34,6 +34,11 @@ model User {
   addressApartment String?
   preferredLocale String? @default("en")
 
+  // Student discount
+  isStudent         Boolean   @default(false)
+  studentVerifiedAt DateTime?
+  studentIdKey      String?   // S3 key for uploaded student ID image
+
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
@@ -45,6 +50,7 @@ model User {
   orders        Order[]
   quotes        Quote[]
   files         File[]
+  promoCodeUsages PromoCodeUsage[]
 
   // Preferred payment method for quick checkout
   preferredPaymentMethod String? @default("CASH")
@@ -128,6 +134,11 @@ model Order {
   deliveryMethod DeliveryMethod @default(BOSTA)
   deliveryFee    Float          @default(0)
 
+  // Discount fields
+  discountCode   String?
+  discountAmount Float   @default(0)
+  discountType   String? // "PROMO" | "FIRST_TIME" | "STUDENT"
+
   // Shipping/contact info snapshot at order time
   shippingName    String?
   shippingPhone   String?
@@ -140,7 +151,8 @@ model Order {
   items OrderItem[]
 
   // Reverse relation for quote conversion tracking
-  sourceQuote Quote? @relation("QuoteToOrder")
+  sourceQuote    Quote?          @relation("QuoteToOrder")
+  promoCodeUsage PromoCodeUsage?
 
   @@index([userId])
   @@index([status])
@@ -241,6 +253,34 @@ model File {
   @@index([userId])
 }
 
+model PromoCode {
+  id             String           @id @default(cuid())
+  code           String           @unique
+  type           DiscountType
+  value          Float
+  minOrderAmount Float?
+  maxUses        Int?
+  usedCount      Int              @default(0)
+  expiresAt      DateTime?
+  isActive       Boolean          @default(true)
+  createdAt      DateTime         @default(now())
+  updatedAt      DateTime         @updatedAt
+  usages         PromoCodeUsage[]
+}
+
+model PromoCodeUsage {
+  id          String     @id @default(cuid())
+  promoCodeId String
+  userId      String
+  orderId     String?    @unique
+  createdAt   DateTime   @default(now())
+  promoCode   PromoCode  @relation(fields: [promoCodeId], references: [id], onDelete: Cascade)
+  user        User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  order       Order?     @relation(fields: [orderId], references: [id], onDelete: SetNull)
+
+  @@unique([promoCodeId, userId])
+}
+
 // ==========================================
 // Enums
 // ==========================================
@@ -282,4 +322,9 @@ enum PaymentStatus {
   PAID
   FAILED
   REFUNDED
+}
+
+enum DiscountType {
+  PERCENTAGE
+  FIXED
 }

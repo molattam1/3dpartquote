@@ -4,6 +4,7 @@ import { z } from "zod";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { sendOrderConfirmation, sendCardInvoice, sendAdminOrderNotification } from "@/lib/email";
+import { FIRST_TIME_DISCOUNT_PERCENT, STUDENT_DISCOUNT_PERCENT, computeDiscountAmount } from "@/lib/discounts";
 import type { OrderStatus } from "@prisma/client";
 
 const VALID_ORDER_STATUSES: OrderStatus[] = [
@@ -39,6 +40,7 @@ const createOrderSchema = z.object({
   shippingPhone: z.string().min(1, "Phone is required"),
   shippingAddress: z.string().min(1, "Address is required"),
   notes: z.string().nullable().optional(),
+  promoCode: z.string().optional().nullable(),
 });
 
 // Generate unique order number
@@ -80,14 +82,79 @@ export async function POST(request: NextRequest) {
       shippingPhone,
       shippingAddress,
       notes,
+      promoCode,
     } = validation.data;
 
-    // Calculate total (items + delivery fee + COD fee if applicable)
+    // Calculate items subtotal
     const itemsTotal = items.reduce(
       (sum, item) => sum + item.unitPrice * item.quantity,
       0
     );
-    const totalAmount = itemsTotal + deliveryFee + codFee;
+
+    // Resolve discount
+    const [userRecord, nonCancelledCount] = await Promise.all([
+      prisma.user.findUnique({
+        where: { id: session.user.id },
+        select: { isStudent: true },
+      }),
+      prisma.order.count({
+        where: { userId: session.user.id, status: { not: "CANCELLED" } },
+      }),
+    ]);
+
+    const autoDiscountAmount = userRecord?.isStudent
+      ? computeDiscountAmount("PERCENTAGE", STUDENT_DISCOUNT_PERCENT, itemsTotal)
+      : nonCancelledCount === 0
+        ? computeDiscountAmount("PERCENTAGE", FIRST_TIME_DISCOUNT_PERCENT, itemsTotal)
+        : 0;
+    const autoDiscountType = userRecord?.isStudent
+      ? "STUDENT"
+      : nonCancelledCount === 0
+        ? "FIRST_TIME"
+        : null;
+
+    let promoDiscountAmount = 0;
+    let promoDiscountType: string | null = null;
+    let promoRecord: { id: string; code: string } | null = null;
+
+    if (promoCode) {
+      const promo = await prisma.promoCode.findUnique({
+        where: { code: promoCode.toUpperCase() },
+      });
+      const alreadyUsed = promo
+        ? await prisma.promoCodeUsage.findFirst({
+            where: { promoCodeId: promo.id, userId: session.user.id },
+          })
+        : null;
+
+      if (
+        promo &&
+        promo.isActive &&
+        !(promo.expiresAt && promo.expiresAt < new Date()) &&
+        !(promo.maxUses != null && promo.usedCount >= promo.maxUses) &&
+        !(promo.minOrderAmount != null && itemsTotal < promo.minOrderAmount) &&
+        !alreadyUsed
+      ) {
+        promoDiscountAmount = computeDiscountAmount(promo.type, promo.value, itemsTotal);
+        promoDiscountType = "PROMO";
+        promoRecord = { id: promo.id, code: promo.code };
+      }
+    }
+
+    const discountAmount = Math.max(autoDiscountAmount, promoDiscountAmount);
+    const discountType =
+      discountAmount === 0
+        ? null
+        : promoDiscountAmount >= autoDiscountAmount
+          ? promoDiscountType
+          : autoDiscountType;
+    const appliedPromoCode =
+      promoDiscountAmount >= autoDiscountAmount && promoRecord
+        ? promoRecord.code
+        : null;
+    const usePromo = appliedPromoCode !== null && promoRecord !== null;
+
+    const totalAmount = itemsTotal - discountAmount + deliveryFee + codFee;
 
     // Create order with items in a transaction
     const order = await prisma.order.create({
@@ -102,6 +169,9 @@ export async function POST(request: NextRequest) {
         paymentRef: paymentRef || null,
         deliveryMethod,
         deliveryFee,
+        discountAmount,
+        discountType: discountType ?? undefined,
+        discountCode: appliedPromoCode ?? undefined,
         shippingName,
         shippingPhone,
         shippingAddress,
@@ -127,6 +197,19 @@ export async function POST(request: NextRequest) {
         },
       },
     });
+
+    // Record promo code usage and increment usedCount
+    if (usePromo && promoRecord) {
+      await Promise.all([
+        prisma.promoCodeUsage.create({
+          data: { promoCodeId: promoRecord.id, userId: session.user.id, orderId: order.id },
+        }),
+        prisma.promoCode.update({
+          where: { id: promoRecord.id },
+          data: { usedCount: { increment: 1 } },
+        }),
+      ]);
+    }
 
     // Send confirmation/invoice email to customer (non-blocking)
     const emailPromise = paymentMethod === "PAYSKY"

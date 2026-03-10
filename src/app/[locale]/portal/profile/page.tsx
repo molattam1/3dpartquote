@@ -4,6 +4,7 @@ import * as React from "react";
 import { useSession } from "next-auth/react";
 import { useTranslations } from "next-intl";
 import { ProfileForm } from "@/components/portal/ProfileForm";
+import { StudentVerificationCard } from "@/components/portal/StudentVerificationCard";
 
 export default function ProfilePage() {
   const { data: session, update } = useSession();
@@ -17,6 +18,8 @@ export default function ProfilePage() {
     addressBuilding?: string | null;
     addressFloor?: string | null;
     addressApartment?: string | null;
+    isStudent?: boolean;
+    hasStudentPending?: boolean;
   }>({});
   const [isLoading, setIsLoading] = React.useState(true);
 
@@ -89,6 +92,13 @@ export default function ProfilePage() {
           ...userProfile,
         }}
         onSave={handleSave}
+      />
+
+      {/* Student Verification */}
+      <StudentVerificationCard
+        isStudent={userProfile.isStudent ?? false}
+        hasStudentPending={userProfile.hasStudentPending ?? false}
+        onUploaded={() => setUserProfile((prev) => ({ ...prev, hasStudentPending: true }))}
       />
     </div>
   );

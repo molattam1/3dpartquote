@@ -31,6 +31,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { LocaleLink } from "@/components/ui/LocaleLink";
+import { Tag, X } from "lucide-react";
 
 type PaymentMethod = "CASH" | "VODAFONE_CASH" | "INSTAPAY" | "PAYSKY";
 type DeliveryMethod = "BOSTA" | "EXPRESS";
@@ -78,12 +79,20 @@ interface UserProfile {
   addressApartment: string | null;
 }
 
+interface AppliedPromo {
+  code: string;
+  type: "PERCENTAGE" | "FIXED";
+  value: number;
+  discountAmount: number;
+}
+
 interface CheckoutFormProps {
   userProfile: UserProfile;
   hasSavedAddress: boolean;
+  autoDiscount?: { type: "FIRST_TIME" | "STUDENT"; percent: number } | null;
 }
 
-export function CheckoutForm({ userProfile, hasSavedAddress }: CheckoutFormProps) {
+export function CheckoutForm({ userProfile, hasSavedAddress, autoDiscount }: CheckoutFormProps) {
   const router = useRouter();
   const locale = useLocale();
   const t = useTranslations("portal.checkout");
@@ -93,6 +102,10 @@ export function CheckoutForm({ userProfile, hasSavedAddress }: CheckoutFormProps
   const [isSubmitting, setIsSubmitting] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
   const [paymentMethod, setPaymentMethod] = React.useState<PaymentMethod>("CASH");
+  const [promoInput, setPromoInput] = React.useState("");
+  const [appliedPromo, setAppliedPromo] = React.useState<AppliedPromo | null>(null);
+  const [promoError, setPromoError] = React.useState<string | null>(null);
+  const [promoLoading, setPromoLoading] = React.useState(false);
   const [deliveryMethod, setDeliveryMethod] = React.useState<DeliveryMethod>("BOSTA");
   const [useSavedAddress, setUseSavedAddress] = React.useState(hasSavedAddress);
   const [formData, setFormData] = React.useState({
@@ -215,7 +228,40 @@ export function CheckoutForm({ userProfile, hasSavedAddress }: CheckoutFormProps
   const COD_FEE = 7.5;
   const selectedDeliveryFee = deliveryMethods.find((m) => m.id === deliveryMethod)?.fee ?? 0;
   const codFee = paymentMethod === "CASH" ? COD_FEE : 0;
-  const orderTotal = totalPrice + selectedDeliveryFee + codFee;
+
+  const autoDiscountAmount = autoDiscount
+    ? Math.min((autoDiscount.percent / 100) * totalPrice, totalPrice)
+    : 0;
+  const promoDiscountAmount = appliedPromo?.discountAmount ?? 0;
+  const discountAmount = Math.max(autoDiscountAmount, promoDiscountAmount);
+  const promoIsEffective = promoDiscountAmount > 0 && promoDiscountAmount >= autoDiscountAmount;
+
+  const orderTotal = totalPrice - discountAmount + selectedDeliveryFee + codFee;
+
+  const handleApplyPromo = React.useCallback(async () => {
+    const code = promoInput.trim();
+    if (!code) return;
+    setPromoLoading(true);
+    setPromoError(null);
+    try {
+      const res = await fetch("/api/promo/validate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ code, subtotal: totalPrice }),
+      });
+      const data = await res.json();
+      if (data.valid) {
+        setAppliedPromo(data);
+        setPromoInput("");
+      } else {
+        setPromoError(data.error || t("errorGeneric"));
+      }
+    } catch {
+      setPromoError(t("errorGeneric"));
+    } finally {
+      setPromoLoading(false);
+    }
+  }, [promoInput, totalPrice, t]);
 
   // Shared helper: create order record in DB
   const createOrder = React.useCallback(async (extraFields?: { paymentRef?: string }) => {
@@ -241,6 +287,7 @@ export function CheckoutForm({ userProfile, hasSavedAddress }: CheckoutFormProps
         shippingPhone: formData.phone,
         shippingAddress: buildShippingAddress(),
         notes: formData.notes || null,
+        promoCode: appliedPromo?.code || null,
         ...extraFields,
       }),
     });
@@ -253,7 +300,7 @@ export function CheckoutForm({ userProfile, hasSavedAddress }: CheckoutFormProps
 
     clearCart();
     router.push(`/${locale}/portal/orders/${data.order.id}?success=true`);
-  }, [items, paymentMethod, deliveryMethod, selectedDeliveryFee, codFee, formData, locale, clearCart, router, t]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [items, paymentMethod, deliveryMethod, selectedDeliveryFee, codFee, formData, locale, clearCart, router, t, appliedPromo]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -691,6 +738,18 @@ export function CheckoutForm({ userProfile, hasSavedAddress }: CheckoutFormProps
               <CardTitle>{t("orderSummary")}</CardTitle>
             </CardHeader>
             <CardContent>
+              {/* Auto-discount banner */}
+              {autoDiscount && (
+                <div className="flex items-center gap-2 mb-4 px-3 py-2.5 rounded-[4px] bg-[#0A1A0A] border border-[#1A3A1A] text-sm text-[#66BB66]">
+                  <Tag className="w-4 h-4 shrink-0" />
+                  <span>
+                    {autoDiscount.type === "STUDENT"
+                      ? t("autoDiscountStudent", { percent: autoDiscount.percent })
+                      : t("autoDiscountFirst", { percent: autoDiscount.percent })}
+                  </span>
+                </div>
+              )}
+
               {/* Items */}
               <div className="space-y-3 mb-4">
                 {items.map((item) => (
@@ -708,11 +767,66 @@ export function CheckoutForm({ userProfile, hasSavedAddress }: CheckoutFormProps
                 ))}
               </div>
 
+              {/* Promo code input */}
+              <div className="border-t border-[#1E1E1E] pt-4 mb-4">
+                {!appliedPromo ? (
+                  <div className="space-y-1.5">
+                    <div className="flex gap-2">
+                      <input
+                        value={promoInput}
+                        onChange={(e) => { setPromoInput(e.target.value.toUpperCase()); setPromoError(null); }}
+                        onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); handleApplyPromo(); } }}
+                        placeholder={t("promoCodePlaceholder")}
+                        className="flex-1 px-3 py-2 text-sm rounded-[4px] bg-[#151515] border border-[#2A2A2A] text-[#EFEFEF] placeholder-[#4A4A4A] focus:outline-none focus:border-[#404040] transition-all"
+                      />
+                      <button
+                        type="button"
+                        onClick={handleApplyPromo}
+                        disabled={promoLoading || !promoInput.trim()}
+                        className="px-3 py-2 text-sm rounded-[4px] bg-[#1E1E1E] border border-[#2A2A2A] text-[#909090] hover:text-[#EFEFEF] hover:border-[#404040] disabled:opacity-40 disabled:cursor-not-allowed transition-all"
+                      >
+                        {promoLoading ? "…" : t("applyPromo")}
+                      </button>
+                    </div>
+                    {promoError && <p className="text-xs text-[#CC4444]">{promoError}</p>}
+                  </div>
+                ) : (
+                  <div className="flex items-center justify-between px-3 py-2 rounded-[4px] bg-[#0A1A0A] border border-[#1A3A1A]">
+                    <div className="flex items-center gap-2">
+                      <Tag className="w-4 h-4 text-[#66BB66]" />
+                      <span className="text-sm font-mono text-[#EFEFEF]">{appliedPromo.code}</span>
+                      <span className="text-xs text-[#66BB66]">
+                        {appliedPromo.type === "PERCENTAGE" ? `-${appliedPromo.value}%` : `-${formatPrice(appliedPromo.value)}`}
+                      </span>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => { setAppliedPromo(null); setPromoInput(""); setPromoError(null); }}
+                      className="text-[#4A4A4A] hover:text-[#CC4444] transition-colors"
+                    >
+                      <X className="w-4 h-4" />
+                    </button>
+                  </div>
+                )}
+              </div>
+
               <div className="border-t border-[#1E1E1E] pt-4 space-y-3">
                 <div className="flex justify-between text-[#909090]">
                   <span>{t("subtotal")}</span>
                   <span>{formatPrice(totalPrice)}</span>
                 </div>
+                {discountAmount > 0 && (
+                  <div className="flex justify-between text-[#66BB66]">
+                    <span>
+                      {promoIsEffective
+                        ? t("promoDiscount", { code: appliedPromo!.code })
+                        : autoDiscount?.type === "STUDENT"
+                          ? t("studentDiscount")
+                          : t("firstTimeDiscount")}
+                    </span>
+                    <span>-{formatPrice(discountAmount)}</span>
+                  </div>
+                )}
                 <div className="flex justify-between text-[#909090]">
                   <span>{t("delivery")}</span>
                   <span>{selectedDeliveryFee > 0 ? formatPrice(selectedDeliveryFee) : t("deliveryMethods.EXPRESS_NOTE")}</span>

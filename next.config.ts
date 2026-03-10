@@ -10,8 +10,8 @@ const nextConfig: NextConfig = {
   allowedDevOrigins: [
     "local-origin.dev",
     "*.local-origin.dev",
-    "http://192.168.1.33:3000",
-    "http://192.168.1.33",
+    "192.168.1.33",
+    "192.168.1.15",
   ],
   images: {
     remotePatterns: [

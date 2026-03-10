@@ -39,6 +39,8 @@ export async function GET() {
         addressBuilding: true,
         addressFloor: true,
         addressApartment: true,
+        isStudent: true,
+        studentIdKey: true,
       },
     });
 
@@ -49,7 +51,10 @@ export async function GET() {
       );
     }
 
-    return NextResponse.json(user);
+    return NextResponse.json({
+      ...user,
+      hasStudentPending: !!user?.studentIdKey && !user?.isStudent,
+    });
   } catch (error) {
     console.error("Profile fetch error:", error);
     return NextResponse.json(

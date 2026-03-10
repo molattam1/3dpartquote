@@ -778,7 +778,19 @@
       "addressApartment": "Unit/Office Number",
       "addressApartmentPlaceholder": "e.g., Suite 12",
       "success": "Profile settings updated successfully",
-      "saveChanges": "Apply Changes"
+      "saveChanges": "Apply Changes",
+      "studentVerification": "Student Discount",
+      "studentVerificationDesc": "Upload your student ID to unlock a {percent}% discount on all orders.",
+      "studentPending": "Verification Pending",
+      "studentPendingDesc": "Your student ID has been submitted and is under review. The discount will be activated once approved.",
+      "studentVerified": "Student Discount Active",
+      "studentVerifiedDesc": "Your student status is verified. A {percent}% discount is automatically applied to all your orders.",
+      "uploadStudentId": "Upload Student ID",
+      "uploadStudentIdHint": "Accepted: JPG, PNG, WebP, or PDF (max 5MB)",
+      "uploading": "Uploading...",
+      "uploadSuccess": "Student ID submitted. Pending review.",
+      "uploadError": "Upload failed. Please try again.",
+      "replaceStudentId": "Replace ID"
     },
     "orderDetail": {
       "backToOrders": "Return to Project List",
@@ -902,7 +914,14 @@
       "payskyNotice": "A secure payment window will open. Your card details are handled directly by PaySky and never stored on our servers.",
       "payskyError": "Payment failed. Please try again or choose a different payment method.",
       "payskyCanceled": "Payment was canceled.",
-      "payskyScriptError": "Payment gateway failed to load. Please refresh the page and try again."
+      "payskyScriptError": "Payment gateway failed to load. Please refresh the page and try again.",
+      "promoCodePlaceholder": "Have a promo code?",
+      "applyPromo": "Apply",
+      "promoDiscount": "{code} applied",
+      "studentDiscount": "Student discount",
+      "firstTimeDiscount": "First-order discount",
+      "autoDiscountStudent": "{percent}% student discount applied",
+      "autoDiscountFirst": "{percent}% first-order discount applied"
     },
     "files": {
       "title": "CAD Library",

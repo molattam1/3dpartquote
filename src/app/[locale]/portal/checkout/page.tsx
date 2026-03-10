@@ -4,6 +4,7 @@ import { prisma } from "@/lib/prisma";
 import { getTranslations } from "next-intl/server";
 import Script from "next/script";
 import { CheckoutForm } from "@/components/portal/CheckoutForm";
+import { FIRST_TIME_DISCOUNT_PERCENT, STUDENT_DISCOUNT_PERCENT } from "@/lib/discounts";
 
 export const metadata = {
   title: "Checkout",
@@ -18,24 +19,36 @@ export default async function CheckoutPage() {
     return null;
   }
 
-  // Get user profile for pre-filling shipping info
-  const user = await prisma.user.findUnique({
-    where: { id: session.user.id },
-    select: {
-      name: true,
-      phone: true,
-      addressCity: true,
-      addressArea: true,
-      addressStreet: true,
-      addressBuilding: true,
-      addressFloor: true,
-      addressApartment: true,
-    },
-  });
+  // Get user profile + order count for pre-filling and discount eligibility
+  const [user, nonCancelledCount] = await Promise.all([
+    prisma.user.findUnique({
+      where: { id: session.user.id },
+      select: {
+        name: true,
+        phone: true,
+        addressCity: true,
+        addressArea: true,
+        addressStreet: true,
+        addressBuilding: true,
+        addressFloor: true,
+        addressApartment: true,
+        isStudent: true,
+      },
+    }),
+    prisma.order.count({
+      where: { userId: session.user.id, status: { not: "CANCELLED" } },
+    }),
+  ]);
 
   const hasSavedAddress = Boolean(
     user?.addressCity || user?.addressStreet
   );
+
+  const autoDiscount = user?.isStudent
+    ? { type: "STUDENT" as const, percent: STUDENT_DISCOUNT_PERCENT }
+    : nonCancelledCount === 0
+      ? { type: "FIRST_TIME" as const, percent: FIRST_TIME_DISCOUNT_PERCENT }
+      : null;
 
   return (
     <>
@@ -64,6 +77,7 @@ export default async function CheckoutPage() {
           addressApartment: user?.addressApartment || null,
         }}
         hasSavedAddress={hasSavedAddress}
+        autoDiscount={autoDiscount}
       />
     </div>
     </>

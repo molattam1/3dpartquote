@@ -84,11 +84,11 @@ export function PortalSidebar({ expanded, onToggle }: PortalSidebarProps) {
           <>
             <div className="flex items-center gap-2.5 min-w-0">
               <div className="w-8 h-8 rounded-[4px] bg-[#151515] border border-[#2A2A2A] flex items-center justify-center flex-shrink-0">
-                <span className="text-[#EFEFEF] text-xs font-bold">TCN</span>
+                <span className="text-[#EFEFEF] text-xs font-bold">tcn</span>
               </div>
               <div className="min-w-0">
                 <p className="text-sm font-semibold text-[#EFEFEF] truncate leading-tight">
-                  TheCyberNav
+                  thecybernav
                 </p>
                 <p className="text-[10px] text-[#4A4A4A] uppercase tracking-widest leading-tight">
                   Portal
@@ -180,7 +180,9 @@ export function PortalSidebar({ expanded, onToggle }: PortalSidebarProps) {
                 >
                   {t(item.labelKey)}
                   {showBadge && (
-                    <span className="ms-1.5 text-[#909090]">({totalItems})</span>
+                    <span className="ms-1.5 text-[#909090]">
+                      ({totalItems})
+                    </span>
                   )}
                 </div>
               )}

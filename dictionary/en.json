@@ -2,149 +2,149 @@
   "common": {
     "navigation": {
       "home": "Home",
-      "quote": "Instant Quote",
-      "services": "Capabilities",
+      "quote": "Get a Quote",
+      "services": "Services",
       "blog": "Blog",
       "faq": "FAQ",
       "materials": "Materials",
       "howItWorks": "How It Works",
-      "about": "Standards",
+      "about": "About",
       "contact": "Contact"
     },
     "footer": {
       "quickLinks": "Quick Links",
-      "instantQuote": "Start a Quote",
-      "description": "Egypt’s premier industrial 3D printing partner. We turn complex CAD files into high-precision physical parts with zero-risk guarantees.",
+      "instantQuote": "Get a Quote",
+      "description": "Egypt's 3D printing service. Upload your file, get a price in seconds, and receive your part at your door.",
       "location": "New Cairo, Cairo, Egypt",
-      "paymentMethods": "Secure Payments",
+      "paymentMethods": "Payments",
       "vodafoneCash": "Vodafone Cash",
       "instapay": "Instapay",
       "cash": "Cash on Delivery",
-      "followUs": "Follow Our Work",
+      "followUs": "Follow Us",
       "privacyPolicy": "Privacy Policy",
       "termsOfService": "Terms of Service",
       "email": "support@thecybernav.com",
-      "rights": "© 2026 thecybernav. Precision Manufacturing Delivered.",
+      "rights": "© 2026 thecybernav. Made in Egypt.",
       "cardPayment": "Card Payment"
     },
     "actions": {
-      "submit": "Confirm & Proceed",
+      "submit": "Continue",
       "cancel": "Cancel",
       "close": "Close"
     },
     "header": {
-      "signIn": "Log in",
+      "signIn": "Sign In",
       "signUp": "Create Account",
-      "viewDashboard": "Project Dashboard",
+      "viewDashboard": "Dashboard",
       "user": "Account",
       "language": "Language",
-      "cart": "Shipping Cart"
+      "cart": "Cart"
     }
   },
   "home": {
     "hero": {
-      "title": "Industrial-Grade 3D Printing. Instant Pricing.",
-      "subtitle": "The shortest path from CAD file to physical part.",
-      "description": "Upload your STL and get a definitive quote in seconds. No waiting for emails. No pricing guesswork. Just high-precision manufacturing delivered to your door in Egypt.",
+      "title": "3D Printing. Instant Price.",
+      "subtitle": "Upload your file. Get your part.",
+      "description": "Drop your 3D model and see a real price in seconds. No back-and-forth. No guessing. Just your part, printed and delivered across Egypt.",
       "cta": {
-        "primary": "Get Your Instant Quote",
-        "secondary": "See Sample Prints"
+        "primary": "Get Your Quote",
+        "secondary": "See Examples"
       },
-      "badge": "Egypt’s Fastest Quote Engine",
-      "startingFrom": "Prints from 80 EGP · No minimums"
+      "badge": "Egypt's Fastest 3D Printing",
+      "startingFrom": "Starts at 80 EGP · No minimums"
     },
     "howItWorks": {
-      "title": "From File to Finished Part",
-      "subtitle": "Our streamlined process eliminates the friction of traditional manufacturing.",
+      "title": "Simple from Start to Finish",
+      "subtitle": "Three steps and your part is on its way.",
       "steps": [
         {
-          "title": "Upload & Analyze",
-          "description": "Drag and drop your STL. Our engine instantly analyzes geometry for printability and cost — your quote is ready in under 10 seconds."
+          "title": "Upload Your File",
+          "description": "Drag and drop your 3D model. Our system reads it instantly and gives you a real price — in under 10 seconds."
         },
         {
-          "title": "Select Specifications",
-          "description": "Tailor your part. Choose from engineering-grade materials, infill density, and custom finishes."
+          "title": "Pick Your Settings",
+          "description": "Choose your material, strength, and finish. Everything is clear and easy to understand."
         },
         {
-          "title": "Precision Production",
-          "description": "Once confirmed, your project enters our production queue. Most orders are dispatched within 24–48 hours."
+          "title": "We Print and Ship",
+          "description": "Once you confirm, we get to work. Most orders are on their way within 24–48 hours."
         }
       ]
     },
     "features": {
-      "title": "Engineered for Reliability",
-      "subtitle": "Why Egypt’s top engineers and designers choose our facility.",
+      "title": "Built to Deliver",
+      "subtitle": "Why engineers and designers across Egypt choose us.",
       "items": [
         {
-          "title": "Zero-Wait Quotes",
-          "description": "Our proprietary algorithm provides transparent, fixed pricing in real-time. No hidden fees, ever."
+          "title": "Instant Pricing",
+          "description": "See the real price before you commit. No emails. No quotes that take days. No hidden fees."
         },
         {
-          "title": "Industrial Precision",
-          "description": "We utilize professional-grade printers calibrated for tight tolerances and mechanical strength."
+          "title": "Precise Results",
+          "description": "Every part is printed on professional machines, calibrated for accuracy and consistency."
         },
         {
-          "title": "Rapid Turnaround",
-          "description": "Optimized workflows ensure your prototypes or production parts are ready in record time."
+          "title": "Fast Turnaround",
+          "description": "Most parts are printed and shipped within 24–48 hours of your order."
         },
         {
-          "title": "Verified Materials",
-          "description": "We use only premium, batch-tested filaments to ensure consistent structural integrity."
+          "title": "Quality Materials",
+          "description": "We only use premium filaments, tested for strength and consistency."
         },
         {
-          "title": "Engineering Portfolio",
-          "description": "From PLA+ to Carbon Fiber PETG, we offer materials for functional testing and end-use parts."
+          "title": "Wide Material Range",
+          "description": "From PLA+ to Carbon Fiber PETG — we have the right material for your project."
         },
         {
-          "title": "Expert Oversight",
-          "description": "Every file is screened by specialists to ensure your design translates perfectly to reality."
+          "title": "Human Review",
+          "description": "Every file is checked by our team to make sure your design comes out exactly as intended."
         }
       ]
     },
     "materials": {
-      "title": "High-Performance Materials",
-      "subtitle": "Sourced for durability and precision finish.",
+      "title": "Great Materials",
+      "subtitle": "Strong, precise, and built to last.",
       "items": [
         {
           "name": "PLA+",
-          "description": "Enhanced toughness for detailed prototypes and high-resolution models.",
+          "description": "Crisp details and a smooth finish. Perfect for prototypes and models.",
           "properties": [
             "High Detail",
-            "Superior Finish",
-            "Dimensionally Accurate"
+            "Smooth Finish",
+            "Accurate"
           ],
-          "bestFor": "Best for: prototypes, display models & visual mockups"
+          "bestFor": "Best for: prototypes, display models & mockups"
         },
         {
           "name": "ABS",
-          "description": "Industrial standard for functional parts requiring heat resistance and durability.",
+          "description": "Strong and heat-resistant. Great for parts that need to hold up.",
           "properties": [
             "Impact Resistant",
             "Heat Stable",
-            "Post-Process Ready"
+            "Easy to Finish"
           ],
-          "bestFor": "Best for: heat-exposed & impact-resistant functional parts"
+          "bestFor": "Best for: heat-exposed & tough functional parts"
         },
         {
           "name": "PETG",
-          "description": "The professional choice for mechanical parts needing strength and slight flexibility.",
+          "description": "Strong, flexible, and long-lasting. The go-to for mechanical parts.",
           "properties": [
             "Chemical Resistant",
-            "Structural Strength",
+            "Strong",
             "Weatherproof"
           ],
-          "bestFor": "Best for: outdoor, structural & mechanical assemblies"
+          "bestFor": "Best for: outdoor, structural & mechanical parts"
         },
         {
           "name": "PETG-CF",
-          "description": "Carbon Fiber reinforced for maximum stiffness and a high-end matte aesthetic.",
+          "description": "Carbon fiber reinforced. Maximum stiffness with a clean matte look.",
           "properties": [
-            "Ultra-High Rigidity",
+            "Ultra Rigid",
             "Zero Warping",
-            "Industrial Matte Finish",
-            "Extreme Durability"
+            "Matte Finish",
+            "Extremely Durable"
           ],
-          "bestFor": "Best for: industrial end-use parts & professional tooling"
+          "bestFor": "Best for: load-bearing parts & professional tooling"
         }
       ]
     },
@@ -153,187 +153,187 @@
         {
           "value": 1000,
           "suffix": "+",
-          "label": "Industrial Projects"
+          "label": "Projects Delivered"
         },
         {
           "value": 500,
           "suffix": "+",
-          "label": "Professional Clients"
+          "label": "Happy Clients"
         },
         {
           "value": 99,
           "suffix": "%",
-          "label": "Precision Accuracy"
+          "label": "Accuracy Rate"
         },
         {
           "value": 24,
           "suffix": "h",
-          "label": "Avg. Production Time"
+          "label": "Average Production Time"
         }
       ]
     },
     "testimonials": {
-      "title": "Trusted by Professionals",
-      "subtitle": "See why our commitment to quality has made us a leader in Egyptian 3D manufacturing.",
+      "title": "Loved by Professionals",
+      "subtitle": "See why engineers and designers across Egypt keep coming back.",
       "items": [
         {
           "name": "Ahmed Hassan",
           "role": "Mechanical Engineer",
-          "content": "The instant quote system is a game-changer for my workflow. The dimensional accuracy of the prototypes was exactly what our team needed for assembly testing.",
+          "content": "The instant quote changed how I work. The parts came out perfectly — exactly what we needed for assembly testing.",
           "rating": 5
         },
         {
           "name": "Sara Mohamed",
           "role": "Industrial Designer",
-          "content": "Finding a service in Egypt that prioritizes finish quality over cost is rare. Their PETG-CF prints are shop-ready and look incredible.",
+          "content": "Finding a service in Egypt that truly cares about finish quality is rare. Their PETG-CF prints look incredible.",
           "rating": 5
         },
         {
           "name": "Youssef Ibrahim",
           "role": "Tech Startup Founder",
-          "content": "Fast, professional, and reliable. They helped us move from digital design to physical beta testing in less than 48 hours.",
+          "content": "Fast, reliable, and professional. We went from digital design to a physical product in under 48 hours.",
           "rating": 5
         }
       ]
     },
     "faq": {
-      "title": "Your Questions, Answered",
-      "subtitle": "Everything you need to know about our professional standards.",
+      "title": "Good Questions",
+      "subtitle": "Everything you want to know, answered simply.",
       "items": [
         {
           "question": "Which file formats do you support?",
-          "answer": "We primarily work with STL files for the quote engine. For complex assemblies or STEP/IGES files, our design team is available for manual review."
+          "answer": "We support STL, OBJ, 3MF, GLB, STEP/STP, and G-Code — all priced automatically in seconds. IGES and FBX files need to be converted first."
         },
         {
-          "question": "How reliable is the instant quote?",
-          "answer": "The price you see is the price you pay. Our algorithm calculates exact material usage and machine time. Unless you change the specs, the quote is fixed."
+          "question": "Is the instant quote accurate?",
+          "answer": "Yes. The price you see is the price you pay. We calculate exact material and machine time. The quote is fixed unless you change the settings."
         },
         {
-          "question": "What is the standard delivery timeline?",
-          "answer": "Most projects are dispatched within 24-48 hours. We prioritize speed without sacrificing the rigorous quality checks we perform on every part."
+          "question": "How long does it take?",
+          "answer": "Most orders ship within 24–48 hours. We move fast without cutting corners."
         },
         {
-          "question": "Do you offer support for academic research?",
-          "answer": "Absolutely. We offer specialized rates for students and researchers to foster innovation within Egypt’s engineering community."
+          "question": "Do you support students and researchers?",
+          "answer": "Absolutely. We offer special rates for students to help fuel creativity and innovation in Egypt."
         },
         {
-          "question": "What payment options are available?",
-          "answer": "We facilitate seamless local payments via InstaPay, Vodafone Cash, and Bank Transfer, as well as Cash on Delivery for your convenience."
+          "question": "How do I pay?",
+          "answer": "We accept InstaPay, Vodafone Cash, and Cash on Delivery — whatever is easiest for you."
         },
         {
-          "question": "Is my intellectual property safe?",
-          "answer": "Your designs are strictly confidential. We utilize secure servers and never share your files with third parties. Your IP remains yours."
+          "question": "Are my files safe?",
+          "answer": "Your designs are private. We store them securely and never share them with anyone. They belong to you."
         },
         {
-          "question": "Is there a minimum order quantity?",
-          "answer": "None at all. We print single parts with no minimums. Order exactly one part or a thousand — the quote process and pricing are identical either way."
+          "question": "Is there a minimum order?",
+          "answer": "None at all. Order one part or a hundred — the process and pricing are the same."
         }
       ]
     },
     "cta": {
-      "title": "Your Quote is 10 Seconds Away",
-      "description": "Upload your STL and get a fixed, transparent price instantly. No emails, no negotiations, no surprises.",
-      "button": "Get My Instant Quote Now",
-      "trustNote": "No account required · No minimums · Fixed pricing"
+      "title": "Your Price is 10 Seconds Away",
+      "description": "Upload your file and see a real, fixed price right now. No emails. No waiting.",
+      "button": "Get My Quote",
+      "trustNote": "No account needed · No minimums · Fixed price"
     }
   },
   "about": {
-    "badge": "Our Mission",
+    "badge": "Our Story",
     "hero": {
-      "title": "Precision at Scale",
-      "subtitle": "Setting the gold standard for 3D manufacturing in Egypt.",
-      "description": "We founded thecybernav to solve a single problem: the lack of reliable, professional-grade 3D printing for the Egyptian market. We’ve replaced slow emails and vague pricing with instant technology and industrial reliability."
+      "title": "Made for Makers",
+      "subtitle": "Egypt's trusted 3D printing service.",
+      "description": "We built thecybernav because getting a quality 3D print in Egypt was too slow and too complicated. We replaced long email threads and vague pricing with instant quotes and real results."
     },
     "mission": {
-      "badge": "Our Why",
-      "title": "Empowering Innovation",
-      "description": "Our mission is to provide Egyptian engineers and creators with the same high-tier manufacturing tools available globally. We bridge the gap between a brilliant idea and a physical reality through relentless precision.",
+      "badge": "Why We Exist",
+      "title": "Empowering Creators",
+      "description": "Our goal is simple: give Egyptian engineers and designers access to world-class manufacturing tools. We turn your ideas into real, physical things — reliably and without the hassle.",
       "vision": {
         "title": "Our Vision",
-        "description": "To be the most trusted manufacturing partner in the MENA region, recognized for technical excellence and uncompromising quality."
+        "description": "To be the most trusted manufacturing partner in MENA, known for quality that speaks for itself."
       }
     },
     "values": {
-      "badge": "Our Culture",
-      "title": "The Standards We Live By",
-      "subtitle": "Principles that ensure your project’s success.",
+      "badge": "How We Work",
+      "title": "What We Stand For",
+      "subtitle": "The principles behind every part we make.",
       "items": [
         {
-          "title": "Absolute Quality",
-          "description": "If it isn’t perfect, it doesn’t ship. We conduct a multi-point inspection on every single part."
+          "title": "Quality First",
+          "description": "If it is not right, it does not ship. Every part is checked before it leaves."
         },
         {
-          "title": "Radical Transparency",
-          "description": "Our instant pricing engine ensures you have all the facts upfront. No surprises, no hidden costs."
+          "title": "Clear Pricing",
+          "description": "What you see is what you pay. No hidden fees, ever."
         },
         {
-          "title": "Continuous Innovation",
-          "description": "We constantly upgrade our hardware and material science to provide the latest in manufacturing tech."
+          "title": "Always Improving",
+          "description": "We keep upgrading our machines and materials so you always get the best."
         },
         {
-          "title": "Partner Mentality",
-          "description": "We aren't just a service; we are an extension of your team. Your deadlines are our deadlines."
+          "title": "Your Partner",
+          "description": "We are not just a service. Your deadlines matter to us as much as they do to you."
         }
       ]
     },
     "whyUs": {
-      "badge": "The Advantage",
-      "title": "Why Professionals Choose Us",
-      "subtitle": "Beyond just 'printing', we provide manufacturing solutions.",
+      "badge": "The Difference",
+      "title": "Why People Choose Us",
+      "subtitle": "Real benefits. Real results.",
       "items": [
         {
-          "title": "Instant Market Entry",
-          "description": "Get pricing in seconds and parts in days. Outpace your competition with rapid iteration."
+          "title": "Price in Seconds",
+          "description": "No waiting days for a quote. See the real price instantly and order right away."
         },
         {
-          "title": "Predictable Results",
-          "description": "We use industrial-grade FDM and Resin machines that deliver consistent, repeatable quality."
+          "title": "Consistent Quality",
+          "description": "Professional machines, properly calibrated, every single time."
         },
         {
-          "title": "Material Expertise",
-          "description": "We guide you to the right material for your specific use case—from aesthetics to extreme heat."
+          "title": "Material Guidance",
+          "description": "Not sure which material to pick? We help you choose the right one for your needs."
         },
         {
-          "title": "Engineering Support",
-          "description": "Our specialists help you optimize designs for 3D printing to save cost and increase strength."
+          "title": "Design Help",
+          "description": "Our team can help optimize your design to print better and cost less."
         },
         {
-          "title": "IP Protection",
-          "description": "We treat your data with the highest level of security. Your designs are safe in our hands."
+          "title": "Your Files Are Safe",
+          "description": "We take your privacy seriously. Your designs stay yours."
         },
         {
-          "title": "100% Satisfaction",
-          "description": "We stand behind our work. If we don’t meet the agreed specs, we’ll make it right. Period."
+          "title": "We Make It Right",
+          "description": "If something is off, we fix it. No questions asked."
         }
       ]
     },
     "technology": {
-      "badge": "The Lab",
-      "title": "Advanced Manufacturing Hardware",
-      "subtitle": "Where technology meets craftsmanship.",
-      "description": "Our facility is powered by industrial-grade machines capable of high-temp printing and ultra-fine resin detail. Every machine undergoes daily calibration to maintain ±0.1mm accuracy.",
+      "badge": "Our Setup",
+      "title": "Great Hardware. Precise Results.",
+      "subtitle": "Where craftsmanship meets technology.",
+      "description": "Our printers handle high-temperature materials and fine detail. Every machine is calibrated daily to stay within ±0.1mm accuracy.",
       "specs": [
         {
-          "label": "Industrial Build Volume",
-          "value": "Up to 256x256x256"
+          "label": "Build Volume",
+          "value": "Up to 256×256×256mm"
         },
         {
-          "label": "Ultra-Fine Resolution",
-          "value": "Down to 0.05mm Layers"
+          "label": "Layer Resolution",
+          "value": "Down to 0.05mm"
         },
         {
-          "label": "Advanced Polymers",
-          "value": "Carbon Fiber, TPU, & Engineering Resin"
+          "label": "Materials",
+          "value": "Carbon Fiber, TPU & Engineering Grade"
         },
         {
-          "label": "Tolerance Standards",
-          "value": "±0.1mm Precision"
+          "label": "Accuracy",
+          "value": "±0.1mm"
         }
       ]
     },
     "trust": {
-      "title": "The Numbers Behind the Trust",
-      "subtitle": "Quantifying our commitment to the Egyptian market.",
+      "title": "The Numbers",
+      "subtitle": "Results that speak for themselves.",
       "stats": [
         {
           "value": "1000+",
@@ -341,450 +341,497 @@
         },
         {
           "value": "500+",
-          "label": "Corporate Clients"
+          "label": "Happy Clients"
         },
         {
           "value": "99%",
-          "label": "Retention Rate"
+          "label": "Satisfaction Rate"
         },
         {
           "value": "24h",
-          "label": "Production Speed"
+          "label": "Average Turnaround"
         }
       ]
     },
     "cta": {
-      "title": "Start Your Project Today",
-      "description": "Upload your file and see why Egypt’s best engineers trust us with their vision.",
-      "primary": "Get an Instant Quote",
-      "secondary": "View Our Work"
+      "title": "Start Your Project",
+      "description": "Upload your file and see why engineers across Egypt trust us.",
+      "primary": "Get a Quote",
+      "secondary": "See Our Work"
     }
   },
   "quote": {
-    "badge": "Precision Estimator",
-    "title": "Secure Instant Quote",
-    "subtitle": "Upload your STL file to calculate industrial-grade production costs.",
+    "badge": "Instant Quote",
+    "title": "Get Your Price Now",
+    "subtitle": "Upload your 3D model and see your price right away.",
     "sections": {
-      "file": "1. Upload STL Model",
-      "settings": "2. Configure Specifications"
+      "file": "1. Upload Your File",
+      "settings": "2. Choose Your Settings"
     },
     "file": {
-      "dragDrop": "Drag & Drop STL File",
-      "dropHere": "Release to Analyze",
-      "orBrowse": "or select from computer",
-      "myFiles": "My Project Library",
+      "dragDrop": "Drop your 3D file here",
+      "dropHere": "Release to Upload",
+      "orBrowse": "or choose from your computer",
+      "myFiles": "My Files",
       "fromLibrary": "Select from saved files",
-      "uploadToLibrary": "Upload to your secure library"
+      "uploadToLibrary": "Upload to your library",
+      "supportedFormats": "STL · OBJ · 3MF · STEP · IGES · FBX · GLB · G-Code · ZIP",
+      "normalizeNotice": "Print settings in your file will be replaced by your selections below",
+      "addMoreFiles": "+ Add more files"
     },
     "settings": {
-      "material": "Material Choice",
-      "infill": "Internal Density (Strength)",
-      "layerHeight": "Resolution (Detail)",
-      "supports": "Support Structures",
-      "color": "Part Color",
+      "material": "Material",
+      "infill": "Strength",
+      "layerHeight": "Detail",
+      "supports": "Supports",
+      "color": "Color",
       "selected": "Selected",
       "unavailable": "Out of Stock",
       "materialGuide": {
-        "hint": "Not sure which material to choose?",
+        "hint": "Not sure which material to pick?",
         "link": "View the Materials Guide →"
       }
     },
     "materials": {
-      "pla+": "PLA+ - Superior finish, high rigidity",
-      "abs+": "ABS+ - High impact & heat resistance",
-      "petg": "PETG - Professional structural balance",
-      "petg-cf": "PETG-CF - Industrial Carbon Fiber (Max Strength)",
-      "nylon": "Nylon - Self-lubricating, wear-resistant",
-      "asa": "ASA - UV-stable for outdoor applications",
-      "pc": "Polycarbonate - Extreme impact strength",
-      "tpu": "TPU - Flexible & rubber-like (Shore 95A)",
-      "peek": "PEEK - Ultra-high performance aerospace grade"
+      "pla+": "PLA+ — Great finish, strong and precise",
+      "abs+": "ABS+ — Heat & impact resistant",
+      "petg": "PETG — Strong and reliable",
+      "petg-cf": "PETG-CF — Carbon Fiber (Maximum Strength)",
+      "nylon": "Nylon — Flexible and wear-resistant",
+      "asa": "ASA — UV-resistant for outdoor use",
+      "pc": "Polycarbonate — Extremely strong",
+      "tpu": "TPU — Soft and rubber-like",
+      "peek": "PEEK — High-performance, aerospace grade"
     },
     "colors": {
-      "white": "Signal White",
-      "black": "Deep Black",
-      "red": "Industrial Red",
-      "blue": "Corporate Blue",
-      "green": "Emerald Green",
-      "yellow": "Caution Yellow",
-      "orange": "High-Viz Orange",
-      "purple": "Royal Purple",
-      "pink": "Vibrant Pink",
-      "gray": "Mechanical Gray"
+      "white": "White",
+      "black": "Black",
+      "red": "Red",
+      "blue": "Blue",
+      "green": "Green",
+      "yellow": "Yellow",
+      "orange": "Orange",
+      "purple": "Purple",
+      "pink": "Pink",
+      "gray": "Gray"
     },
     "actions": {
-      "getQuote": "Generate Quote",
-      "analyzing": "Analyzing Geometry...",
-      "wait": "Calculating... {seconds}s",
-      "signIn": "Login to Save",
-      "signInToContinue": "Login for full access",
-      "save": "Save Configuration",
-      "saving": "Securing Quote...",
-      "saved": "Quote Secured!",
-      "addToCart": "Proceed to Order",
-      "addedToCart": "Added to Queue"
+      "getQuote": "Get My Price",
+      "analyzing": "Analyzing...",
+      "wait": "Working... {seconds}s",
+      "signIn": "Sign In to Save",
+      "signInToContinue": "Sign in for full access",
+      "save": "Save Quote",
+      "saving": "Saving...",
+      "saved": "Saved!",
+      "addToCart": "Add to Cart",
+      "addedToCart": "Added to Cart"
     },
     "status": {
-      "analyzing": "Running geometric analysis...",
-      "uploadToStart": "Awaiting STL file upload...",
-      "freeQuoteAvailable": "1 Trial Quote Available.",
-      "forMore": "to unlock.",
-      "signInForMore": "Login for unlimited industrial quotes",
-      "quotesRemaining": "{count} quote(s) available this minute",
-      "pleaseWait": "Processing... {seconds}s",
-      "toSaveQuote": "to lock in this price"
+      "analyzing": "Analyzing your file...",
+      "uploadToStart": "Upload a file to get started.",
+      "freeQuoteAvailable": "1 free quote available.",
+      "forMore": "to unlock more.",
+      "signInForMore": "Sign in for unlimited quotes",
+      "quotesRemaining": "{count} quote(s) left this minute",
+      "pleaseWait": "Please wait... {seconds}s",
+      "toSaveQuote": "to save this quote"
     },
     "results": {
-      "title": "Project Summary",
-      "estimatedPrice": "Project Total",
-      "printTime": "Est. Production Time",
-      "material": "Material Specs",
+      "title": "Your Quote",
+      "estimatedPrice": "Total",
+      "printTime": "Print Time",
+      "material": "Material",
       "minutes": "mins",
-      "qualityGuarantee": "Guaranteed precision or free reprint.",
-      "delivery": "Priority Shipping",
-      "deliveryNote": "Ready for dispatch in 1-3 days",
-      "includes": "The cybernav Advantage",
-      "includesPrint": "Industrial-Grade FDM Printing",
-      "includesFinish": "Professional Post-Processing",
-      "includesPackaging": "Impact-Resistant Packaging",
-      "includesSupport": "1-on-1 Design Consultation"
+      "qualityGuarantee": "Precision guaranteed or we reprint it free.",
+      "delivery": "Fast Shipping",
+      "deliveryNote": "Ready to ship in 1–3 days",
+      "includes": "What's Included",
+      "includesPrint": "Professional 3D Printing",
+      "includesFinish": "Post-Processing",
+      "includesPackaging": "Protective Packaging",
+      "includesSupport": "Design Support"
     },
     "breakdown": {
-      "material": "Raw Material",
+      "material": "Material",
       "support": "Support Material",
-      "labor": "Expert Labor",
-      "complexity": "Geometric Complexity",
-      "setup": "Machine Prep Fee",
-      "total": "Final Investment"
+      "labor": "Labor",
+      "complexity": "Complexity",
+      "setup": "Setup",
+      "total": "Total"
     },
     "warnings": {
-      "nonManifold": "Alert: Non-manifold geometry detected. May affect structural integrity."
+      "nonManifold": "Heads up: your model has non-manifold geometry. This may affect the final print."
     },
     "errors": {
-      "stlOnly": "Invalid format. Please upload an STL file.",
-      "rateLimitWait": "Please wait {seconds}s for server processing.",
-      "freeQuoteUsed": "Trial limit reached. Please sign in for professional access.",
-      "fetchFailed": "Unable to retrieve file.",
-      "noFile": "No file detected.",
-      "analysisFailed": "Geometric analysis failed. Please check the file.",
-      "saveFailed": "Unable to save configuration.",
-      "uploadFailed": "Secure upload interrupted."
+      "stlOnly": "This file type is not supported.",
+      "rateLimitWait": "Too many requests. Please wait {seconds} seconds.",
+      "freeQuoteUsed": "You have used your free quote. Sign in for unlimited quotes.",
+      "fetchFailed": "Could not load this file. Please try again.",
+      "noFile": "Please upload a file first.",
+      "analysisFailed": "We could not read this file. Make sure it is a valid 3D model and try again.",
+      "saveFailed": "Could not save your quote. Please try again.",
+      "uploadFailed": "Upload failed. Check your connection and try again.",
+      "unsupportedFormat": "Unsupported file type. Please upload STL, OBJ, 3MF, STEP, IGES, FBX, GLB, G-Code, or ZIP.",
+      "fileTooLarge": "File too large (max 50 MB). Please reduce the size and try again.",
+      "zipNoModels": "No 3D model files found in this ZIP.",
+      "rateLimitTitle": "Slow down a little"
     },
     "progress": {
-      "preparing": "Optimizing file for engine...",
-      "uploading": "Securely transmitting CAD data...",
-      "fetching": "Loading for geometric review...",
-      "analyzing": "Calculating volume & toolpaths...",
-      "calculating": "Applying industrial rates...",
-      "complete": "Analysis Complete!"
+      "preparing": "Preparing your file...",
+      "uploading": "Uploading...",
+      "fetching": "Loading file...",
+      "analyzing": "Calculating volume...",
+      "calculating": "Getting your price...",
+      "complete": "Done!"
+    },
+    "mode": {
+      "beginner": "Simple",
+      "advanced": "Advanced",
+      "beginnerHint": "Choose a preset — works great for most projects",
+      "advancedHint": "Full control over every setting"
+    },
+    "presets": {
+      "draft": "Draft",
+      "draftSubtitle": "Fast & Affordable",
+      "draftDetail": "0.28mm layer · 15% infill · No supports",
+      "standard": "Standard",
+      "standardSubtitle": "Best Value",
+      "standardDetail": "0.20mm layer · 20% infill · Auto supports",
+      "quality": "Quality",
+      "qualitySubtitle": "Fine Detail",
+      "qualityDetail": "0.12mm layer · 40% infill · With supports"
+    },
+    "volume": {
+      "title": "Model is too large to print as one piece",
+      "yourModelLabel": "Your model",
+      "printBedLabel": "Max print size",
+      "weCanHelp": "No problem — here is what we can do:",
+      "option1Title": "Resize It",
+      "option1Desc": "Our team can scale or adjust your model to fit",
+      "option2Title": "Print in Parts",
+      "option2Desc": "We split, print, and assemble it for you",
+      "option3Title": "Scale Down",
+      "option3Desc": "Shrink the model while keeping proportions",
+      "contactBtn": "Contact Us",
+      "exceedsShort": "Too large — contact us",
+      "contactShort": "Get Help"
+    },
+    "multiFile": {
+      "combinedTotal": "Combined Total",
+      "filesQuoted": "files quoted",
+      "analyzeAll": "Quote All ({count} files)",
+      "addAllToCart": "Add All to Cart",
+      "perFileBreakdown": "Per file",
+      "filesAnalyzed": "Analyzed {done} of {total} files..."
     }
   },
   "services": {
-    "badge": "Our Capabilities",
-    "title": "End-to-End Manufacturing Solutions",
-    "subtitle": "From individual prototypes to high-volume production, we deliver industrial precision every time.",
-    "comingSoon": "Reserved for Launch",
+    "badge": "What We Do",
+    "title": "Everything You Need, Under One Roof",
+    "subtitle": "From single prototypes to large production runs — we handle it all.",
+    "comingSoon": "Coming Soon",
     "getQuote": "Start a Project",
     "fdmPrinting": {
-      "title": "FDM Industrial Printing",
-      "description": "High-strength functional parts using advanced polymers. Ideal for mechanical components and durable housing.",
+      "title": "FDM 3D Printing",
+      "description": "Strong, functional parts in a wide range of materials. Great for mechanical parts and durable housings.",
       "features": [
         "Full material range (PLA+ to Carbon Fiber)",
-        "Precision layer resolution (0.1mm - 0.3mm)",
-        "Spacious 256x256x256 build volume",
-        "Rapid 24-48h production cycle"
+        "Layer resolution from 0.1mm to 0.3mm",
+        "Build volume up to 256×256×256mm",
+        "Ships in 24–48 hours"
       ]
     },
     "resinPrinting": {
-      "title": "Ultra-Detail Resin (SLA)",
-      "description": "Micro-precision printing for jewelry, dental models, and parts requiring an injection-mold finish.",
+      "title": "High-Detail Resin (SLA)",
+      "description": "Ultra-fine printing for jewelry, dental models, and parts that need a smooth, mold-like finish.",
       "features": [
-        "50-micron industrial resolution",
+        "50-micron resolution",
         "Near-invisible layer lines",
-        "Complex internal geometry support",
-        "Specialty resins for every use case"
+        "Complex geometries",
+        "Specialty resins available"
       ]
     },
     "postProcessing": {
-      "title": "Professional Finishing",
-      "description": "Transform 3D prints into finished products with our suite of post-processing techniques.",
+      "title": "Finishing",
+      "description": "Turn your 3D print into a finished product with our post-processing options.",
       "features": [
         "Chemical vapor smoothing",
-        "Industrial sanding & priming",
-        "Custom paint & protective coatings",
-        "Hardware insertion & assembly"
+        "Sanding and priming",
+        "Custom paint and coatings",
+        "Hardware insertion and assembly"
       ]
     },
     "customModeling": {
-      "title": "Engineering & CAD Design",
-      "description": "Our experts convert your sketches and ideas into 3D-printable, functional CAD files.",
+      "title": "CAD Design",
+      "description": "We turn your sketches and ideas into print-ready 3D models.",
       "features": [
-        "DFM (Design for Manufacturing) optimization",
-        "Part consolidation & optimization",
-        "Technical blueprinting",
-        "Iterative design cycles"
+        "Design for manufacturing",
+        "Part optimization",
+        "Technical drawings",
+        "Iterative design rounds"
       ]
     },
     "volumeProduction": {
-      "title": "Bridge Production",
-      "description": "Skip the tooling costs. We provide small-to-medium batch production with consistent quality.",
+      "title": "Batch Production",
+      "description": "Skip the tooling. Get small to medium batches with consistent quality and volume discounts.",
       "features": [
-        "Significant volume discounts",
-        "Dedicated machine allocation",
-        "Staged delivery schedules",
-        "Strict quality SLA agreements"
+        "Volume discounts",
+        "Dedicated machines",
+        "Staged delivery",
+        "Quality agreements"
       ]
     },
     "whyUs": {
-      "instant": "Instant Online Estimates",
-      "quality": "Guaranteed Accuracy",
-      "delivery": "Expedited Local Shipping",
-      "support": "Direct Technical Access"
+      "instant": "Instant Pricing",
+      "quality": "Guaranteed Quality",
+      "delivery": "Fast Local Delivery",
+      "support": "Direct Support"
     },
     "cta": {
-      "title": "Take Your Project to the Next Level",
-      "description": "Join the startups and engineering firms who trust our facility for their critical parts.",
-      "primary": "Get an Instant Quote",
-      "secondary": "Contact Specialist"
+      "title": "Ready to Build Something?",
+      "description": "Join the startups and engineers who trust us for their critical parts.",
+      "primary": "Get a Quote",
+      "secondary": "Talk to Us"
     },
     "notification": {
-      "text": "Want to be the first to access our new material launches?",
-      "link": "Join our alert list"
+      "text": "Want early access to new materials as we launch them?",
+      "link": "Join the list"
     }
   },
   "auth": {
     "signIn": {
       "title": "Welcome Back",
-      "subtitle": "Access your projects and quotes.",
+      "subtitle": "Sign in to access your projects and quotes.",
       "continueWithGoogle": "Sign in with Google",
       "continueWithGitHub": "Sign in with GitHub",
-      "orContinueWithEmail": "or use professional email",
+      "orContinueWithEmail": "or sign in with email",
       "email": "Email",
       "emailPlaceholder": "name@example.com",
       "password": "Password",
-      "passwordPlaceholder": "Enter your secure password",
-      "submit": "Secure Login",
-      "noAccount": "Need industrial-grade service?",
+      "passwordPlaceholder": "Your password",
+      "submit": "Sign In",
+      "noAccount": "New here?",
       "signUpLink": "Create an Account",
-      "errorInvalid": "Credentials not recognized.",
-      "errorGeneric": "A connection error occurred.",
-      "errorAuth": "Secure authentication failed.",
+      "errorInvalid": "Incorrect email or password.",
+      "errorGeneric": "Something went wrong. Please try again.",
+      "errorAuth": "Authentication failed. Please try again.",
       "termsAgreement": {
-        "prefix": "By logging in, you accept our",
-        "terms": "Operational Terms",
+        "prefix": "By signing in, you agree to our",
+        "terms": "Terms of Service",
         "and": "and",
-        "privacy": "Data Privacy Policy"
+        "privacy": "Privacy Policy"
       }
     },
     "signUp": {
       "title": "Create Your Account",
-      "subtitle": "Unlock unlimited quotes and project tracking.",
-      "continueWithGoogle": "Register with Google",
-      "continueWithGitHub": "Register with GitHub",
-      "orContinueWithEmail": "or register with email",
+      "subtitle": "Get unlimited quotes and track your orders.",
+      "continueWithGoogle": "Sign up with Google",
+      "continueWithGitHub": "Sign up with GitHub",
+      "orContinueWithEmail": "or sign up with email",
       "fullName": "Full Name",
-      "fullNamePlaceholder": "e.g., Eng. Ahmed Hassan",
-      "email": "Professional Email",
-      "emailPlaceholder": "name@company.com",
+      "fullNamePlaceholder": "Your full name",
+      "email": "Email",
+      "emailPlaceholder": "name@example.com",
       "password": "Password",
-      "passwordPlaceholder": "8+ characters required",
-      "passwordHelper": "Include uppercase, lowercase, and a number",
+      "passwordPlaceholder": "8+ characters",
+      "passwordHelper": "Use uppercase, lowercase, and a number",
       "confirmPassword": "Confirm Password",
-      "confirmPasswordPlaceholder": "Re-enter password",
-      "submit": "Create Professional Account",
-      "hasAccount": "Already a member?",
-      "signInLink": "Login Here",
-      "errorPasswordsMismatch": "Passwords must match exactly.",
-      "errorPasswordLength": "Password is too short for security.",
-      "errorRegistration": "Unable to complete registration.",
-      "errorGeneric": "A system error occurred.",
-      "errorRecaptcha": "Security verification failed.",
+      "confirmPasswordPlaceholder": "Enter your password again",
+      "submit": "Create Account",
+      "hasAccount": "Already have an account?",
+      "signInLink": "Sign In",
+      "errorPasswordsMismatch": "Passwords do not match.",
+      "errorPasswordLength": "Password is too short.",
+      "errorRegistration": "Could not create account. Please try again.",
+      "errorGeneric": "Something went wrong.",
+      "errorRecaptcha": "Security check failed. Please try again.",
       "termsAgreement": {
-        "prefix": "By registering, you agree to our",
-        "terms": "Manufacturing Terms",
+        "prefix": "By creating an account, you agree to our",
+        "terms": "Terms of Service",
         "and": "and",
         "privacy": "Privacy Policy"
       }
     }
   },
   "contact": {
-    "badge": "Direct Expert Access",
+    "badge": "Get in Touch",
     "hero": {
-      "title": "Consult with Our Engineers",
-      "subtitle": "Have a complex project or a specific material requirement? Our technical team is standing by to ensure your design translates perfectly into a high-performance part."
+      "title": "Talk to Us",
+      "subtitle": "Have a question or a complex project? Our team is here to help you get exactly what you need."
     },
     "info": {
-      "emailLabel": "Technical Support",
+      "emailLabel": "Email",
       "email": "support@thecybernav.com",
-      "phoneLabel": "Direct Line",
+      "phoneLabel": "Phone",
       "phone": "+201044511449",
-      "hoursLabel": "Production Hours",
-      "hours": "Sun - Thu: 9AM - 6PM (Cairo Time)"
+      "hoursLabel": "Hours",
+      "hours": "Sun – Thu: 9AM – 6PM (Cairo Time)"
     },
     "form": {
-      "title": "Project Inquiry",
-      "subtitle": "Brief us on your requirements. You will receive a professional response within 24 business hours.",
+      "title": "Send a Message",
+      "subtitle": "Tell us what you need. We will get back to you within 24 hours.",
       "name": "Full Name",
-      "namePlaceholder": "e.g., Eng. Mostafa Mahmoud",
-      "email": "Email Address",
+      "namePlaceholder": "Your name",
+      "email": "Email",
       "emailPlaceholder": "name@example.com",
-      "phone": "Direct Phone (Optional)",
+      "phone": "Phone (Optional)",
       "phonePlaceholder": "+20 1xx xxx xxxx",
-      "subject": "Inquiry Subject",
-      "subjectPlaceholder": "e.g., Bulk Production / Material Selection",
-      "message": "Project Details",
-      "messagePlaceholder": "Tell us about your application, tolerances, and deadlines...",
-      "send": "Submit Inquiry",
-      "sending": "Transmitting...",
-      "success": "Inquiry Received Successfully",
-      "successDescription": "An engineering specialist will review your details and contact you within 24 hours.",
-      "error": "Transmission failed. Please verify your connection and try again.",
-      "validationName": "Please enter your full name (min. 2 characters)",
-      "validationEmail": "A valid professional email is required",
-      "validationSubject": "Please provide a descriptive subject",
-      "validationMessage": "Please provide more detail about your project (min. 10 characters)"
+      "subject": "Subject",
+      "subjectPlaceholder": "e.g., Bulk order / Material question",
+      "message": "Message",
+      "messagePlaceholder": "Tell us about your project, material, or deadline...",
+      "send": "Send Message",
+      "sending": "Sending...",
+      "success": "Message Sent",
+      "successDescription": "We got your message and will reply within 24 hours.",
+      "error": "Could not send. Check your connection and try again.",
+      "validationName": "Please enter your name (at least 2 characters)",
+      "validationEmail": "Please enter a valid email address",
+      "validationSubject": "Please add a subject",
+      "validationMessage": "Please tell us a bit more (at least 10 characters)"
     },
     "cta": {
-      "title": "Ready to Start Production?",
-      "description": "Skip the wait. Upload your STL now for an instant industrial-grade quote.",
-      "primary": "Get Instant Quote",
-      "secondary": "Explore Our Capabilities"
+      "title": "Ready to Start?",
+      "description": "Skip the wait. Upload your file now and get a price in seconds.",
+      "primary": "Get a Quote",
+      "secondary": "See Our Services"
     }
   },
   "portal": {
     "sidebar": {
-      "dashboard": "Command Center",
-      "cart": "Active Orders",
-      "orders": "Production History",
-      "quotes": "Saved Estimates",
-      "files": "CAD Library",
-      "profile": "Account Settings",
+      "dashboard": "Dashboard",
+      "cart": "Cart",
+      "orders": "Orders",
+      "quotes": "Quotes",
+      "files": "My Files",
+      "profile": "Profile",
       "signOut": "Sign Out"
     },
     "common": {
-      "loading": "Accessing Secure Data...",
-      "noData": "No records found"
+      "loading": "Loading...",
+      "noData": "Nothing here yet"
     },
     "dashboard": {
-      "title": "Manufacturing Dashboard",
+      "title": "Dashboard",
       "welcome": "Welcome back, {name}",
-      "totalOrders": "Projects Completed",
-      "activeQuotes": "Valid Estimates",
-      "uploadedFiles": "Stored CAD Models",
-      "totalSpent": "Total Investment",
-      "recentOrders": "Current Production Status",
-      "recentQuotes": "Latest Estimates"
+      "totalOrders": "Orders Placed",
+      "activeQuotes": "Active Quotes",
+      "uploadedFiles": "Uploaded Files",
+      "totalSpent": "Total Spent",
+      "recentOrders": "Recent Orders",
+      "recentQuotes": "Recent Quotes"
     },
     "cart": {
-      "title": "Production Queue",
-      "subtitle": "Review your specifications before initiating manufacturing",
-      "empty": "Your queue is currently empty",
-      "emptyDescription": "Convert your saved quotes into active orders to begin production",
-      "browseQuotes": "View Saved Quotes",
-      "cartItems": "Items in Queue ({count})",
-      "clearAll": "Clear Queue",
-      "infill": "Density",
-      "layer": "Resolution",
-      "each": "unit price",
-      "orderSummary": "Project Summary",
-      "subtotal": "Net Manufacturing Cost",
-      "shipping": "Logistics & Delivery",
-      "shippingNote": "Finalized during checkout",
-      "total": "Total Investment",
-      "checkout": "Initiate Production"
+      "title": "Your Cart",
+      "subtitle": "Review your order before placing it",
+      "empty": "Your cart is empty",
+      "emptyDescription": "Get a quote to start adding parts to your cart",
+      "browseQuotes": "View Quotes",
+      "cartItems": "Items ({count})",
+      "clearAll": "Clear Cart",
+      "infill": "Strength",
+      "layer": "Detail",
+      "each": "each",
+      "orderSummary": "Order Summary",
+      "subtotal": "Subtotal",
+      "shipping": "Shipping",
+      "shippingNote": "Calculated at checkout",
+      "total": "Total",
+      "checkout": "Place Order"
     },
     "orders": {
-      "title": "Production History",
-      "subtitle": "Track and manage your manufacturing pipeline",
-      "history": "Historical Projects",
+      "title": "Your Orders",
+      "subtitle": "Track and manage all your orders",
+      "history": "Order History",
       "orderNumber": "Order ID",
-      "date": "Date Initiated",
-      "status": "Production Phase",
+      "date": "Date",
+      "status": "Status",
       "items": "Parts",
-      "total": "Amount",
-      "noOrders": "No orders in progress. Start your first project today.",
-      "viewAll": "View Complete History",
+      "total": "Total",
+      "noOrders": "No orders yet. Ready to start your first one?",
+      "viewAll": "View All Orders",
       "statuses": {
-        "PENDING": "Awaiting Review",
-        "CONFIRMED": "Project Confirmed",
-        "PROCESSING": "File Preparation",
-        "PRINTING": "In Production",
-        "QUALITY_CHECK": "Quality Assurance",
-        "SHIPPED": "Dispatched",
-        "DELIVERED": "Project Delivered",
-        "CANCELLED": "Order Terminated"
+        "PENDING": "Order Received",
+        "CONFIRMED": "Confirmed",
+        "PROCESSING": "Confirmed",
+        "PRINTING": "Confirmed",
+        "QUALITY_CHECK": "Confirmed",
+        "SHIPPED": "Shipped",
+        "DELIVERED": "Complete",
+        "CANCELLED": "Cancelled"
       }
     },
     "quotes": {
-      "title": "Saved Estimates",
-      "subtitle": "Manage your pending cost estimates",
-      "allQuotes": "All Valid Estimates",
-      "quoteNumber": "Quote Ref.",
-      "created": "Generated On",
-      "validUntil": "Guaranteed Until",
-      "status": "Quote Status",
-      "items": "Configured Parts",
-      "total": "Est. Total",
-      "noQuotes": "No active quotes. Upload a file for an instant estimate.",
-      "viewAll": "Review All Estimates",
+      "title": "Your Quotes",
+      "subtitle": "View and manage your saved quotes",
+      "allQuotes": "All Quotes",
+      "quoteNumber": "Quote #",
+      "created": "Created",
+      "validUntil": "Valid Until",
+      "status": "Status",
+      "items": "Parts",
+      "total": "Total",
+      "noQuotes": "No quotes yet. Upload a file to get started.",
+      "viewAll": "View All Quotes",
       "statuses": {
         "DRAFT": "Draft",
-        "SENT": "Issued",
-        "ACCEPTED": "Approved",
+        "SENT": "Sent",
+        "ACCEPTED": "Accepted",
         "EXPIRED": "Expired",
         "REJECTED": "Declined"
       }
     },
     "quoteDetail": {
-      "backToQuotes": "Return to Estimates",
-      "createdOn": "Generated: {date}",
+      "backToQuotes": "Back to Quotes",
+      "createdOn": "Created: {date}",
       "expired": "Quote Expired",
-      "summary": "Technical Summary",
-      "totalAmount": "Total Project Value",
-      "items": "Specified Parts",
-      "validUntil": "Pricing Guaranteed Until",
+      "summary": "Summary",
+      "totalAmount": "Total",
+      "items": "Parts",
+      "validUntil": "Valid Until",
       "status": "Status",
-      "itemsTitle": "Part Specifications",
-      "qty": "Quantity: {count}",
-      "infill": "infill",
-      "layer": "layer",
-      "notes": "Engineering Notes"
+      "itemsTitle": "Parts",
+      "qty": "Qty: {count}",
+      "infill": "strength",
+      "layer": "detail",
+      "notes": "Notes"
     },
     "profile": {
-      "title": "Account Infrastructure",
-      "subtitle": "Manage your professional information and shipping preferences",
-      "loading": "Retrieving profile...",
-      "accountInfo": "Identity Information",
-      "fullName": "Full Legal Name",
-      "fullNamePlaceholder": "Enter your name as it appears on documents",
-      "email": "Email Address",
-      "emailNote": "Primary email is locked for security",
-      "phone": "Contact Number",
+      "title": "Your Profile",
+      "subtitle": "Update your info and delivery address",
+      "loading": "Loading profile...",
+      "accountInfo": "Account Info",
+      "fullName": "Full Name",
+      "fullNamePlaceholder": "Your full name",
+      "email": "Email",
+      "emailNote": "Email cannot be changed",
+      "phone": "Phone Number",
       "phonePlaceholder": "e.g., 010xxxxxxxx",
-      "businessInfo": "Corporate Information",
-      "company": "Organization/Firm Name",
-      "companyPlaceholder": "Your company or institution",
-      "addressInfo": "Primary Shipping Address",
+      "businessInfo": "Company Info",
+      "company": "Company or Institution",
+      "companyPlaceholder": "Your company or school",
+      "addressInfo": "Delivery Address",
       "addressCity": "Governorate",
-      "addressCityPlaceholder": "Select City",
-      "addressArea": "District / Neighborhood",
+      "addressCityPlaceholder": "Select city",
+      "addressArea": "Area",
       "addressAreaPlaceholder": "e.g., Maadi",
-      "addressStreet": "Street Detail",
+      "addressStreet": "Street",
       "addressStreetPlaceholder": "Street name and number",
-      "addressBuilding": "Building / Landmark",
-      "addressBuildingPlaceholder": "Building identifier",
+      "addressBuilding": "Building",
+      "addressBuildingPlaceholder": "Building name or number",
       "addressFloor": "Floor",
-      "addressFloorPlaceholder": "e.g., 5th",
-      "addressApartment": "Unit/Office Number",
-      "addressApartmentPlaceholder": "e.g., Suite 12",
-      "success": "Profile settings updated successfully",
-      "saveChanges": "Apply Changes",
+      "addressFloorPlaceholder": "e.g., 5",
+      "addressApartment": "Unit / Apartment",
+      "addressApartmentPlaceholder": "e.g., 12",
+      "success": "Profile updated",
+      "saveChanges": "Save Changes",
       "studentVerification": "Student Discount",
-      "studentVerificationDesc": "Upload your student ID to unlock a {percent}% discount on all orders.",
+      "studentVerificationDesc": "Upload your student ID to get a {percent}% discount on all orders.",
       "studentPending": "Verification Pending",
-      "studentPendingDesc": "Your student ID has been submitted and is under review. The discount will be activated once approved.",
+      "studentPendingDesc": "Your student ID is being reviewed. Your discount will be active once approved.",
       "studentVerified": "Student Discount Active",
-      "studentVerifiedDesc": "Your student status is verified. A {percent}% discount is automatically applied to all your orders.",
+      "studentVerifiedDesc": "Your student status is verified. A {percent}% discount is applied to all your orders.",
       "uploadStudentId": "Upload Student ID",
       "uploadStudentIdHint": "Accepted: JPG, PNG, WebP, or PDF (max 5MB)",
       "uploading": "Uploading...",
@@ -793,30 +840,30 @@
       "replaceStudentId": "Replace ID"
     },
     "orderDetail": {
-      "backToOrders": "Return to Project List",
-      "successTitle": "Production Initiated Successfully",
-      "successDescription": "Your project is now in our manufacturing pipeline. You will receive status updates via email as we clear each quality gate.",
-      "placedOn": "Initiated on {date}",
-      "orderProgress": "Manufacturing Milestones",
-      "orderSummary": "Invoice Summary",
-      "totalAmount": "Total Investment",
-      "items": "Line Items",
-      "payment": "Financial Status",
-      "paymentStatus": "Payment Confirmation",
-      "infill": "infill",
-      "layer": "layer",
+      "backToOrders": "Back to Orders",
+      "successTitle": "Order Placed",
+      "successDescription": "Your order is in. We will email you as it moves through each step.",
+      "placedOn": "Placed on {date}",
+      "orderProgress": "Order Progress",
+      "orderSummary": "Order Summary",
+      "totalAmount": "Total",
+      "items": "Items",
+      "payment": "Payment",
+      "paymentStatus": "Payment Status",
+      "infill": "strength",
+      "layer": "detail",
       "qty": "Qty",
       "unitPrice": "Unit Price",
       "quantity": "Quantity",
-      "orderNotes": "Project Requirements",
-      "shippingDetails": "Logistics Destination",
-      "name": "Recipient",
-      "phone": "Contact",
-      "address": "Delivery Address",
-      "paymentInfo": "Financial Details",
-      "method": "Payment Protocol",
-      "status": "Transaction Status",
-      "reference": "Transaction ID",
+      "orderNotes": "Notes",
+      "shippingDetails": "Shipping To",
+      "name": "Name",
+      "phone": "Phone",
+      "address": "Address",
+      "paymentInfo": "Payment Info",
+      "method": "Method",
+      "status": "Status",
+      "reference": "Reference",
       "paymentMethods": {
         "CASH": "Cash on Delivery",
         "VODAFONE_CASH": "Vodafone Cash",
@@ -824,97 +871,94 @@
         "PAYSKY": "PaySky"
       },
       "paymentStatuses": {
-        "PENDING": "Awaiting Settlement",
-        "PAID": "Settled",
-        "FAILED": "Declined",
-        "REFUNDED": "Transaction Reversed"
+        "PENDING": "Pending",
+        "PAID": "Paid",
+        "FAILED": "Failed",
+        "REFUNDED": "Refunded"
       },
       "timeline": {
-        "PENDING": "Request Logged",
-        "CONFIRMED": "Specs Verified",
-        "PROCESSING": "Prep-Production",
-        "PRINTING": "Active Manufacturing",
-        "QUALITY_CHECK": "QA Inspection",
-        "SHIPPED": "In Transit",
-        "DELIVERED": "Handed Over",
-        "cancelled": "Project Terminated",
-        "cancelledNote": "Manufacturing has been halted. Contact our team for details."
+        "PENDING": "Order Received",
+        "CONFIRMED": "Confirmed",
+        "SHIPPED": "Shipped",
+        "DELIVERED": "Complete",
+        "cancelled": "Cancelled",
+        "cancelledNote": "This order was cancelled. Reach out to us if you have questions."
       }
     },
     "checkout": {
-      "title": "Finalize Production Order",
-      "subtitle": "Confirm your technical and logistics data",
-      "backToCart": "Return to Queue",
-      "shippingInfo": "Logistics Information",
-      "fullName": "Full Recipient Name *",
+      "title": "Place Your Order",
+      "subtitle": "Review your delivery and payment details",
+      "backToCart": "Back to Cart",
+      "shippingInfo": "Delivery Info",
+      "fullName": "Full Name *",
       "fullNamePlaceholder": "Who should receive the package?",
-      "phone": "Direct Contact Number *",
+      "phone": "Phone Number *",
       "phonePlaceholder": "01xxxxxxxxx",
-      "deliveryAddress": "Shipping Destination *",
-      "useSavedAddress": "Use Registered Address",
+      "deliveryAddress": "Delivery Address *",
+      "useSavedAddress": "Use Saved Address",
       "addressCity": "Governorate *",
       "addressCityPlaceholder": "e.g., Cairo",
-      "addressArea": "District *",
+      "addressArea": "Area *",
       "addressAreaPlaceholder": "e.g., Dokki",
-      "addressStreet": "Street Name *",
+      "addressStreet": "Street *",
       "addressStreetPlaceholder": "Full street address",
-      "addressBuilding": "Building Info",
+      "addressBuilding": "Building",
       "addressBuildingPlaceholder": "Building name or number",
       "addressFloor": "Floor",
       "addressFloorPlaceholder": "e.g., 2",
-      "addressApartment": "Unit/Apartment",
+      "addressApartment": "Unit / Apartment",
       "addressApartmentPlaceholder": "e.g., 101",
-      "orderNotes": "Project Instructions (Optional)",
-      "orderNotesPlaceholder": "Any specific handling or delivery notes",
-      "paymentMethod": "Select Payment Protocol",
-      "comingSoon": "Integration Pending",
+      "orderNotes": "Notes (Optional)",
+      "orderNotesPlaceholder": "Any special instructions for delivery or production",
+      "paymentMethod": "Payment Method",
+      "comingSoon": "Coming Soon",
       "paymentMethods": {
-        "CASH": "Cash on Delivery (COD)",
-        "CASH_DESC": "Settle the balance upon professional delivery",
+        "CASH": "Cash on Delivery",
+        "CASH_DESC": "Pay when your order arrives",
         "VODAFONE_CASH": "Vodafone Cash",
-        "VODAFONE_CASH_DESC": "Instant transfer via mobile wallet",
+        "VODAFONE_CASH_DESC": "Pay via Vodafone Cash — processed through PaySky",
         "INSTAPAY": "InstaPay",
-        "INSTAPAY_DESC": "Secure, real-time Egyptian bank transfer",
-        "PAYSKY": "Online Card Payment",
+        "INSTAPAY_DESC": "Pay via InstaPay — processed through PaySky",
+        "PAYSKY": "Card Payment",
         "PAYSKY_DESC": "Pay securely with your debit or credit card"
       },
-      "paymentDisclaimer": "Our support team will verify the transfer details to move your project into production.",
+      "paymentDisclaimer": "Our team will confirm your payment before production begins.",
       "paymentInstructions": {
-        "sendTo": "Send the payment to",
-        "whatsapp": "Then send a screenshot of the transaction via WhatsApp to"
+        "sendTo": "Send payment to",
+        "whatsapp": "Then send a screenshot via WhatsApp to"
       },
-      "codFeeNotice": "A {fee} cash on delivery fee applies to COD orders.",
+      "codFeeNotice": "A {fee} cash on delivery fee applies.",
       "codFee": "COD Fee",
-      "deliveryMethodTitle": "Logistics Provider",
+      "deliveryMethodTitle": "Delivery Method",
       "deliveryMethods": {
         "BOSTA": "Wassalha",
-        "BOSTA_DESC": "Secure shipping (2-5 business days across Egypt)",
-        "EXPRESS": "Direct Express",
-        "EXPRESS_DESC": "Immediate dispatch via our WhatsApp concierge",
+        "BOSTA_DESC": "Delivered in 2–5 business days across Egypt",
+        "EXPRESS": "Express Delivery",
+        "EXPRESS_DESC": "Fast delivery coordinated via WhatsApp",
         "EXPRESS_NOTE": "Direct Coordination",
-        "SELECT_CITY": "Select governorate"
+        "SELECT_CITY": "Select your governorate"
       },
-      "orderSummary": "Total Project Investment",
-      "subtotal": "Manufacturing Subtotal",
-      "delivery": "Logistics Fee",
-      "deliveryFree": "Complimentary",
-      "total": "Grand Total",
-      "placeOrder": "Confirm & Start Production",
-      "termsPrefix": "By initiating this order, you agree to our",
-      "termsLink": "Service Standards",
+      "orderSummary": "Order Summary",
+      "subtotal": "Subtotal",
+      "delivery": "Delivery",
+      "deliveryFree": "Free",
+      "total": "Total",
+      "placeOrder": "Place Order",
+      "termsPrefix": "By placing this order, you agree to our",
+      "termsLink": "Terms of Service",
       "termsAnd": "and",
-      "privacyLink": "IP Protection Policy",
-      "emptyCart": "Your production queue is empty",
-      "emptyCartDescription": "Please configure a part before attempting checkout",
-      "goToCart": "Return to Queue",
-      "errorEmptyCart": "No parts found in queue",
-      "errorRequiredFields": "Please complete all mandatory logistics fields",
-      "errorCreateOrder": "System error initiating production",
-      "errorGeneric": "A transmission error occurred. Please try again.",
-      "payskyNotice": "A secure payment window will open. Your card details are handled directly by PaySky and never stored on our servers.",
-      "payskyError": "Payment failed. Please try again or choose a different payment method.",
-      "payskyCanceled": "Payment was canceled.",
-      "payskyScriptError": "Payment gateway failed to load. Please refresh the page and try again.",
+      "privacyLink": "Privacy Policy",
+      "emptyCart": "Your cart is empty",
+      "emptyCartDescription": "Add parts from a quote before checking out",
+      "goToCart": "Back to Cart",
+      "errorEmptyCart": "No parts in your cart",
+      "errorRequiredFields": "Please fill in all required fields",
+      "errorCreateOrder": "Something went wrong placing your order",
+      "errorGeneric": "Something went wrong. Please try again.",
+      "payskyNotice": "A secure payment window will open. Your card details are handled directly by PaySky and never stored by us.",
+      "payskyError": "Payment failed. Please try again or choose a different method.",
+      "payskyCanceled": "Payment was cancelled.",
+      "payskyScriptError": "Payment gateway failed to load. Please refresh and try again.",
       "promoCodePlaceholder": "Have a promo code?",
       "applyPromo": "Apply",
       "promoDiscount": "{code} applied",
@@ -924,183 +968,183 @@
       "autoDiscountFirst": "{percent}% first-order discount applied"
     },
     "files": {
-      "title": "CAD Library",
-      "subtitle": "Secure storage for your professional 3D models",
-      "loading": "Retrieving secure files...",
-      "upload": "Add New Models",
-      "yourFiles": "Secured Files ({count})",
-      "noFiles": "No CAD models found.",
-      "noFilesDescription": "Upload your designs to get instant manufacturing quotes.",
-      "view": "Inspect",
-      "download": "Retrieve",
-      "delete": "Remove",
-      "confirmDelete": "Are you sure you want to permanently delete this model? This action is irreversible.",
-      "dragDrop": "Drag & Drop Your STL File",
-      "dropHere": "Release to Securely Upload",
-      "orBrowse": "or select files from your drive (STL)",
-      "maxSize": "File Limit: {size}MB per file",
-      "uploadCount": "Queue {count} file(s) for analysis",
-      "errorUnsupportedType": "Format {extension} is non-standard. Accepted formats: {accepted}",
-      "errorFileTooLarge": "File {fileName} exceeds our {maxSize}MB industrial upload limit.",
-      "errorUploadFailed": "Secure upload failed"
+      "title": "My Files",
+      "subtitle": "Your saved 3D models, ready to quote at any time",
+      "loading": "Loading your files...",
+      "upload": "Upload Files",
+      "yourFiles": "Your Files ({count})",
+      "noFiles": "No files yet.",
+      "noFilesDescription": "Upload your 3D models to get instant quotes anytime.",
+      "view": "View",
+      "download": "Download",
+      "delete": "Delete",
+      "confirmDelete": "Are you sure you want to delete this file? This cannot be undone.",
+      "dragDrop": "Drop your 3D file here",
+      "dropHere": "Release to Upload",
+      "orBrowse": "or choose from your computer (STL, OBJ, 3MF, GLB, STEP, G-Code)",
+      "maxSize": "Max size: {size}MB per file",
+      "uploadCount": "Upload {count} file(s)",
+      "errorUnsupportedType": "{extension} is not supported. Accepted: {accepted}",
+      "errorFileTooLarge": "{fileName} is too large. Max size: {maxSize}MB.",
+      "errorUploadFailed": "Upload failed"
     },
     "quoteActions": {
-      "addedToCart": "Part Queued",
-      "addToCart": "Add to Production Queue",
-      "goToCart": "View Queue"
+      "addedToCart": "Added to Cart",
+      "addToCart": "Add to Cart",
+      "goToCart": "View Cart"
     },
     "orderActions": {
-      "confirmMessage": "Are you sure you want to terminate this project? Manufacturing resources already allocated may not be refundable.",
-      "confirmYes": "Yes, Terminate Order",
-      "confirmNo": "No, Maintain Production",
-      "cancelOrder": "Request Termination",
-      "cancellationAvailable": "Termination window closes in {time}",
-      "cancelFailed": "Unable to cancel; production has already reached a critical stage.",
-      "errorGeneric": "A system error occurred. Please contact support."
+      "confirmMessage": "Are you sure you want to cancel this order? Parts already in production may not be refundable.",
+      "confirmYes": "Yes, Cancel Order",
+      "confirmNo": "No, Keep It",
+      "cancelOrder": "Cancel Order",
+      "cancellationAvailable": "You can cancel in {time}",
+      "cancelFailed": "Cannot cancel — production has already started.",
+      "errorGeneric": "Something went wrong. Please contact support."
     },
     "header": {
-      "searchPlaceholder": "Search projects, quotes, or CAD files...",
-      "userFallback": "Professional"
+      "searchPlaceholder": "Search orders, quotes, or files...",
+      "userFallback": "User"
     }
   },
   "emails": {
     "orderStatusUpdate": {
-      "subject": "Critical Update: Project {orderNumber} Status Change",
-      "heading": "Manufacturing Status Report",
-      "greeting": "Dear {name},",
-      "message": "Your project ({orderNumber}) has successfully cleared its latest milestone.",
-      "statusLabel": "Current Phase:",
-      "trackingLabel": "Logistics ID:",
-      "trackShipment": "Track Progress in Real-Time",
-      "viewOrder": "Review Technical Details",
-      "footer": "© {year} thecybernav Manufacturing Group. If you require technical consultation regarding this update, please reply to this secure email.",
+      "subject": "Update on Order {orderNumber}",
+      "heading": "Order Update",
+      "greeting": "Hi {name},",
+      "message": "Your order ({orderNumber}) has moved to the next step.",
+      "statusLabel": "Status:",
+      "trackingLabel": "Tracking ID:",
+      "trackShipment": "Track Your Order",
+      "viewOrder": "View Order Details",
+      "footer": "© {year} thecybernav. Questions? Just reply to this email.",
       "statuses": {
-        "PENDING": "Your project data has been received and is currently under engineering review.",
-        "CONFIRMED": "Project verified. Your designs have been cleared for manufacturing.",
-        "PROCESSING": "Technical setup complete. Machines are being calibrated for your specific materials.",
-        "PRINTING": "Production is currently active. Your parts are being manufactured to spec.",
-        "QUALITY_CHECK": "Manufacturing complete. Parts are undergoing our multi-point QA inspection.",
-        "SHIPPED": "Quality verified. Your parts have been securely packaged and dispatched.",
-        "DELIVERED": "Handover complete. We trust the parts meet your rigorous standards.",
-        "CANCELLED": "Production for this project has been terminated as requested."
+        "PENDING": "We have received your order and are reviewing it.",
+        "CONFIRMED": "Your order is confirmed and in production.",
+        "PROCESSING": "Your order is confirmed and in production.",
+        "PRINTING": "Your order is confirmed and in production.",
+        "QUALITY_CHECK": "Your order is confirmed and in production.",
+        "SHIPPED": "Your parts have been packed and are on their way.",
+        "DELIVERED": "Your order is complete. Hope it is exactly what you needed.",
+        "CANCELLED": "This order has been cancelled as requested."
       },
       "statusNames": {
-        "PENDING": "Awaiting Review",
+        "PENDING": "Order Received",
         "CONFIRMED": "Confirmed",
-        "PROCESSING": "In Preparation",
-        "PRINTING": "Actively Printing",
-        "QUALITY_CHECK": "In QA Inspection",
-        "SHIPPED": "Dispatched",
-        "DELIVERED": "Delivered",
-        "CANCELLED": "Terminated"
+        "PROCESSING": "Confirmed",
+        "PRINTING": "Confirmed",
+        "QUALITY_CHECK": "Confirmed",
+        "SHIPPED": "Shipped",
+        "DELIVERED": "Complete",
+        "CANCELLED": "Cancelled"
       }
     }
   },
   "privacy": {
-    "badge": "IP Protection & Privacy",
-    "title": "Industrial Privacy Protocol",
-    "subtitle": "How we safeguard your intellectual property and data",
-    "lastUpdated": "Last Revision: February 2026",
+    "badge": "Privacy",
+    "title": "Privacy Policy",
+    "subtitle": "How we protect your data and designs",
+    "lastUpdated": "Last updated: February 2026",
     "sections": [
       {
-        "title": "Data Commitment",
-        "body": "At thecybernav, we treat your 3D models as sensitive intellectual property. This protocol outlines our commitment to ensuring that your designs and personal data remain confidential and secure throughout the manufacturing lifecycle."
+        "title": "Our Commitment",
+        "body": "At thecybernav, your 3D models and personal data are treated with the highest level of care. This policy explains how we handle your information throughout the process — from quote to delivery."
       },
       {
-        "title": "Information Safeguarding",
-        "body": "We collect only the essential data required for industrial fulfillment: CAD files (STL, OBJ, etc.) for manufacturing; identity data for billing; and logistics details for delivery. All model data is used exclusively for quote generation and production verification."
+        "title": "What We Collect",
+        "body": "We only collect what we need: your 3D files for manufacturing, your name and email for your account, and your address for delivery. Nothing more."
       },
       {
-        "title": "Utilization of Data",
-        "body": "Your designs are processed solely to fulfill your specific orders. We do not use your proprietary geometry for machine learning, public marketing (without consent), or internal research. Our staff accesses your files only to ensure printability and quality."
+        "title": "How We Use It",
+        "body": "Your files are used only to fulfill your order. We do not use your designs for training AI, marketing, or any other purpose. Our team only accesses your files to ensure they print correctly."
       },
       {
-        "title": "Secure Infrastructure",
-        "body": "We utilize AWS S3 for military-grade file encryption and Resend for secure communication. Your files are stored in an encrypted state and access is restricted to our core engineering team."
+        "title": "How We Keep It Safe",
+        "body": "Files are stored with encryption on AWS S3. Access is limited to our core team. We use Resend for secure email communication."
       },
       {
-        "title": "Session Control",
-        "body": "We use essential cookies to maintain secure sessions and ensure your CAD library is accessible only to you. We do not use intrusive third-party tracking that compromises your privacy."
+        "title": "Cookies",
+        "body": "We use cookies only to keep you signed in and your library accessible. We do not use invasive third-party tracking."
       },
       {
-        "title": "Manufacturing Security",
-        "body": "Physical security at our Egyptian facility ensures that printed parts are only handled by authorized personnel. Post-production digital files are archived or purged according to your preference."
+        "title": "Physical Security",
+        "body": "Your printed parts are handled only by authorized staff. Files are archived or deleted after production, based on your preference."
       },
       {
-        "title": "IP Retention",
-        "body": "You maintain 100% ownership of your files. You may purge any model from our servers instantly via your dashboard. We retain transaction records solely for tax and legal compliance in Egypt."
+        "title": "Your Files, Your IP",
+        "body": "You own everything you upload. You can delete any file instantly from your dashboard. We keep transaction records only for legal and tax requirements in Egypt."
       },
       {
         "title": "Your Rights",
-        "body": "As a professional partner, you have the right to request a full audit of the data we hold, demand total data erasure, and receive a copy of your transaction history at any time."
+        "body": "You can request a full list of data we hold, ask us to delete everything, or get a copy of your order history at any time."
       },
       {
-        "title": "Age Eligibility",
-        "body": "Our professional manufacturing platform is strictly for users aged 16 and older. We do not intentionally process data from minors."
+        "title": "Age Requirement",
+        "body": "Our service is for users aged 16 and older. We do not knowingly collect data from minors."
       },
       {
-        "title": "Protocol Evolution",
-        "body": "We update these standards to align with evolving international data laws and Egyptian digital regulations. Continued use of our facility implies acceptance of the current protocol."
+        "title": "Policy Updates",
+        "body": "We update this policy when needed. Continued use of our service means you accept the current version."
       },
       {
-        "title": "Governance",
-        "body": "For all IP-related inquiries or security concerns, contact our Data Protection Officer at support@thecybernav.com."
+        "title": "Contact Us",
+        "body": "For any privacy questions, reach us at support@thecybernav.com."
       }
     ]
   },
   "terms": {
-    "badge": "Operational Standards",
+    "badge": "Terms of Service",
     "title": "Terms of Service",
-    "subtitle": "Governing our professional manufacturing relationship",
+    "subtitle": "How we work together",
     "lastUpdated": "Effective: February 2026",
     "sections": [
       {
-        "title": "Agreement of Service",
-        "body": "By engaging thecybernav for 3D printing services, you enter into a professional agreement governed by these operational standards. These terms ensure a high-precision, zero-friction experience for both parties."
+        "title": "Agreement",
+        "body": "By using thecybernav, you agree to these terms. They exist to make the experience smooth and fair for everyone."
       },
       {
-        "title": "Scope of Manufacturing",
-        "body": "Our platform provides instant algorithmic pricing and industrial FDM/Resin manufacturing. While we strive for absolute accuracy, the final output depends heavily on the quality of the provided STL/CAD file. We provide engineering support but do not take responsibility for inherent design flaws."
+        "title": "What We Do",
+        "body": "We provide instant quotes and 3D printing using FDM and resin machines. Print quality depends on the quality of your file. We do our best to catch issues early, but we are not responsible for design flaws."
       },
       {
-        "title": "Professional Registration",
-        "body": "Users must provide authentic identity data. We reserve the right to terminate accounts that provide fraudulent information or attempt to exploit our instant pricing algorithms."
+        "title": "Your Account",
+        "body": "Please provide accurate information when registering. We may suspend accounts that misuse our platform."
       },
       {
-        "title": "Pricing & Settlement",
-        "body": "All quotes are in EGP and are inclusive of manufacturing labor and materials. Quotes are valid for the timeframe stated in your dashboard. We accept Instapay, Vodafone Cash, and Cash on Delivery. Production begins only after payment verification (where applicable)."
+        "title": "Pricing and Payment",
+        "body": "All prices are in EGP and include material and labor. Quotes are valid for the period shown in your dashboard. We accept InstaPay, Vodafone Cash, and Cash on Delivery. Production starts after payment is confirmed."
       },
       {
-        "title": "Intellectual Property Warranty",
-        "body": "You warrant that you own or have the license to all models uploaded. thecybernav acts purely as a manufacturing service provider and does not claim any rights to your designs. We reserve the right to refuse orders that clearly violate trademark or patent laws."
+        "title": "Your Files",
+        "body": "You confirm that you own or have the right to print everything you upload. We do not claim any ownership of your designs. We may decline orders that appear to violate trademarks or patents."
       },
       {
-        "title": "Logistics & Risk",
-        "body": "Delivery is handled via professional Egyptian couriers (Wassalha or similar). Risk of loss passes to the client upon delivery. We provide impact-resistant packaging to minimize the risk of damage during transit."
+        "title": "Delivery",
+        "body": "We ship through local couriers (Wassalha or similar). Risk of damage passes to you upon delivery. We use protective packaging to minimize transit damage."
       },
       {
-        "title": "Quality Guarantee & Refunds",
-        "body": "If a part fails to meet our stated tolerances or material specs, we will provide a free reprint. Refund requests for custom-manufactured parts must be made within 7 days and are subject to engineering review of the model versus the print."
+        "title": "Quality Guarantee",
+        "body": "If a part does not meet our stated tolerances, we reprint it for free. Refund requests must be made within 7 days and are reviewed by our team."
       },
       {
         "title": "Prohibited Items",
-        "body": "We strictly prohibit the manufacturing of weapons, controlled substances paraphernalia, or any item illegal under the laws of the Arab Republic of Egypt. Violations will result in immediate account termination."
+        "body": "We do not print weapons, illegal items, or anything that violates the laws of Egypt. Violations result in immediate account termination."
       },
       {
-        "title": "Liability Constraints",
-        "body": "Our liability is strictly limited to the cost of the order placed. thecybernav is not liable for indirect damages or project delays caused by design failure or third-party logistics."
+        "title": "Our Liability",
+        "body": "Our liability is limited to the cost of your order. We are not responsible for indirect losses or delays caused by third-party couriers."
       },
       {
         "title": "Jurisdiction",
-        "body": "These terms are governed by Egyptian Law. Any disputes shall be settled exclusively in the courts of Cairo, Egypt."
+        "body": "These terms are governed by Egyptian law. Any disputes are handled in Cairo courts."
       },
       {
-        "title": "Updates to Standards",
-        "body": "We refine our terms as our technology and capabilities expand. Registered clients will be notified of material changes via their primary email."
+        "title": "Updates",
+        "body": "We may update these terms as we grow. Registered users will be notified of major changes by email."
       },
       {
-        "title": "Consultation",
-        "body": "For clarification on these terms, please reach out to our legal and operations team at support@thecybernav.com."
+        "title": "Questions",
+        "body": "Reach us at support@thecybernav.com with any questions about these terms."
       }
     ]
   },
@@ -1136,126 +1180,126 @@
     "aswan": "Aswan"
   },
   "faq": {
-    "badge": "Help Center",
+    "badge": "FAQ",
     "title": "Frequently Asked Questions",
-    "subtitle": "Everything you need to know about our 3D printing service in Egypt.",
+    "subtitle": "Everything you need to know about 3D printing with us.",
     "categories": {
       "all": "All",
       "general": "General",
-      "pricing": "Quoting & Pricing",
+      "pricing": "Pricing",
       "materials": "Materials",
-      "files": "File Preparation",
-      "orders": "Orders & Delivery",
-      "b2b": "B2B & Volume"
+      "files": "Files",
+      "orders": "Orders",
+      "b2b": "Business"
     },
     "items": [
       {
         "question": "What is thecybernav?",
-        "answer": "thecybernav is Egypt's premier industrial 3D printing service. We offer fully automated instant quotes, FDM printing with engineering-grade materials, and fast delivery nationwide.",
+        "answer": "thecybernav is Egypt's 3D printing service. Upload your file, get an instant price, and receive your part delivered anywhere in Egypt.",
         "category": "general"
       },
       {
         "question": "Do I need an account to get a quote?",
-        "answer": "No. Your first quote is completely free and requires no registration. Create a free account to save quotes, track orders, and access your personal CAD file library.",
+        "answer": "No. Your first quote is free and needs no account. Create a free account to save quotes, track orders, and store your files.",
         "category": "general"
       },
       {
-        "question": "Where are you based and do you deliver across Egypt?",
-        "answer": "We are based in New Cairo, Cairo. We deliver to all Egyptian governorates via Wassalha courier, and offer express direct shipping for urgent projects via WhatsApp coordination.",
+        "question": "Where are you based? Do you deliver across Egypt?",
+        "answer": "We are based in New Cairo. We deliver to all governorates via Wassalha courier, with express delivery available for urgent orders.",
         "category": "general"
       },
       {
-        "question": "How fast is the turnaround time?",
-        "answer": "Most orders are produced and dispatched within 24–48 hours of payment confirmation. Larger or more complex projects may take longer — we always communicate the timeline clearly before production starts.",
+        "question": "How fast do you deliver?",
+        "answer": "Most orders are printed and shipped within 24–48 hours of payment. Larger or more complex parts may take a little longer — we always let you know.",
         "category": "general"
       },
       {
         "question": "How is the price calculated?",
-        "answer": "Our algorithm analyzes your uploaded 3D model and calculates material usage, support material, machine time, and labor. The price shown is the final price — fixed and transparent with no hidden fees.",
+        "answer": "We analyze your 3D model and calculate material, machine time, and labor. The price shown is final — no hidden fees.",
         "category": "pricing"
       },
       {
-        "question": "Is the instant quote price guaranteed?",
-        "answer": "Yes. The price you see in the quote tool is the price you pay. Unless you change material, infill, or layer height settings, the quote is locked in.",
+        "question": "Is the quote price guaranteed?",
+        "answer": "Yes. The price you see is the price you pay, as long as you do not change the settings.",
         "category": "pricing"
       },
       {
-        "question": "What payment methods do you accept?",
-        "answer": "We accept Cash on Delivery (COD), Vodafone Cash mobile wallet, and InstaPay bank transfer. All prices are in Egyptian Pounds (EGP).",
+        "question": "How do I pay?",
+        "answer": "We accept Cash on Delivery, Vodafone Cash, and InstaPay. All prices are in Egyptian Pounds (EGP).",
         "category": "pricing"
       },
       {
         "question": "Do you offer discounts for large orders?",
-        "answer": "Yes. Volume discounts are available for orders above a certain quantity. Contact us directly or use the contact form for a custom B2B quotation.",
+        "answer": "Yes. Contact us for bulk pricing or use the contact form for a custom quote.",
         "category": "pricing"
       },
       {
-        "question": "Which materials do you offer?",
-        "answer": "We offer PLA+ (ideal for detailed prototypes), ABS (heat-resistant and impact-tough), PETG (chemical-resistant mechanical parts), and PETG-CF (carbon fiber-reinforced for maximum stiffness and rigidity).",
+        "question": "What materials do you offer?",
+        "answer": "We offer PLA+ (great for prototypes), ABS (heat and impact resistant), PETG (strong and flexible), and PETG-CF (carbon fiber reinforced for maximum stiffness).",
         "category": "materials"
       },
       {
         "question": "Which material should I choose?",
-        "answer": "Use PLA+ for prototypes and presentation models. Use ABS for parts that need heat resistance or post-processing. Use PETG for functional mechanical parts. Use PETG-CF for industrial load-bearing applications. Our engineering team can advise you.",
+        "answer": "PLA+ for prototypes and models. ABS for heat-exposed parts. PETG for functional mechanical parts. PETG-CF for heavy-duty applications. Not sure? Our team can help.",
         "category": "materials"
       },
       {
         "question": "Can you print in multiple colors?",
-        "answer": "Yes. We offer a range of colors per material. Select your preferred color in the quote tool. Note that PETG-CF is only available in black due to its carbon fiber composition.",
+        "answer": "Yes. We offer a range of colors for most materials. Note that PETG-CF is only available in black.",
         "category": "materials"
       },
       {
         "question": "Which file formats do you accept?",
-        "answer": "Our instant quote engine accepts STL files. We also accept OBJ, 3MF, and STEP files via manual review. STL is the most common format and is supported by all major CAD tools.",
+        "answer": "We accept STL, OBJ, 3MF, GLB, STEP/STP, and G-Code — all quoted automatically. IGES and FBX need to be converted first.",
         "category": "files"
       },
       {
-        "question": "How should I prepare my STL file?",
-        "answer": "Ensure your model is watertight (no open shells), export at medium or high resolution, scale it in millimeters, and remove any internal geometry that cannot be printed. Our guide page explains the full process.",
+        "question": "How do I prepare my file?",
+        "answer": "Make sure your model is watertight, exported at a good resolution, and scaled in millimeters. Our guide explains the full process.",
         "category": "files"
       },
       {
         "question": "What is the maximum print size?",
-        "answer": "Our standard build volume is 256×256×256 mm. For larger parts, we can split the model and print in sections. Contact us to discuss the best approach for oversized parts.",
+        "answer": "Our build volume is 256×256×256mm. For larger parts, we can split and assemble them. Contact us to discuss.",
         "category": "files"
       },
       {
         "question": "How do I track my order?",
-        "answer": "Log in to your dashboard to see real-time order status — from production through QA inspection to dispatch. You will also receive email updates at each milestone.",
+        "answer": "Log into your dashboard for real-time updates — from printing to quality check to shipping. You will also get emails at each step.",
         "category": "orders"
       },
       {
-        "question": "Can I cancel an order after placing it?",
-        "answer": "Yes, but only within a short window after placing the order (before production begins). Once your parts enter the print queue, cancellation may not be possible. Check your order detail page for the cancellation option.",
+        "question": "Can I cancel an order?",
+        "answer": "Yes, but only before production starts. Check your order page for the cancel option.",
         "category": "orders"
       },
       {
-        "question": "What happens if a part is defective?",
-        "answer": "If any part fails to meet our stated tolerances or material specifications, we reprint it at no charge. Our quality guarantee is absolute — if it is not right, we make it right.",
+        "question": "What if a part is defective?",
+        "answer": "If any part does not meet our tolerances, we reprint it at no cost. That is our quality guarantee.",
         "category": "orders"
       },
       {
-        "question": "Do you offer B2B or volume production services?",
-        "answer": "Yes. We provide batch production, dedicated machine allocation, and staged delivery schedules for businesses. Contact us for a custom B2B agreement and volume pricing.",
+        "question": "Do you offer business or bulk production?",
+        "answer": "Yes. We handle batch production with volume discounts, dedicated machines, and delivery schedules. Contact us for details.",
         "category": "b2b"
       }
     ],
     "cta": {
       "title": "Still Have Questions?",
-      "description": "Our engineering team is available to answer any questions about your specific project.",
+      "description": "Our team is happy to help with anything about your project.",
       "button": "Contact Us"
     }
   },
   "materials": {
-    "badge": "Material Guide",
+    "badge": "Materials",
     "title": "3D Printing Materials",
-    "subtitle": "Understanding each material helps you make the right choice for your application. Compare properties, use cases, and limitations.",
+    "subtitle": "Find the right material for your project. Compare properties and pick the best fit.",
     "comparison": {
-      "title": "Material Comparison",
+      "title": "Compare Materials",
       "subtitle": "Side-by-side properties for all four FDM materials.",
       "property": "Property",
       "printTemp": "Print Temp",
-      "heatResistance": "Heat Deflection",
+      "heatResistance": "Heat Resistance",
       "strength": "Tensile Strength",
       "shrinkage": "Shrinkage",
       "finish": "Surface Finish",
@@ -1264,8 +1308,8 @@
     "items": [
       {
         "name": "PLA+",
-        "tagline": "Enhanced PLA for superior finish and rigidity",
-        "description": "PLA+ (enhanced polylactic acid) is derived from renewable resources and is the easiest material to print. It produces excellent surface quality and dimensional accuracy, making it the top choice for detailed prototypes and presentation models.",
+        "tagline": "Great finish and precise detail",
+        "description": "PLA+ is the easiest material to print and gives excellent surface quality. Perfect for prototypes, display models, and anything where appearance matters.",
         "printTemp": "200–220°C",
         "heatResistance": "~60°C",
         "strength": "~60 MPa",
@@ -1275,20 +1319,20 @@
         "useCases": [
           "Detailed prototypes",
           "Scale models",
-          "Consumer product mockups",
-          "Exhibition parts",
+          "Product mockups",
+          "Display pieces",
           "Low-stress assemblies"
         ],
         "limitations": [
-          "Not suitable for high-temperature environments",
-          "Lower impact resistance than ABS"
+          "Not suitable for hot environments",
+          "Less impact-resistant than ABS"
         ],
         "color": "#E8E8E8"
       },
       {
         "name": "ABS",
-        "tagline": "Industrial-standard for heat resistance and toughness",
-        "description": "ABS (acrylonitrile butadiene styrene) is the material used in LEGO bricks and automotive dashboards. It offers superior heat resistance and can be acetone-smoothed to near-injection-mold surface quality. Requires an enclosed print environment.",
+        "tagline": "Heat-resistant and tough",
+        "description": "ABS is used in car dashboards and LEGO bricks. It handles heat and impact well, and can be smoothed with acetone for a clean finish.",
         "printTemp": "230–250°C",
         "heatResistance": "~98°C",
         "strength": "~40 MPa",
@@ -1296,22 +1340,22 @@
         "finish": "Good",
         "difficulty": "Moderate",
         "useCases": [
-          "Electronic enclosures",
-          "Automotive components",
+          "Electronics housings",
+          "Automotive parts",
           "Heat-exposed parts",
-          "Parts requiring acetone smoothing",
-          "Impact-resistant housings"
+          "Parts needing acetone smoothing",
+          "Tough functional parts"
         ],
         "limitations": [
-          "Requires enclosed printer to prevent warping",
-          "Emits fumes — requires ventilation"
+          "Needs an enclosed printer to avoid warping",
+          "Emits fumes — print with ventilation"
         ],
         "color": "#C0C0C0"
       },
       {
         "name": "PETG",
-        "tagline": "Professional structural balance — easy to print",
-        "description": "PETG (polyethylene terephthalate glycol) combines the ease of PLA+ with the toughness and chemical resistance of ABS. It is the go-to material for functional mechanical parts that must survive daily use, humidity, or mild chemical exposure.",
+        "tagline": "Strong, flexible, and easy to print",
+        "description": "PETG combines the ease of PLA+ with the toughness of ABS. Great for functional mechanical parts that need to handle daily use, moisture, or mild chemicals.",
         "printTemp": "230–245°C",
         "heatResistance": "~80°C",
         "strength": "~50 MPa",
@@ -1326,15 +1370,15 @@
           "Chemical-resistant parts"
         ],
         "limitations": [
-          "Slight stringing if print settings are not optimized",
+          "May string slightly if settings are off",
           "Softer surface than ABS"
         ],
         "color": "#909090"
       },
       {
         "name": "PETG-CF",
-        "tagline": "Carbon fiber-reinforced for maximum rigidity",
-        "description": "PETG-CF (carbon fiber reinforced PETG) is our premium engineering material. Chopped carbon fibers increase stiffness by 2–3× compared to standard PETG while reducing weight. Delivers a professional matte-black finish with zero warping, even on large parts.",
+        "tagline": "Carbon fiber reinforced, maximum strength",
+        "description": "PETG-CF is our strongest material. Carbon fiber makes it 2–3× stiffer than regular PETG with less weight. It prints flat with no warping and has a premium matte-black finish.",
         "printTemp": "240–260°C",
         "heatResistance": "~85°C",
         "strength": "~70 MPa",
@@ -1343,7 +1387,7 @@
         "difficulty": "Moderate",
         "useCases": [
           "Drone frames",
-          "Robotics components",
+          "Robotics parts",
           "Structural brackets",
           "Jigs and fixtures",
           "Load-bearing parts"
@@ -1357,23 +1401,23 @@
     ],
     "designGuidelines": {
       "title": "Design Guidelines",
-      "subtitle": "Follow these principles to get the best results from our FDM printing service.",
+      "subtitle": "Follow these tips to get the best results from your print.",
       "items": [
         {
           "title": "Wall Thickness",
-          "description": "Minimum recommended wall thickness is 1.2mm (3 perimeters at 0.4mm nozzle). Thinner walls may print but can be structurally weak."
+          "description": "Keep walls at least 1.2mm thick (3 perimeters at 0.4mm nozzle). Thinner walls may print but can be fragile."
         },
         {
           "title": "Overhangs",
-          "description": "Overhangs beyond 45° require support structures. Design parts with self-supporting angles where possible to reduce support material costs."
+          "description": "Overhangs beyond 45° need supports. Design parts with self-supporting angles where possible to save on support material costs."
         },
         {
           "title": "Holes and Tolerances",
-          "description": "For holes that will receive bolts or press-fit inserts, design 0.2–0.3mm oversized to account for FDM shrinkage. Vertical holes print more accurately than horizontal ones."
+          "description": "For bolt holes or press-fit inserts, design 0.2–0.3mm larger to account for shrinkage. Vertical holes print more accurately than horizontal ones."
         },
         {
           "title": "Layer Orientation",
-          "description": "FDM parts are strongest when the load is applied perpendicular to layer lines. Consider the print orientation when designing for structural strength."
+          "description": "Parts are strongest when load is applied perpendicular to layer lines. Think about how the part will be printed when designing for strength."
         }
       ]
     },
@@ -1386,43 +1430,43 @@
     },
     "cta": {
       "title": "Ready to Order?",
-      "description": "Upload your 3D model now and get an instant price for your chosen material.",
-      "button": "Get Instant Quote"
+      "description": "Upload your 3D model and get an instant price for your chosen material.",
+      "button": "Get a Quote"
     }
   },
   "howItWorks": {
     "badge": "The Process",
     "title": "How It Works",
-    "subtitle": "From 3D model file to finished physical part — our process is fast, transparent, and fully automated.",
+    "subtitle": "From 3D file to finished part — fast, simple, and fully transparent.",
     "steps": [
       {
         "number": "01",
         "title": "Prepare Your File",
-        "description": "Export your 3D model as an STL file from any CAD tool. Ensure the model is watertight, scaled in millimeters, and free of internal geometry errors. We also accept OBJ, 3MF, and STEP.",
+        "description": "Export your 3D model as an STL from any CAD tool. Make sure it is watertight, scaled in millimeters, and free of errors. We also accept OBJ, 3MF, and STEP.",
         "details": [
-          "Supported formats: STL, OBJ, 3MF, STEP",
-          "Scale: millimeters",
-          "Recommended: medium or high resolution export",
-          "Max size: 256×256×256 mm"
+          "Supported formats: STL, OBJ, 3MF, GLB, STEP/STP, G-Code",
+          "Scale in millimeters",
+          "Export at medium or high resolution",
+          "Max size: 256×256×256mm"
         ]
       },
       {
         "number": "02",
-        "title": "Upload & Analyze",
-        "description": "Drag and drop your file onto our quote engine. Our automated system instantly analyzes geometry, calculates volume, detects printability issues, and generates a price — no waiting, no emails.",
+        "title": "Upload and Get a Price",
+        "description": "Drag and drop your file. Our system reads it instantly, checks for issues, and gives you a real price — no waiting, no emails.",
         "details": [
-          "Analysis completes in seconds",
-          "Detects non-manifold geometry",
+          "Price ready in seconds",
+          "Checks for geometry issues",
           "Calculates exact material volume",
-          "No account required for first quote"
+          "No account needed for your first quote"
         ]
       },
       {
         "number": "03",
-        "title": "Configure Specifications",
-        "description": "Select your material (PLA+, ABS, PETG, PETG-CF), infill density, layer height, and color. Each change instantly recalculates the price. The quote is fixed — no hidden costs at checkout.",
+        "title": "Choose Your Settings",
+        "description": "Pick your material, strength, layer detail, and color. Every change updates the price instantly. The quote is fixed — no surprises at checkout.",
         "details": [
-          "4 engineering materials available",
+          "4 materials available",
           "Infill: 15% to 100%",
           "Layer height: 0.1mm to 0.3mm",
           "Multiple colors per material"
@@ -1431,33 +1475,33 @@
       {
         "number": "04",
         "title": "Place Your Order",
-        "description": "Add the item to your cart, provide delivery details, and choose your payment method. We accept Cash on Delivery, Vodafone Cash, and InstaPay. No registration required for checkout.",
+        "description": "Add to cart, enter your delivery details, and choose how to pay. We accept Cash on Delivery, Vodafone Cash, and InstaPay.",
         "details": [
-          "Cash on Delivery (COD)",
+          "Cash on Delivery",
           "Vodafone Cash",
           "InstaPay",
-          "Nationwide delivery via Wassalha"
+          "Delivery anywhere in Egypt"
         ]
       },
       {
         "number": "05",
-        "title": "Production & Delivery",
-        "description": "Your order enters our manufacturing queue immediately after payment confirmation. We print, inspect, and dispatch most orders within 24–48 hours. Track your order status in real-time via your dashboard.",
+        "title": "We Print and Ship",
+        "description": "Your order goes into production right after payment. We print, check every part, and ship. Most orders are on their way within 24–48 hours.",
         "details": [
           "Production starts within hours",
-          "Multi-point QA inspection",
-          "Impact-resistant packaging",
-          "Real-time order tracking"
+          "Quality check on every part",
+          "Protective packaging",
+          "Track your order in real time"
         ]
       }
     ],
     "fileFormats": {
       "title": "Supported File Formats",
-      "subtitle": "Our engine works best with STL, but we support the most common 3D file formats.",
+      "subtitle": "We fully support STL, OBJ, 3MF, GLB, STEP/STP, and G-Code — all priced instantly.",
       "items": [
         {
           "format": "STL",
-          "description": "The standard format for 3D printing. Exported by all CAD tools. Recommended for instant quoting."
+          "description": "The standard for 3D printing. Works with all CAD tools. Best choice for instant quoting."
         },
         {
           "format": "OBJ",
@@ -1465,42 +1509,50 @@
         },
         {
           "format": "3MF",
-          "description": "Modern 3D Manufacturing Format — supports full print settings metadata."
+          "description": "Modern 3D Manufacturing Format — supports full print settings."
         },
         {
-          "format": "STEP",
-          "description": "CAD exchange format. For assemblies and precise engineering models."
+          "format": "GLB",
+          "description": "Binary GLTF format — great for web-optimized and multi-part models."
+        },
+        {
+          "format": "STEP / STP",
+          "description": "Standard CAD exchange format — fully supported for assemblies and precise engineering models."
+        },
+        {
+          "format": "G-Code",
+          "description": "Pre-sliced print files — upload your G-code for a direct cost estimate without re-slicing."
         }
       ]
     },
     "infillGuide": {
-      "title": "Infill Density Guide",
-      "subtitle": "Choose the right infill for your application.",
+      "title": "Infill Guide",
+      "subtitle": "Choose the right infill for your part.",
       "items": [
         {
           "value": "15%",
-          "label": "Lightweight",
-          "description": "Decorative parts, non-structural models"
+          "label": "Light",
+          "description": "Decorative parts and display models"
         },
         {
           "value": "25%",
           "label": "Standard",
-          "description": "General purpose parts, low-stress use"
+          "description": "General use, low-stress parts"
         },
         {
           "value": "50%",
-          "label": "Structural",
-          "description": "Mechanical parts, moderate load"
+          "label": "Strong",
+          "description": "Mechanical parts with moderate load"
         },
         {
           "value": "75%",
-          "label": "Heavy-Duty",
-          "description": "High-stress structural components"
+          "label": "Heavy Duty",
+          "description": "High-stress structural parts"
         },
         {
           "value": "100%",
           "label": "Solid",
-          "description": "Maximum strength, tooling, load-bearing"
+          "description": "Maximum strength for tooling and load-bearing"
         }
       ]
     },
@@ -1513,86 +1565,86 @@
         },
         {
           "question": "How accurate is the instant price?",
-          "answer": "The price shown is the final price. Our algorithm calculates exact material usage and machine time. It does not change at checkout."
+          "answer": "The price shown is the final price. We calculate exact material and machine time. It does not change at checkout."
         },
         {
           "question": "What if my file has errors?",
-          "answer": "Our system flags non-manifold geometry. For files with complex issues, our engineering team reviews them manually and contacts you."
+          "answer": "Our system flags geometry issues automatically. For complex problems, our team reviews the file and reaches out to you."
         }
       ]
     },
     "cta": {
-      "title": "Start Your First Quote",
-      "description": "Upload your STL and get a fixed price in seconds. No account required.",
-      "button": "Get Instant Quote"
+      "title": "Ready? Start Your First Quote",
+      "description": "Upload your file and get a fixed price in seconds. No account required.",
+      "button": "Get a Quote"
     }
   },
   "blog": {
-    "badge": "Knowledge Base",
-    "title": "3D Printing Insights",
-    "subtitle": "Technical guides, material comparisons, and industry insights from the thecybernav engineering team.",
+    "badge": "Guides & Insights",
+    "title": "3D Printing Guides",
+    "subtitle": "Material comparisons, design tips, and practical guides from the thecybernav team.",
     "readMore": "Read Article",
     "readTime": "{minutes} min read",
     "backToBlog": "Back to Blog",
     "cta": {
-      "title": "Ready to Apply This Knowledge?",
-      "description": "Upload your 3D model and get an instant quote based on the material and settings you have learned about.",
-      "button": "Get Instant Quote",
+      "title": "Ready to Put It Into Practice?",
+      "description": "Upload your 3D model and get an instant quote based on what you have just learned.",
+      "button": "Get a Quote",
       "materialsGuide": "View Materials Guide"
     }
   },
   "seo": {
     "home": {
       "title": "thecybernav | Instant 3D Printing Quotes in Egypt",
-      "description": "Upload your STL file and get an instant 3D printing quote. Industrial-grade FDM printing with fast delivery across Egypt. Free first quote — no account required."
+      "description": "Upload your STL file and get an instant 3D printing quote. Professional FDM printing with fast delivery across Egypt. Free first quote — no account required."
     },
     "quote": {
       "title": "Instant 3D Printing Quote | thecybernav",
-      "description": "Get an automated price for your 3D model in seconds. Upload STL, choose material, infill & finish, and order. FDM printing starting same-day in Egypt."
+      "description": "Get a price for your 3D model in seconds. Upload your file, choose your material and settings, and order. FDM printing starting same-day in Egypt."
     },
     "about": {
-      "title": "Our Standard | thecybernav",
-      "description": "thecybernav is Egypt's premier industrial 3D printing partner. Precision manufacturing, zero-risk quality guarantees, and fast turnaround on every order."
+      "title": "About Us | thecybernav",
+      "description": "thecybernav is Egypt's trusted 3D printing service. Fast quotes, guaranteed quality, and delivery anywhere in Egypt."
     },
     "services": {
-      "title": "3D Printing Capabilities | thecybernav",
-      "description": "FDM and resin 3D printing, post-processing, custom 3D modeling, and volume production. Industrial-grade manufacturing services across Egypt."
+      "title": "3D Printing Services | thecybernav",
+      "description": "FDM and resin 3D printing, finishing, custom CAD design, and batch production. Professional 3D printing services across Egypt."
     },
     "contact": {
       "title": "Contact Us | thecybernav",
-      "description": "Reach the thecybernav team for technical support, custom project quotes, or partnership inquiries. Based in New Cairo, Cairo, Egypt."
+      "description": "Talk to the thecybernav team for support, custom project quotes, or partnerships. Based in New Cairo, Cairo, Egypt."
     },
     "signin": {
       "title": "Sign In | thecybernav",
-      "description": "Sign in to your thecybernav account to manage your 3D printing orders, saved quotes, and CAD file library."
+      "description": "Sign in to your thecybernav account to manage your orders, saved quotes, and files."
     },
     "signup": {
       "title": "Create Account | thecybernav",
-      "description": "Join thecybernav for unlimited 3D printing quotes, full order tracking, and a personal CAD file library. Free to register."
+      "description": "Join thecybernav for unlimited quotes, order tracking, and a personal file library. Free to register."
     },
     "privacy": {
       "title": "Privacy Policy | thecybernav",
-      "description": "Read how thecybernav collects, uses, and protects your personal data in compliance with Egyptian data protection standards."
+      "description": "Read how thecybernav collects, uses, and protects your personal data."
     },
     "terms": {
       "title": "Terms of Service | thecybernav",
-      "description": "Read thecybernav's terms and conditions for using our 3D printing services, ordering, manufacturing, and delivery in Egypt."
+      "description": "Read thecybernav's terms for using our 3D printing services, ordering, and delivery in Egypt."
     },
     "faq": {
       "title": "FAQ — 3D Printing Questions Answered | thecybernav",
-      "description": "Find answers to the most common questions about 3D printing in Egypt — materials, pricing, file formats, delivery, and more."
+      "description": "Answers to the most common questions about 3D printing in Egypt — materials, pricing, file formats, delivery, and more."
     },
     "materials": {
-      "title": "3D Printing Materials Guide — PLA+, ABS, PETG, PETG-CF | thecybernav",
-      "description": "Complete guide to FDM 3D printing materials available in Egypt. Compare PLA+, ABS, PETG, and PETG-CF for your application."
+      "title": "3D Printing Materials — PLA+, ABS, PETG, PETG-CF | thecybernav",
+      "description": "Complete guide to FDM 3D printing materials in Egypt. Compare PLA+, ABS, PETG, and PETG-CF for your project."
     },
     "howItWorks": {
-      "title": "How It Works — Instant 3D Printing Quotes in Egypt | thecybernav",
-      "description": "Learn how to get an instant 3D printing quote in Egypt. Upload your STL, configure settings, and order in minutes."
+      "title": "How It Works — Instant 3D Printing in Egypt | thecybernav",
+      "description": "See how to get an instant 3D printing quote in Egypt. Upload your file, pick your settings, and order in minutes."
     },
     "blog": {
       "title": "3D Printing Blog & Guides | thecybernav",
-      "description": "Technical guides, material comparisons, and industry insights about 3D printing in Egypt from the thecybernav engineering team."
+      "description": "Practical guides, material comparisons, and tips about 3D printing in Egypt from the thecybernav team."
     },
     "portal": {
       "dashboard": {

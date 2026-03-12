@@ -165,7 +165,7 @@ export async function POST(request: NextRequest) {
         totalAmount,
         currency: "EGP",
         paymentMethod,
-        paymentStatus: paymentMethod === "PAYSKY" ? "PAID" : "PENDING",
+        paymentStatus: (paymentMethod === "PAYSKY" || (paymentRef && (paymentMethod === "VODAFONE_CASH" || paymentMethod === "INSTAPAY"))) ? "PAID" : "PENDING",
         paymentRef: paymentRef || null,
         deliveryMethod,
         deliveryFee,
@@ -212,7 +212,9 @@ export async function POST(request: NextRequest) {
     }
 
     // Send confirmation/invoice email to customer (non-blocking)
-    const emailPromise = paymentMethod === "PAYSKY"
+    // VODAFONE_CASH and INSTAPAY also go through PaySky when paymentRef is present
+    const isPayskyPayment = paymentMethod === "PAYSKY" || (!!paymentRef && (paymentMethod === "VODAFONE_CASH" || paymentMethod === "INSTAPAY"));
+    const emailPromise = isPayskyPayment
       ? sendCardInvoice(order.user.email, {
           customerName: order.user.name || "Customer",
           customerEmail: order.user.email,

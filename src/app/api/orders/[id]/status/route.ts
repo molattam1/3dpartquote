@@ -9,9 +9,6 @@ import { OrderStatus } from "@prisma/client";
 const ORDER_STATUSES: OrderStatus[] = [
   "PENDING",
   "CONFIRMED",
-  "PROCESSING",
-  "PRINTING",
-  "QUALITY_CHECK",
   "SHIPPED",
   "DELIVERED",
   "CANCELLED",

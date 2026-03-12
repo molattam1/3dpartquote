@@ -5,8 +5,8 @@ export function getOrderStatusVariant(status: string): BadgeVariant {
     case "DELIVERED":
       return "success";
     case "PENDING":
-    case "CONFIRMED":
       return "info";
+    case "CONFIRMED":
     case "PROCESSING":
     case "PRINTING":
     case "QUALITY_CHECK":

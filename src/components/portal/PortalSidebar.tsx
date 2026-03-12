@@ -18,18 +18,16 @@ import { useLocale, useTranslations } from "next-intl";
 import { useCart } from "@/components/providers/CartProvider";
 import { trackLogout } from "@/lib/analytics";
 import { motion } from "framer-motion";
+import { useState, useEffect } from "react";
 
-const navItems = [
+type BadgeType = "cart" | "orders" | "quotes" | "files" | undefined;
+
+const navItems: { href: string; labelKey: string; icon: React.ElementType; badgeType?: BadgeType }[] = [
   { href: "/portal/dashboard", labelKey: "dashboard", icon: LayoutDashboard },
-  {
-    href: "/portal/cart",
-    labelKey: "cart",
-    icon: ShoppingBag,
-    showBadge: true,
-  },
-  { href: "/portal/orders", labelKey: "orders", icon: ShoppingCart },
-  { href: "/portal/quotes", labelKey: "quotes", icon: FileText },
-  { href: "/portal/files", labelKey: "files", icon: FolderOpen },
+  { href: "/portal/cart", labelKey: "cart", icon: ShoppingBag, badgeType: "cart" },
+  { href: "/portal/orders", labelKey: "orders", icon: ShoppingCart, badgeType: "orders" },
+  { href: "/portal/quotes", labelKey: "quotes", icon: FileText, badgeType: "quotes" },
+  { href: "/portal/files", labelKey: "files", icon: FolderOpen, badgeType: "files" },
   { href: "/portal/profile", labelKey: "profile", icon: User },
 ];
 
@@ -45,11 +43,30 @@ export function PortalSidebar({ expanded, onToggle }: PortalSidebarProps) {
   const { totalItems } = useCart();
   const isRTL = locale === "ar";
 
+  const [counts, setCounts] = useState({ quotes: 0, files: 0, orders: 0 });
+
+  useEffect(() => {
+    fetch("/api/portal/sidebar-counts")
+      .then((r) => r.json())
+      .then((data) => {
+        if (data.counts) setCounts(data.counts);
+      })
+      .catch(() => {});
+  }, []);
+
   const isActive = (href: string) => {
     const pathWithoutLocale = pathname.replace(/^\/[a-z]{2}/, "");
     return (
       pathWithoutLocale === href || pathWithoutLocale.startsWith(`${href}/`)
     );
+  };
+
+  const getBadgeCount = (badgeType: BadgeType): number => {
+    if (badgeType === "cart") return totalItems;
+    if (badgeType === "orders") return counts.orders;
+    if (badgeType === "quotes") return counts.quotes;
+    if (badgeType === "files") return counts.files;
+    return 0;
   };
 
   const handleSignOut = async () => {
@@ -113,11 +130,12 @@ export function PortalSidebar({ expanded, onToggle }: PortalSidebarProps) {
       </div>
 
       {/* Navigation */}
-      <nav className="flex-1 px-2.5 py-3 space-y-0.5 overflow-y-auto scrollbar-none">
+      <nav className="flex-1 px-2.5 py-3 space-y-0.5">
         {navItems.map((item) => {
           const Icon = item.icon;
           const active = isActive(item.href);
-          const showBadge = item.showBadge && totalItems > 0;
+          const badgeCount = getBadgeCount(item.badgeType);
+          const showBadge = badgeCount > 0;
 
           return (
             <LocaleLink
@@ -143,9 +161,19 @@ export function PortalSidebar({ expanded, onToggle }: PortalSidebarProps) {
                 />
               )}
 
-              <Icon
-                className={`w-[18px] h-[18px] flex-shrink-0 transition-colors ${active ? "text-[#EFEFEF]" : "group-hover:text-[#909090]"}`}
-              />
+              <div className="relative flex-shrink-0">
+                <Icon
+                  className={`w-[18px] h-[18px] transition-colors ${active ? "text-[#EFEFEF]" : "group-hover:text-[#909090]"}`}
+                />
+                {/* Badge on icon when collapsed */}
+                {!expanded && showBadge && (
+                  <span
+                    className="absolute -top-1 -end-1 bg-[#EFEFEF] text-[#080808] text-[9px] font-bold rounded-full min-w-[14px] h-[14px] flex items-center justify-center px-0.5 leading-none"
+                  >
+                    {badgeCount > 9 ? "9+" : badgeCount}
+                  </span>
+                )}
+              </div>
 
               {expanded && (
                 <span className="text-[13px] font-medium truncate">
@@ -153,15 +181,12 @@ export function PortalSidebar({ expanded, onToggle }: PortalSidebarProps) {
                 </span>
               )}
 
-              {showBadge && (
+              {/* Badge inline when expanded */}
+              {expanded && showBadge && (
                 <span
-                  className={`
-                    bg-[#EFEFEF] text-[#080808] text-[10px] font-bold
-                    rounded-[3px] min-w-[18px] h-[18px] flex items-center justify-center px-1
-                    ${expanded ? "ms-auto" : "absolute -top-0.5 -end-0.5"}
-                  `}
+                  className="ms-auto bg-[#EFEFEF] text-[#080808] text-[10px] font-bold rounded-[3px] min-w-[18px] h-[18px] flex items-center justify-center px-1"
                 >
-                  {totalItems > 9 ? "9+" : totalItems}
+                  {badgeCount > 9 ? "9+" : badgeCount}
                 </span>
               )}
 
@@ -181,7 +206,7 @@ export function PortalSidebar({ expanded, onToggle }: PortalSidebarProps) {
                   {t(item.labelKey)}
                   {showBadge && (
                     <span className="ms-1.5 text-[#909090]">
-                      ({totalItems})
+                      ({badgeCount})
                     </span>
                   )}
                 </div>

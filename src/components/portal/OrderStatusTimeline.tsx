@@ -3,36 +3,36 @@
 import {
   Clock,
   CheckCircle2,
-  Cog,
-  Printer,
-  SearchCheck,
   Truck,
   PackageCheck,
   XCircle,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
 
-const STATUSES = [
-  "PENDING",
-  "CONFIRMED",
-  "PROCESSING",
-  "PRINTING",
-  "QUALITY_CHECK",
-  "SHIPPED",
-  "DELIVERED",
-] as const;
+const STATUSES = ["PENDING", "CONFIRMED", "SHIPPED", "DELIVERED"] as const;
 
 type OrderStatus = (typeof STATUSES)[number] | "CANCELLED";
 
 const STATUS_ICONS: Record<string, React.ElementType> = {
   PENDING: Clock,
   CONFIRMED: CheckCircle2,
-  PROCESSING: Cog,
-  PRINTING: Printer,
-  QUALITY_CHECK: SearchCheck,
   SHIPPED: Truck,
   DELIVERED: PackageCheck,
 };
+
+// Map intermediate production statuses to a display index for the 4-stage timeline
+function getDisplayIndex(status: string): number {
+  const map: Record<string, number> = {
+    PENDING: 0,
+    CONFIRMED: 1,
+    PROCESSING: 1,
+    PRINTING: 1,
+    QUALITY_CHECK: 1,
+    SHIPPED: 2,
+    DELIVERED: 3,
+  };
+  return map[status] ?? 0;
+}
 
 interface OrderStatusTimelineProps {
   currentStatus: string;
@@ -55,7 +55,7 @@ export function OrderStatusTimeline({
     );
   }
 
-  const currentIndex = STATUSES.indexOf(currentStatus as (typeof STATUSES)[number]);
+  const currentIndex = getDisplayIndex(currentStatus);
 
   return (
     <div className="w-full">

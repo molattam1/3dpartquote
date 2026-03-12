@@ -5,7 +5,10 @@ import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { uploadToS3 } from "@/lib/s3";
 
-const ALLOWED_EXTENSIONS = [".stl"];
+const ALLOWED_EXTENSIONS = [
+  ".stl", ".obj", ".3mf", ".step", ".stp",
+  ".iges", ".igs", ".fbx", ".glb", ".gcode", ".gc", ".g",
+];
 const MAX_FILE_SIZE = 50 * 1024 * 1024; // 50MB
 
 function getFileExtension(filename: string): string {
@@ -16,6 +19,17 @@ function getFileExtension(filename: string): string {
 function getMimeType(extension: string): string {
   const mimeTypes: Record<string, string> = {
     ".stl": "model/stl",
+    ".obj": "model/obj",
+    ".3mf": "model/3mf",
+    ".step": "application/STEP",
+    ".stp": "application/STEP",
+    ".iges": "model/iges",
+    ".igs": "model/iges",
+    ".fbx": "application/octet-stream",
+    ".glb": "model/gltf-binary",
+    ".gcode": "text/x-gcode",
+    ".gc": "text/x-gcode",
+    ".g": "text/x-gcode",
   };
   return mimeTypes[extension] || "application/octet-stream";
 }

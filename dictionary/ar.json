@@ -202,7 +202,7 @@
       "items": [
         {
           "question": "ما هي صيغ الملفات المدعومة؟",
-          "answer": "نعمل بشكل أساسي مع ملفات STL لمحرك التسعير. للتجميعات المعقدة أو ملفات STEP/IGES، فريق التصميم متاح للمراجعة اليدوية."
+          "answer": "يدعم نظام عرض السعر الفوري لدينا ملفات STL وOBJ و3MF وGLB وSTEP/STP وG-Code مباشرةً — جميعها تُسعَّر تلقائيًا في ثوانٍ. تتطلب صيغ IGES وFBX تحويلًا مسبقًا إلى صيغة مدعومة."
         },
         {
           "question": "هل السعر الفوري دقيق وموثوق؟",
@@ -363,18 +363,21 @@
   "quote": {
     "badge": "حاسبة التسعير الدقيق",
     "title": "عرض سعر فوري وآمن",
-    "subtitle": "ارفع ملف STL لحساب تكاليف الإنتاج بمواصفات صناعية.",
+    "subtitle": "ارفع نموذجك ثلاثي الأبعاد للحصول على تسعير فوري.",
     "sections": {
-      "file": "1. رفع ملف STL",
+      "file": "1. رفع نموذج ثلاثي الأبعاد",
       "settings": "2. ضبط المواصفات"
     },
     "file": {
-      "dragDrop": "اسحب وأفلت ملف STL",
+      "dragDrop": "اسحب وأفلت نموذجك ثلاثي الأبعاد هنا",
       "dropHere": "أفلت للتحليل",
       "orBrowse": "أو اختر من الكمبيوتر",
       "myFiles": "مكتبة مشاريعي",
       "fromLibrary": "اختر من الملفات المحفوظة",
-      "uploadToLibrary": "ارفع إلى مكتبتك الآمنة"
+      "uploadToLibrary": "ارفع إلى مكتبتك الآمنة",
+      "supportedFormats": "STL · OBJ · 3MF · STEP · IGES · FBX · GLB · G-Code · ZIP",
+      "normalizeNotice": "إعدادات الطباعة المضمنة في الملف ستُستبدل بإعداداتك أدناه",
+      "addMoreFiles": "+ إضافة المزيد من الملفات"
     },
     "settings": {
       "material": "اختيار الخامة",
@@ -413,7 +416,7 @@
       "gray": "رمادي ميكانيكي"
     },
     "actions": {
-      "getQuote": "احسب السعر",
+      "getQuote": "احصل على سعر فوري",
       "analyzing": "جاري تحليل الشكل الهندسي...",
       "wait": "جاري الحساب... {seconds} ثانية",
       "signIn": "سجّل دخول للحفظ",
@@ -426,7 +429,7 @@
     },
     "status": {
       "analyzing": "جاري التحليل الهندسي...",
-      "uploadToStart": "بانتظار رفع ملف STL...",
+      "uploadToStart": "ارفع ملفًا ثلاثي الأبعاد للبدء...",
       "freeQuoteAvailable": "عرض سعر تجريبي واحد متاح.",
       "forMore": "للمزيد.",
       "signInForMore": "سجّل دخول لعروض أسعار صناعية غير محدودة",
@@ -462,13 +465,17 @@
     },
     "errors": {
       "stlOnly": "صيغة غير صالحة. يرجى رفع ملف STL.",
-      "rateLimitWait": "يرجى الانتظار {seconds} ثانية لمعالجة الخادم.",
-      "freeQuoteUsed": "تم استنفاد الحصة التجريبية. سجّل دخول للوصول الاحترافي.",
-      "fetchFailed": "تعذر استرجاع الملف.",
+      "rateLimitWait": "طلبات كثيرة جداً. يرجى الانتظار {seconds} ثانية قبل المحاولة مجدداً.",
+      "freeQuoteUsed": "لقد استخدمت تسعيرتك المجانية. سجّل دخولك للحصول على تسعيرات غير محدودة.",
+      "fetchFailed": "تعذّر تحميل الملف من مكتبتك. يرجى المحاولة مجدداً.",
       "noFile": "لم يتم اكتشاف ملف.",
-      "analysisFailed": "فشل التحليل الهندسي. يرجى التحقق من الملف.",
+      "analysisFailed": "تعذّر تحليل هذا الملف. تأكد من صحة الملف وحاول مجدداً.",
       "saveFailed": "تعذر حفظ المواصفات.",
-      "uploadFailed": "انقطع الرفع الآمن."
+      "uploadFailed": "انقطع الرفع الآمن.",
+      "unsupportedFormat": "نوع الملف غير مدعوم. يرجى رفع STL أو OBJ أو 3MF أو STEP أو IGES أو FBX أو GLB أو G-Code أو ZIP.",
+      "fileTooLarge": "الملف كبير جداً (الحد الأقصى 50 ميجابايت).",
+      "zipNoModels": "لم يتم العثور على ملفات نماذج مدعومة داخل ملف ZIP.",
+      "rateLimitTitle": "تهدأ قليلاً"
     },
     "progress": {
       "preparing": "جاري تحسين الملف للمحرك...",
@@ -477,6 +484,46 @@
       "analyzing": "جاري حساب الحجم ومسارات الطباعة...",
       "calculating": "جاري تطبيق الأسعار الصناعية...",
       "complete": "اكتمل التحليل!"
+    },
+    "mode": {
+      "beginner": "مبتدئ",
+      "advanced": "متقدم",
+      "beginnerHint": "اختر إعداداً مسبقاً — مثالي لمعظم المشاريع",
+      "advancedHint": "تحكم كامل في جميع معاملات الطباعة"
+    },
+    "presets": {
+      "draft": "مسودة",
+      "draftSubtitle": "سريع واقتصادي",
+      "draftDetail": "0.28مم طبقة · 15% حشو · بدون دعامات",
+      "standard": "قياسي",
+      "standardSubtitle": "أفضل توازن",
+      "standardDetail": "0.20مم طبقة · 20% حشو · دعامات تلقائية",
+      "quality": "جودة عالية",
+      "qualitySubtitle": "تفاصيل دقيقة",
+      "qualityDetail": "0.12مم طبقة · 40% حشو · مع دعامات"
+    },
+    "volume": {
+      "title": "النموذج يتجاوز حجم الطباعة",
+      "yourModelLabel": "نموذجك",
+      "printBedLabel": "أقصى حجم طباعة",
+      "weCanHelp": "لا تقلق — إليك كيف يمكننا المساعدة:",
+      "option1Title": "تعديل يدوي",
+      "option1Desc": "مهندسونا يمكنهم تعديل أو تغيير حجم النموذج",
+      "option2Title": "الطباعة على أجزاء",
+      "option2Desc": "نقطع ونطبع كل جزء على حدة ثم نُركب لك",
+      "option3Title": "تصغير النموذج",
+      "option3Desc": "تقليل الحجم مع الحفاظ على النسب",
+      "contactBtn": "التواصل مع فريق الدعم",
+      "exceedsShort": "يتجاوز حجم الطباعة — تواصل معنا",
+      "contactShort": "احصل على مساعدة"
+    },
+    "multiFile": {
+      "combinedTotal": "الإجمالي المدمج",
+      "filesQuoted": "ملفات مُسعَّرة",
+      "analyzeAll": "الحصول على جميع الأسعار ({count} ملفات)",
+      "addAllToCart": "إضافة الكل إلى السلة",
+      "perFileBreakdown": "تفصيل لكل ملف",
+      "filesAnalyzed": "تم تحليل {done} من {total} ملفات..."
     }
   },
   "services": {
@@ -705,13 +752,13 @@
       "noOrders": "لا توجد طلبات حالياً. ابدأ مشروعك الأول اليوم.",
       "viewAll": "عرض السجل الكامل",
       "statuses": {
-        "PENDING": "قيد المراجعة",
+        "PENDING": "تم استلام الطلب",
         "CONFIRMED": "تم التأكيد",
-        "PROCESSING": "تجهيز الملفات",
-        "PRINTING": "قيد الإنتاج",
-        "QUALITY_CHECK": "فحص الجودة",
+        "PROCESSING": "تم التأكيد",
+        "PRINTING": "تم التأكيد",
+        "QUALITY_CHECK": "تم التأكيد",
         "SHIPPED": "تم الشحن",
-        "DELIVERED": "تم التسليم",
+        "DELIVERED": "مكتمل",
         "CANCELLED": "تم الإلغاء"
       }
     },
@@ -831,12 +878,9 @@
       },
       "timeline": {
         "PENDING": "تم استلام الطلب",
-        "CONFIRMED": "تم التحقق من المواصفات",
-        "PROCESSING": "تجهيز ما قبل الإنتاج",
-        "PRINTING": "قيد التصنيع",
-        "QUALITY_CHECK": "فحص الجودة",
+        "CONFIRMED": "تم التأكيد",
         "SHIPPED": "في الطريق إليك",
-        "DELIVERED": "تم التسليم",
+        "DELIVERED": "مكتمل",
         "cancelled": "تم إلغاء المشروع",
         "cancelledNote": "تم إيقاف التصنيع. تواصل مع فريقنا للتفاصيل."
       }
@@ -872,9 +916,9 @@
         "CASH": "الدفع عند الاستلام",
         "CASH_DESC": "ادفع المبلغ عند استلام الشحنة",
         "VODAFONE_CASH": "فودافون كاش",
-        "VODAFONE_CASH_DESC": "تحويل فوري عبر المحفظة الإلكترونية",
+        "VODAFONE_CASH_DESC": "الدفع عبر فودافون كاش — معالج عبر PaySky",
         "INSTAPAY": "إنستاباي",
-        "INSTAPAY_DESC": "تحويل بنكي مصري فوري وآمن",
+        "INSTAPAY_DESC": "الدفع عبر إنستاباي — معالج عبر PaySky",
         "PAYSKY": "الدفع أونلاين بالبطاقة",
         "PAYSKY_DESC": "ادفع بأمان ببطاقتك المصرفية أو الائتمانية"
       },
@@ -935,9 +979,9 @@
       "download": "تحميل",
       "delete": "حذف",
       "confirmDelete": "هل أنت متأكد من حذف هذا التصميم نهائياً؟ هذا الإجراء لا يمكن التراجع عنه.",
-      "dragDrop": "اسحب وأفلت ملف STL",
+      "dragDrop": "اسحب وأفلت ملفك ثلاثي الأبعاد",
       "dropHere": "أفلت للرفع الآمن",
-      "orBrowse": "أو اختر ملفات من جهازك (STL)",
+      "orBrowse": "أو اختر ملفات من جهازك (STL، OBJ، 3MF، GLB، STEP، G-Code)",
       "maxSize": "الحد الأقصى: {size} ميجابايت للملف",
       "uploadCount": "رفع {count} ملف(ات) للتحليل",
       "errorUnsupportedType": "صيغة {extension} غير مدعومة. الصيغ المقبولة: {accepted}",
@@ -975,23 +1019,23 @@
       "viewOrder": "مراجعة تفاصيل الطلب",
       "footer": "© {year} thecybernav للتصنيع. إذا كنت بحاجة لاستشارة تقنية بخصوص هذا التحديث، يرجى الرد على هذا البريد.",
       "statuses": {
-        "PENDING": "تم استلام بيانات مشروعك وهي حالياً قيد المراجعة الهندسية.",
-        "CONFIRMED": "تم التحقق من المشروع. تصاميمك جاهزة للتصنيع.",
-        "PROCESSING": "اكتمل الإعداد التقني. جاري معايرة الماكينات لخاماتك المحددة.",
-        "PRINTING": "الإنتاج جارٍ حالياً. قطعك يتم تصنيعها وفق المواصفات.",
-        "QUALITY_CHECK": "اكتمل التصنيع. القطع تخضع لفحص الجودة متعدد النقاط.",
-        "SHIPPED": "تم التحقق من الجودة. قطعك تم تغليفها وشحنها بأمان.",
-        "DELIVERED": "تم التسليم. نثق أن القطع تلبي معاييرك العالية.",
-        "CANCELLED": "تم إيقاف إنتاج هذا المشروع حسب طلبك."
+        "PENDING": "تم استلام طلبك وهو قيد المراجعة.",
+        "CONFIRMED": "تم تأكيد طلبك وهو في مرحلة الإنتاج.",
+        "PROCESSING": "تم تأكيد طلبك وهو في مرحلة الإنتاج.",
+        "PRINTING": "تم تأكيد طلبك وهو في مرحلة الإنتاج.",
+        "QUALITY_CHECK": "تم تأكيد طلبك وهو في مرحلة الإنتاج.",
+        "SHIPPED": "تم تغليف قطعك وشحنها بأمان.",
+        "DELIVERED": "اكتمل طلبك. نأمل أن تكون القطع على المستوى المطلوب.",
+        "CANCELLED": "تم إلغاء هذا الطلب."
       },
       "statusNames": {
-        "PENDING": "قيد المراجعة",
+        "PENDING": "تم استلام الطلب",
         "CONFIRMED": "تم التأكيد",
-        "PROCESSING": "قيد التجهيز",
-        "PRINTING": "قيد الطباعة",
-        "QUALITY_CHECK": "فحص الجودة",
+        "PROCESSING": "تم التأكيد",
+        "PRINTING": "تم التأكيد",
+        "QUALITY_CHECK": "تم التأكيد",
         "SHIPPED": "تم الشحن",
-        "DELIVERED": "تم التسليم",
+        "DELIVERED": "مكتمل",
         "CANCELLED": "تم الإلغاء"
       }
     }
@@ -1290,11 +1334,11 @@
       },
       {
         "question": "ما هي صيغ الملفات التي تقبلونها؟",
-        "answer": "يقبل نظام عرض السعر الفوري ملفات STL. كما نقبل ملفات OBJ و3MF وSTEP عبر المراجعة اليدوية. تعد صيغة STL الأكثر شيوعًا ومدعومة من جميع برامج CAD الرئيسية.",
+        "answer": "يقبل نظام عرض السعر الفوري ملفات STL وOBJ و3MF وGLB وSTEP/STP وG-Code — جميعها تُحلَّل وتُسعَّر تلقائيًا في ثوانٍ. لا حاجة لمراجعة يدوية. تتطلب صيغ IGES وFBX تحويلًا إلى صيغة مدعومة قبل التسعير.",
         "category": "files"
       },
       {
-        "question": "كيف يجب أن أجهز ملف STL الخاص بي؟",
+        "question": "كيف يجب أن أجهز ملفي ثلاثي الأبعاد؟",
         "answer": "تأكد من أن النموذج مغلق بالكامل (بدون فتحات)، وقم بالتصدير بدقة متوسطة أو عالية، واضبط القياس بالمليمتر، وأزل أي هندسة داخلية غير قابلة للطباعة. توضح صفحة الدليل لدينا العملية كاملة.",
         "category": "files"
       },
@@ -1484,7 +1528,7 @@
         "title": "Prepare Your File",
         "description": "Export your 3D model as an STL file from any CAD tool. Ensure the model is watertight, scaled in millimeters, and free of internal geometry errors.",
         "details": [
-          "Supported formats: STL, OBJ, 3MF, STEP",
+          "Supported formats: STL, OBJ, 3MF, GLB, STEP/STP, G-Code",
           "Scale: millimeters",
           "Recommended: medium or high resolution export",
           "Max size: 256x256x256 mm"
@@ -1537,7 +1581,7 @@
     ],
     "fileFormats": {
       "title": "Supported File Formats",
-      "subtitle": "Our engine works best with STL, but we support the most common 3D file formats.",
+      "subtitle": "Our engine fully supports STL, OBJ, 3MF, GLB, STEP/STP, and G-Code — all processed instantly.",
       "items": [
         {
           "format": "STL",
@@ -1552,8 +1596,16 @@
           "description": "Modern 3D Manufacturing Format — supports full print settings metadata."
         },
         {
-          "format": "STEP",
-          "description": "CAD exchange format. For assemblies and precise engineering models."
+          "format": "GLB",
+          "description": "Binary GLTF format — ideal for web-optimized and multi-part 3D models."
+        },
+        {
+          "format": "STEP / STP",
+          "description": "CAD exchange format — fully supported for instant quoting of assemblies and precise engineering models."
+        },
+        {
+          "format": "G-Code",
+          "description": "Pre-sliced print files — upload your G-code for direct cost estimation without re-slicing."
         }
       ]
     },

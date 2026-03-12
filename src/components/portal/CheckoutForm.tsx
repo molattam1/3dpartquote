@@ -318,8 +318,8 @@ export function CheckoutForm({ userProfile, hasSavedAddress, autoDiscount }: Che
     setIsSubmitting(true);
     setError(null);
 
-    // ── PaySky card payment: get secure hash from server, then show Lightbox ──
-    if (paymentMethod === "PAYSKY") {
+    // ── PaySky payment: handles PAYSKY (card), VODAFONE_CASH, and INSTAPAY ──
+    if (paymentMethod === "PAYSKY" || paymentMethod === "VODAFONE_CASH" || paymentMethod === "INSTAPAY") {
       try {
         if (!window.Lightbox) {
           setError(t("payskyScriptError"));
@@ -695,23 +695,6 @@ export function CheckoutForm({ userProfile, hasSavedAddress, autoDiscount }: Che
                 );
               })}
 
-              {/* Payment Instructions */}
-              {(paymentMethod === "VODAFONE_CASH" || paymentMethod === "INSTAPAY") && (
-                <div className="space-y-3">
-                  <div className="flex items-start gap-3 p-3 rounded-[4px] bg-[#151515] border border-[#2A2A2A]">
-                    <AlertTriangle className="w-5 h-5 text-[#909090] shrink-0 mt-0.5" />
-                    <p className="text-sm text-[#909090]">{t("paymentDisclaimer")}</p>
-                  </div>
-                  <div className="flex items-start gap-3 p-3 rounded-[4px] bg-[#151515] border border-[#2A2A2A]">
-                    <Smartphone className="w-5 h-5 text-[#909090] shrink-0 mt-0.5" />
-                    <div className="text-sm text-[#909090]">
-                      <p>{t("paymentInstructions.sendTo")} <span className="font-mono font-semibold text-[#EFEFEF]" dir="ltr">01044511449</span></p>
-                      <p className="mt-1">{t("paymentInstructions.whatsapp")} <span className="font-mono font-semibold text-[#EFEFEF]" dir="ltr">01044511449</span></p>
-                    </div>
-                  </div>
-                </div>
-              )}
-
               {/* COD Fee Notice */}
               {paymentMethod === "CASH" && (
                 <div className="flex items-start gap-3 p-3 rounded-[4px] bg-[#151515] border border-[#2A2A2A]">
@@ -720,8 +703,8 @@ export function CheckoutForm({ userProfile, hasSavedAddress, autoDiscount }: Che
                 </div>
               )}
 
-              {/* PaySky Notice */}
-              {paymentMethod === "PAYSKY" && (
+              {/* PaySky Notice — shown for card, Vodafone Cash, and InstaPay */}
+              {(paymentMethod === "PAYSKY" || paymentMethod === "VODAFONE_CASH" || paymentMethod === "INSTAPAY") && (
                 <div className="flex items-start gap-3 p-3 rounded-[4px] bg-[#151515] border border-[#2A2A2A]">
                   <CreditCard className="w-5 h-5 text-[#909090] shrink-0 mt-0.5" />
                   <p className="text-sm text-[#909090]">{t("payskyNotice")}</p>

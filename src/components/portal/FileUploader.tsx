@@ -14,7 +14,7 @@ interface FileUploaderProps {
 
 export function FileUploader({
   onUpload,
-  accept = ".stl,.obj,.3mf,.step,.stp",
+  accept = ".stl,.obj,.3mf,.step,.stp,.iges,.igs,.fbx,.glb,.gcode,.gc,.g",
   maxSize = 50,
   multiple = true,
 }: FileUploaderProps) {

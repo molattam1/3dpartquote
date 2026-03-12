@@ -202,7 +202,7 @@
       "items": [
         {
           "question": "你们支持哪些文件格式？",
-          "answer": "我们的报价引擎主要处理STL格式文件。对于复杂装配体或STEP/IGES文件，我们的设计团队可提供人工审核服务。"
+          "answer": "我们的即时报价引擎直接支持 STL、OBJ、3MF、GLB、STEP/STP 和 G-Code 文件——全部在几秒内自动定价。IGES 和 FBX 格式需要先转换为受支持的格式。"
         },
         {
           "question": "即时报价的可靠性如何？",
@@ -426,7 +426,7 @@
     },
     "status": {
       "analyzing": "正在执行几何分析...",
-      "uploadToStart": "等待上传STL文件...",
+      "uploadToStart": "上传 3D 文件以开始...",
       "freeQuoteAvailable": "剩余1次免费试用报价。",
       "forMore": "以解锁更多。",
       "signInForMore": "登录享受无限次工业报价",
@@ -705,13 +705,13 @@
       "noOrders": "暂无进行中的订单，立即启动您的第一个项目。",
       "viewAll": "查看完整历史",
       "statuses": {
-        "PENDING": "待审核",
-        "CONFIRMED": "项目已确认",
-        "PROCESSING": "文件处理中",
-        "PRINTING": "生产中",
-        "QUALITY_CHECK": "质量检验",
+        "PENDING": "已收到订单",
+        "CONFIRMED": "已确认",
+        "PROCESSING": "已确认",
+        "PRINTING": "已确认",
+        "QUALITY_CHECK": "已确认",
         "SHIPPED": "已发货",
-        "DELIVERED": "项目已交付",
+        "DELIVERED": "已完成",
         "CANCELLED": "订单已取消"
       }
     },
@@ -818,13 +818,10 @@
         "REFUNDED": "已退款"
       },
       "timeline": {
-        "PENDING": "需求已记录",
-        "CONFIRMED": "规格已确认",
-        "PROCESSING": "生产准备中",
-        "PRINTING": "正在生产",
-        "QUALITY_CHECK": "质量检验中",
+        "PENDING": "已收到订单",
+        "CONFIRMED": "已确认",
         "SHIPPED": "运输中",
-        "DELIVERED": "已签收",
+        "DELIVERED": "已完成",
         "cancelled": "项目已取消",
         "cancelledNote": "生产已停止，如需了解详情请联系我们的团队。"
       }
@@ -916,9 +913,9 @@
       "download": "下载",
       "delete": "删除",
       "confirmDelete": "确定要永久删除此模型吗？此操作不可撤销。",
-      "dragDrop": "拖放STL文件至此",
+      "dragDrop": "拖放3D文件至此",
       "dropHere": "松开即可安全上传",
-      "orBrowse": "或从本地选择文件（STL）",
+      "orBrowse": "或从本地选择文件（STL、OBJ、3MF、GLB、STEP、G-Code）",
       "maxSize": "文件限制：每个文件最大{size}MB",
       "uploadCount": "已加入队列 {count} 个文件待分析",
       "errorUnsupportedType": "格式 {extension} 不受支持，接受的格式：{accepted}",
@@ -956,23 +953,23 @@
       "viewOrder": "查看技术详情",
       "footer": "© {year} thecybernav Manufacturing Group。如需就此次更新进行技术咨询，请回复此安全邮件。",
       "statuses": {
-        "PENDING": "您的项目数据已收到，目前正在进行工程审核。",
-        "CONFIRMED": "项目已确认，您的设计已获准进入生产。",
-        "PROCESSING": "技术设置已完成，设备正在为您的特定材料进行校准。",
-        "PRINTING": "生产正在进行中，您的零件正按规格制造。",
-        "QUALITY_CHECK": "生产已完成，零件正在接受我们的多点质量检验。",
-        "SHIPPED": "质量已验证，您的零件已安全打包并发货。",
-        "DELIVERED": "交接完成，期望零件完全满足您的严格标准。",
-        "CANCELLED": "应您的要求，此项目的生产已终止。"
+        "PENDING": "您的订单已收到，正在审核中。",
+        "CONFIRMED": "您的订单已确认，正在生产中。",
+        "PROCESSING": "您的订单已确认，正在生产中。",
+        "PRINTING": "您的订单已确认，正在生产中。",
+        "QUALITY_CHECK": "您的订单已确认，正在生产中。",
+        "SHIPPED": "您的零件已安全打包并发货。",
+        "DELIVERED": "您的订单已完成。希望一切符合您的期望。",
+        "CANCELLED": "此订单已按您的要求取消。"
       },
       "statusNames": {
-        "PENDING": "待审核",
+        "PENDING": "已收到订单",
         "CONFIRMED": "已确认",
-        "PROCESSING": "准备中",
-        "PRINTING": "打印中",
-        "QUALITY_CHECK": "质量检验中",
+        "PROCESSING": "已确认",
+        "PRINTING": "已确认",
+        "QUALITY_CHECK": "已确认",
         "SHIPPED": "已发货",
-        "DELIVERED": "已交付",
+        "DELIVERED": "已完成",
         "CANCELLED": "已取消"
       }
     }
@@ -1271,11 +1268,11 @@
       },
       {
         "question": "接受哪些文件格式？",
-        "answer": "我们的即时报价引擎接受 STL 文件。我们也通过人工审核接受 OBJ、3MF 和 STEP 文件。STL 是最常用的格式，并且被所有主流CAD工具支持。",
+        "answer": "我们的即时报价引擎接受 STL、OBJ、3MF、GLB、STEP/STP 和 G-Code 文件——全部在几秒内自动分析和定价。无需人工审核。IGES 和 FBX 格式可被识别，但在报价前需转换为受支持的格式。",
         "category": "files"
       },
       {
-        "question": "如何准备我的 STL 文件？",
+        "question": "如何准备我的 3D 文件？",
         "answer": "确保模型封闭（无开口壳体），导出中高分辨率，按毫米缩放，并删除无法打印的内部几何体。完整流程请参考我们的指南页面。",
         "category": "files"
       },
@@ -1465,7 +1462,7 @@
         "title": "Prepare Your File",
         "description": "Export your 3D model as an STL file from any CAD tool. Ensure the model is watertight, scaled in millimeters, and free of internal geometry errors.",
         "details": [
-          "Supported formats: STL, OBJ, 3MF, STEP",
+          "Supported formats: STL, OBJ, 3MF, GLB, STEP/STP, G-Code",
           "Scale: millimeters",
           "Recommended: medium or high resolution export",
           "Max size: 256x256x256 mm"
@@ -1518,7 +1515,7 @@
     ],
     "fileFormats": {
       "title": "Supported File Formats",
-      "subtitle": "Our engine works best with STL, but we support the most common 3D file formats.",
+      "subtitle": "Our engine fully supports STL, OBJ, 3MF, GLB, STEP/STP, and G-Code — all processed instantly.",
       "items": [
         {
           "format": "STL",
@@ -1533,8 +1530,16 @@
           "description": "Modern 3D Manufacturing Format — supports full print settings metadata."
         },
         {
-          "format": "STEP",
-          "description": "CAD exchange format. For assemblies and precise engineering models."
+          "format": "GLB",
+          "description": "Binary GLTF format — ideal for web-optimized and multi-part 3D models."
+        },
+        {
+          "format": "STEP / STP",
+          "description": "CAD exchange format — fully supported for instant quoting of assemblies and precise engineering models."
+        },
+        {
+          "format": "G-Code",
+          "description": "Pre-sliced print files — upload your G-code for direct cost estimation without re-slicing."
         }
       ]
     },

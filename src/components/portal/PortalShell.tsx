@@ -20,22 +20,24 @@ export function PortalShell({ children }: { children: React.ReactNode }) {
   const isRTL = locale === "ar";
 
   useEffect(() => {
-    setIsMobile(window.innerWidth < LG_BREAKPOINT);
+    const isDesktop = window.innerWidth >= LG_BREAKPOINT;
+    setIsMobile(!isDesktop);
+    if (isDesktop) setExpanded(true); // expanded by default on desktop
     setMounted(true);
 
     const mq = window.matchMedia(`(min-width: ${LG_BREAKPOINT}px)`);
     const handler = (e: MediaQueryListEvent) => {
       setIsMobile(!e.matches);
-      if (!e.matches) setExpanded(false);
+      if (!e.matches) setExpanded(false); // collapse when switching to mobile
     };
     mq.addEventListener("change", handler);
     return () => mq.removeEventListener("change", handler);
   }, []);
 
-  // Auto-collapse on navigation
+  // Auto-collapse on navigation (mobile only)
   useEffect(() => {
-    setExpanded(false);
-  }, [pathname]);
+    if (isMobile) setExpanded(false);
+  }, [pathname, isMobile]);
 
   const handleToggle = useCallback(() => setExpanded((p) => !p), []);
 

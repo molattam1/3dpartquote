@@ -105,7 +105,7 @@ export async function POST(request: NextRequest) {
 
     let response: Response;
     try {
-      response = await fetch(`${backendUrl}/analyze`, {
+      response = await fetch(`${backendUrl.replace(/\/$/, "")}/analyze`, {
         method: "POST",
         body: formData,
       });

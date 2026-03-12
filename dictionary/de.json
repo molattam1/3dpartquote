@@ -202,7 +202,7 @@
       "items": [
         {
           "question": "Welche Dateiformate werden unterstützt?",
-          "answer": "Wir arbeiten vorrangig mit STL-Dateien für die Angebotsberechnung. Für komplexe Baugruppen oder STEP/IGES-Dateien steht unser Konstruktionsteam für eine manuelle Prüfung bereit."
+          "answer": "Unser Sofortangebots-System unterstützt STL-, OBJ-, 3MF-, GLB-, STEP/STP- und G-Code-Dateien direkt — alles wird automatisch in Sekunden berechnet. IGES- und FBX-Formate müssen vorher in ein unterstütztes Format konvertiert werden."
         },
         {
           "question": "Wie verbindlich ist das Sofortangebot?",
@@ -426,7 +426,7 @@
     },
     "status": {
       "analyzing": "Geometrische Analyse läuft...",
-      "uploadToStart": "Warte auf STL-Datei...",
+      "uploadToStart": "3D-Datei hochladen zum Starten...",
       "freeQuoteAvailable": "1 Testangebot verfügbar.",
       "forMore": "zum Freischalten.",
       "signInForMore": "Anmelden für unbegrenzte Industrieangebote",
@@ -705,13 +705,13 @@
       "noOrders": "Keine laufenden Aufträge. Starten Sie jetzt Ihr erstes Projekt.",
       "viewAll": "Komplette Historie anzeigen",
       "statuses": {
-        "PENDING": "Wartet auf Prüfung",
-        "CONFIRMED": "Auftrag bestätigt",
-        "PROCESSING": "Dateivorbereitung",
-        "PRINTING": "In Produktion",
-        "QUALITY_CHECK": "Qualitätsprüfung",
+        "PENDING": "Bestelleingang",
+        "CONFIRMED": "Bestätigt",
+        "PROCESSING": "Bestätigt",
+        "PRINTING": "Bestätigt",
+        "QUALITY_CHECK": "Bestätigt",
         "SHIPPED": "Versandt",
-        "DELIVERED": "Projekt geliefert",
+        "DELIVERED": "Abgeschlossen",
         "CANCELLED": "Auftrag storniert"
       }
     },
@@ -818,13 +818,10 @@
         "REFUNDED": "Rückgebucht"
       },
       "timeline": {
-        "PENDING": "Anfrage erfasst",
-        "CONFIRMED": "Spezifikationen geprüft",
-        "PROCESSING": "Vorproduktionsvorbereitung",
-        "PRINTING": "Aktive Fertigung",
-        "QUALITY_CHECK": "Qualitätsprüfung",
+        "PENDING": "Bestelleingang",
+        "CONFIRMED": "Bestätigt",
         "SHIPPED": "Im Versand",
-        "DELIVERED": "Übergeben",
+        "DELIVERED": "Abgeschlossen",
         "cancelled": "Projekt eingestellt",
         "cancelledNote": "Die Fertigung wurde gestoppt. Bitte kontaktieren Sie unser Team für weitere Details."
       }
@@ -916,9 +913,9 @@
       "download": "Herunterladen",
       "delete": "Entfernen",
       "confirmDelete": "Sind Sie sicher, dass Sie dieses Modell dauerhaft löschen möchten? Diese Aktion ist unwiderruflich.",
-      "dragDrop": "STL-Datei hier ablegen",
+      "dragDrop": "3D-Datei hier ablegen",
       "dropHere": "Loslassen zum sicheren Hochladen",
-      "orBrowse": "oder Dateien vom Laufwerk auswählen (STL)",
+      "orBrowse": "oder Dateien vom Laufwerk auswählen (STL, OBJ, 3MF, GLB, STEP, G-Code)",
       "maxSize": "Dateilimit: {size} MB pro Datei",
       "uploadCount": "{count} Datei(en) zur Analyse in der Warteschlange",
       "errorUnsupportedType": "Format {extension} wird nicht unterstützt. Akzeptierte Formate: {accepted}",
@@ -956,23 +953,23 @@
       "viewOrder": "Technische Details einsehen",
       "footer": "© {year} thecybernav Fertigungsgruppe. Bei technischen Rückfragen zu dieser Meldung antworten Sie bitte direkt auf diese E-Mail.",
       "statuses": {
-        "PENDING": "Ihre Projektdaten sind eingegangen und werden derzeit ingenieurtechnisch geprüft.",
-        "CONFIRMED": "Auftrag bestätigt. Ihre Designs wurden für die Fertigung freigegeben.",
-        "PROCESSING": "Technische Einrichtung abgeschlossen. Maschinen werden auf Ihre Materialien kalibriert.",
-        "PRINTING": "Produktion läuft. Ihre Bauteile werden nach Spezifikation gefertigt.",
-        "QUALITY_CHECK": "Fertigung abgeschlossen. Teile durchlaufen unsere mehrstufige Qualitätsprüfung.",
-        "SHIPPED": "Qualität bestätigt. Ihre Teile wurden sicher verpackt und versandt.",
-        "DELIVERED": "Übergabe erfolgt. Wir vertrauen darauf, dass die Teile Ihren hohen Ansprüchen genügen.",
-        "CANCELLED": "Die Fertigung dieses Auftrags wurde auf Ihren Wunsch hin eingestellt."
+        "PENDING": "Ihre Bestellung ist eingegangen und wird geprüft.",
+        "CONFIRMED": "Ihre Bestellung wurde bestätigt und befindet sich in der Produktion.",
+        "PROCESSING": "Ihre Bestellung wurde bestätigt und befindet sich in der Produktion.",
+        "PRINTING": "Ihre Bestellung wurde bestätigt und befindet sich in der Produktion.",
+        "QUALITY_CHECK": "Ihre Bestellung wurde bestätigt und befindet sich in der Produktion.",
+        "SHIPPED": "Ihre Teile wurden sicher verpackt und versandt.",
+        "DELIVERED": "Ihre Bestellung ist abgeschlossen. Wir hoffen, dass alles Ihren Ansprüchen entspricht.",
+        "CANCELLED": "Diese Bestellung wurde auf Ihren Wunsch hin storniert."
       },
       "statusNames": {
-        "PENDING": "Wartet auf Prüfung",
+        "PENDING": "Bestelleingang",
         "CONFIRMED": "Bestätigt",
-        "PROCESSING": "In Vorbereitung",
-        "PRINTING": "Aktiv in Produktion",
-        "QUALITY_CHECK": "In Qualitätsprüfung",
+        "PROCESSING": "Bestätigt",
+        "PRINTING": "Bestätigt",
+        "QUALITY_CHECK": "Bestätigt",
         "SHIPPED": "Versandt",
-        "DELIVERED": "Geliefert",
+        "DELIVERED": "Abgeschlossen",
         "CANCELLED": "Storniert"
       }
     }
@@ -1271,11 +1268,11 @@
       },
       {
         "question": "Welche Dateiformate akzeptieren Sie?",
-        "answer": "Unsere Sofortangebots-Engine akzeptiert STL-Dateien. OBJ-, 3MF- und STEP-Dateien akzeptieren wir ebenfalls nach manueller Prüfung. STL ist das gängigste Format und wird von allen wichtigen CAD-Tools unterstützt.",
+        "answer": "Unser Sofortangebots-System akzeptiert STL-, OBJ-, 3MF-, GLB-, STEP/STP- und G-Code-Dateien — alle werden in Sekunden automatisch analysiert und berechnet. Keine manuelle Prüfung erforderlich. IGES- und FBX-Formate werden erkannt, erfordern jedoch eine Konvertierung in ein unterstütztes Format.",
         "category": "files"
       },
       {
-        "question": "Wie sollte ich meine STL-Datei vorbereiten?",
+        "question": "Wie sollte ich meine 3D-Datei vorbereiten?",
         "answer": "Stellen Sie sicher, dass Ihr Modell wasserdicht ist (keine offenen Flächen), exportieren Sie es in mittlerer oder hoher Auflösung, skalieren Sie es in Millimetern und entfernen Sie interne Geometrien, die nicht druckbar sind. Unsere Anleitungsseite erklärt den gesamten Prozess.",
         "category": "files"
       },
@@ -1465,7 +1462,7 @@
         "title": "Prepare Your File",
         "description": "Export your 3D model as an STL file from any CAD tool. Ensure the model is watertight, scaled in millimeters, and free of internal geometry errors.",
         "details": [
-          "Supported formats: STL, OBJ, 3MF, STEP",
+          "Supported formats: STL, OBJ, 3MF, GLB, STEP/STP, G-Code",
           "Scale: millimeters",
           "Recommended: medium or high resolution export",
           "Max size: 256x256x256 mm"
@@ -1518,7 +1515,7 @@
     ],
     "fileFormats": {
       "title": "Supported File Formats",
-      "subtitle": "Our engine works best with STL, but we support the most common 3D file formats.",
+      "subtitle": "Our engine fully supports STL, OBJ, 3MF, GLB, STEP/STP, and G-Code — all processed instantly.",
       "items": [
         {
           "format": "STL",
@@ -1533,8 +1530,16 @@
           "description": "Modern 3D Manufacturing Format — supports full print settings metadata."
         },
         {
-          "format": "STEP",
-          "description": "CAD exchange format. For assemblies and precise engineering models."
+          "format": "GLB",
+          "description": "Binary GLTF format — ideal for web-optimized and multi-part 3D models."
+        },
+        {
+          "format": "STEP / STP",
+          "description": "CAD exchange format — fully supported for instant quoting of assemblies and precise engineering models."
+        },
+        {
+          "format": "G-Code",
+          "description": "Pre-sliced print files — upload your G-code for direct cost estimation without re-slicing."
         }
       ]
     },

@@ -202,7 +202,7 @@
       "items": [
         {
           "question": "Какие форматы файлов вы принимаете?",
-          "answer": "Для расчёта стоимости мы работаем преимущественно со STL-файлами. Для сложных сборок или файлов STEP/IGES наша команда готова провести ручной анализ."
+          "answer": "Наш инструмент мгновенного расчёта поддерживает файлы STL, OBJ, 3MF, GLB, STEP/STP и G-Code напрямую — все рассчитываются автоматически за секунды. Форматы IGES и FBX требуют предварительного преобразования в поддерживаемый формат."
         },
         {
           "question": "Насколько точен мгновенный расчёт?",
@@ -426,7 +426,7 @@
     },
     "status": {
       "analyzing": "Выполняется геометрический анализ...",
-      "uploadToStart": "Ожидание загрузки STL-файла...",
+      "uploadToStart": "Загрузите 3D-файл для начала...",
       "freeQuoteAvailable": "Доступен 1 пробный расчёт.",
       "forMore": "для разблокировки.",
       "signInForMore": "Войдите для неограниченных расчётов",
@@ -705,13 +705,13 @@
       "noOrders": "Нет активных заказов. Запустите свой первый проект сегодня.",
       "viewAll": "Посмотреть всю историю",
       "statuses": {
-        "PENDING": "Ожидает проверки",
-        "CONFIRMED": "Проект подтверждён",
-        "PROCESSING": "Подготовка файла",
-        "PRINTING": "В производстве",
-        "QUALITY_CHECK": "Контроль качества",
+        "PENDING": "Заказ получен",
+        "CONFIRMED": "Подтверждён",
+        "PROCESSING": "Подтверждён",
+        "PRINTING": "Подтверждён",
+        "QUALITY_CHECK": "Подтверждён",
         "SHIPPED": "Отправлено",
-        "DELIVERED": "Проект доставлен",
+        "DELIVERED": "Завершён",
         "CANCELLED": "Заказ отменён"
       }
     },
@@ -818,13 +818,10 @@
         "REFUNDED": "Возврат средств"
       },
       "timeline": {
-        "PENDING": "Заявка зарегистрирована",
-        "CONFIRMED": "Параметры проверены",
-        "PROCESSING": "Предпроизводство",
-        "PRINTING": "Активное производство",
-        "QUALITY_CHECK": "Контроль качества",
+        "PENDING": "Заказ получен",
+        "CONFIRMED": "Подтверждён",
         "SHIPPED": "В пути",
-        "DELIVERED": "Вручено",
+        "DELIVERED": "Завершён",
         "cancelled": "Проект отменён",
         "cancelledNote": "Производство остановлено. Свяжитесь с нашей командой для получения подробностей."
       }
@@ -916,9 +913,9 @@
       "download": "Скачать",
       "delete": "Удалить",
       "confirmDelete": "Вы уверены, что хотите безвозвратно удалить эту модель? Это действие необратимо.",
-      "dragDrop": "Перетащите STL-файл",
+      "dragDrop": "Перетащите 3D-файл",
       "dropHere": "Отпустите для безопасной загрузки",
-      "orBrowse": "или выберите файлы с диска (STL)",
+      "orBrowse": "или выберите файлы с диска (STL, OBJ, 3MF, GLB, STEP, G-Code)",
       "maxSize": "Ограничение: {size} МБ на файл",
       "uploadCount": "В очереди {count} файл(а) для анализа",
       "errorUnsupportedType": "Формат {extension} не поддерживается. Принимаемые форматы: {accepted}",
@@ -956,23 +953,23 @@
       "viewOrder": "Просмотреть технические детали",
       "footer": "© {year} thecybernav Manufacturing Group. Если вам требуется техническая консультация по данному обновлению, пожалуйста, ответьте на это защищённое письмо.",
       "statuses": {
-        "PENDING": "Данные вашего проекта получены и проходят инженерную проверку.",
-        "CONFIRMED": "Проект подтверждён. Ваши проекты допущены к производству.",
-        "PROCESSING": "Техническая настройка завершена. Оборудование калибруется под ваши материалы.",
-        "PRINTING": "Производство активно. Ваши детали изготавливаются в соответствии со спецификациями.",
-        "QUALITY_CHECK": "Производство завершено. Детали проходят наш многоточечный контроль качества.",
-        "SHIPPED": "Качество подтверждено. Ваши детали надёжно упакованы и отправлены.",
-        "DELIVERED": "Передача завершена. Надеемся, детали соответствуют вашим высоким стандартам.",
-        "CANCELLED": "Производство по данному проекту остановлено по вашему запросу."
+        "PENDING": "Ваш заказ получен и рассматривается.",
+        "CONFIRMED": "Ваш заказ подтверждён и находится в производстве.",
+        "PROCESSING": "Ваш заказ подтверждён и находится в производстве.",
+        "PRINTING": "Ваш заказ подтверждён и находится в производстве.",
+        "QUALITY_CHECK": "Ваш заказ подтверждён и находится в производстве.",
+        "SHIPPED": "Ваши детали надёжно упакованы и отправлены.",
+        "DELIVERED": "Ваш заказ выполнен. Надеемся, всё соответствует вашим ожиданиям.",
+        "CANCELLED": "Этот заказ был отменён по вашему запросу."
       },
       "statusNames": {
-        "PENDING": "Ожидает проверки",
+        "PENDING": "Заказ получен",
         "CONFIRMED": "Подтверждён",
-        "PROCESSING": "В подготовке",
-        "PRINTING": "Активная печать",
-        "QUALITY_CHECK": "Контроль качества",
+        "PROCESSING": "Подтверждён",
+        "PRINTING": "Подтверждён",
+        "QUALITY_CHECK": "Подтверждён",
         "SHIPPED": "Отправлено",
-        "DELIVERED": "Доставлено",
+        "DELIVERED": "Завершён",
         "CANCELLED": "Отменён"
       }
     }
@@ -1271,11 +1268,11 @@
       },
       {
         "question": "Какие форматы файлов вы принимаете?",
-        "answer": "Наш инструмент мгновенного расчёта принимает файлы STL. Мы также принимаем OBJ, 3MF и STEP через ручную проверку. STL — самый распространённый формат, поддерживаемый всеми основными CAD-программами.",
+        "answer": "Наш инструмент мгновенного расчёта принимает файлы STL, OBJ, 3MF, GLB, STEP/STP и G-Code — все анализируются и рассчитываются автоматически за секунды. Ручная проверка не требуется. Форматы IGES и FBX распознаются, но требуют конвертации в поддерживаемый формат перед расчётом.",
         "category": "files"
       },
       {
-        "question": "Как подготовить STL-файл?",
+        "question": "Как подготовить 3D-файл?",
         "answer": "Убедитесь, что ваша модель герметична (нет открытых оболочек), экспортируйте в среднем или высоком разрешении, масштабируйте в миллиметрах и удалите внутреннюю геометрию, которую нельзя напечатать. Полный процесс описан на нашей странице руководства.",
         "category": "files"
       },
@@ -1465,7 +1462,7 @@
         "title": "Prepare Your File",
         "description": "Export your 3D model as an STL file from any CAD tool. Ensure the model is watertight, scaled in millimeters, and free of internal geometry errors.",
         "details": [
-          "Supported formats: STL, OBJ, 3MF, STEP",
+          "Supported formats: STL, OBJ, 3MF, GLB, STEP/STP, G-Code",
           "Scale: millimeters",
           "Recommended: medium or high resolution export",
           "Max size: 256x256x256 mm"
@@ -1518,7 +1515,7 @@
     ],
     "fileFormats": {
       "title": "Supported File Formats",
-      "subtitle": "Our engine works best with STL, but we support the most common 3D file formats.",
+      "subtitle": "Our engine fully supports STL, OBJ, 3MF, GLB, STEP/STP, and G-Code — all processed instantly.",
       "items": [
         {
           "format": "STL",
@@ -1533,8 +1530,16 @@
           "description": "Modern 3D Manufacturing Format — supports full print settings metadata."
         },
         {
-          "format": "STEP",
-          "description": "CAD exchange format. For assemblies and precise engineering models."
+          "format": "GLB",
+          "description": "Binary GLTF format — ideal for web-optimized and multi-part 3D models."
+        },
+        {
+          "format": "STEP / STP",
+          "description": "CAD exchange format — fully supported for instant quoting of assemblies and precise engineering models."
+        },
+        {
+          "format": "G-Code",
+          "description": "Pre-sliced print files — upload your G-code for direct cost estimation without re-slicing."
         }
       ]
     },

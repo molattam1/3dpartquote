@@ -6,9 +6,7 @@ import { useLocale } from "next-intl";
 import { AdminSidebar } from "./AdminSidebar";
 import { motion, AnimatePresence } from "framer-motion";
 
-const LG_BREAKPOINT = 1024;
-const COLLAPSED_W = 80;
-const EXPANDED_W = 272;
+const RAIL_W = 56;
 
 export function AdminShell({ children }: { children: React.ReactNode }) {
   const [expanded, setExpanded] = useState(false);
@@ -19,10 +17,10 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
   const isRTL = locale === "ar";
 
   useEffect(() => {
-    setIsMobile(window.innerWidth < LG_BREAKPOINT);
+    setIsMobile(window.innerWidth < 1024);
     setMounted(true);
 
-    const mq = window.matchMedia(`(min-width: ${LG_BREAKPOINT}px)`);
+    const mq = window.matchMedia("(min-width: 1024px)");
     const handler = (e: MediaQueryListEvent) => {
       setIsMobile(!e.matches);
       if (!e.matches) setExpanded(false);
@@ -31,35 +29,22 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
     return () => mq.removeEventListener("change", handler);
   }, []);
 
-  // Auto-collapse on navigation
   useEffect(() => {
     setExpanded(false);
   }, [pathname]);
 
   const handleToggle = useCallback(() => setExpanded((p) => !p), []);
 
-  const columnWidth = mounted
-    ? expanded && !isMobile
-      ? EXPANDED_W
-      : COLLAPSED_W
-    : 0;
-
   return (
-    <div className={`flex pt-24 ${isRTL ? "flex-row" : "flex-row"}`}>
-      {/* Sidebar column */}
-      <div
-        className="flex-shrink-0 transition-[width] duration-300 ease-in-out"
-        style={{ width: columnWidth }}
-      >
-        <div
-          className="sticky top-[5.25rem] z-40 ps-3"
-          style={{ height: "calc(100vh - 5.25rem - 1rem)" }}
-        >
-          <AdminSidebar expanded={expanded} onToggle={handleToggle} />
-        </div>
-      </div>
+    <div className="pt-24 flex min-h-screen">
+      {mounted && (
+        <AdminSidebar
+          expanded={expanded}
+          onToggle={handleToggle}
+          isRTL={isRTL}
+        />
+      )}
 
-      {/* Backdrop for mobile expand */}
       <AnimatePresence>
         {expanded && isMobile && (
           <motion.div
@@ -68,13 +53,19 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
             onClick={() => setExpanded(false)}
-            className="fixed inset-0 z-[35] bg-black/50 backdrop-blur-sm"
+            className="fixed inset-0 z-[35] bg-black/60 backdrop-blur-sm"
           />
         )}
       </AnimatePresence>
 
-      {/* Main content */}
-      <main className="flex-1 min-w-0 p-4 md:p-6">{children}</main>
+      <main
+        className="flex-1 min-w-0 py-8"
+        style={{ paddingInlineStart: RAIL_W + 32, paddingInlineEnd: 32 }}
+      >
+        <div className="max-w-5xl mx-auto w-full">
+          {children}
+        </div>
+      </main>
     </div>
   );
 }

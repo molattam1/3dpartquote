@@ -89,11 +89,11 @@ export function CartView() {
           {items.map((item) => (
             <div
               key={item.id}
-              className="flex items-start gap-4 p-4 rounded-[4px] bg-[#151515] border border-[#1E1E1E]"
+              className="flex flex-col gap-3 p-4 rounded-[4px] bg-[#151515] border border-[#1E1E1E]"
             >
               {/* Item Details */}
-              <div className="flex-1">
-                <h3 className="text-lg font-medium text-[#EFEFEF]">{item.fileName}</h3>
+              <div>
+                <h3 className="text-base font-medium text-[#EFEFEF] break-all">{item.fileName}</h3>
                 <p className="text-sm text-[#909090] mt-1">
                   {item.material} | {item.color}
                 </p>
@@ -104,43 +104,46 @@ export function CartView() {
                 )}
               </div>
 
-              {/* Quantity Controls */}
-              <div className="flex items-center gap-2">
-                <button
-                  onClick={() => updateQuantity(item.id, item.quantity - 1)}
-                  disabled={item.quantity <= 1}
-                  className="p-1.5 rounded-[3px] bg-[#1E1E1E] text-[#EFEFEF] hover:bg-[#2A2A2A] disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
-                >
-                  <Minus className="w-4 h-4" />
-                </button>
-                <span className="w-8 text-center text-[#EFEFEF] font-medium">
-                  {item.quantity}
-                </span>
-                <button
-                  onClick={() => updateQuantity(item.id, item.quantity + 1)}
-                  className="p-1.5 rounded-[3px] bg-[#1E1E1E] text-[#EFEFEF] hover:bg-[#2A2A2A] transition-colors"
-                >
-                  <Plus className="w-4 h-4" />
-                </button>
-              </div>
+              {/* Bottom row: quantity left, price + trash right */}
+              <div className="flex items-center justify-between gap-3">
+                {/* Quantity Controls */}
+                <div className="flex items-center gap-2">
+                  <button
+                    onClick={() => updateQuantity(item.id, item.quantity - 1)}
+                    disabled={item.quantity <= 1}
+                    className="p-1.5 rounded-[3px] bg-[#1E1E1E] text-[#EFEFEF] hover:bg-[#2A2A2A] disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                  >
+                    <Minus className="w-4 h-4" />
+                  </button>
+                  <span className="w-8 text-center text-[#EFEFEF] font-medium">
+                    {item.quantity}
+                  </span>
+                  <button
+                    onClick={() => updateQuantity(item.id, item.quantity + 1)}
+                    className="p-1.5 rounded-[3px] bg-[#1E1E1E] text-[#EFEFEF] hover:bg-[#2A2A2A] transition-colors"
+                  >
+                    <Plus className="w-4 h-4" />
+                  </button>
+                </div>
 
-              {/* Price */}
-              <div className="text-end">
-                <p className="text-lg font-bold text-[#EFEFEF]">
-                  {formatPrice(item.unitPrice * item.quantity)}
-                </p>
-                <p className="text-sm text-[#4A4A4A]">
-                  {item.unitPrice.toFixed(2)} {t("each")}
-                </p>
+                {/* Price + Remove */}
+                <div className="flex items-center gap-3">
+                  <div className="text-end">
+                    <p className="text-base font-bold text-[#EFEFEF]">
+                      {formatPrice(item.unitPrice * item.quantity)}
+                    </p>
+                    <p className="text-xs text-[#4A4A4A]">
+                      {item.unitPrice.toFixed(2)} {t("each")}
+                    </p>
+                  </div>
+                  <button
+                    onClick={() => removeItem(item.id)}
+                    className="p-2 text-[#4A4A4A] hover:text-[#CC4444] transition-colors shrink-0"
+                  >
+                    <Trash2 className="w-5 h-5" />
+                  </button>
+                </div>
               </div>
-
-              {/* Remove Button */}
-              <button
-                onClick={() => removeItem(item.id)}
-                className="p-2 text-[#4A4A4A] hover:text-[#CC4444] transition-colors"
-              >
-                <Trash2 className="w-5 h-5" />
-              </button>
             </div>
           ))}
         </CardContent>

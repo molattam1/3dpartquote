@@ -89,9 +89,7 @@ export const Header: React.FC = () => {
   }, [isMenuOpen]);
 
   const navLinks = [
-    { href: "/quote", label: navT("quote") },
     { href: "/services", label: navT("services") },
-    { href: "/blog", label: navT("blog") },
     { href: "/faq", label: navT("faq") },
     { href: "/about", label: navT("about") },
     { href: "/contact", label: navT("contact") },
@@ -131,92 +129,100 @@ export const Header: React.FC = () => {
             ))}
           </nav>
 
-          {/* Mobile Menu Button */}
-          <motion.button
-            whileTap={{ scale: 0.95 }}
-            onClick={() => setIsMenuOpen(!isMenuOpen)}
-            className="lg:hidden relative z-10 p-2 rounded-[4px] bg-[#0E0E0E] border border-[#2A2A2A] text-[#909090] hover:text-[#EFEFEF] hover:border-[#404040] transition-all duration-150"
-            aria-label="Toggle menu"
-          >
-            <AnimatePresence mode="wait">
-              {isMenuOpen ? (
-                <motion.div
-                  key="close"
-                  initial={{ rotate: -90, opacity: 0 }}
-                  animate={{ rotate: 0, opacity: 1 }}
-                  exit={{ rotate: 90, opacity: 0 }}
-                  transition={{ duration: 0.15 }}
-                >
-                  <X className="w-5 h-5" />
-                </motion.div>
-              ) : (
-                <motion.div
-                  key="menu"
-                  initial={{ rotate: 90, opacity: 0 }}
-                  animate={{ rotate: 0, opacity: 1 }}
-                  exit={{ rotate: -90, opacity: 0 }}
-                  transition={{ duration: 0.15 }}
-                >
-                  <Menu className="w-5 h-5" />
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </motion.button>
-
           {/* Right Section */}
-          <div className="hidden lg:flex items-center gap-6">
-            <div className="flex items-center gap-3">
-              {/* Cart Icon */}
+          <div className="flex items-center gap-2">
+            {/* Get a Quote — always visible on all screen sizes */}
+            <LocaleLink
+              href="/quote"
+              className="px-3 py-1.5 lg:px-4 lg:py-2 text-xs lg:text-sm font-medium rounded-[4px] bg-[#EFEFEF] text-[#080808] border border-[#EFEFEF] hover:bg-[#E8E8E8] hover:border-[#E8E8E8] transition-all duration-150 tracking-[0.02em] whitespace-nowrap"
+            >
+              {headerT("getQuote")}
+            </LocaleLink>
+
+            {/* Cart Icon */}
+            <LocaleLink
+              href="/portal/cart"
+              aria-label={headerT("cart")}
+              className="relative flex items-center justify-center w-9 h-9 rounded-[4px] bg-[#0E0E0E] border border-[#2A2A2A] text-[#909090] hover:text-[#EFEFEF] hover:border-[#404040] transition-all duration-150"
+            >
+              <ShoppingBag className="w-4 h-4" />
+              {totalItems > 0 && (
+                <motion.span
+                  initial={{ scale: 0 }}
+                  animate={{ scale: 1 }}
+                  className="absolute -top-1.5 -end-1.5 bg-[#EFEFEF] text-[#080808] text-[10px] font-bold rounded-full min-w-[18px] h-[18px] flex items-center justify-center px-1"
+                >
+                  {totalItems > 9 ? "9+" : totalItems}
+                </motion.span>
+              )}
+            </LocaleLink>
+
+            {/* Avatar (all screens) or Sign In text (desktop only) */}
+            {isAuthenticated ? (
               <LocaleLink
-                href="/portal/cart"
-                aria-label={headerT("cart")}
-                className="relative flex items-center justify-center w-9 h-9 rounded-[4px] bg-[#0E0E0E] border border-[#2A2A2A] text-[#909090] hover:text-[#EFEFEF] hover:border-[#404040] transition-all duration-150"
+                href="/portal/dashboard"
+                className="flex items-center justify-center w-9 h-9 rounded-[4px] bg-[#151515] border border-[#2A2A2A] overflow-hidden transition-all duration-150 hover:border-[#404040]"
               >
-                <ShoppingBag className="w-4 h-4" />
-                {totalItems > 0 && (
-                  <motion.span
-                    initial={{ scale: 0 }}
-                    animate={{ scale: 1 }}
-                    className="absolute -top-1.5 -end-1.5 bg-[#EFEFEF] text-[#080808] text-[10px] font-bold rounded-full min-w-[18px] h-[18px] flex items-center justify-center px-1"
-                  >
-                    {totalItems > 9 ? "9+" : totalItems}
-                  </motion.span>
+                {session?.user?.image ? (
+                  <Image
+                    src={session.user.image}
+                    alt={session.user.name || "User"}
+                    width={36}
+                    height={36}
+                    className="w-full h-full object-cover"
+                  />
+                ) : (
+                  <span className="text-[#EFEFEF] text-sm font-semibold">
+                    {session?.user?.name?.charAt(0).toUpperCase() || "U"}
+                  </span>
                 )}
               </LocaleLink>
+            ) : (
+              <LocaleLink
+                href="/signin"
+                className="hidden lg:block text-sm text-[#909090] hover:text-[#EFEFEF] transition-colors duration-150 px-2 py-2 whitespace-nowrap"
+              >
+                {headerT("signIn")}
+              </LocaleLink>
+            )}
 
-              {isAuthenticated ? (
-                <LocaleLink
-                  href="/portal/dashboard"
-                  className="flex items-center justify-center w-9 h-9 rounded-[4px] bg-[#151515] border border-[#2A2A2A] overflow-hidden transition-all duration-150 hover:border-[#404040]"
-                >
-                  {session?.user?.image ? (
-                    <Image
-                      src={session.user.image}
-                      alt={session.user.name || "User"}
-                      width={36}
-                      height={36}
-                      className="w-full h-full object-cover"
-                    />
-                  ) : (
-                    <span className="text-[#EFEFEF] text-sm font-semibold">
-                      {session?.user?.name?.charAt(0).toUpperCase() || "U"}
-                    </span>
-                  )}
-                </LocaleLink>
-              ) : (
-                <LocaleLink
-                  href="/signin"
-                  className="px-4 py-2 text-sm font-medium rounded-[4px] bg-[#EFEFEF] text-[#080808] border border-[#EFEFEF] hover:bg-[#E8E8E8] hover:border-[#E8E8E8] transition-all duration-150 tracking-[0.02em]"
-                >
-                  {headerT("signIn")}
-                </LocaleLink>
-              )}
+            {/* Divider + Locale — desktop only */}
+            <div className="hidden lg:flex items-center gap-4 ms-2">
+              <div className="w-px h-5 bg-[#1E1E1E]" />
+              <LocaleSwitcher />
             </div>
 
-            {/* Divider */}
-            <div className="w-px h-5 bg-[#1E1E1E]" />
-
-            <LocaleSwitcher />
+            {/* Hamburger — mobile only */}
+            <motion.button
+              whileTap={{ scale: 0.95 }}
+              onClick={() => setIsMenuOpen(!isMenuOpen)}
+              className="lg:hidden p-2 rounded-[4px] bg-[#0E0E0E] border border-[#2A2A2A] text-[#909090] hover:text-[#EFEFEF] hover:border-[#404040] transition-all duration-150"
+              aria-label="Toggle menu"
+            >
+              <AnimatePresence mode="wait">
+                {isMenuOpen ? (
+                  <motion.div
+                    key="close"
+                    initial={{ rotate: -90, opacity: 0 }}
+                    animate={{ rotate: 0, opacity: 1 }}
+                    exit={{ rotate: 90, opacity: 0 }}
+                    transition={{ duration: 0.15 }}
+                  >
+                    <X className="w-5 h-5" />
+                  </motion.div>
+                ) : (
+                  <motion.div
+                    key="menu"
+                    initial={{ rotate: 90, opacity: 0 }}
+                    animate={{ rotate: 0, opacity: 1 }}
+                    exit={{ rotate: -90, opacity: 0 }}
+                    transition={{ duration: 0.15 }}
+                  >
+                    <Menu className="w-5 h-5" />
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </motion.button>
           </div>
         </header>
       </motion.div>
@@ -256,40 +262,16 @@ export const Header: React.FC = () => {
                   ))}
                 </nav>
 
-                {/* Cart Link - Mobile */}
-                <motion.div
-                  initial={{ opacity: 0, x: -16 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.25, delay: navLinks.length * 0.04 }}
-                  className="px-3 pb-1"
-                >
-                  <LocaleLink
-                    href="/portal/cart"
-                    onClick={() => setIsMenuOpen(false)}
-                    className="flex items-center justify-between px-4 py-3 text-[#909090] hover:text-[#EFEFEF] hover:bg-[#151515] rounded-[4px] transition-all duration-150"
-                  >
-                    <span className="flex items-center gap-3 text-base font-light tracking-wide">
-                      <ShoppingBag className="w-5 h-5" />
-                      {headerT("cart")}
-                    </span>
-                    {totalItems > 0 && (
-                      <span className="bg-[#EFEFEF] text-[#080808] text-xs font-bold rounded-full min-w-[20px] h-5 flex items-center justify-center px-1.5">
-                        {totalItems}
-                      </span>
-                    )}
-                  </LocaleLink>
-                </motion.div>
-
                 {/* Divider */}
                 <div className="mx-3 h-px bg-[#1E1E1E]" />
 
                 {/* Auth Section */}
-                <div className="p-3">
+                <div className="p-3 space-y-2">
                   {isAuthenticated ? (
                     <motion.div
                       initial={{ opacity: 0, y: 8 }}
                       animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: 0.15 }}
+                      transition={{ delay: 0.18 }}
                     >
                       <LocaleLink
                         href="/portal/dashboard"
@@ -313,12 +295,12 @@ export const Header: React.FC = () => {
                     <motion.div
                       initial={{ opacity: 0, y: 8 }}
                       animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: 0.15 }}
+                      transition={{ delay: 0.18 }}
                     >
                       <LocaleLink
                         href="/signin"
                         onClick={() => setIsMenuOpen(false)}
-                        className="block w-full py-2.5 text-center text-sm font-medium text-[#080808] rounded-[4px] bg-[#EFEFEF] border border-[#EFEFEF] hover:bg-[#E8E8E8] transition-all duration-150 tracking-[0.02em]"
+                        className="block w-full py-2.5 text-center text-sm text-[#909090] hover:text-[#EFEFEF] rounded-[4px] hover:bg-[#151515] transition-all duration-150 tracking-[0.02em]"
                       >
                         {headerT("signIn")}
                       </LocaleLink>

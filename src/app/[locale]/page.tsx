@@ -63,6 +63,10 @@ export default async function Home({ params }: PageProps) {
     ctaSecondary: t("hero.cta.secondary"),
     badge: t("hero.badge"),
     startingFrom: t("hero.startingFrom"),
+    dropzoneLabel: t("hero.dropzone.label"),
+    dropzoneBrowse: t("hero.dropzone.browse"),
+    dropzoneFormats: t("hero.dropzone.formats"),
+    dropzoneDragging: t("hero.dropzone.dragging"),
   };
 
   const howItWorksData = {

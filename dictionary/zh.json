@@ -25,7 +25,8 @@
       "termsOfService": "服务条款",
       "email": "support@thecybernav.com",
       "rights": "© 2026 thecybernav. 精密制造，准时交付。",
-      "cardPayment": "银行卡支付"
+      "cardPayment": "银行卡支付",
+      "applePay": "Apple Pay"
     },
     "actions": {
       "submit": "确认并继续",
@@ -38,7 +39,8 @@
       "viewDashboard": "项目控制台",
       "user": "我的账户",
       "language": "语言",
-      "cart": "订单购物车"
+      "cart": "订单购物车",
+      "getQuote": "立即报价"
     }
   },
   "home": {
@@ -48,7 +50,13 @@
       "description": "上传STL文件，秒级获得确定报价。无需等待邮件，无需猜测价格，只需高精度制造，直送您在埃及的门口。",
       "cta": {
         "primary": "立即获取报价",
-        "secondary": "查看打印样品"
+        "secondary": "工作原理"
+      },
+      "dropzone": {
+        "label": "将3D文件拖放到此处",
+        "browse": "点击选择文件",
+        "formats": "STL · OBJ · 3MF · STEP · GCODE · ZIP",
+        "dragging": "松开以获取报价"
       },
       "badge": "埃及最快报价引擎",
       "startingFrom": "起价 80 EGP · 无最低订量"
@@ -202,7 +210,7 @@
       "items": [
         {
           "question": "你们支持哪些文件格式？",
-          "answer": "我们的即时报价引擎直接支持 STL、OBJ、3MF、GLB、STEP/STP 和 G-Code 文件——全部在几秒内自动定价。IGES 和 FBX 格式需要先转换为受支持的格式。"
+          "answer": "我们的即时报价引擎直接支持 STL、OBJ、3MF、GLB、STEP/STP、G-Code 文件及 ZIP 压缩包——全部在几秒内自动定价。IGES 和 FBX 格式需要先转换为受支持的格式。"
         },
         {
           "question": "即时报价的可靠性如何？",
@@ -218,7 +226,7 @@
         },
         {
           "question": "支持哪些付款方式？",
-          "answer": "我们支持InstaPay、Vodafone Cash、银行转账等本地支付方式，以及货到付款，方便您灵活选择。"
+          "answer": "我们支持在线刷卡（Visa、Mastercard、Apple Pay）、所有主要埃及电子钱包（InstaPay、Vodafone Cash 等）以及货到付款——以最便捷的方式为您服务。"
         },
         {
           "question": "我的知识产权是否受到保护？",
@@ -374,7 +382,8 @@
       "orBrowse": "或从本地选择文件",
       "myFiles": "我的项目库",
       "fromLibrary": "从已保存文件中选择",
-      "uploadToLibrary": "上传至安全文件库"
+      "uploadToLibrary": "上传至安全文件库",
+      "supportedFormats": "STL · OBJ · 3MF · STEP · IGES · FBX · GLB · G-Code · ZIP"
     },
     "settings": {
       "material": "材料选择",
@@ -416,23 +425,25 @@
       "getQuote": "生成报价",
       "analyzing": "正在分析几何结构...",
       "wait": "计算中... {seconds}秒",
-      "signIn": "登录以保存",
+      "signIn": "登录",
       "signInToContinue": "登录以获取完整功能",
       "save": "保存配置",
       "saving": "正在保存报价...",
       "saved": "报价已保存！",
       "addToCart": "加入订单",
-      "addedToCart": "已加入队列"
+      "addedToCart": "已加入队列",
+      "createAccount": "创建免费账户"
     },
     "status": {
       "analyzing": "正在执行几何分析...",
       "uploadToStart": "上传 3D 文件以开始...",
-      "freeQuoteAvailable": "剩余1次免费试用报价。",
+      "freeQuoteAvailable": "3 次免费报价，无需注册。",
       "forMore": "以解锁更多。",
-      "signInForMore": "登录享受无限次工业报价",
+      "signInForMore": "您已用完 3 次免费报价。创建免费账户以继续使用。",
       "quotesRemaining": "本分钟内剩余报价次数：{count}",
       "pleaseWait": "处理中... {seconds}秒",
-      "toSaveQuote": "以锁定此价格"
+      "toSaveQuote": "以锁定此价格",
+      "autoSaved": "您的报价已自动保存到您的账户。"
     },
     "results": {
       "title": "项目汇总",
@@ -463,7 +474,7 @@
     "errors": {
       "stlOnly": "格式无效，请上传STL文件。",
       "rateLimitWait": "请等待{seconds}秒以完成服务器处理。",
-      "freeQuoteUsed": "免费试用次数已用完，请登录以获取专业访问权限。",
+      "freeQuoteUsed": "您已用完 3 次免费报价。创建免费账户以继续使用。",
       "fetchFailed": "无法获取文件。",
       "noFile": "未检测到文件。",
       "analysisFailed": "几何分析失败，请检查文件。",
@@ -477,6 +488,23 @@
       "analyzing": "正在计算体积与加工路径...",
       "calculating": "正在应用工业报价标准...",
       "complete": "分析完成！"
+    },
+    "mode": {
+      "beginner": "简单",
+      "advanced": "高级",
+      "beginnerHint": "选择预设 — 适合大多数项目",
+      "advancedHint": "完全控制每个参数"
+    },
+    "presets": {
+      "draft": "草稿",
+      "draftSubtitle": "快速且实惠",
+      "draftDetail": "0.28mm层厚 · 15%填充 · 无支撑",
+      "standard": "标准",
+      "standardSubtitle": "最佳性价比",
+      "standardDetail": "0.20mm层厚 · 20%填充 · 自动支撑",
+      "quality": "高质量",
+      "qualitySubtitle": "精细细节",
+      "qualityDetail": "0.12mm层厚 · 40%填充 · 含支撑"
     }
   },
   "services": {
@@ -856,12 +884,12 @@
       "paymentMethods": {
         "CASH": "货到付款（COD）",
         "CASH_DESC": "专业送达后再结算",
-        "VODAFONE_CASH": "Vodafone Cash",
-        "VODAFONE_CASH_DESC": "通过移动钱包即时转账",
-        "INSTAPAY": "InstaPay",
-        "INSTAPAY_DESC": "埃及银行安全实时转账",
         "PAYSKY": "在线信用卡支付",
-        "PAYSKY_DESC": "使用借记卡或信用卡安全支付"
+        "PAYSKY_DESC": "使用借记卡或信用卡安全支付",
+        "EWALLET": "数字钱包",
+        "EWALLET_DESC": "通过电子钱包付款 — 经 PaySky 安全处理",
+        "APPLE_PAY": "Apple Pay",
+        "APPLE_PAY_DESC": "使用 Apple Pay 付款 — 经 PaySky 安全处理"
       },
       "paymentDisclaimer": "我们的支持团队将核实转账详情后将您的项目移入生产流程。",
       "paymentInstructions": {
@@ -896,10 +924,12 @@
       "errorRequiredFields": "请填写所有必填的物流信息",
       "errorCreateOrder": "启动生产时发生系统错误",
       "errorGeneric": "数据传输发生错误，请重试。",
-      "payskyNotice": "将打开一个安全支付窗口。您的卡片信息由PaySky直接处理，不会存储在我们的服务器上。",
+      "payskyNotice": "将打开安全支付窗口。您的付款信息由 PaySky 直接处理，我们从不存储您的付款详情。",
       "payskyError": "支付失败。请重试或选择其他支付方式。",
       "payskyCanceled": "支付已取消。",
-      "payskyScriptError": "支付网关加载失败。请刷新页面后重试。"
+      "payskyScriptError": "支付网关加载失败。请刷新页面后重试。",
+      "freeDeliveryProgress": "再消费 {amount} 即可免费配送",
+      "freeDeliveryUnlocked": "已解锁免费配送！"
     },
     "files": {
       "title": "CAD文件库",

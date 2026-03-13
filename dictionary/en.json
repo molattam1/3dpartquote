@@ -25,7 +25,8 @@
       "termsOfService": "Terms of Service",
       "email": "support@thecybernav.com",
       "rights": "© 2026 thecybernav. Made in Egypt.",
-      "cardPayment": "Card Payment"
+      "cardPayment": "Card Payment",
+      "applePay": "Apple Pay"
     },
     "actions": {
       "submit": "Continue",
@@ -38,7 +39,8 @@
       "viewDashboard": "Dashboard",
       "user": "Account",
       "language": "Language",
-      "cart": "Cart"
+      "cart": "Cart",
+      "getQuote": "Get a Quote"
     }
   },
   "home": {
@@ -48,7 +50,13 @@
       "description": "Drop your 3D model and see a real price in seconds. No back-and-forth. No guessing. Just your part, printed and delivered across Egypt.",
       "cta": {
         "primary": "Get Your Quote",
-        "secondary": "See Examples"
+        "secondary": "How It Works"
+      },
+      "dropzone": {
+        "label": "Drop your 3D file here",
+        "browse": "click to browse",
+        "formats": "STL · OBJ · 3MF · STEP · GCODE · ZIP",
+        "dragging": "Drop to get your quote"
       },
       "badge": "Egypt's Fastest 3D Printing",
       "startingFrom": "Starts at 80 EGP · No minimums"
@@ -202,7 +210,7 @@
       "items": [
         {
           "question": "Which file formats do you support?",
-          "answer": "We support STL, OBJ, 3MF, GLB, STEP/STP, and G-Code — all priced automatically in seconds. IGES and FBX files need to be converted first."
+          "answer": "We support STL, OBJ, 3MF, GLB, STEP/STP, G-Code, and ZIP archives — all priced automatically in seconds. IGES and FBX files need to be converted first."
         },
         {
           "question": "Is the instant quote accurate?",
@@ -218,7 +226,7 @@
         },
         {
           "question": "How do I pay?",
-          "answer": "We accept InstaPay, Vodafone Cash, and Cash on Delivery — whatever is easiest for you."
+          "answer": "We accept online card payments (Visa, Mastercard, Apple Pay), all major Egyptian e-wallets (InstaPay, Vodafone Cash, and more), and Cash on Delivery — whatever is easiest for you."
         },
         {
           "question": "Are my files safe?",
@@ -419,23 +427,25 @@
       "getQuote": "Get My Price",
       "analyzing": "Analyzing...",
       "wait": "Working... {seconds}s",
-      "signIn": "Sign In to Save",
+      "signIn": "Sign In",
       "signInToContinue": "Sign in for full access",
       "save": "Save Quote",
       "saving": "Saving...",
       "saved": "Saved!",
       "addToCart": "Add to Cart",
-      "addedToCart": "Added to Cart"
+      "addedToCart": "Added to Cart",
+      "createAccount": "Create Free Account"
     },
     "status": {
       "analyzing": "Analyzing your file...",
       "uploadToStart": "Upload a file to get started.",
-      "freeQuoteAvailable": "1 free quote available.",
+      "freeQuoteAvailable": "3 free quotes — no account needed.",
       "forMore": "to unlock more.",
-      "signInForMore": "Sign in for unlimited quotes",
+      "signInForMore": "You've used your 3 free quotes. Create a free account to keep going.",
       "quotesRemaining": "{count} quote(s) left this minute",
       "pleaseWait": "Please wait... {seconds}s",
-      "toSaveQuote": "to save this quote"
+      "toSaveQuote": "to save this quote",
+      "autoSaved": "Your quote was automatically saved to your account."
     },
     "results": {
       "title": "Your Quote",
@@ -466,7 +476,7 @@
     "errors": {
       "stlOnly": "This file type is not supported.",
       "rateLimitWait": "Too many requests. Please wait {seconds} seconds.",
-      "freeQuoteUsed": "You have used your free quote. Sign in for unlimited quotes.",
+      "freeQuoteUsed": "You've used your 3 free quotes. Create a free account to continue.",
       "fetchFailed": "Could not load this file. Please try again.",
       "noFile": "Please upload a file first.",
       "analysisFailed": "We could not read this file. Make sure it is a valid 3D model and try again.",
@@ -915,12 +925,12 @@
       "paymentMethods": {
         "CASH": "Cash on Delivery",
         "CASH_DESC": "Pay when your order arrives",
-        "VODAFONE_CASH": "Vodafone Cash",
-        "VODAFONE_CASH_DESC": "Pay via Vodafone Cash — processed through PaySky",
-        "INSTAPAY": "InstaPay",
-        "INSTAPAY_DESC": "Pay via InstaPay — processed through PaySky",
         "PAYSKY": "Card Payment",
-        "PAYSKY_DESC": "Pay securely with your debit or credit card"
+        "PAYSKY_DESC": "Pay securely with your debit or credit card",
+        "EWALLET": "Digital Wallet",
+        "EWALLET_DESC": "Pay via e-wallet — processed securely through PaySky",
+        "APPLE_PAY": "Apple Pay",
+        "APPLE_PAY_DESC": "Pay with Apple Pay — processed securely through PaySky"
       },
       "paymentDisclaimer": "Our team will confirm your payment before production begins.",
       "paymentInstructions": {
@@ -955,7 +965,7 @@
       "errorRequiredFields": "Please fill in all required fields",
       "errorCreateOrder": "Something went wrong placing your order",
       "errorGeneric": "Something went wrong. Please try again.",
-      "payskyNotice": "A secure payment window will open. Your card details are handled directly by PaySky and never stored by us.",
+      "payskyNotice": "A secure payment window will open. Your payment details are handled directly by PaySky and never stored by us.",
       "payskyError": "Payment failed. Please try again or choose a different method.",
       "payskyCanceled": "Payment was cancelled.",
       "payskyScriptError": "Payment gateway failed to load. Please refresh and try again.",
@@ -965,7 +975,9 @@
       "studentDiscount": "Student discount",
       "firstTimeDiscount": "First-order discount",
       "autoDiscountStudent": "{percent}% student discount applied",
-      "autoDiscountFirst": "{percent}% first-order discount applied"
+      "autoDiscountFirst": "{percent}% first-order discount applied",
+      "freeDeliveryProgress": "Add {amount} more for free delivery",
+      "freeDeliveryUnlocked": "Free delivery unlocked!"
     },
     "files": {
       "title": "My Files",

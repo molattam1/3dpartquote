@@ -3,7 +3,7 @@
 import * as React from "react";
 import { useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
-import { Banknote, Smartphone, Wallet, CreditCard, Check, ArrowLeft, Truck, Zap, AlertTriangle } from "lucide-react";
+import { Banknote, Wallet, CreditCard, Check, ArrowLeft, Truck, Zap, AlertTriangle } from "lucide-react";
 
 // PaySky Lightbox global — injected via <Script> in the checkout page
 declare global {
@@ -33,7 +33,15 @@ import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { LocaleLink } from "@/components/ui/LocaleLink";
 import { Tag, X } from "lucide-react";
 
-type PaymentMethod = "CASH" | "VODAFONE_CASH" | "INSTAPAY" | "PAYSKY";
+type PaymentMethod = "CASH" | "EWALLET" | "APPLE_PAY" | "PAYSKY";
+
+function ApplePayIcon({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+      <path d="M17.05 12.536c-.02-2.066 1.687-3.067 1.764-3.116-0.962-1.406-2.454-1.598-2.986-1.62-1.27-.128-2.486.748-3.13.748-.643 0-1.635-.728-2.691-.709-1.385.02-2.664.806-3.377 2.044-1.443 2.496-.369 6.194 1.036 8.222.685.986 1.501 2.092 2.574 2.052 1.034-.04 1.424-.664 2.675-.664 1.25 0 1.601.664 2.693.644 1.113-.019 1.815-.999 2.497-1.988.787-1.136 1.11-2.237 1.128-2.293-.025-.01-2.158-.826-2.183-3.32zM14.914 6.258c.568-.69.951-1.646.846-2.6-.818.033-1.808.543-2.394 1.23-.525.607-.985 1.58-.862 2.512.912.07 1.842-.464 2.41-1.142z"/>
+    </svg>
+  );
+}
 type DeliveryMethod = "BOSTA" | "EXPRESS";
 
 const GOVERNORATE_DELIVERY_FEES: Record<string, number> = {
@@ -182,31 +190,50 @@ export function CheckoutForm({ userProfile, hasSavedAddress, autoDiscount }: Che
       available: true,
     },
     {
-      id: "VODAFONE_CASH" as const,
-      name: t("paymentMethods.VODAFONE_CASH"),
-      description: t("paymentMethods.VODAFONE_CASH_DESC"),
-      icon: Smartphone,
-      available: true,
-    },
-    {
-      id: "INSTAPAY" as const,
-      name: t("paymentMethods.INSTAPAY"),
-      description: t("paymentMethods.INSTAPAY_DESC"),
-      icon: Wallet,
-      available: true,
-    },
-    {
       id: "PAYSKY" as const,
       name: t("paymentMethods.PAYSKY"),
       description: t("paymentMethods.PAYSKY_DESC"),
       icon: CreditCard,
       available: true,
     },
+    {
+      id: "EWALLET" as const,
+      name: t("paymentMethods.EWALLET"),
+      description: t("paymentMethods.EWALLET_DESC"),
+      icon: Wallet,
+      available: true,
+    },
+    {
+      id: "APPLE_PAY" as const,
+      name: t("paymentMethods.APPLE_PAY"),
+      description: t("paymentMethods.APPLE_PAY_DESC"),
+      icon: ApplePayIcon,
+      available: true,
+    },
   ];
+
+  const FREE_DELIVERY_THRESHOLD = 800;
 
   const bostaFee = formData.addressCity
     ? GOVERNORATE_DELIVERY_FEES[formData.addressCity] ?? 0
     : 0;
+
+  const COD_FEE = 7.5;
+  const codFee = paymentMethod === "CASH" ? COD_FEE : 0;
+
+  const autoDiscountAmount = autoDiscount
+    ? Math.min((autoDiscount.percent / 100) * totalPrice, totalPrice)
+    : 0;
+  const promoDiscountAmount = appliedPromo?.discountAmount ?? 0;
+  const discountAmount = Math.max(autoDiscountAmount, promoDiscountAmount);
+  const promoIsEffective = promoDiscountAmount > 0 && promoDiscountAmount >= autoDiscountAmount;
+
+  const netSubtotal = totalPrice - discountAmount;
+  const freeDeliveryUnlocked = netSubtotal >= FREE_DELIVERY_THRESHOLD;
+  const amountToFreeDelivery = Math.max(0, FREE_DELIVERY_THRESHOLD - netSubtotal);
+  const freeDeliveryProgress = Math.min(100, (netSubtotal / FREE_DELIVERY_THRESHOLD) * 100);
+
+  const effectiveBostaFee = freeDeliveryUnlocked ? 0 : bostaFee;
 
   const deliveryMethods = [
     {
@@ -214,7 +241,7 @@ export function CheckoutForm({ userProfile, hasSavedAddress, autoDiscount }: Che
       name: t("deliveryMethods.BOSTA"),
       description: t("deliveryMethods.BOSTA_DESC"),
       icon: Truck,
-      fee: bostaFee,
+      fee: effectiveBostaFee,
     },
     {
       id: "EXPRESS" as const,
@@ -225,18 +252,9 @@ export function CheckoutForm({ userProfile, hasSavedAddress, autoDiscount }: Che
     },
   ];
 
-  const COD_FEE = 7.5;
   const selectedDeliveryFee = deliveryMethods.find((m) => m.id === deliveryMethod)?.fee ?? 0;
-  const codFee = paymentMethod === "CASH" ? COD_FEE : 0;
 
-  const autoDiscountAmount = autoDiscount
-    ? Math.min((autoDiscount.percent / 100) * totalPrice, totalPrice)
-    : 0;
-  const promoDiscountAmount = appliedPromo?.discountAmount ?? 0;
-  const discountAmount = Math.max(autoDiscountAmount, promoDiscountAmount);
-  const promoIsEffective = promoDiscountAmount > 0 && promoDiscountAmount >= autoDiscountAmount;
-
-  const orderTotal = totalPrice - discountAmount + selectedDeliveryFee + codFee;
+  const orderTotal = netSubtotal + selectedDeliveryFee + codFee;
 
   const handleApplyPromo = React.useCallback(async () => {
     const code = promoInput.trim();
@@ -318,8 +336,8 @@ export function CheckoutForm({ userProfile, hasSavedAddress, autoDiscount }: Che
     setIsSubmitting(true);
     setError(null);
 
-    // ── PaySky payment: handles PAYSKY (card), VODAFONE_CASH, and INSTAPAY ──
-    if (paymentMethod === "PAYSKY" || paymentMethod === "VODAFONE_CASH" || paymentMethod === "INSTAPAY") {
+    // ── PaySky payment: handles PAYSKY (card), EWALLET, and APPLE_PAY ──
+    if (paymentMethod === "PAYSKY" || paymentMethod === "EWALLET" || paymentMethod === "APPLE_PAY") {
       try {
         if (!window.Lightbox) {
           setError(t("payskyScriptError"));
@@ -617,13 +635,28 @@ export function CheckoutForm({ userProfile, hasSavedAddress, autoDiscount }: Che
                       <p className="text-sm text-[#4A4A4A]">{method.description}</p>
                     </div>
                     <div className="text-end shrink-0">
-                      <p className={`font-semibold ${isSelected ? "text-[#EFEFEF]" : "text-[#909090]"}`}>
-                        {method.id === "BOSTA"
-                          ? formData.addressCity
-                            ? formatPrice(method.fee)
-                            : t("deliveryMethods.SELECT_CITY")
-                          : t("deliveryMethods.EXPRESS_NOTE")}
-                      </p>
+                      {method.id === "BOSTA" ? (
+                        formData.addressCity ? (
+                          freeDeliveryUnlocked ? (
+                            <div className="flex flex-col items-end gap-0.5">
+                              <span className="text-xs text-[#505050] line-through">{formatPrice(bostaFee)}</span>
+                              <span className="font-semibold text-[#66BB66]">{t("deliveryFree")}</span>
+                            </div>
+                          ) : (
+                            <p className={`font-semibold ${isSelected ? "text-[#EFEFEF]" : "text-[#909090]"}`}>
+                              {formatPrice(method.fee)}
+                            </p>
+                          )
+                        ) : (
+                          <p className={`font-semibold ${isSelected ? "text-[#EFEFEF]" : "text-[#909090]"}`}>
+                            {t("deliveryMethods.SELECT_CITY")}
+                          </p>
+                        )
+                      ) : (
+                        <p className={`font-semibold ${isSelected ? "text-[#EFEFEF]" : "text-[#909090]"}`}>
+                          {t("deliveryMethods.EXPRESS_NOTE")}
+                        </p>
+                      )}
                     </div>
                     {isSelected && (
                       <Check className="w-5 h-5 text-[#EFEFEF]" />
@@ -703,8 +736,8 @@ export function CheckoutForm({ userProfile, hasSavedAddress, autoDiscount }: Che
                 </div>
               )}
 
-              {/* PaySky Notice — shown for card, Vodafone Cash, and InstaPay */}
-              {(paymentMethod === "PAYSKY" || paymentMethod === "VODAFONE_CASH" || paymentMethod === "INSTAPAY") && (
+              {/* PaySky Notice — shown for card, e-wallet, and Apple Pay */}
+              {(paymentMethod === "PAYSKY" || paymentMethod === "EWALLET" || paymentMethod === "APPLE_PAY") && (
                 <div className="flex items-start gap-3 p-3 rounded-[4px] bg-[#151515] border border-[#2A2A2A]">
                   <CreditCard className="w-5 h-5 text-[#909090] shrink-0 mt-0.5" />
                   <p className="text-sm text-[#909090]">{t("payskyNotice")}</p>
@@ -793,6 +826,29 @@ export function CheckoutForm({ userProfile, hasSavedAddress, autoDiscount }: Che
                 )}
               </div>
 
+              {/* Free delivery progress */}
+              <div className={`mb-4 rounded-[4px] px-3 py-2.5 border ${freeDeliveryUnlocked ? "bg-[#0A1A0A] border-[#1A3A1A]" : "bg-[#0E0E0E] border-[#1E1E1E]"}`}>
+                {freeDeliveryUnlocked ? (
+                  <div className="flex items-center gap-2 text-sm text-[#66BB66]">
+                    <Truck className="w-4 h-4 shrink-0" />
+                    <span>{t("freeDeliveryUnlocked")}</span>
+                  </div>
+                ) : (
+                  <div className="space-y-2">
+                    <div className="flex items-center gap-2 text-sm text-[#909090]">
+                      <Truck className="w-4 h-4 shrink-0 text-[#505050]" />
+                      <span>{t("freeDeliveryProgress", { amount: formatPrice(amountToFreeDelivery) })}</span>
+                    </div>
+                    <div className="h-1 rounded-full bg-[#1E1E1E] overflow-hidden">
+                      <div
+                        className="h-full rounded-full bg-[#EFEFEF] transition-all duration-500"
+                        style={{ width: `${freeDeliveryProgress}%` }}
+                      />
+                    </div>
+                  </div>
+                )}
+              </div>
+
               <div className="border-t border-[#1E1E1E] pt-4 space-y-3">
                 <div className="flex justify-between text-[#909090]">
                   <span>{t("subtotal")}</span>
@@ -812,7 +868,13 @@ export function CheckoutForm({ userProfile, hasSavedAddress, autoDiscount }: Che
                 )}
                 <div className="flex justify-between text-[#909090]">
                   <span>{t("delivery")}</span>
-                  <span>{selectedDeliveryFee > 0 ? formatPrice(selectedDeliveryFee) : t("deliveryMethods.EXPRESS_NOTE")}</span>
+                  <span className={deliveryMethod === "BOSTA" && freeDeliveryUnlocked ? "text-[#66BB66]" : ""}>
+                    {deliveryMethod === "BOSTA" && freeDeliveryUnlocked
+                      ? t("deliveryFree")
+                      : selectedDeliveryFee > 0
+                        ? formatPrice(selectedDeliveryFee)
+                        : t("deliveryMethods.EXPRESS_NOTE")}
+                  </span>
                 </div>
                 {codFee > 0 && (
                   <div className="flex justify-between text-[#909090]">

@@ -25,7 +25,8 @@
       "termsOfService": "Nutzungsbedingungen",
       "email": "support@thecybernav.com",
       "rights": "© 2026 thecybernav. Präzisionsfertigung. Pünktlich geliefert.",
-      "cardPayment": "Kartenzahlung"
+      "cardPayment": "Kartenzahlung",
+      "applePay": "Apple Pay"
     },
     "actions": {
       "submit": "Bestätigen & Weiter",
@@ -38,7 +39,8 @@
       "viewDashboard": "Projektverwaltung",
       "user": "Konto",
       "language": "Sprache",
-      "cart": "Bestellübersicht"
+      "cart": "Bestellübersicht",
+      "getQuote": "Sofortangebot"
     }
   },
   "home": {
@@ -48,7 +50,13 @@
       "description": "Laden Sie Ihre STL-Datei hoch und erhalten Sie in Sekunden ein verbindliches Angebot. Kein Warten auf E-Mails. Keine Preisunsicherheiten. Nur hochpräzise Fertigung – direkt zu Ihnen nach Ägypten geliefert.",
       "cta": {
         "primary": "Sofortangebot anfordern",
-        "secondary": "Druckmuster ansehen"
+        "secondary": "So funktioniert es"
+      },
+      "dropzone": {
+        "label": "3D-Datei hier ablegen",
+        "browse": "Datei auswählen",
+        "formats": "STL · OBJ · 3MF · STEP · GCODE · ZIP",
+        "dragging": "Loslassen für Sofortangebot"
       },
       "badge": "Ägyptens schnellste Angebotsmaschine",
       "startingFrom": "Ab 80 EGP · Keine Mindestbestellmenge"
@@ -202,7 +210,7 @@
       "items": [
         {
           "question": "Welche Dateiformate werden unterstützt?",
-          "answer": "Unser Sofortangebots-System unterstützt STL-, OBJ-, 3MF-, GLB-, STEP/STP- und G-Code-Dateien direkt — alles wird automatisch in Sekunden berechnet. IGES- und FBX-Formate müssen vorher in ein unterstütztes Format konvertiert werden."
+          "answer": "Unser Sofortangebots-System unterstützt STL-, OBJ-, 3MF-, GLB-, STEP/STP-, G-Code-Dateien und ZIP-Archive direkt — alles wird automatisch in Sekunden berechnet. IGES- und FBX-Formate müssen vorher in ein unterstütztes Format konvertiert werden."
         },
         {
           "question": "Wie verbindlich ist das Sofortangebot?",
@@ -218,7 +226,7 @@
         },
         {
           "question": "Welche Zahlungsmöglichkeiten gibt es?",
-          "answer": "Wir unterstützen gängige lokale Zahlungswege: InstaPay, Vodafone Cash, Banküberweisung sowie Barzahlung bei Lieferung."
+          "answer": "Wir akzeptieren Online-Kartenzahlungen (Visa, Mastercard, Apple Pay), alle wichtigen ägyptischen E-Wallets (InstaPay, Vodafone Cash u.v.m.) sowie Barzahlung bei Lieferung — ganz wie es Ihnen am besten passt."
         },
         {
           "question": "Ist mein geistiges Eigentum geschützt?",
@@ -374,7 +382,8 @@
       "orBrowse": "oder vom Computer auswählen",
       "myFiles": "Meine Projektbibliothek",
       "fromLibrary": "Aus gespeicherten Dateien auswählen",
-      "uploadToLibrary": "In sichere Bibliothek hochladen"
+      "uploadToLibrary": "In sichere Bibliothek hochladen",
+      "supportedFormats": "STL · OBJ · 3MF · STEP · IGES · FBX · GLB · G-Code · ZIP"
     },
     "settings": {
       "material": "Materialauswahl",
@@ -416,23 +425,25 @@
       "getQuote": "Angebot berechnen",
       "analyzing": "Geometrie wird analysiert...",
       "wait": "Wird berechnet... {seconds}s",
-      "signIn": "Anmelden zum Speichern",
+      "signIn": "Anmelden",
       "signInToContinue": "Anmelden für vollen Zugriff",
       "save": "Konfiguration speichern",
       "saving": "Angebot wird gesichert...",
       "saved": "Angebot gesichert!",
       "addToCart": "Zur Bestellung weiter",
-      "addedToCart": "In der Warteschlange"
+      "addedToCart": "In der Warteschlange",
+      "createAccount": "Kostenloses Konto erstellen"
     },
     "status": {
       "analyzing": "Geometrische Analyse läuft...",
       "uploadToStart": "3D-Datei hochladen zum Starten...",
-      "freeQuoteAvailable": "1 Testangebot verfügbar.",
+      "freeQuoteAvailable": "3 kostenlose Angebote – kein Konto erforderlich.",
       "forMore": "zum Freischalten.",
-      "signInForMore": "Anmelden für unbegrenzte Industrieangebote",
+      "signInForMore": "Sie haben Ihre 3 kostenlosen Angebote aufgebraucht. Erstellen Sie ein kostenloses Konto, um fortzufahren.",
       "quotesRemaining": "Noch {count} Angebot(e) in dieser Minute",
       "pleaseWait": "Wird verarbeitet... {seconds}s",
-      "toSaveQuote": "zum Preissichern anmelden"
+      "toSaveQuote": "zum Preissichern anmelden",
+      "autoSaved": "Ihr Angebot wurde automatisch in Ihrem Konto gespeichert."
     },
     "results": {
       "title": "Projektübersicht",
@@ -463,7 +474,7 @@
     "errors": {
       "stlOnly": "Ungültiges Format. Bitte laden Sie eine STL-Datei hoch.",
       "rateLimitWait": "Bitte warten Sie {seconds}s auf die Serververarbeitung.",
-      "freeQuoteUsed": "Testlimit erreicht. Bitte anmelden für professionellen Zugang.",
+      "freeQuoteUsed": "Sie haben Ihre 3 kostenlosen Angebote verwendet. Erstellen Sie ein kostenloses Konto, um fortzufahren.",
       "fetchFailed": "Datei konnte nicht abgerufen werden.",
       "noFile": "Keine Datei erkannt.",
       "analysisFailed": "Geometrische Analyse fehlgeschlagen. Bitte Datei prüfen.",
@@ -477,6 +488,23 @@
       "analyzing": "Volumen & Pfade werden berechnet...",
       "calculating": "Industrielle Tarife werden angewendet...",
       "complete": "Analyse abgeschlossen!"
+    },
+    "mode": {
+      "beginner": "Einfach",
+      "advanced": "Erweitert",
+      "beginnerHint": "Wählen Sie eine Voreinstellung — ideal für die meisten Projekte",
+      "advancedHint": "Volle Kontrolle über jede Einstellung"
+    },
+    "presets": {
+      "draft": "Entwurf",
+      "draftSubtitle": "Schnell & Günstig",
+      "draftDetail": "0,28mm Schicht · 15% Füllung · Keine Stützen",
+      "standard": "Standard",
+      "standardSubtitle": "Bestes Preis-Leistungs-Verhältnis",
+      "standardDetail": "0,20mm Schicht · 20% Füllung · Auto-Stützen",
+      "quality": "Qualität",
+      "qualitySubtitle": "Feine Details",
+      "qualityDetail": "0,12mm Schicht · 40% Füllung · Mit Stützen"
     }
   },
   "services": {
@@ -856,12 +884,12 @@
       "paymentMethods": {
         "CASH": "Barzahlung bei Lieferung (COD)",
         "CASH_DESC": "Restbetrag bei professioneller Lieferung begleichen",
-        "VODAFONE_CASH": "Vodafone Cash",
-        "VODAFONE_CASH_DESC": "Sofortüberweisung per Mobile Wallet",
-        "INSTAPAY": "InstaPay",
-        "INSTAPAY_DESC": "Sichere Echtzeit-Überweisung über ägyptische Banken",
         "PAYSKY": "Online-Kartenzahlung",
-        "PAYSKY_DESC": "Sicher bezahlen mit Ihrer Debit- oder Kreditkarte"
+        "PAYSKY_DESC": "Sicher bezahlen mit Ihrer Debit- oder Kreditkarte",
+        "EWALLET": "Digitale Geldbörse",
+        "EWALLET_DESC": "Per E-Wallet bezahlen — sicher über PaySky verarbeitet",
+        "APPLE_PAY": "Apple Pay",
+        "APPLE_PAY_DESC": "Mit Apple Pay bezahlen — sicher über PaySky verarbeitet"
       },
       "paymentDisclaimer": "Unser Supportteam prüft die Überweisungsdetails, bevor Ihr Projekt in die Produktion geht.",
       "paymentInstructions": {
@@ -896,10 +924,12 @@
       "errorRequiredFields": "Bitte alle Pflichtfelder für die Logistik ausfüllen",
       "errorCreateOrder": "Systemfehler beim Starten der Produktion",
       "errorGeneric": "Übertragungsfehler aufgetreten. Bitte erneut versuchen.",
-      "payskyNotice": "Ein sicheres Zahlungsfenster wird geöffnet. Ihre Kartendaten werden direkt von PaySky verarbeitet und niemals auf unseren Servern gespeichert.",
+      "payskyNotice": "Ein sicheres Zahlungsfenster wird geöffnet. Ihre Zahlungsdaten werden direkt von PaySky verarbeitet und nie bei uns gespeichert.",
       "payskyError": "Zahlung fehlgeschlagen. Bitte versuchen Sie es erneut oder wählen Sie eine andere Zahlungsmethode.",
       "payskyCanceled": "Zahlung wurde abgebrochen.",
-      "payskyScriptError": "Zahlungsgateway konnte nicht geladen werden. Bitte aktualisieren Sie die Seite und versuchen Sie es erneut."
+      "payskyScriptError": "Zahlungsgateway konnte nicht geladen werden. Bitte aktualisieren Sie die Seite und versuchen Sie es erneut.",
+      "freeDeliveryProgress": "Noch {amount} für kostenlose Lieferung",
+      "freeDeliveryUnlocked": "Kostenlose Lieferung freigeschaltet!"
     },
     "files": {
       "title": "CAD-Bibliothek",

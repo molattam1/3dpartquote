@@ -25,7 +25,8 @@
       "termsOfService": "Conditions Générales",
       "email": "support@thecybernav.com",
       "rights": "© 2026 thecybernav. La Fabrication de Précision Livrée.",
-      "cardPayment": "Paiement par carte"
+      "cardPayment": "Paiement par carte",
+      "applePay": "Apple Pay"
     },
     "actions": {
       "submit": "Confirmer et Continuer",
@@ -38,7 +39,8 @@
       "viewDashboard": "Tableau de Bord Projets",
       "user": "Mon Compte",
       "language": "Langue",
-      "cart": "Panier de Commande"
+      "cart": "Panier de Commande",
+      "getQuote": "Obtenir un Devis"
     }
   },
   "home": {
@@ -48,7 +50,13 @@
       "description": "Déposez votre STL et obtenez un devis définitif en quelques secondes. Sans attente, sans approximation tarifaire. Une fabrication haute précision livrée directement chez vous en Égypte.",
       "cta": {
         "primary": "Obtenir Mon Devis Instantané",
-        "secondary": "Voir des Impressions"
+        "secondary": "Comment ça marche"
+      },
+      "dropzone": {
+        "label": "Déposez votre fichier 3D ici",
+        "browse": "parcourir vos fichiers",
+        "formats": "STL · OBJ · 3MF · STEP · GCODE · ZIP",
+        "dragging": "Lâchez pour obtenir votre devis"
       },
       "badge": "Le Moteur de Devis le Plus Rapide d'Égypte",
       "startingFrom": "À partir de 80 EGP · Sans minimum de commande"
@@ -202,7 +210,7 @@
       "items": [
         {
           "question": "Quels formats de fichiers acceptez-vous ?",
-          "answer": "Notre moteur de devis instantané prend en charge les fichiers STL, OBJ, 3MF, GLB, STEP/STP et G-Code directement — tous tarifés automatiquement en quelques secondes. Les formats IGES et FBX nécessitent une conversion préalable vers un format pris en charge."
+          "answer": "Notre moteur de devis instantané prend en charge les fichiers STL, OBJ, 3MF, GLB, STEP/STP, G-Code et les archives ZIP directement — tous tarifés automatiquement en quelques secondes. Les formats IGES et FBX nécessitent une conversion préalable vers un format pris en charge."
         },
         {
           "question": "Le devis instantané est-il fiable ?",
@@ -218,7 +226,7 @@
         },
         {
           "question": "Quels modes de paiement sont disponibles ?",
-          "answer": "Nous facilitons les paiements locaux via InstaPay, Vodafone Cash et virement bancaire, ainsi que le paiement à la livraison pour votre commodité."
+          "answer": "Nous acceptons les paiements par carte en ligne (Visa, Mastercard, Apple Pay), tous les grands portefeuilles électroniques égyptiens (InstaPay, Vodafone Cash, et plus), ainsi que le paiement à la livraison — à votre convenance."
         },
         {
           "question": "Mes fichiers et ma propriété intellectuelle sont-ils protégés ?",
@@ -374,7 +382,8 @@
       "orBrowse": "ou sélectionnez depuis votre ordinateur",
       "myFiles": "Ma Bibliothèque de Projets",
       "fromLibrary": "Choisir parmi les fichiers sauvegardés",
-      "uploadToLibrary": "Ajouter à votre bibliothèque sécurisée"
+      "uploadToLibrary": "Ajouter à votre bibliothèque sécurisée",
+      "supportedFormats": "STL · OBJ · 3MF · STEP · IGES · FBX · GLB · G-Code · ZIP"
     },
     "settings": {
       "material": "Choix du Matériau",
@@ -416,23 +425,25 @@
       "getQuote": "Générer le Devis",
       "analyzing": "Analyse Géométrique en Cours...",
       "wait": "Calcul en cours... {seconds}s",
-      "signIn": "Connexion pour Sauvegarder",
+      "signIn": "Se connecter",
       "signInToContinue": "Connexion pour accès complet",
       "save": "Sauvegarder la Configuration",
       "saving": "Sécurisation du Devis...",
       "saved": "Devis Sécurisé !",
       "addToCart": "Passer à la Commande",
-      "addedToCart": "Ajouté à la File"
+      "addedToCart": "Ajouté à la File",
+      "createAccount": "Créer un compte gratuit"
     },
     "status": {
       "analyzing": "Analyse géométrique en cours...",
       "uploadToStart": "Téléversez un fichier 3D pour commencer...",
-      "freeQuoteAvailable": "1 Devis d'Essai Disponible.",
+      "freeQuoteAvailable": "3 devis gratuits — aucun compte requis.",
       "forMore": "pour déverrouiller.",
-      "signInForMore": "Connectez-vous pour des devis industriels illimités",
+      "signInForMore": "Vous avez utilisé vos 3 devis gratuits. Créez un compte gratuit pour continuer.",
       "quotesRemaining": "{count} devis disponible(s) cette minute",
       "pleaseWait": "Traitement en cours... {seconds}s",
-      "toSaveQuote": "pour confirmer ce tarif"
+      "toSaveQuote": "pour confirmer ce tarif",
+      "autoSaved": "Votre devis a été automatiquement sauvegardé dans votre compte."
     },
     "results": {
       "title": "Récapitulatif du Projet",
@@ -463,7 +474,7 @@
     "errors": {
       "stlOnly": "Format invalide. Veuillez déposer un fichier STL.",
       "rateLimitWait": "Veuillez patienter {seconds}s pour le traitement serveur.",
-      "freeQuoteUsed": "Limite d'essai atteinte. Veuillez vous connecter pour un accès professionnel.",
+      "freeQuoteUsed": "Vous avez utilisé vos 3 devis gratuits. Créez un compte gratuit pour continuer.",
       "fetchFailed": "Impossible de récupérer le fichier.",
       "noFile": "Aucun fichier détecté.",
       "analysisFailed": "Analyse géométrique échouée. Veuillez vérifier le fichier.",
@@ -477,6 +488,23 @@
       "analyzing": "Calcul du volume et des trajectoires...",
       "calculating": "Application des tarifs industriels...",
       "complete": "Analyse Terminée !"
+    },
+    "mode": {
+      "beginner": "Simple",
+      "advanced": "Avancé",
+      "beginnerHint": "Choisissez un préréglage — idéal pour la plupart des projets",
+      "advancedHint": "Contrôle total sur chaque paramètre"
+    },
+    "presets": {
+      "draft": "Rapide",
+      "draftSubtitle": "Rapide & Économique",
+      "draftDetail": "Couche 0,28mm · 15% remplissage · Sans supports",
+      "standard": "Standard",
+      "standardSubtitle": "Meilleur Rapport Qualité/Prix",
+      "standardDetail": "Couche 0,20mm · 20% remplissage · Supports automatiques",
+      "quality": "Qualité",
+      "qualitySubtitle": "Haute Précision",
+      "qualityDetail": "Couche 0,12mm · 40% remplissage · Avec supports"
     }
   },
   "services": {
@@ -856,12 +884,12 @@
       "paymentMethods": {
         "CASH": "Paiement à la Livraison (PAL)",
         "CASH_DESC": "Réglez le solde lors de la livraison professionnelle",
-        "VODAFONE_CASH": "Vodafone Cash",
-        "VODAFONE_CASH_DESC": "Virement instantané par portefeuille mobile",
-        "INSTAPAY": "InstaPay",
-        "INSTAPAY_DESC": "Virement bancaire égyptien sécurisé en temps réel",
         "PAYSKY": "Paiement par carte en ligne",
-        "PAYSKY_DESC": "Payez en toute sécurité avec votre carte bancaire"
+        "PAYSKY_DESC": "Payez en toute sécurité avec votre carte bancaire",
+        "EWALLET": "Portefeuille Numérique",
+        "EWALLET_DESC": "Payez par portefeuille électronique — traité en toute sécurité via PaySky",
+        "APPLE_PAY": "Apple Pay",
+        "APPLE_PAY_DESC": "Payez avec Apple Pay — traité en toute sécurité via PaySky"
       },
       "paymentDisclaimer": "Notre équipe support vérifiera les détails du virement pour lancer votre projet en production.",
       "paymentInstructions": {
@@ -896,10 +924,12 @@
       "errorRequiredFields": "Veuillez compléter tous les champs logistiques obligatoires",
       "errorCreateOrder": "Erreur système lors du lancement de la production",
       "errorGeneric": "Une erreur de transmission s'est produite. Veuillez réessayer.",
-      "payskyNotice": "Une fenêtre de paiement sécurisée s'ouvrira. Vos données de carte sont traitées directement par PaySky et ne sont jamais stockées sur nos serveurs.",
+      "payskyNotice": "Une fenêtre de paiement sécurisée s'ouvrira. Vos données de paiement sont gérées directement par PaySky et jamais stockées par nos soins.",
       "payskyError": "Le paiement a échoué. Veuillez réessayer ou choisir un autre mode de paiement.",
       "payskyCanceled": "Le paiement a été annulé.",
-      "payskyScriptError": "La passerelle de paiement n'a pas pu se charger. Veuillez rafraîchir la page et réessayer."
+      "payskyScriptError": "La passerelle de paiement n'a pas pu se charger. Veuillez rafraîchir la page et réessayer.",
+      "freeDeliveryProgress": "Ajoutez {amount} de plus pour la livraison gratuite",
+      "freeDeliveryUnlocked": "Livraison gratuite débloquée !"
     },
     "files": {
       "title": "Bibliothèque CAO",

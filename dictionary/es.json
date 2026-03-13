@@ -25,7 +25,8 @@
       "termsOfService": "Términos de Servicio",
       "email": "support@thecybernav.com",
       "rights": "© 2026 thecybernav. Fabricación de Precisión. Entregada.",
-      "cardPayment": "Pago con tarjeta"
+      "cardPayment": "Pago con tarjeta",
+      "applePay": "Apple Pay"
     },
     "actions": {
       "submit": "Confirmar y Continuar",
@@ -38,7 +39,8 @@
       "viewDashboard": "Panel de Proyectos",
       "user": "Mi Cuenta",
       "language": "Idioma",
-      "cart": "Carrito de Pedidos"
+      "cart": "Carrito de Pedidos",
+      "getQuote": "Obtener Cotización"
     }
   },
   "home": {
@@ -48,7 +50,13 @@
       "description": "Sube tu archivo STL y obtén una cotización definitiva en segundos. Sin esperar correos. Sin adivinar precios. Solo fabricación de alta precisión entregada en tu puerta, en Egipto.",
       "cta": {
         "primary": "Obtener Cotización Instantánea",
-        "secondary": "Ver Muestras de Impresión"
+        "secondary": "Cómo funciona"
+      },
+      "dropzone": {
+        "label": "Suelta tu archivo 3D aquí",
+        "browse": "seleccionar archivo",
+        "formats": "STL · OBJ · 3MF · STEP · GCODE · ZIP",
+        "dragging": "Suelta para obtener tu cotización"
       },
       "badge": "El Motor de Cotización más Rápido de Egipto",
       "startingFrom": "Desde 80 EGP · Sin pedido mínimo"
@@ -202,7 +210,7 @@
       "items": [
         {
           "question": "¿Qué formatos de archivo aceptan?",
-          "answer": "Nuestro motor de cotización instantánea admite archivos STL, OBJ, 3MF, GLB, STEP/STP y G-Code directamente — todos se cotizan automáticamente en segundos. Los formatos IGES y FBX requieren conversión previa a un formato compatible."
+          "answer": "Nuestro motor de cotización instantánea admite archivos STL, OBJ, 3MF, GLB, STEP/STP, G-Code y archivos ZIP directamente — todos se cotizan automáticamente en segundos. Los formatos IGES y FBX requieren conversión previa a un formato compatible."
         },
         {
           "question": "¿Qué tan confiable es la cotización instantánea?",
@@ -218,7 +226,7 @@
         },
         {
           "question": "¿Qué métodos de pago están disponibles?",
-          "answer": "Facilitamos pagos locales cómodos mediante InstaPay, Vodafone Cash, Transferencia Bancaria y Contra Reembolso."
+          "answer": "Aceptamos pagos con tarjeta en línea (Visa, Mastercard, Apple Pay), todas las billeteras digitales egipcias principales (InstaPay, Vodafone Cash y más), y Contra Reembolso — lo que más te convenga."
         },
         {
           "question": "¿Está protegida mi propiedad intelectual?",
@@ -374,7 +382,8 @@
       "orBrowse": "o selecciona desde tu computadora",
       "myFiles": "Mi Biblioteca de Proyectos",
       "fromLibrary": "Seleccionar de archivos guardados",
-      "uploadToLibrary": "Subir a tu biblioteca segura"
+      "uploadToLibrary": "Subir a tu biblioteca segura",
+      "supportedFormats": "STL · OBJ · 3MF · STEP · IGES · FBX · GLB · G-Code · ZIP"
     },
     "settings": {
       "material": "Material",
@@ -416,23 +425,25 @@
       "getQuote": "Generar Cotización",
       "analyzing": "Analizando Geometría...",
       "wait": "Calculando... {seconds}s",
-      "signIn": "Iniciar Sesión para Guardar",
+      "signIn": "Iniciar sesión",
       "signInToContinue": "Iniciar Sesión para Acceso Completo",
       "save": "Guardar Configuración",
       "saving": "Asegurando Cotización...",
       "saved": "¡Cotización Guardada!",
       "addToCart": "Proceder al Pedido",
-      "addedToCart": "Añadido a la Cola"
+      "addedToCart": "Añadido a la Cola",
+      "createAccount": "Crear cuenta gratis"
     },
     "status": {
       "analyzing": "Ejecutando análisis geométrico...",
       "uploadToStart": "Sube un archivo 3D para comenzar...",
-      "freeQuoteAvailable": "1 Cotización de Prueba Disponible.",
+      "freeQuoteAvailable": "3 cotizaciones gratis — sin cuenta necesaria.",
       "forMore": "para desbloquear más.",
-      "signInForMore": "Inicia sesión para cotizaciones industriales ilimitadas",
+      "signInForMore": "Has usado tus 3 cotizaciones gratuitas. Crea una cuenta gratuita para continuar.",
       "quotesRemaining": "{count} cotización(es) disponibles este minuto",
       "pleaseWait": "Procesando... {seconds}s",
-      "toSaveQuote": "para fijar este precio"
+      "toSaveQuote": "para fijar este precio",
+      "autoSaved": "Tu cotización fue guardada automáticamente en tu cuenta."
     },
     "results": {
       "title": "Resumen del Proyecto",
@@ -463,7 +474,7 @@
     "errors": {
       "stlOnly": "Formato no válido. Por favor, sube un archivo STL.",
       "rateLimitWait": "Espera {seconds}s para el procesamiento del servidor.",
-      "freeQuoteUsed": "Límite de prueba alcanzado. Inicia sesión para acceso profesional.",
+      "freeQuoteUsed": "Has usado tus 3 cotizaciones gratuitas. Crea una cuenta gratuita para continuar.",
       "fetchFailed": "No se pudo recuperar el archivo.",
       "noFile": "No se detectó ningún archivo.",
       "analysisFailed": "El análisis geométrico falló. Por favor, revisa el archivo.",
@@ -477,6 +488,23 @@
       "analyzing": "Calculando volumen y trayectorias...",
       "calculating": "Aplicando tarifas industriales...",
       "complete": "¡Análisis Completo!"
+    },
+    "mode": {
+      "beginner": "Simple",
+      "advanced": "Avanzado",
+      "beginnerHint": "Elige un ajuste preestablecido — funciona para la mayoría de proyectos",
+      "advancedHint": "Control total sobre cada parámetro"
+    },
+    "presets": {
+      "draft": "Borrador",
+      "draftSubtitle": "Rápido y asequible",
+      "draftDetail": "Capa 0,28mm · 15% relleno · Sin soportes",
+      "standard": "Estándar",
+      "standardSubtitle": "Mejor relación calidad-precio",
+      "standardDetail": "Capa 0,20mm · 20% relleno · Soportes automáticos",
+      "quality": "Calidad",
+      "qualitySubtitle": "Detalle fino",
+      "qualityDetail": "Capa 0,12mm · 40% relleno · Con soportes"
     }
   },
   "services": {
@@ -856,12 +884,12 @@
       "paymentMethods": {
         "CASH": "Contra Reembolso (COD)",
         "CASH_DESC": "Paga el saldo en el momento de la entrega",
-        "VODAFONE_CASH": "Vodafone Cash",
-        "VODAFONE_CASH_DESC": "Transferencia instantánea por billetera móvil",
-        "INSTAPAY": "InstaPay",
-        "INSTAPAY_DESC": "Transferencia bancaria segura en tiempo real",
         "PAYSKY": "Pago con tarjeta en línea",
-        "PAYSKY_DESC": "Paga de forma segura con tu tarjeta de débito o crédito"
+        "PAYSKY_DESC": "Paga de forma segura con tu tarjeta de débito o crédito",
+        "EWALLET": "Cartera Digital",
+        "EWALLET_DESC": "Paga con monedero electrónico — procesado de forma segura a través de PaySky",
+        "APPLE_PAY": "Apple Pay",
+        "APPLE_PAY_DESC": "Paga con Apple Pay — procesado de forma segura a través de PaySky"
       },
       "paymentDisclaimer": "Nuestro equipo de soporte verificará los detalles de la transferencia antes de iniciar la producción.",
       "paymentInstructions": {
@@ -896,10 +924,12 @@
       "errorRequiredFields": "Por favor completa todos los campos obligatorios de logística",
       "errorCreateOrder": "Error del sistema al iniciar la producción",
       "errorGeneric": "Ocurrió un error de transmisión. Por favor, inténtalo de nuevo.",
-      "payskyNotice": "Se abrirá una ventana de pago segura. Sus datos de tarjeta son procesados directamente por PaySky y nunca se almacenan en nuestros servidores.",
+      "payskyNotice": "Se abrirá una ventana de pago segura. Tus datos de pago son gestionados directamente por PaySky y nunca los almacenamos.",
       "payskyError": "El pago falló. Por favor, inténtelo de nuevo o elija otro método de pago.",
       "payskyCanceled": "El pago fue cancelado.",
-      "payskyScriptError": "La pasarela de pago no pudo cargarse. Por favor, actualice la página e inténtelo de nuevo."
+      "payskyScriptError": "La pasarela de pago no pudo cargarse. Por favor, actualice la página e inténtelo de nuevo.",
+      "freeDeliveryProgress": "Añade {amount} más para envío gratis",
+      "freeDeliveryUnlocked": "¡Envío gratis desbloqueado!"
     },
     "files": {
       "title": "Biblioteca CAD",

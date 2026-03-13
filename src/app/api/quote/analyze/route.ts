@@ -11,10 +11,11 @@ const userRateLimits = new Map<
 
 // Rate limit configuration
 const RATE_LIMIT_WINDOW_MS = 60 * 1000; // 1 minute
-const RATE_LIMIT_MAX_REQUESTS = 5; // 5 requests per minute for authenticated users
+const RATE_LIMIT_MAX_REQUESTS = 20; // 20 requests per minute for authenticated users
 
-// Cookie name for tracking anonymous quotes
+// Cookie name for tracking anonymous quote count
 const ANON_QUOTE_COOKIE = "pq_free_quote_used";
+const FREE_QUOTE_LIMIT = 3;
 
 function checkRateLimit(userId: string): {
   allowed: boolean;
@@ -53,9 +54,12 @@ export async function POST(request: NextRequest) {
   try {
     const session = await getServerSession(authOptions);
 
+    // Read anonymous quote count before processing (used later when setting cookie)
+    let anonQuoteCount = 0;
+
     // Check rate limits based on authentication status
     if (session?.user?.id) {
-      // Authenticated user: check rate limit (5 per minute)
+      // Authenticated user: check rate limit
       const rateLimitResult = checkRateLimit(session.user.id);
 
       if (!rateLimitResult.allowed) {
@@ -73,25 +77,26 @@ export async function POST(request: NextRequest) {
               "X-RateLimit-Limit": RATE_LIMIT_MAX_REQUESTS.toString(),
               "X-RateLimit-Remaining": "0",
               "X-RateLimit-Reset": Math.ceil(
-                (Date.now() + rateLimitResult.resetIn) / 1000
+                (Date.now() + rateLimitResult.resetIn) / 1000,
               ).toString(),
             },
-          }
+          },
         );
       }
     } else {
-      // Non-authenticated user: check if they've used their free quote
-      const freeQuoteUsed = request.cookies.get(ANON_QUOTE_COOKIE);
+      // Non-authenticated user: allow up to FREE_QUOTE_LIMIT free quotes
+      const anonCookie = request.cookies.get(ANON_QUOTE_COOKIE);
+      anonQuoteCount = anonCookie ? (parseInt(anonCookie.value, 10) || 0) : 0;
 
-      if (freeQuoteUsed) {
+      if (anonQuoteCount >= FREE_QUOTE_LIMIT) {
         return NextResponse.json(
           {
             success: false,
             error: "free_quote_used",
             message:
-              "You've used your free quote. Please sign in to continue getting quotes.",
+              "You've used your 3 free quotes. Please sign in to continue.",
           },
-          { status: 403 }
+          { status: 403 },
         );
       }
     }
@@ -118,7 +123,7 @@ export async function POST(request: NextRequest) {
           message:
             "Analysis service is temporarily unavailable. Please try again later.",
         },
-        { status: 503 }
+        { status: 503 },
       );
     }
 
@@ -130,7 +135,7 @@ export async function POST(request: NextRequest) {
           error: "analysis_failed",
           message: errorData.detail || "Analysis failed",
         },
-        { status: response.status }
+        { status: response.status },
       );
     }
 
@@ -139,10 +144,10 @@ export async function POST(request: NextRequest) {
     // Create the response
     const jsonResponse = NextResponse.json(data);
 
-    // For non-authenticated users, set the cookie to mark their free quote as used
+    // For non-authenticated users, increment the free quote counter
     if (!session?.user?.id) {
       // Set cookie that expires in 1 year
-      jsonResponse.cookies.set(ANON_QUOTE_COOKIE, "true", {
+      jsonResponse.cookies.set(ANON_QUOTE_COOKIE, (anonQuoteCount + 1).toString(), {
         httpOnly: true,
         secure: process.env.NODE_ENV === "production",
         sameSite: "lax",
@@ -157,17 +162,17 @@ export async function POST(request: NextRequest) {
       if (userLimit) {
         jsonResponse.headers.set(
           "X-RateLimit-Limit",
-          RATE_LIMIT_MAX_REQUESTS.toString()
+          RATE_LIMIT_MAX_REQUESTS.toString(),
         );
         jsonResponse.headers.set(
           "X-RateLimit-Remaining",
-          (RATE_LIMIT_MAX_REQUESTS - userLimit.count).toString()
+          (RATE_LIMIT_MAX_REQUESTS - userLimit.count).toString(),
         );
         jsonResponse.headers.set(
           "X-RateLimit-Reset",
           Math.ceil(
-            (userLimit.windowStart + RATE_LIMIT_WINDOW_MS) / 1000
-          ).toString()
+            (userLimit.windowStart + RATE_LIMIT_WINDOW_MS) / 1000,
+          ).toString(),
         );
       }
     }
@@ -181,7 +186,7 @@ export async function POST(request: NextRequest) {
         error: "server_error",
         message: "Failed to analyze file",
       },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }

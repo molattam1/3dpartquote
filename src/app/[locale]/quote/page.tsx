@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { useSession } from "next-auth/react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Upload,
@@ -44,6 +44,8 @@ import {
   trackColorSelect,
   trackSettingsChange,
 } from "@/lib/analytics";
+import { consumePendingFile } from "@/lib/pendingFile";
+import { savePendingQuote, consumePendingQuote } from "@/lib/pendingQuoteSave";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -323,6 +325,7 @@ function VolumeExceededPanel({ bbox }: { bbox: { x: number; y: number; z: number
 export default function QuotePage() {
   const { data: session } = useSession();
   const t = useTranslations("quote");
+  const locale = useLocale();
 
   // Files
   const [files, setFiles] = React.useState<FileEntry[]>([]);
@@ -363,6 +366,7 @@ export default function QuotePage() {
   const [addedToCartIds, setAddedToCartIds] = React.useState<Set<string>>(new Set());
   const [isSaved, setIsSaved] = React.useState(false);
   const [isSaving, setIsSaving] = React.useState(false);
+  const [autoSaved, setAutoSaved] = React.useState(false);
 
   // Materials / colors
   const MATERIALS = [
@@ -409,8 +413,26 @@ export default function QuotePage() {
   // ─── Effects ─────────────────────────────────────────────────────────────────
 
   React.useEffect(() => {
-    if (session?.user) fetchUserFiles();
-  }, [session]);
+    const pending = consumePendingFile();
+    if (pending) processFiles([pending]);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  React.useEffect(() => {
+    if (!session?.user) return;
+    fetchUserFiles();
+    // Auto-save any quote the user had before signing in
+    const pending = consumePendingQuote();
+    if (!pending) return;
+    fetch("/api/quotes", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(pending),
+    })
+      .then((r) => { if (r.ok) setAutoSaved(true); })
+      .catch(() => {});
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [session?.user?.id]);
 
   React.useEffect(() => {
     if (rateLimitCountdown > 0) {
@@ -602,7 +624,26 @@ export default function QuotePage() {
         has_supports: settings.supports,
       });
 
-      if (!session?.user) setFreeQuoteUsed(true);
+      // Persist quote so it can be auto-saved if the user creates an account
+      if (!session?.user) {
+        savePendingQuote({
+          fileName,
+          material: settings.material,
+          color: settings.color,
+          infill: settings.infill,
+          layerHeight: settings.layerHeight,
+          enableSupports: settings.supports,
+          printTimeHours: data.data.estimated_print_time_hours,
+          materialGrams: data.data.estimated_filament_weight_g,
+          estimatedCost: data.data.quoted_price_egp,
+          modelInfo: {
+            width: data.data.bounding_box_mm?.x ?? 0,
+            height: data.data.bounding_box_mm?.y ?? 0,
+            depth: data.data.bounding_box_mm?.z ?? 0,
+            volume: data.data.volume_cm3 ?? 0,
+          },
+        });
+      }
     } catch (err) {
       const msg = err instanceof Error ? err.message : t("errors.analysisFailed");
       setFiles((prev) => prev.map((f) =>
@@ -983,6 +1024,22 @@ export default function QuotePage() {
               </div>
             </FadeIn>
 
+            {/* Auto-saved banner */}
+            <AnimatePresence>
+              {autoSaved && (
+                <motion.div
+                  initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }}
+                  className="p-3 rounded-[6px] border border-emerald-800/40 bg-emerald-950/20 flex items-center gap-3"
+                >
+                  <Check className="w-4 h-4 text-emerald-400 shrink-0" />
+                  <p className="text-sm text-emerald-300 flex-1">{t("status.autoSaved")}</p>
+                  <button onClick={() => setAutoSaved(false)} className="p-1 text-emerald-800 hover:text-emerald-400 transition-colors shrink-0">
+                    <X className="w-3.5 h-3.5" />
+                  </button>
+                </motion.div>
+              )}
+            </AnimatePresence>
+
             {/* Global error */}
             <AnimatePresence>
               {globalError && (
@@ -1032,9 +1089,20 @@ export default function QuotePage() {
               <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}
                 className="p-5 rounded-[6px] border border-[#2A2A2A] bg-[#0E0E0E] text-center">
                 <p className="text-sm text-[#909090] mb-3">{t("status.signInForMore")}</p>
-                <LocaleLink href="/signin" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-[4px] bg-[#EFEFEF] text-[#080808] text-sm font-medium hover:bg-[#E8E8E8] transition-colors duration-150">
-                  {t("actions.signIn")}
-                </LocaleLink>
+                <div className="flex flex-col sm:flex-row items-center justify-center gap-2">
+                  <LocaleLink
+                    href={`/signup?callbackUrl=/${locale}/quote`}
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-[4px] bg-[#EFEFEF] text-[#080808] text-sm font-medium hover:bg-[#E8E8E8] transition-colors duration-150"
+                  >
+                    {t("actions.createAccount")}
+                  </LocaleLink>
+                  <LocaleLink
+                    href={`/signin?callbackUrl=/${locale}/quote`}
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-[4px] border border-[#2A2A2A] text-[#909090] text-sm hover:text-[#EFEFEF] hover:border-[#404040] transition-colors duration-150"
+                  >
+                    {t("actions.signIn")}
+                  </LocaleLink>
+                </div>
               </motion.div>
             )}
 
@@ -1075,11 +1143,7 @@ export default function QuotePage() {
 
             {!session?.user && !freeQuoteUsed && files.length === 0 && (
               <p className="text-center text-xs text-[#4A4A4A]">
-                {t("status.freeQuoteAvailable")}{" "}
-                <LocaleLink href="/signin" className="text-[#909090] hover:text-[#EFEFEF] underline underline-offset-2 transition-colors">
-                  {t("actions.signIn")}
-                </LocaleLink>{" "}
-                {t("status.forMore")}
+                {t("status.freeQuoteAvailable")}
               </p>
             )}
           </div>
@@ -1224,12 +1288,6 @@ export default function QuotePage() {
                             </div>
                           </div>
 
-                          {!session?.user && (
-                            <p className="text-xs text-[#4A4A4A] text-center">
-                              <LocaleLink href="/signin" className="text-[#909090] hover:text-[#EFEFEF] underline underline-offset-2 transition-colors">{t("actions.signIn")}</LocaleLink>{" "}
-                              {t("status.toSaveQuote")}
-                            </p>
-                          )}
                         </div>
                       );
                     })()}
@@ -1289,12 +1347,6 @@ export default function QuotePage() {
                           <p className="text-xs text-[#909090]">{t("results.qualityGuarantee")}</p>
                         </div>
 
-                        {!session?.user && (
-                          <p className="text-xs text-[#4A4A4A] text-center">
-                            <LocaleLink href="/signin" className="text-[#909090] hover:text-[#EFEFEF] underline underline-offset-2 transition-colors">{t("actions.signIn")}</LocaleLink>{" "}
-                            {t("status.toSaveQuote")}
-                          </p>
-                        )}
                       </div>
                     )}
                   </motion.div>

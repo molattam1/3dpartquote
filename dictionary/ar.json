@@ -59,7 +59,7 @@
         "dragging": "أفلت للحصول على سعرك"
       },
       "badge": "أسرع محرك تسعير في مصر",
-      "startingFrom": "طباعة من 80 جنيه · بدون حد أدنى للطلب"
+      "startingFrom": "كل طلب يبدأ من 80 جنيه — بدون حد أدنى للكمية، بدون رسوم خفية"
     },
     "howItWorks": {
       "title": "من الملف إلى القطعة النهائية",
@@ -480,6 +480,7 @@
       "fetchFailed": "تعذّر تحميل الملف من مكتبتك. يرجى المحاولة مجدداً.",
       "noFile": "لم يتم اكتشاف ملف.",
       "analysisFailed": "تعذّر تحليل هذا الملف. تأكد من صحة الملف وحاول مجدداً.",
+      "analysisFailedGcode": "تعذّر احتساب سعر ملف G-Code. تأكد أنه صُدِّر من برنامج تقطيع مدعوم (Cura أو PrusaSlicer أو Bambu Studio) وحاول مجدداً.",
       "saveFailed": "تعذر حفظ المواصفات.",
       "uploadFailed": "انقطع الرفع الآمن.",
       "unsupportedFormat": "نوع الملف غير مدعوم. يرجى رفع STL أو OBJ أو 3MF أو STEP أو IGES أو FBX أو GLB أو G-Code أو ZIP.",
@@ -738,6 +739,7 @@
       "empty": "السلة فارغة حالياً",
       "emptyDescription": "حوّل عروض الأسعار المحفوظة إلى طلبات لبدء الإنتاج",
       "browseQuotes": "عرض الأسعار المحفوظة",
+      "newQuote": "عرض سعر جديد",
       "cartItems": "عناصر في السلة ({count})",
       "clearAll": "تفريغ السلة",
       "infill": "الكثافة",
@@ -847,7 +849,13 @@
       "uploading": "جارٍ الرفع...",
       "uploadSuccess": "تم إرسال بطاقة الطالب. قيد المراجعة.",
       "uploadError": "فشل الرفع. يرجى المحاولة مرة أخرى.",
-      "replaceStudentId": "استبدال البطاقة"
+      "replaceStudentId": "استبدال البطاقة",
+      "validation": {
+        "phoneRequired": "رقم الهاتف مطلوب",
+        "areaRequired": "المنطقة مطلوبة",
+        "streetRequired": "الشارع مطلوب",
+        "buildingRequired": "المبنى مطلوب"
+      }
     },
     "orderDetail": {
       "backToOrders": "الرجوع لقائمة الطلبات",
@@ -977,7 +985,13 @@
       "autoDiscountStudent": "خصم {percent}% للطلاب مفعّل",
       "autoDiscountFirst": "خصم {percent}% على الطلب الأول مفعّل",
       "freeDeliveryProgress": "أضف {amount} للحصول على شحن مجاني",
-      "freeDeliveryUnlocked": "تم فتح الشحن المجاني!"
+      "freeDeliveryUnlocked": "تم فتح الشحن المجاني!",
+      "validation": {
+        "phoneRequired": "رقم الهاتف مطلوب",
+        "areaRequired": "المنطقة مطلوبة",
+        "streetRequired": "الشارع مطلوب",
+        "buildingRequired": "المبنى مطلوب"
+      }
     },
     "files": {
       "title": "مكتبة التصاميم",
@@ -1531,148 +1545,148 @@
     }
   },
   "howItWorks": {
-    "badge": "The Process",
-    "title": "How It Works",
-    "subtitle": "From 3D model file to finished physical part — our process is fast, transparent, and fully automated.",
+    "badge": "العملية",
+    "title": "كيف يعمل",
+    "subtitle": "من ملف النموذج ثلاثي الأبعاد إلى القطعة الجاهزة — سريع وشفاف وبسيط.",
     "steps": [
       {
         "number": "01",
-        "title": "Prepare Your File",
-        "description": "Export your 3D model as an STL file from any CAD tool. Ensure the model is watertight, scaled in millimeters, and free of internal geometry errors.",
+        "title": "جهّز ملفك",
+        "description": "صدّر نموذجك ثلاثي الأبعاد بصيغة STL من أي برنامج CAD. تأكد أن الملف محكم الإغلاق ومعيّن بالمليمتر وخالٍ من الأخطاء. كما ندعم صيغ OBJ و3MF وSTEP.",
         "details": [
-          "Supported formats: STL, OBJ, 3MF, GLB, STEP/STP, G-Code",
-          "Scale: millimeters",
-          "Recommended: medium or high resolution export",
-          "Max size: 256x256x256 mm"
+          "الصيغ المدعومة: STL, OBJ, 3MF, GLB, STEP/STP, G-Code",
+          "القياس بالمليمتر",
+          "صدّر بدقة متوسطة أو عالية",
+          "الحجم الأقصى: 256×256×256 ملم"
         ]
       },
       {
         "number": "02",
-        "title": "Upload & Analyze",
-        "description": "Drag and drop your file onto our quote engine. Our automated system instantly analyzes geometry, calculates volume, detects printability issues, and generates a price.",
+        "title": "ارفع الملف واحصل على سعر",
+        "description": "اسحب الملف وأفلته. يقرأ نظامنا الملف فوراً ويكتشف أي مشكلات ويعطيك سعراً حقيقياً — بدون انتظار وبدون بريد إلكتروني.",
         "details": [
-          "Analysis completes in seconds",
-          "Detects non-manifold geometry",
-          "Calculates exact material volume",
-          "No account required for first quote"
+          "السعر جاهز في ثوانٍ",
+          "فحص مشكلات الهندسة",
+          "حساب حجم المادة بدقة",
+          "لا حساب مطلوب لأول عرض سعر"
         ]
       },
       {
         "number": "03",
-        "title": "Configure Specifications",
-        "description": "Select your material, infill density, layer height, and color. Each change instantly recalculates the price. The quote is fixed with no hidden costs at checkout.",
+        "title": "اختر إعداداتك",
+        "description": "اختر المادة وكثافة الحشو وارتفاع الطبقة واللون. كل تغيير يحدّث السعر فوراً. السعر ثابت — لا مفاجآت عند الدفع.",
         "details": [
-          "4 engineering materials available",
-          "Infill: 15% to 100%",
-          "Layer height: 0.1mm to 0.3mm",
-          "Multiple colors per material"
+          "4 مواد متاحة",
+          "الحشو: من 15% إلى 100%",
+          "ارتفاع الطبقة: من 0.1 إلى 0.3 ملم",
+          "ألوان متعددة لكل مادة"
         ]
       },
       {
         "number": "04",
-        "title": "Place Your Order",
-        "description": "Add the item to your cart, provide delivery details, and choose your payment method. We accept Cash on Delivery, Vodafone Cash, and InstaPay.",
+        "title": "أتمم طلبك",
+        "description": "أضف إلى السلة، أدخل بيانات التوصيل، واختر طريقة الدفع. نقبل الدفع عند الاستلام وفودافون كاش وإنستاباي.",
         "details": [
-          "Cash on Delivery (COD)",
-          "Vodafone Cash",
-          "InstaPay",
-          "Nationwide delivery via Wassalha"
+          "الدفع عند الاستلام",
+          "فودافون كاش",
+          "إنستاباي",
+          "التوصيل في جميع أنحاء مصر"
         ]
       },
       {
         "number": "05",
-        "title": "Production & Delivery",
-        "description": "Your order enters our manufacturing queue immediately after payment confirmation. We print, inspect, and dispatch most orders within 24-48 hours.",
+        "title": "نطبع ونوصّل",
+        "description": "يدخل طلبك الإنتاج فور تأكيد الدفع. نطبع ونفحص كل قطعة ونرسلها. معظم الطلبات في طريقها خلال 24–48 ساعة.",
         "details": [
-          "Production starts within hours",
-          "Multi-point QA inspection",
-          "Impact-resistant packaging",
-          "Real-time order tracking"
+          "الإنتاج يبدأ خلال ساعات",
+          "فحص الجودة لكل قطعة",
+          "تغليف واقٍ",
+          "تتبع طلبك في الوقت الفعلي"
         ]
       }
     ],
     "fileFormats": {
-      "title": "Supported File Formats",
-      "subtitle": "Our engine fully supports STL, OBJ, 3MF, GLB, STEP/STP, and G-Code — all processed instantly.",
+      "title": "صيغ الملفات المدعومة",
+      "subtitle": "ندعم بالكامل STL و OBJ و 3MF و GLB و STEP/STP و G-Code — كلها تُسعَّر فوراً.",
       "items": [
         {
           "format": "STL",
-          "description": "The standard format for 3D printing. Exported by all CAD tools. Recommended for instant quoting."
+          "description": "الصيغة المعيارية للطباعة ثلاثية الأبعاد. تعمل مع جميع برامج CAD. الخيار الأفضل للتسعير الفوري."
         },
         {
           "format": "OBJ",
-          "description": "Wavefront OBJ format — good for models with multiple surface regions."
+          "description": "صيغة Wavefront OBJ — جيدة للنماذج ذات مناطق سطحية متعددة."
         },
         {
           "format": "3MF",
-          "description": "Modern 3D Manufacturing Format — supports full print settings metadata."
+          "description": "صيغة التصنيع ثلاثي الأبعاد الحديثة — تدعم إعدادات الطباعة الكاملة."
         },
         {
           "format": "GLB",
-          "description": "Binary GLTF format — ideal for web-optimized and multi-part 3D models."
+          "description": "صيغة GLTF الثنائية — رائعة للنماذج المحسّنة للويب ومتعددة الأجزاء."
         },
         {
           "format": "STEP / STP",
-          "description": "CAD exchange format — fully supported for instant quoting of assemblies and precise engineering models."
+          "description": "صيغة تبادل CAD القياسية — مدعومة بالكامل للتجميعات والنماذج الهندسية الدقيقة."
         },
         {
           "format": "G-Code",
-          "description": "Pre-sliced print files — upload your G-code for direct cost estimation without re-slicing."
+          "description": "ملفات الطباعة المجزّأة مسبقاً — ارفع ملف G-Code للحصول على تقدير التكلفة مباشرة."
         }
       ]
     },
     "infillGuide": {
-      "title": "Infill Density Guide",
-      "subtitle": "Choose the right infill for your application.",
+      "title": "دليل الحشو",
+      "subtitle": "اختر نسبة الحشو المناسبة لقطعتك.",
       "items": [
         {
           "value": "15%",
-          "label": "Lightweight",
-          "description": "Decorative parts, non-structural models"
+          "label": "خفيف",
+          "description": "قطع الزينة والنماذج العرضية"
         },
         {
           "value": "25%",
-          "label": "Standard",
-          "description": "General purpose parts, low-stress use"
+          "label": "قياسي",
+          "description": "الاستخدام العام، قطع منخفضة الإجهاد"
         },
         {
           "value": "50%",
-          "label": "Structural",
-          "description": "Mechanical parts, moderate load"
+          "label": "قوي",
+          "description": "القطع الميكانيكية ذات الحمل المتوسط"
         },
         {
           "value": "75%",
-          "label": "Heavy-Duty",
-          "description": "High-stress structural components"
+          "label": "شديد التحمّل",
+          "description": "القطع الهيكلية عالية الإجهاد"
         },
         {
           "value": "100%",
-          "label": "Solid",
-          "description": "Maximum strength, tooling, load-bearing"
+          "label": "صلب",
+          "description": "أقصى متانة للأدوات والقطع الحاملة"
         }
       ]
     },
     "faq": {
-      "title": "Common Questions",
+      "title": "أسئلة شائعة",
       "items": [
         {
-          "question": "Do I need an account?",
-          "answer": "No. Your first quote is free and requires no registration. Create a free account to save quotes and track orders."
+          "question": "هل أحتاج إلى حساب؟",
+          "answer": "لا. أول عرض سعر مجاني ولا يتطلب تسجيلاً. أنشئ حساباً مجانياً لحفظ عروض الأسعار وتتبع الطلبات."
         },
         {
-          "question": "How accurate is the instant price?",
-          "answer": "The price shown is the final price. Our algorithm calculates exact material usage and machine time. It does not change at checkout."
+          "question": "ما مدى دقة السعر الفوري؟",
+          "answer": "السعر المعروض هو السعر النهائي. نحسب المادة ووقت الطباعة بدقة. لا يتغير عند الدفع."
         },
         {
-          "question": "What if my file has errors?",
-          "answer": "Our system flags non-manifold geometry. For files with complex issues, our engineering team reviews them manually and contacts you."
+          "question": "ماذا لو كان ملفي يحتوي على أخطاء؟",
+          "answer": "يكتشف نظامنا مشكلات الهندسة تلقائياً. في حالات المشاكل المعقدة، يراجع فريقنا الملف ويتواصل معك."
         }
       ]
     },
     "cta": {
-      "title": "Start Your First Quote",
-      "description": "Upload your STL and get a fixed price in seconds. No account required.",
-      "button": "Get Instant Quote"
+      "title": "جاهز؟ ابدأ عرض سعرك الأول",
+      "description": "ارفع ملفك واحصل على سعر ثابت في ثوانٍ. لا حساب مطلوب.",
+      "button": "احصل على عرض سعر"
     }
   },
   "blog": {

@@ -4,7 +4,7 @@ import { prisma } from "@/lib/prisma";
 import { getTranslations } from "next-intl/server";
 import Script from "next/script";
 import { CheckoutForm } from "@/components/portal/CheckoutForm";
-import { FIRST_TIME_DISCOUNT_PERCENT, STUDENT_DISCOUNT_PERCENT } from "@/lib/discounts";
+import { getAppSettings } from "@/lib/app-settings";
 
 export const metadata = {
   title: "Checkout",
@@ -18,6 +18,8 @@ export default async function CheckoutPage() {
   if (!session?.user?.id) {
     return null;
   }
+
+  const settings = await getAppSettings();
 
   // Get user profile + order count for pre-filling and discount eligibility
   const [user, nonCancelledCount] = await Promise.all([
@@ -45,9 +47,9 @@ export default async function CheckoutPage() {
   );
 
   const autoDiscount = user?.isStudent
-    ? { type: "STUDENT" as const, percent: STUDENT_DISCOUNT_PERCENT }
+    ? { type: "STUDENT" as const, percent: settings.student_discount_percent }
     : nonCancelledCount === 0
-      ? { type: "FIRST_TIME" as const, percent: FIRST_TIME_DISCOUNT_PERCENT }
+      ? { type: "FIRST_TIME" as const, percent: settings.first_time_discount_percent }
       : null;
 
   return (
@@ -78,6 +80,8 @@ export default async function CheckoutPage() {
         }}
         hasSavedAddress={hasSavedAddress}
         autoDiscount={autoDiscount}
+        freeDeliveryThreshold={settings.free_delivery_threshold}
+        codFeeAmount={settings.cod_fee}
       />
     </div>
     </>

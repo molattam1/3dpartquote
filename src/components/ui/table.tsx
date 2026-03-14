@@ -81,7 +81,7 @@ export const TableRow = React.forwardRef<HTMLTableRowElement, TableRowProps>(
 TableRow.displayName = "TableRow";
 
 interface TableHeadProps extends React.ThHTMLAttributes<HTMLTableCellElement> {
-  children: React.ReactNode;
+  children?: React.ReactNode;
 }
 
 export const TableHead = React.forwardRef<HTMLTableCellElement, TableHeadProps>(

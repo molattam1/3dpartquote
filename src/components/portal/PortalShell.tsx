@@ -19,6 +19,7 @@ export function PortalShell({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     const isDesktop = window.innerWidth >= 1024;
     setIsMobile(!isDesktop);
+    if (isDesktop) setExpanded(true);
     setMounted(true);
 
     const mq = window.matchMedia("(min-width: 1024px)");

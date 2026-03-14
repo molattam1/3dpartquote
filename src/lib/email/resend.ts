@@ -16,6 +16,47 @@ interface SendEmailOptions {
 
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
+/** Send multiple emails using Resend's batch API (up to 100 per call). */
+export async function sendBatchViaResend(
+  emails: SendEmailOptions[]
+): Promise<{ sent: number; failed: number }> {
+  if (!resend) {
+    console.warn("Resend API key not configured, skipping batch send");
+    return { sent: 0, failed: emails.length };
+  }
+  if (emails.length === 0) return { sent: 0, failed: 0 };
+
+  const BATCH_LIMIT = 100;
+  let sent = 0;
+  let failed = 0;
+
+  for (let i = 0; i < emails.length; i += BATCH_LIMIT) {
+    const batch = emails.slice(i, i + BATCH_LIMIT);
+    try {
+      const { error } = await resend.batch.send(
+        batch.map((e) => ({
+          from: `${FROM_NAME} <${FROM_EMAIL}>`,
+          to: e.to,
+          subject: e.subject,
+          html: e.html,
+        }))
+      );
+      if (error) {
+        console.error("[resend batch] error:", error);
+        failed += batch.length;
+      } else {
+        sent += batch.length;
+      }
+    } catch (err) {
+      console.error("[resend batch] exception:", err);
+      failed += batch.length;
+    }
+    if (i + BATCH_LIMIT < emails.length) await sleep(500);
+  }
+
+  return { sent, failed };
+}
+
 export async function sendEmailViaResend(
   { to, subject, html }: SendEmailOptions,
   retries = 3,

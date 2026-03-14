@@ -59,7 +59,7 @@
         "dragging": "Loslassen für Sofortangebot"
       },
       "badge": "Ägyptens schnellste Angebotsmaschine",
-      "startingFrom": "Ab 80 EGP · Keine Mindestbestellmenge"
+      "startingFrom": "Jede Bestellung beginnt ab 80 EGP — keine Mindestbestellmenge, keine versteckten Kosten"
     },
     "howItWorks": {
       "title": "Vom Dateiupload zum fertigen Bauteil",
@@ -478,6 +478,7 @@
       "fetchFailed": "Datei konnte nicht abgerufen werden.",
       "noFile": "Keine Datei erkannt.",
       "analysisFailed": "Geometrische Analyse fehlgeschlagen. Bitte Datei prüfen.",
+      "analysisFailedGcode": "Ihre G-Code-Datei konnte nicht berechnet werden. Stellen Sie sicher, dass sie mit einem unterstützten Slicer (Cura, PrusaSlicer oder Bambu Studio) exportiert wurde.",
       "saveFailed": "Konfiguration konnte nicht gespeichert werden.",
       "uploadFailed": "Sicherer Upload unterbrochen."
     },
@@ -709,6 +710,7 @@
       "empty": "Ihre Warteschlange ist derzeit leer",
       "emptyDescription": "Wandeln Sie gespeicherte Angebote in aktive Aufträge um, um die Produktion zu starten",
       "browseQuotes": "Gespeicherte Angebote ansehen",
+      "newQuote": "Neues Angebot",
       "cartItems": "Positionen in der Warteschlange ({count})",
       "clearAll": "Warteschlange leeren",
       "infill": "Dichte",
@@ -806,7 +808,13 @@
       "addressApartment": "Einheit / Büronummer",
       "addressApartmentPlaceholder": "z. B. Büro 12",
       "success": "Profileinstellungen erfolgreich aktualisiert",
-      "saveChanges": "Änderungen übernehmen"
+      "saveChanges": "Änderungen übernehmen",
+      "validation": {
+        "phoneRequired": "Telefonnummer ist erforderlich",
+        "areaRequired": "Stadtteil ist erforderlich",
+        "streetRequired": "Straße ist erforderlich",
+        "buildingRequired": "Gebäude ist erforderlich"
+      }
     },
     "orderDetail": {
       "backToOrders": "Zurück zur Projektliste",
@@ -929,7 +937,13 @@
       "payskyCanceled": "Zahlung wurde abgebrochen.",
       "payskyScriptError": "Zahlungsgateway konnte nicht geladen werden. Bitte aktualisieren Sie die Seite und versuchen Sie es erneut.",
       "freeDeliveryProgress": "Noch {amount} für kostenlose Lieferung",
-      "freeDeliveryUnlocked": "Kostenlose Lieferung freigeschaltet!"
+      "freeDeliveryUnlocked": "Kostenlose Lieferung freigeschaltet!",
+      "validation": {
+        "phoneRequired": "Telefonnummer ist erforderlich",
+        "areaRequired": "Stadtteil ist erforderlich",
+        "streetRequired": "Straße ist erforderlich",
+        "buildingRequired": "Gebäude ist erforderlich"
+      }
     },
     "files": {
       "title": "CAD-Bibliothek",
@@ -1483,148 +1497,148 @@
     }
   },
   "howItWorks": {
-    "badge": "The Process",
-    "title": "How It Works",
-    "subtitle": "From 3D model file to finished physical part — our process is fast, transparent, and fully automated.",
+    "badge": "Der Prozess",
+    "title": "So Funktioniert Es",
+    "subtitle": "Vom 3D-Modell bis zum fertigen Bauteil — schnell, transparent und einfach.",
     "steps": [
       {
         "number": "01",
-        "title": "Prepare Your File",
-        "description": "Export your 3D model as an STL file from any CAD tool. Ensure the model is watertight, scaled in millimeters, and free of internal geometry errors.",
+        "title": "Datei Vorbereiten",
+        "description": "Exportiere dein 3D-Modell als STL aus einem CAD-Programm. Stelle sicher, dass das Modell wasserdicht, in Millimetern skaliert und fehlerfrei ist. Wir unterstützen auch OBJ, 3MF und STEP.",
         "details": [
-          "Supported formats: STL, OBJ, 3MF, GLB, STEP/STP, G-Code",
-          "Scale: millimeters",
-          "Recommended: medium or high resolution export",
-          "Max size: 256x256x256 mm"
+          "Unterstützte Formate: STL, OBJ, 3MF, GLB, STEP/STP, G-Code",
+          "Maßstab in Millimetern",
+          "Export in mittlerer oder hoher Auflösung",
+          "Max. Größe: 256×256×256 mm"
         ]
       },
       {
         "number": "02",
-        "title": "Upload & Analyze",
-        "description": "Drag and drop your file onto our quote engine. Our automated system instantly analyzes geometry, calculates volume, detects printability issues, and generates a price.",
+        "title": "Hochladen und Preis Erhalten",
+        "description": "Ziehe deine Datei per Drag-and-Drop. Unser System liest sie sofort, prüft auf Probleme und gibt dir einen echten Preis — kein Warten, keine E-Mails.",
         "details": [
-          "Analysis completes in seconds",
-          "Detects non-manifold geometry",
-          "Calculates exact material volume",
-          "No account required for first quote"
+          "Preis in Sekunden bereit",
+          "Prüft auf Geometriefehler",
+          "Berechnet exaktes Materialvolumen",
+          "Kein Konto für das erste Angebot nötig"
         ]
       },
       {
         "number": "03",
-        "title": "Configure Specifications",
-        "description": "Select your material, infill density, layer height, and color. Each change instantly recalculates the price. The quote is fixed with no hidden costs at checkout.",
+        "title": "Einstellungen Wählen",
+        "description": "Wähle Material, Fülldichte, Schichthöhe und Farbe. Jede Änderung aktualisiert den Preis sofort. Das Angebot ist fest — keine Überraschungen an der Kasse.",
         "details": [
-          "4 engineering materials available",
-          "Infill: 15% to 100%",
-          "Layer height: 0.1mm to 0.3mm",
-          "Multiple colors per material"
+          "4 Materialien verfügbar",
+          "Füllung: 15% bis 100%",
+          "Schichthöhe: 0,1 mm bis 0,3 mm",
+          "Mehrere Farben pro Material"
         ]
       },
       {
         "number": "04",
-        "title": "Place Your Order",
-        "description": "Add the item to your cart, provide delivery details, and choose your payment method. We accept Cash on Delivery, Vodafone Cash, and InstaPay.",
+        "title": "Bestellung Aufgeben",
+        "description": "In den Warenkorb legen, Lieferdaten eingeben und Zahlungsmethode wählen. Wir akzeptieren Zahlung bei Lieferung, Vodafone Cash und InstaPay.",
         "details": [
-          "Cash on Delivery (COD)",
+          "Zahlung bei Lieferung",
           "Vodafone Cash",
           "InstaPay",
-          "Nationwide delivery via Wassalha"
+          "Lieferung überall in Ägypten"
         ]
       },
       {
         "number": "05",
-        "title": "Production & Delivery",
-        "description": "Your order enters our manufacturing queue immediately after payment confirmation. We print, inspect, and dispatch most orders within 24-48 hours.",
+        "title": "Wir Drucken und Liefern",
+        "description": "Deine Bestellung geht nach Zahlungsbestätigung sofort in die Produktion. Wir drucken, kontrollieren jedes Teil und versenden. Die meisten Bestellungen sind innerhalb von 24–48 Stunden unterwegs.",
         "details": [
-          "Production starts within hours",
-          "Multi-point QA inspection",
-          "Impact-resistant packaging",
-          "Real-time order tracking"
+          "Produktion beginnt innerhalb von Stunden",
+          "Qualitätskontrolle bei jedem Teil",
+          "Schützende Verpackung",
+          "Echtzeit-Sendungsverfolgung"
         ]
       }
     ],
     "fileFormats": {
-      "title": "Supported File Formats",
-      "subtitle": "Our engine fully supports STL, OBJ, 3MF, GLB, STEP/STP, and G-Code — all processed instantly.",
+      "title": "Unterstützte Dateiformate",
+      "subtitle": "Wir unterstützen vollständig STL, OBJ, 3MF, GLB, STEP/STP und G-Code — alle sofort berechnet.",
       "items": [
         {
           "format": "STL",
-          "description": "The standard format for 3D printing. Exported by all CAD tools. Recommended for instant quoting."
+          "description": "Das Standardformat für 3D-Druck. Funktioniert mit allen CAD-Tools. Beste Wahl für sofortige Angebote."
         },
         {
           "format": "OBJ",
-          "description": "Wavefront OBJ format — good for models with multiple surface regions."
+          "description": "Wavefront-OBJ-Format — gut für Modelle mit mehreren Oberflächenbereichen."
         },
         {
           "format": "3MF",
-          "description": "Modern 3D Manufacturing Format — supports full print settings metadata."
+          "description": "Modernes 3D-Fertigungsformat — unterstützt vollständige Druckeinstellungen."
         },
         {
           "format": "GLB",
-          "description": "Binary GLTF format — ideal for web-optimized and multi-part 3D models."
+          "description": "Binäres GLTF-Format — ideal für weboptimierte und mehrteilige Modelle."
         },
         {
           "format": "STEP / STP",
-          "description": "CAD exchange format — fully supported for instant quoting of assemblies and precise engineering models."
+          "description": "CAD-Austauschformat — vollständig unterstützt für Baugruppen und präzise Konstruktionsmodelle."
         },
         {
           "format": "G-Code",
-          "description": "Pre-sliced print files — upload your G-code for direct cost estimation without re-slicing."
+          "description": "Vorgeschnittene Druckdateien — lade deinen G-Code für eine direkte Kostenschätzung ohne erneutes Slicen hoch."
         }
       ]
     },
     "infillGuide": {
-      "title": "Infill Density Guide",
-      "subtitle": "Choose the right infill for your application.",
+      "title": "Fülldichte-Guide",
+      "subtitle": "Wähle die richtige Füllung für dein Bauteil.",
       "items": [
         {
           "value": "15%",
-          "label": "Lightweight",
-          "description": "Decorative parts, non-structural models"
+          "label": "Leicht",
+          "description": "Dekorationsteile und Ausstellungsmodelle"
         },
         {
           "value": "25%",
           "label": "Standard",
-          "description": "General purpose parts, low-stress use"
+          "description": "Allgemeine Verwendung, gering belastete Teile"
         },
         {
           "value": "50%",
-          "label": "Structural",
-          "description": "Mechanical parts, moderate load"
+          "label": "Stabil",
+          "description": "Mechanische Teile mit mittlerer Belastung"
         },
         {
           "value": "75%",
-          "label": "Heavy-Duty",
-          "description": "High-stress structural components"
+          "label": "Schwerlast",
+          "description": "Stark belastete Strukturbauteile"
         },
         {
           "value": "100%",
-          "label": "Solid",
-          "description": "Maximum strength, tooling, load-bearing"
+          "label": "Massiv",
+          "description": "Maximale Festigkeit für Werkzeuge und tragende Teile"
         }
       ]
     },
     "faq": {
-      "title": "Common Questions",
+      "title": "Häufige Fragen",
       "items": [
         {
-          "question": "Do I need an account?",
-          "answer": "No. Your first quote is free and requires no registration. Create a free account to save quotes and track orders."
+          "question": "Brauche ich ein Konto?",
+          "answer": "Nein. Dein erstes Angebot ist kostenlos und erfordert keine Registrierung. Erstelle ein kostenloses Konto, um Angebote zu speichern und Bestellungen zu verfolgen."
         },
         {
-          "question": "How accurate is the instant price?",
-          "answer": "The price shown is the final price. Our algorithm calculates exact material usage and machine time. It does not change at checkout."
+          "question": "Wie genau ist der Sofortpreis?",
+          "answer": "Der angezeigte Preis ist der Endpreis. Wir berechnen genau das Material und die Maschinenzeit. Er ändert sich nicht an der Kasse."
         },
         {
-          "question": "What if my file has errors?",
-          "answer": "Our system flags non-manifold geometry. For files with complex issues, our engineering team reviews them manually and contacts you."
+          "question": "Was, wenn meine Datei Fehler hat?",
+          "answer": "Unser System erkennt Geometriefehler automatisch. Bei komplexen Problemen überprüft unser Team die Datei und kontaktiert dich."
         }
       ]
     },
     "cta": {
-      "title": "Start Your First Quote",
-      "description": "Upload your STL and get a fixed price in seconds. No account required.",
-      "button": "Get Instant Quote"
+      "title": "Bereit? Starte dein erstes Angebot",
+      "description": "Lade deine Datei hoch und erhalte in Sekunden einen Festpreis. Kein Konto erforderlich.",
+      "button": "Angebot erhalten"
     }
   },
   "blog": {

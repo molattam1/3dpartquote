@@ -59,7 +59,7 @@
         "dragging": "Drop to get your quote"
       },
       "badge": "Egypt's Fastest 3D Printing",
-      "startingFrom": "Starts at 80 EGP · No minimums"
+      "startingFrom": "Each order starts at 80 EGP — no minimum order quantity, no hidden fees"
     },
     "howItWorks": {
       "title": "Simple from Start to Finish",
@@ -389,8 +389,8 @@
     },
     "settings": {
       "material": "Material",
-      "infill": "Strength",
-      "layerHeight": "Detail",
+      "infill": "Infill Density (Strength)",
+      "layerHeight": "Layer Height (Detail of model)",
       "supports": "Supports",
       "color": "Color",
       "selected": "Selected",
@@ -480,6 +480,7 @@
       "fetchFailed": "Could not load this file. Please try again.",
       "noFile": "Please upload a file first.",
       "analysisFailed": "We could not read this file. Make sure it is a valid 3D model and try again.",
+      "analysisFailedGcode": "Your G-Code file could not be priced. Make sure it was exported from a supported slicer (Cura, PrusaSlicer, or Bambu Studio) and try uploading again.",
       "saveFailed": "Could not save your quote. Please try again.",
       "uploadFailed": "Upload failed. Check your connection and try again.",
       "unsupportedFormat": "Unsupported file type. Please upload STL, OBJ, 3MF, STEP, IGES, FBX, GLB, G-Code, or ZIP.",
@@ -738,6 +739,7 @@
       "empty": "Your cart is empty",
       "emptyDescription": "Get a quote to start adding parts to your cart",
       "browseQuotes": "View Quotes",
+      "newQuote": "New Quote",
       "cartItems": "Items ({count})",
       "clearAll": "Clear Cart",
       "infill": "Strength",
@@ -847,7 +849,13 @@
       "uploading": "Uploading...",
       "uploadSuccess": "Student ID submitted. Pending review.",
       "uploadError": "Upload failed. Please try again.",
-      "replaceStudentId": "Replace ID"
+      "replaceStudentId": "Replace ID",
+      "validation": {
+        "phoneRequired": "Phone number is required",
+        "areaRequired": "Area is required",
+        "streetRequired": "Street is required",
+        "buildingRequired": "Building is required"
+      }
     },
     "orderDetail": {
       "backToOrders": "Back to Orders",
@@ -977,7 +985,13 @@
       "autoDiscountStudent": "{percent}% student discount applied",
       "autoDiscountFirst": "{percent}% first-order discount applied",
       "freeDeliveryProgress": "Add {amount} more for free delivery",
-      "freeDeliveryUnlocked": "Free delivery unlocked!"
+      "freeDeliveryUnlocked": "Free delivery unlocked!",
+      "validation": {
+        "phoneRequired": "Phone number is required",
+        "areaRequired": "Area is required",
+        "streetRequired": "Street is required",
+        "buildingRequired": "Building is required"
+      }
     },
     "files": {
       "title": "My Files",

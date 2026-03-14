@@ -24,8 +24,8 @@ type BadgeType = "cart" | "orders" | "quotes" | "files" | undefined;
 
 const navItems: { href: string; labelKey: string; icon: React.ElementType; badgeType?: BadgeType }[] = [
   { href: "/portal/dashboard", labelKey: "dashboard", icon: LayoutDashboard },
-  { href: "/portal/cart", labelKey: "cart", icon: ShoppingBag, badgeType: "cart" },
-  { href: "/portal/orders", labelKey: "orders", icon: ShoppingCart, badgeType: "orders" },
+  { href: "/portal/cart", labelKey: "cart", icon: ShoppingCart, badgeType: "cart" },
+  { href: "/portal/orders", labelKey: "orders", icon: ShoppingBag, badgeType: "orders" },
   { href: "/portal/quotes", labelKey: "quotes", icon: FileText, badgeType: "quotes" },
   { href: "/portal/files", labelKey: "files", icon: FolderOpen, badgeType: "files" },
   { href: "/portal/profile", labelKey: "profile", icon: User },

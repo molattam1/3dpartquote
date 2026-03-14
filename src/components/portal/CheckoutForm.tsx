@@ -33,6 +33,35 @@ import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { LocaleLink } from "@/components/ui/LocaleLink";
 import { Tag, X } from "lucide-react";
 
+const COUNTRY_CODES = [
+  { code: "+20", label: "🇪🇬 +20" },
+  { code: "+1", label: "🇺🇸 +1" },
+  { code: "+44", label: "🇬🇧 +44" },
+  { code: "+49", label: "🇩🇪 +49" },
+  { code: "+33", label: "🇫🇷 +33" },
+  { code: "+34", label: "🇪🇸 +34" },
+  { code: "+966", label: "🇸🇦 +966" },
+  { code: "+971", label: "🇦🇪 +971" },
+  { code: "+974", label: "🇶🇦 +974" },
+  { code: "+965", label: "🇰🇼 +965" },
+  { code: "+962", label: "🇯🇴 +962" },
+  { code: "+961", label: "🇱🇧 +961" },
+  { code: "+249", label: "🇸🇩 +249" },
+  { code: "+218", label: "🇱🇾 +218" },
+  { code: "+216", label: "🇹🇳 +216" },
+  { code: "+212", label: "🇲🇦 +212" },
+  { code: "+7", label: "🇷🇺 +7" },
+  { code: "+86", label: "🇨🇳 +86" },
+];
+
+function splitPhone(phone: string): { code: string; number: string } {
+  if (!phone) return { code: "+20", number: "" };
+  const match = COUNTRY_CODES.find((c) => phone.startsWith(c.code));
+  if (match) return { code: match.code, number: phone.slice(match.code.length).trim() };
+  if (phone.startsWith("+")) return { code: "+20", number: phone };
+  return { code: "+20", number: phone };
+}
+
 type PaymentMethod = "CASH" | "EWALLET" | "APPLE_PAY" | "PAYSKY";
 
 function ApplePayIcon({ className }: { className?: string }) {
@@ -98,9 +127,11 @@ interface CheckoutFormProps {
   userProfile: UserProfile;
   hasSavedAddress: boolean;
   autoDiscount?: { type: "FIRST_TIME" | "STUDENT"; percent: number } | null;
+  freeDeliveryThreshold?: number;
+  codFeeAmount?: number;
 }
 
-export function CheckoutForm({ userProfile, hasSavedAddress, autoDiscount }: CheckoutFormProps) {
+export function CheckoutForm({ userProfile, hasSavedAddress, autoDiscount, freeDeliveryThreshold = 800, codFeeAmount = 7.5 }: CheckoutFormProps) {
   const router = useRouter();
   const locale = useLocale();
   const t = useTranslations("portal.checkout");
@@ -109,6 +140,7 @@ export function CheckoutForm({ userProfile, hasSavedAddress, autoDiscount }: Che
 
   const [isSubmitting, setIsSubmitting] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
+  const [fieldErrors, setFieldErrors] = React.useState<Record<string, string>>({});
   const [paymentMethod, setPaymentMethod] = React.useState<PaymentMethod>("CASH");
   const [promoInput, setPromoInput] = React.useState("");
   const [appliedPromo, setAppliedPromo] = React.useState<AppliedPromo | null>(null);
@@ -116,6 +148,10 @@ export function CheckoutForm({ userProfile, hasSavedAddress, autoDiscount }: Che
   const [promoLoading, setPromoLoading] = React.useState(false);
   const [deliveryMethod, setDeliveryMethod] = React.useState<DeliveryMethod>("BOSTA");
   const [useSavedAddress, setUseSavedAddress] = React.useState(hasSavedAddress);
+  const initialPhone = splitPhone(userProfile.phone || "");
+  const [phoneCode, setPhoneCode] = React.useState(initialPhone.code);
+  const [phoneNumber, setPhoneNumber] = React.useState(initialPhone.number);
+
   const [formData, setFormData] = React.useState({
     name: userProfile.name || "",
     phone: userProfile.phone || "",
@@ -138,10 +174,15 @@ export function CheckoutForm({ userProfile, hasSavedAddress, autoDiscount }: Che
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
   ) => {
-    setFormData((prev) => ({
-      ...prev,
-      [e.target.name]: e.target.value,
-    }));
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
+    setFieldErrors((prev) => ({ ...prev, [name]: "" }));
+  };
+
+  const handlePhoneNumberChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const digits = e.target.value.replace(/[^\d]/g, "");
+    setPhoneNumber(digits);
+    setFieldErrors((prev) => ({ ...prev, phone: "" }));
   };
 
   function buildShippingAddress() {
@@ -212,13 +253,13 @@ export function CheckoutForm({ userProfile, hasSavedAddress, autoDiscount }: Che
     },
   ];
 
-  const FREE_DELIVERY_THRESHOLD = 800;
+  const FREE_DELIVERY_THRESHOLD = freeDeliveryThreshold;
 
   const bostaFee = formData.addressCity
     ? GOVERNORATE_DELIVERY_FEES[formData.addressCity] ?? 0
     : 0;
 
-  const COD_FEE = 7.5;
+  const COD_FEE = codFeeAmount;
   const codFee = paymentMethod === "CASH" ? COD_FEE : 0;
 
   const autoDiscountAmount = autoDiscount
@@ -282,7 +323,7 @@ export function CheckoutForm({ userProfile, hasSavedAddress, autoDiscount }: Che
   }, [promoInput, totalPrice, t]);
 
   // Shared helper: create order record in DB
-  const createOrder = React.useCallback(async (extraFields?: { paymentRef?: string }) => {
+  const createOrder = React.useCallback(async (extraFields?: { paymentRef?: string; phone?: string }) => {
     const response = await fetch("/api/orders", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -302,7 +343,7 @@ export function CheckoutForm({ userProfile, hasSavedAddress, autoDiscount }: Che
         deliveryFee: selectedDeliveryFee,
         codFee,
         shippingName: formData.name,
-        shippingPhone: formData.phone,
+        shippingPhone: extraFields?.phone ?? formData.phone,
         shippingAddress: buildShippingAddress(),
         notes: formData.notes || null,
         promoCode: appliedPromo?.code || null,
@@ -328,10 +369,18 @@ export function CheckoutForm({ userProfile, hasSavedAddress, autoDiscount }: Che
       return;
     }
 
-    if (!formData.name || !formData.phone || !formData.addressCity || !formData.addressStreet) {
+    const errors: Record<string, string> = {};
+    if (!phoneNumber.trim()) errors.phone = t("validation.phoneRequired");
+    if (!formData.addressArea.trim()) errors.addressArea = t("validation.areaRequired");
+    if (!formData.addressStreet.trim()) errors.addressStreet = t("validation.streetRequired");
+    if (!formData.addressBuilding.trim()) errors.addressBuilding = t("validation.buildingRequired");
+    if (Object.keys(errors).length > 0) {
+      setFieldErrors(errors);
       setError(t("errorRequiredFields"));
       return;
     }
+
+    const fullPhone = phoneCode + phoneNumber;
 
     setIsSubmitting(true);
     setError(null);
@@ -382,7 +431,7 @@ export function CheckoutForm({ userProfile, hasSavedAddress, autoDiscount }: Che
               (data?.transactionId as string) ||
               merchantRef;
             try {
-              await createOrder({ paymentRef });
+              await createOrder({ paymentRef, phone: fullPhone });
             } catch (err) {
               setError(err instanceof Error ? err.message : t("errorGeneric"));
               setIsSubmitting(false);
@@ -411,7 +460,7 @@ export function CheckoutForm({ userProfile, hasSavedAddress, autoDiscount }: Che
 
     // ── Standard payment methods ──
     try {
-      await createOrder();
+      await createOrder({ phone: fullPhone });
     } catch (err) {
       setError(err instanceof Error ? err.message : t("errorGeneric"));
       setIsSubmitting(false);
@@ -472,15 +521,32 @@ export function CheckoutForm({ userProfile, hasSavedAddress, autoDiscount }: Che
                 placeholder={t("fullNamePlaceholder")}
                 required
               />
-              <Input
-                label={t("phone")}
-                name="phone"
-                type="tel"
-                value={formData.phone}
-                onChange={handleChange}
-                placeholder={t("phonePlaceholder")}
-                required
-              />
+              <div>
+                <label className="block text-sm font-medium text-[#909090] mb-1.5">
+                  {t("phone")}
+                </label>
+                <div className="flex gap-2">
+                  <select
+                    value={phoneCode}
+                    onChange={(e) => setPhoneCode(e.target.value)}
+                    className="shrink-0 px-2 py-2.5 rounded-[4px] bg-[#151515] border border-[#2A2A2A] text-[#EFEFEF] focus:outline-none focus:border-[#404040] transition-all text-sm"
+                  >
+                    {COUNTRY_CODES.map((c) => (
+                      <option key={c.code} value={c.code} className="bg-[#0E0E0E]">{c.label}</option>
+                    ))}
+                  </select>
+                  <input
+                    type="tel"
+                    value={phoneNumber}
+                    onChange={handlePhoneNumberChange}
+                    placeholder="1xxxxxxxxx"
+                    className={`flex-1 px-4 py-2.5 rounded-[4px] bg-[#151515] border text-[#EFEFEF] placeholder-[#4A4A4A] focus:outline-none transition-all text-sm ${fieldErrors.phone ? "border-red-700" : "border-[#2A2A2A] focus:border-[#404040]"}`}
+                  />
+                </div>
+                {fieldErrors.phone && (
+                  <p className="mt-1 text-xs text-red-500">{fieldErrors.phone}</p>
+                )}
+              </div>
 
               {/* Address Section */}
               <div className="space-y-4">
@@ -533,11 +599,12 @@ export function CheckoutForm({ userProfile, hasSavedAddress, autoDiscount }: Che
                     </select>
                   </div>
                   <Input
-                    label={t("addressArea")}
+                    label={<>{t("addressArea")} <span className="text-[#CC4444]">*</span></>}
                     name="addressArea"
                     value={formData.addressArea}
                     onChange={handleChange}
                     placeholder={t("addressAreaPlaceholder")}
+                    error={fieldErrors.addressArea}
                   />
                 </div>
                 <Input
@@ -547,14 +614,16 @@ export function CheckoutForm({ userProfile, hasSavedAddress, autoDiscount }: Che
                   onChange={handleChange}
                   placeholder={t("addressStreetPlaceholder")}
                   required
+                  error={fieldErrors.addressStreet}
                 />
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                   <Input
-                    label={t("addressBuilding")}
+                    label={<>{t("addressBuilding")} <span className="text-[#CC4444]">*</span></>}
                     name="addressBuilding"
                     value={formData.addressBuilding}
                     onChange={handleChange}
                     placeholder={t("addressBuildingPlaceholder")}
+                    error={fieldErrors.addressBuilding}
                   />
                   <Input
                     label={t("addressFloor")}

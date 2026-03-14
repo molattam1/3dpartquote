@@ -5,6 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { getOrderStatusVariant } from "@/lib/order-status";
 import { LocaleLink } from "@/components/ui/LocaleLink";
 import { AdminOrderStatusUpdate } from "@/components/admin/AdminOrderStatusUpdate";
+import { AdminOrderActions } from "@/components/admin/AdminOrderActions";
 import {
   ArrowLeft,
   Box,
@@ -212,6 +213,21 @@ export default async function AdminOrderDetailPage({
               <AdminOrderStatusUpdate
                 orderId={order.id}
                 currentStatus={order.status}
+              />
+            </CardContent>
+          </Card>
+
+          {/* Admin Actions */}
+          <Card>
+            <CardHeader>
+              <CardTitle>Admin Actions</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <AdminOrderActions
+                orderId={order.id}
+                initialNotes={order.adminNotes ?? null}
+                paymentStatus={order.paymentStatus}
+                paymentMethod={order.paymentMethod}
               />
             </CardContent>
           </Card>

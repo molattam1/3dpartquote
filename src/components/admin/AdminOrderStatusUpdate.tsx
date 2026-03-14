@@ -6,6 +6,9 @@ import { useRouter } from "next/navigation";
 const ORDER_STATUSES = [
   "PENDING",
   "CONFIRMED",
+  "PROCESSING",
+  "PRINTING",
+  "QUALITY_CHECK",
   "SHIPPED",
   "DELIVERED",
   "CANCELLED",

@@ -331,6 +331,7 @@ export default function QuotePage() {
   const [files, setFiles] = React.useState<FileEntry[]>([]);
   const [isDragging, setIsDragging] = React.useState(false);
   const inputRef = React.useRef<HTMLInputElement>(null);
+  const resultsRef = React.useRef<HTMLDivElement>(null);
 
   // Mode
   const [quoteMode, setQuoteMode] = React.useState<"beginner" | "advanced">("beginner");
@@ -440,6 +441,15 @@ export default function QuotePage() {
       return () => clearTimeout(t);
     }
   }, [rateLimitCountdown]);
+
+  // Auto-scroll to results on mobile when a quote is ready
+  const analyzedCount = files.filter((f) => f.result?.data).length;
+  React.useEffect(() => {
+    if (analyzedCount > 0 && resultsRef.current && window.innerWidth < 1024) {
+      resultsRef.current.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [analyzedCount]);
 
   // ─── File handling ────────────────────────────────────────────────────────────
 
@@ -603,6 +613,11 @@ export default function QuotePage() {
         if (err.error === "free_quote_used") {
           setFreeQuoteUsed(true);
           throw new Error(t("errors.freeQuoteUsed"));
+        }
+        const rawMsg = (err.message || err.detail || "").toLowerCase();
+        const isGcodeFile = /\.(gcode|gc|g)$/i.test(fileName);
+        if (isGcodeFile || /gcode|g-code|g_code/.test(rawMsg)) {
+          throw new Error(t("errors.analysisFailedGcode"));
         }
         throw new Error(err.message || err.detail || t("errors.analysisFailed"));
       }
@@ -1149,6 +1164,7 @@ export default function QuotePage() {
           </div>
 
           {/* ── Right Column ─────────────────────────────────────────────────── */}
+          <div ref={resultsRef}>
           <FadeIn delay={0.2} className="lg:sticky lg:top-28 lg:self-start">
             <div className="rounded-[6px] border border-[#1E1E1E] bg-[#0E0E0E] overflow-hidden">
               <div className="p-4 md:p-5 border-b border-[#1E1E1E] flex items-center justify-between">
@@ -1367,6 +1383,7 @@ export default function QuotePage() {
               </div>
             </div>
           </FadeIn>
+          </div>
         </div>
       </div>
     </div>

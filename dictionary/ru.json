@@ -59,7 +59,7 @@
         "dragging": "Отпустите для расчёта"
       },
       "badge": "Самый быстрый калькулятор в Египте",
-      "startingFrom": "От 80 EGP · Без минимального заказа"
+      "startingFrom": "Каждый заказ начинается от 80 EGP — без минимального количества, без скрытых платежей"
     },
     "howItWorks": {
       "title": "От файла до готовой детали",
@@ -478,6 +478,7 @@
       "fetchFailed": "Не удалось получить файл.",
       "noFile": "Файл не обнаружен.",
       "analysisFailed": "Геометрический анализ не выполнен. Проверьте файл.",
+      "analysisFailedGcode": "Не удалось рассчитать цену G-Code файла. Убедитесь, что он экспортирован из поддерживаемого слайсера (Cura, PrusaSlicer или Bambu Studio) и повторите попытку.",
       "saveFailed": "Не удалось сохранить конфигурацию.",
       "uploadFailed": "Защищённая загрузка прервана."
     },
@@ -709,6 +710,7 @@
       "empty": "Ваша очередь пуста",
       "emptyDescription": "Переведите сохранённые расчёты в активные заказы для начала производства",
       "browseQuotes": "Просмотреть сохранённые расчёты",
+      "newQuote": "Новый расчёт",
       "cartItems": "Позиции в очереди ({count})",
       "clearAll": "Очистить очередь",
       "infill": "Плотность",
@@ -806,7 +808,13 @@
       "addressApartment": "Квартира / Офис",
       "addressApartmentPlaceholder": "например, офис 12",
       "success": "Настройки профиля успешно обновлены",
-      "saveChanges": "Применить изменения"
+      "saveChanges": "Применить изменения",
+      "validation": {
+        "phoneRequired": "Номер телефона обязателен",
+        "areaRequired": "Район обязателен",
+        "streetRequired": "Улица обязательна",
+        "buildingRequired": "Здание обязательно"
+      }
     },
     "orderDetail": {
       "backToOrders": "Вернуться к списку проектов",
@@ -929,7 +937,13 @@
       "payskyCanceled": "Платёж отменён.",
       "payskyScriptError": "Платёжный шлюз не загрузился. Обновите страницу и попробуйте снова.",
       "freeDeliveryProgress": "Добавьте ещё {amount} для бесплатной доставки",
-      "freeDeliveryUnlocked": "Бесплатная доставка разблокирована!"
+      "freeDeliveryUnlocked": "Бесплатная доставка разблокирована!",
+      "validation": {
+        "phoneRequired": "Номер телефона обязателен",
+        "areaRequired": "Район обязателен",
+        "streetRequired": "Улица обязательна",
+        "buildingRequired": "Здание обязательно"
+      }
     },
     "files": {
       "title": "Библиотека CAD",
@@ -1483,148 +1497,148 @@
     }
   },
   "howItWorks": {
-    "badge": "The Process",
-    "title": "How It Works",
-    "subtitle": "From 3D model file to finished physical part — our process is fast, transparent, and fully automated.",
+    "badge": "Процесс",
+    "title": "Как Это Работает",
+    "subtitle": "От 3D-файла до готовой детали — быстро, прозрачно и просто.",
     "steps": [
       {
         "number": "01",
-        "title": "Prepare Your File",
-        "description": "Export your 3D model as an STL file from any CAD tool. Ensure the model is watertight, scaled in millimeters, and free of internal geometry errors.",
+        "title": "Подготовьте Файл",
+        "description": "Экспортируйте 3D-модель в формате STL из любой CAD-программы. Убедитесь, что модель герметична, масштабирована в миллиметрах и без ошибок. Мы также принимаем OBJ, 3MF и STEP.",
         "details": [
-          "Supported formats: STL, OBJ, 3MF, GLB, STEP/STP, G-Code",
-          "Scale: millimeters",
-          "Recommended: medium or high resolution export",
-          "Max size: 256x256x256 mm"
+          "Поддерживаемые форматы: STL, OBJ, 3MF, GLB, STEP/STP, G-Code",
+          "Масштаб в миллиметрах",
+          "Экспорт в среднем или высоком разрешении",
+          "Максимальный размер: 256×256×256 мм"
         ]
       },
       {
         "number": "02",
-        "title": "Upload & Analyze",
-        "description": "Drag and drop your file onto our quote engine. Our automated system instantly analyzes geometry, calculates volume, detects printability issues, and generates a price.",
+        "title": "Загрузите и Получите Цену",
+        "description": "Перетащите файл. Наша система мгновенно читает его, проверяет наличие проблем и выдаёт реальную цену — без ожидания и писем.",
         "details": [
-          "Analysis completes in seconds",
-          "Detects non-manifold geometry",
-          "Calculates exact material volume",
-          "No account required for first quote"
+          "Цена готова за секунды",
+          "Проверяет геометрические ошибки",
+          "Рассчитывает точный объём материала",
+          "Для первого расчёта аккаунт не нужен"
         ]
       },
       {
         "number": "03",
-        "title": "Configure Specifications",
-        "description": "Select your material, infill density, layer height, and color. Each change instantly recalculates the price. The quote is fixed with no hidden costs at checkout.",
+        "title": "Выберите Настройки",
+        "description": "Выберите материал, плотность заполнения, высоту слоя и цвет. Каждое изменение мгновенно обновляет цену. Расчёт фиксированный — никаких сюрпризов при оплате.",
         "details": [
-          "4 engineering materials available",
-          "Infill: 15% to 100%",
-          "Layer height: 0.1mm to 0.3mm",
-          "Multiple colors per material"
+          "4 материала доступно",
+          "Заполнение: от 15% до 100%",
+          "Высота слоя: от 0,1 до 0,3 мм",
+          "Несколько цветов для каждого материала"
         ]
       },
       {
         "number": "04",
-        "title": "Place Your Order",
-        "description": "Add the item to your cart, provide delivery details, and choose your payment method. We accept Cash on Delivery, Vodafone Cash, and InstaPay.",
+        "title": "Оформите Заказ",
+        "description": "Добавьте в корзину, введите данные доставки и выберите способ оплаты. Принимаем оплату при доставке, Vodafone Cash и InstaPay.",
         "details": [
-          "Cash on Delivery (COD)",
+          "Оплата при доставке",
           "Vodafone Cash",
           "InstaPay",
-          "Nationwide delivery via Wassalha"
+          "Доставка по всему Египту"
         ]
       },
       {
         "number": "05",
-        "title": "Production & Delivery",
-        "description": "Your order enters our manufacturing queue immediately after payment confirmation. We print, inspect, and dispatch most orders within 24-48 hours.",
+        "title": "Мы Печатаем и Доставляем",
+        "description": "Ваш заказ поступает в производство сразу после подтверждения оплаты. Печатаем, проверяем каждую деталь и отправляем. Большинство заказов в пути через 24–48 часов.",
         "details": [
-          "Production starts within hours",
-          "Multi-point QA inspection",
-          "Impact-resistant packaging",
-          "Real-time order tracking"
+          "Производство начинается через несколько часов",
+          "Контроль качества каждой детали",
+          "Защитная упаковка",
+          "Отслеживание заказа в реальном времени"
         ]
       }
     ],
     "fileFormats": {
-      "title": "Supported File Formats",
-      "subtitle": "Our engine fully supports STL, OBJ, 3MF, GLB, STEP/STP, and G-Code — all processed instantly.",
+      "title": "Поддерживаемые Форматы Файлов",
+      "subtitle": "Мы полностью поддерживаем STL, OBJ, 3MF, GLB, STEP/STP и G-Code — все расцениваются мгновенно.",
       "items": [
         {
           "format": "STL",
-          "description": "The standard format for 3D printing. Exported by all CAD tools. Recommended for instant quoting."
+          "description": "Стандартный формат для 3D-печати. Работает со всеми CAD-инструментами. Лучший выбор для мгновенного расчёта."
         },
         {
           "format": "OBJ",
-          "description": "Wavefront OBJ format — good for models with multiple surface regions."
+          "description": "Формат Wavefront OBJ — подходит для моделей с несколькими поверхностными областями."
         },
         {
           "format": "3MF",
-          "description": "Modern 3D Manufacturing Format — supports full print settings metadata."
+          "description": "Современный формат 3D-производства — поддерживает полные настройки печати."
         },
         {
           "format": "GLB",
-          "description": "Binary GLTF format — ideal for web-optimized and multi-part 3D models."
+          "description": "Бинарный формат GLTF — отлично подходит для веб-оптимизированных и составных моделей."
         },
         {
           "format": "STEP / STP",
-          "description": "CAD exchange format — fully supported for instant quoting of assemblies and precise engineering models."
+          "description": "Стандартный формат обмена CAD — полностью поддерживается для сборок и точных инженерных моделей."
         },
         {
           "format": "G-Code",
-          "description": "Pre-sliced print files — upload your G-code for direct cost estimation without re-slicing."
+          "description": "Предварительно нарезанные файлы печати — загрузите G-Code для прямой оценки стоимости без повторной нарезки."
         }
       ]
     },
     "infillGuide": {
-      "title": "Infill Density Guide",
-      "subtitle": "Choose the right infill for your application.",
+      "title": "Руководство по Заполнению",
+      "subtitle": "Выберите правильное заполнение для своей детали.",
       "items": [
         {
           "value": "15%",
-          "label": "Lightweight",
-          "description": "Decorative parts, non-structural models"
+          "label": "Лёгкое",
+          "description": "Декоративные детали и демонстрационные модели"
         },
         {
           "value": "25%",
-          "label": "Standard",
-          "description": "General purpose parts, low-stress use"
+          "label": "Стандартное",
+          "description": "Общее применение, детали с малой нагрузкой"
         },
         {
           "value": "50%",
-          "label": "Structural",
-          "description": "Mechanical parts, moderate load"
+          "label": "Прочное",
+          "description": "Механические детали с умеренной нагрузкой"
         },
         {
           "value": "75%",
-          "label": "Heavy-Duty",
-          "description": "High-stress structural components"
+          "label": "Высоконагруженное",
+          "description": "Силовые конструктивные элементы"
         },
         {
           "value": "100%",
-          "label": "Solid",
-          "description": "Maximum strength, tooling, load-bearing"
+          "label": "Монолитное",
+          "description": "Максимальная прочность для оснастки и несущих деталей"
         }
       ]
     },
     "faq": {
-      "title": "Common Questions",
+      "title": "Частые Вопросы",
       "items": [
         {
-          "question": "Do I need an account?",
-          "answer": "No. Your first quote is free and requires no registration. Create a free account to save quotes and track orders."
+          "question": "Нужен ли мне аккаунт?",
+          "answer": "Нет. Первый расчёт бесплатный и не требует регистрации. Создайте бесплатный аккаунт, чтобы сохранять расчёты и отслеживать заказы."
         },
         {
-          "question": "How accurate is the instant price?",
-          "answer": "The price shown is the final price. Our algorithm calculates exact material usage and machine time. It does not change at checkout."
+          "question": "Насколько точна мгновенная цена?",
+          "answer": "Показанная цена — окончательная. Мы точно рассчитываем материал и время машины. Она не меняется при оплате."
         },
         {
-          "question": "What if my file has errors?",
-          "answer": "Our system flags non-manifold geometry. For files with complex issues, our engineering team reviews them manually and contacts you."
+          "question": "Что если в моём файле есть ошибки?",
+          "answer": "Наша система автоматически обнаруживает геометрические проблемы. При сложных проблемах наша команда проверяет файл и связывается с вами."
         }
       ]
     },
     "cta": {
-      "title": "Start Your First Quote",
-      "description": "Upload your STL and get a fixed price in seconds. No account required.",
-      "button": "Get Instant Quote"
+      "title": "Готовы? Начните первый расчёт",
+      "description": "Загрузите файл и получите фиксированную цену за секунды. Аккаунт не нужен.",
+      "button": "Получить Расчёт"
     }
   },
   "blog": {

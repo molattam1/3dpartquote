@@ -7,7 +7,7 @@ import { useTranslations } from "next-intl";
 import { motion, AnimatePresence } from "framer-motion";
 import { LocaleSwitcher } from "@/components/ui/localeSwitcher";
 import { LocaleLink } from "@/components/ui/LocaleLink";
-import { Menu, X, ShoppingBag } from "lucide-react";
+import { Menu, X, ShoppingCart } from "lucide-react";
 import Image from "next/image";
 import { useCart } from "@/components/providers/CartProvider";
 
@@ -134,7 +134,7 @@ export const Header: React.FC = () => {
             {/* Get a Quote — always visible on all screen sizes */}
             <LocaleLink
               href="/quote"
-              className="px-3 py-1.5 lg:px-4 lg:py-2 text-xs lg:text-sm font-medium rounded-[4px] bg-[#EFEFEF] text-[#080808] border border-[#EFEFEF] hover:bg-[#E8E8E8] hover:border-[#E8E8E8] transition-all duration-150 tracking-[0.02em] whitespace-nowrap"
+              className="px-2.5 py-1 lg:px-3 lg:py-1.5 text-xs font-medium rounded-[4px] bg-[#EFEFEF] text-[#080808] border border-[#EFEFEF] hover:bg-[#E8E8E8] hover:border-[#E8E8E8] transition-all duration-150 tracking-[0.02em] whitespace-nowrap"
             >
               {headerT("getQuote")}
             </LocaleLink>
@@ -145,7 +145,7 @@ export const Header: React.FC = () => {
               aria-label={headerT("cart")}
               className="relative flex items-center justify-center w-9 h-9 rounded-[4px] bg-[#0E0E0E] border border-[#2A2A2A] text-[#909090] hover:text-[#EFEFEF] hover:border-[#404040] transition-all duration-150"
             >
-              <ShoppingBag className="w-4 h-4" />
+              <ShoppingCart className="w-4 h-4" />
               {totalItems > 0 && (
                 <motion.span
                   initial={{ scale: 0 }}
@@ -157,11 +157,11 @@ export const Header: React.FC = () => {
               )}
             </LocaleLink>
 
-            {/* Avatar (all screens) or Sign In text (desktop only) */}
+            {/* Avatar (desktop only) or Sign In (desktop only) */}
             {isAuthenticated ? (
               <LocaleLink
                 href="/portal/dashboard"
-                className="flex items-center justify-center w-9 h-9 rounded-[4px] bg-[#151515] border border-[#2A2A2A] overflow-hidden transition-all duration-150 hover:border-[#404040]"
+                className="hidden lg:flex items-center justify-center w-9 h-9 rounded-[4px] bg-[#151515] border border-[#2A2A2A] overflow-hidden transition-all duration-150 hover:border-[#404040]"
               >
                 {session?.user?.image ? (
                   <Image
@@ -180,7 +180,7 @@ export const Header: React.FC = () => {
             ) : (
               <LocaleLink
                 href="/signin"
-                className="hidden lg:block text-sm text-[#909090] hover:text-[#EFEFEF] transition-colors duration-150 px-2 py-2 whitespace-nowrap"
+                className="hidden lg:flex items-center px-3 py-1.5 text-xs font-medium rounded-[4px] border border-[#2A2A2A] text-[#909090] hover:text-[#EFEFEF] hover:border-[#404040] transition-all duration-150 whitespace-nowrap"
               >
                 {headerT("signIn")}
               </LocaleLink>
@@ -300,7 +300,7 @@ export const Header: React.FC = () => {
                       <LocaleLink
                         href="/signin"
                         onClick={() => setIsMenuOpen(false)}
-                        className="block w-full py-2.5 text-center text-sm text-[#909090] hover:text-[#EFEFEF] rounded-[4px] hover:bg-[#151515] transition-all duration-150 tracking-[0.02em]"
+                        className="block w-full py-2.5 text-center text-sm font-medium text-[#080808] bg-[#EFEFEF] rounded-[4px] hover:bg-[#E8E8E8] transition-all duration-150"
                       >
                         {headerT("signIn")}
                       </LocaleLink>

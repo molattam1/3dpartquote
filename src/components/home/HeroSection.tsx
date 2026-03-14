@@ -158,7 +158,7 @@ export function HeroSection({
           </Button>
 
           <Button
-            href="#how-it-works"
+            href="/how-it-works"
             variant="secondary"
             size="lg"
             onClick={() => trackCTAClick("how_it_works", "hero")}

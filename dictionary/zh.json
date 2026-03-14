@@ -59,7 +59,7 @@
         "dragging": "松开以获取报价"
       },
       "badge": "埃及最快报价引擎",
-      "startingFrom": "起价 80 EGP · 无最低订量"
+      "startingFrom": "每笔订单起价 80 EGP — 无最低起订量，无隐性费用"
     },
     "howItWorks": {
       "title": "从文件到成品零件",
@@ -478,6 +478,7 @@
       "fetchFailed": "无法获取文件。",
       "noFile": "未检测到文件。",
       "analysisFailed": "几何分析失败，请检查文件。",
+      "analysisFailedGcode": "无法为 G-Code 文件生成报价。请确保文件从支持的切片软件（Cura、PrusaSlicer 或 Bambu Studio）导出后重试。",
       "saveFailed": "无法保存配置。",
       "uploadFailed": "安全上传中断。"
     },
@@ -709,6 +710,7 @@
       "empty": "您的队列目前为空",
       "emptyDescription": "将已保存的报价转为有效订单，即可开始生产",
       "browseQuotes": "查看已保存报价",
+      "newQuote": "新报价",
       "cartItems": "队列中的项目（{count}）",
       "clearAll": "清空队列",
       "infill": "填充密度",
@@ -806,7 +808,13 @@
       "addressApartment": "房间/办公室编号",
       "addressApartmentPlaceholder": "例：12室",
       "success": "个人资料已成功更新",
-      "saveChanges": "保存修改"
+      "saveChanges": "保存修改",
+      "validation": {
+        "phoneRequired": "电话号码为必填项",
+        "areaRequired": "区域为必填项",
+        "streetRequired": "街道为必填项",
+        "buildingRequired": "楼栋为必填项"
+      }
     },
     "orderDetail": {
       "backToOrders": "返回项目列表",
@@ -929,7 +937,13 @@
       "payskyCanceled": "支付已取消。",
       "payskyScriptError": "支付网关加载失败。请刷新页面后重试。",
       "freeDeliveryProgress": "再消费 {amount} 即可免费配送",
-      "freeDeliveryUnlocked": "已解锁免费配送！"
+      "freeDeliveryUnlocked": "已解锁免费配送！",
+      "validation": {
+        "phoneRequired": "电话号码为必填项",
+        "areaRequired": "区域为必填项",
+        "streetRequired": "街道为必填项",
+        "buildingRequired": "楼栋为必填项"
+      }
     },
     "files": {
       "title": "CAD文件库",
@@ -1483,148 +1497,148 @@
     }
   },
   "howItWorks": {
-    "badge": "The Process",
-    "title": "How It Works",
-    "subtitle": "From 3D model file to finished physical part — our process is fast, transparent, and fully automated.",
+    "badge": "流程",
+    "title": "如何使用",
+    "subtitle": "从3D文件到成品零件——快速、简单、完全透明。",
     "steps": [
       {
         "number": "01",
-        "title": "Prepare Your File",
-        "description": "Export your 3D model as an STL file from any CAD tool. Ensure the model is watertight, scaled in millimeters, and free of internal geometry errors.",
+        "title": "准备您的文件",
+        "description": "从任何CAD工具将您的3D模型导出为STL格式。确保模型无缝隙、以毫米为单位缩放且无错误。我们也接受OBJ、3MF和STEP格式。",
         "details": [
-          "Supported formats: STL, OBJ, 3MF, GLB, STEP/STP, G-Code",
-          "Scale: millimeters",
-          "Recommended: medium or high resolution export",
-          "Max size: 256x256x256 mm"
+          "支持格式：STL, OBJ, 3MF, GLB, STEP/STP, G-Code",
+          "以毫米为单位",
+          "导出为中等或高分辨率",
+          "最大尺寸：256×256×256 mm"
         ]
       },
       {
         "number": "02",
-        "title": "Upload & Analyze",
-        "description": "Drag and drop your file onto our quote engine. Our automated system instantly analyzes geometry, calculates volume, detects printability issues, and generates a price.",
+        "title": "上传并获取报价",
+        "description": "拖放您的文件。我们的系统立即读取文件、检查问题并给出真实价格——无需等待，无需发邮件。",
         "details": [
-          "Analysis completes in seconds",
-          "Detects non-manifold geometry",
-          "Calculates exact material volume",
-          "No account required for first quote"
+          "价格在几秒内生成",
+          "检测几何问题",
+          "精确计算材料用量",
+          "第一次报价无需注册"
         ]
       },
       {
         "number": "03",
-        "title": "Configure Specifications",
-        "description": "Select your material, infill density, layer height, and color. Each change instantly recalculates the price. The quote is fixed with no hidden costs at checkout.",
+        "title": "选择您的设置",
+        "description": "选择材料、填充密度、层高和颜色。每次更改即时更新价格。报价固定——结账时没有惊喜。",
         "details": [
-          "4 engineering materials available",
-          "Infill: 15% to 100%",
-          "Layer height: 0.1mm to 0.3mm",
-          "Multiple colors per material"
+          "提供4种材料",
+          "填充率：15%至100%",
+          "层高：0.1mm至0.3mm",
+          "每种材料多种颜色"
         ]
       },
       {
         "number": "04",
-        "title": "Place Your Order",
-        "description": "Add the item to your cart, provide delivery details, and choose your payment method. We accept Cash on Delivery, Vodafone Cash, and InstaPay.",
+        "title": "下订单",
+        "description": "加入购物车，输入配送信息，选择支付方式。我们接受货到付款、Vodafone Cash和InstaPay。",
         "details": [
-          "Cash on Delivery (COD)",
+          "货到付款",
           "Vodafone Cash",
           "InstaPay",
-          "Nationwide delivery via Wassalha"
+          "全埃及配送"
         ]
       },
       {
         "number": "05",
-        "title": "Production & Delivery",
-        "description": "Your order enters our manufacturing queue immediately after payment confirmation. We print, inspect, and dispatch most orders within 24-48 hours.",
+        "title": "我们打印并发货",
+        "description": "付款确认后，您的订单立即进入生产。我们打印、检查每个零件并发货。大多数订单在24–48小时内发出。",
         "details": [
-          "Production starts within hours",
-          "Multi-point QA inspection",
-          "Impact-resistant packaging",
-          "Real-time order tracking"
+          "生产在数小时内开始",
+          "每个零件质检",
+          "保护性包装",
+          "实时追踪订单"
         ]
       }
     ],
     "fileFormats": {
-      "title": "Supported File Formats",
-      "subtitle": "Our engine fully supports STL, OBJ, 3MF, GLB, STEP/STP, and G-Code — all processed instantly.",
+      "title": "支持的文件格式",
+      "subtitle": "完全支持 STL、OBJ、3MF、GLB、STEP/STP 和 G-Code——全部即时报价。",
       "items": [
         {
           "format": "STL",
-          "description": "The standard format for 3D printing. Exported by all CAD tools. Recommended for instant quoting."
+          "description": "3D打印的标准格式，适用于所有CAD工具，是即时报价的最佳选择。"
         },
         {
           "format": "OBJ",
-          "description": "Wavefront OBJ format — good for models with multiple surface regions."
+          "description": "Wavefront OBJ格式——适合具有多个表面区域的模型。"
         },
         {
           "format": "3MF",
-          "description": "Modern 3D Manufacturing Format — supports full print settings metadata."
+          "description": "现代3D制造格式——支持完整的打印设置。"
         },
         {
           "format": "GLB",
-          "description": "Binary GLTF format — ideal for web-optimized and multi-part 3D models."
+          "description": "二进制GLTF格式——非常适合网络优化和多部件模型。"
         },
         {
           "format": "STEP / STP",
-          "description": "CAD exchange format — fully supported for instant quoting of assemblies and precise engineering models."
+          "description": "标准CAD交换格式——完全支持组件和精密工程模型。"
         },
         {
           "format": "G-Code",
-          "description": "Pre-sliced print files — upload your G-code for direct cost estimation without re-slicing."
+          "description": "预切片打印文件——上传您的G-Code即可直接估算成本，无需重新切片。"
         }
       ]
     },
     "infillGuide": {
-      "title": "Infill Density Guide",
-      "subtitle": "Choose the right infill for your application.",
+      "title": "填充率指南",
+      "subtitle": "为您的零件选择合适的填充率。",
       "items": [
         {
           "value": "15%",
-          "label": "Lightweight",
-          "description": "Decorative parts, non-structural models"
+          "label": "轻量",
+          "description": "装饰件和展示模型"
         },
         {
           "value": "25%",
-          "label": "Standard",
-          "description": "General purpose parts, low-stress use"
+          "label": "标准",
+          "description": "一般用途，低应力零件"
         },
         {
           "value": "50%",
-          "label": "Structural",
-          "description": "Mechanical parts, moderate load"
+          "label": "坚固",
+          "description": "中等载荷的机械零件"
         },
         {
           "value": "75%",
-          "label": "Heavy-Duty",
-          "description": "High-stress structural components"
+          "label": "重载",
+          "description": "高应力结构件"
         },
         {
           "value": "100%",
-          "label": "Solid",
-          "description": "Maximum strength, tooling, load-bearing"
+          "label": "实心",
+          "description": "工装和承重件的最大强度"
         }
       ]
     },
     "faq": {
-      "title": "Common Questions",
+      "title": "常见问题",
       "items": [
         {
-          "question": "Do I need an account?",
-          "answer": "No. Your first quote is free and requires no registration. Create a free account to save quotes and track orders."
+          "question": "我需要账号吗？",
+          "answer": "不需要。您的第一次报价是免费的，无需注册。创建免费账号可保存报价并追踪订单。"
         },
         {
-          "question": "How accurate is the instant price?",
-          "answer": "The price shown is the final price. Our algorithm calculates exact material usage and machine time. It does not change at checkout."
+          "question": "即时价格有多准确？",
+          "answer": "显示的价格即为最终价格。我们精确计算材料和机器时间，结账时不会改变。"
         },
         {
-          "question": "What if my file has errors?",
-          "answer": "Our system flags non-manifold geometry. For files with complex issues, our engineering team reviews them manually and contacts you."
+          "question": "如果我的文件有错误怎么办？",
+          "answer": "我们的系统会自动检测几何问题。对于复杂问题，我们的团队会检查文件并与您联系。"
         }
       ]
     },
     "cta": {
-      "title": "Start Your First Quote",
-      "description": "Upload your STL and get a fixed price in seconds. No account required.",
-      "button": "Get Instant Quote"
+      "title": "准备好了吗？开始您的第一次报价",
+      "description": "上传您的文件，几秒内获得固定价格，无需账号。",
+      "button": "获取报价"
     }
   },
   "blog": {

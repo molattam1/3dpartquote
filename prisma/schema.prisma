@@ -144,6 +144,9 @@ model Order {
   shippingPhone   String?
   shippingAddress String?
 
+  // Internal admin notes (not visible to customer)
+  adminNotes String?
+
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
@@ -327,4 +330,46 @@ enum PaymentStatus {
 enum DiscountType {
   PERCENTAGE
   FIXED
+}
+
+// ==========================================
+// Admin Settings (key-value store)
+// ==========================================
+
+model AppSetting {
+  key       String   @id  // e.g. "student_discount_percent"
+  value     String        // JSON-encoded value
+  updatedAt DateTime @updatedAt
+}
+
+// ==========================================
+// Email Campaigns (broadcast announcements)
+// ==========================================
+
+model EmailCampaign {
+  id             String   @id @default(cuid())
+  subject        String
+  body           String
+  segment        String   // "all" | "ordered" | "students"
+  recipientCount Int
+  sentAt         DateTime @default(now())
+}
+
+// ==========================================
+// Inventory
+// ==========================================
+
+model FilamentSpool {
+  id                 String   @id @default(cuid())
+  material           String   // e.g. PLA+, ABS, PETG, PETG-CF
+  color              String
+  brand              String?
+  totalWeightG       Int      // Original spool weight in grams (typically 1000)
+  remainingWeightG   Int      // Current remaining weight in grams
+  lowStockThresholdG Int      @default(150)
+  costPerKg          Float?   // Purchase cost per kg (for internal tracking)
+  notes              String?
+  isActive           Boolean  @default(true)
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
 }

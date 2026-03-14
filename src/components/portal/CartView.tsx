@@ -50,9 +50,14 @@ export function CartView() {
             <p className="text-[#909090] mb-6">
               {t("emptyDescription")}
             </p>
-            <LocaleLink href="/portal/quotes">
-              <Button>{t("browseQuotes")}</Button>
-            </LocaleLink>
+            <div className="flex flex-col sm:flex-row gap-3 justify-center">
+              <LocaleLink href="/portal/quotes">
+                <Button variant="secondary">{t("browseQuotes")}</Button>
+              </LocaleLink>
+              <LocaleLink href="/quote">
+                <Button>{t("newQuote")}</Button>
+              </LocaleLink>
+            </div>
           </div>
         </CardContent>
       </Card>

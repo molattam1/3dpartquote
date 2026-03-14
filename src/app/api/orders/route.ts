@@ -4,7 +4,8 @@ import { z } from "zod";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { sendOrderConfirmation, sendCardInvoice, sendAdminOrderNotification } from "@/lib/email";
-import { FIRST_TIME_DISCOUNT_PERCENT, STUDENT_DISCOUNT_PERCENT, computeDiscountAmount } from "@/lib/discounts";
+import { computeDiscountAmount } from "@/lib/discounts";
+import { getAppSettings } from "@/lib/app-settings";
 import type { OrderStatus } from "@prisma/client";
 
 const VALID_ORDER_STATUSES: OrderStatus[] = [
@@ -92,7 +93,7 @@ export async function POST(request: NextRequest) {
     );
 
     // Resolve discount
-    const [userRecord, nonCancelledCount] = await Promise.all([
+    const [userRecord, nonCancelledCount, settings] = await Promise.all([
       prisma.user.findUnique({
         where: { id: session.user.id },
         select: { isStudent: true },
@@ -100,12 +101,13 @@ export async function POST(request: NextRequest) {
       prisma.order.count({
         where: { userId: session.user.id, status: { not: "CANCELLED" } },
       }),
+      getAppSettings(),
     ]);
 
     const autoDiscountAmount = userRecord?.isStudent
-      ? computeDiscountAmount("PERCENTAGE", STUDENT_DISCOUNT_PERCENT, itemsTotal)
+      ? computeDiscountAmount("PERCENTAGE", settings.student_discount_percent, itemsTotal)
       : nonCancelledCount === 0
-        ? computeDiscountAmount("PERCENTAGE", FIRST_TIME_DISCOUNT_PERCENT, itemsTotal)
+        ? computeDiscountAmount("PERCENTAGE", settings.first_time_discount_percent, itemsTotal)
         : 0;
     const autoDiscountType = userRecord?.isStudent
       ? "STUDENT"

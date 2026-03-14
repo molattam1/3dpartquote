@@ -1,5 +1,5 @@
 export const FIRST_TIME_DISCOUNT_PERCENT = 10;
-export const STUDENT_DISCOUNT_PERCENT = 15;
+export const STUDENT_DISCOUNT_PERCENT = 10;
 
 export function computeDiscountAmount(
   type: "PERCENTAGE" | "FIXED",

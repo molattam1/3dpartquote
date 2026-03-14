@@ -13,6 +13,11 @@ import {
   ChevronRight,
   ChevronLeft,
   ArrowLeft,
+  Package,
+  BarChart2,
+  Layers,
+  Megaphone,
+  Settings,
 } from "lucide-react";
 import { useLocale } from "next-intl";
 import { trackLogout } from "@/lib/analytics";
@@ -21,9 +26,14 @@ import { motion } from "framer-motion";
 const navItems = [
   { href: "/admin", label: "Dashboard", icon: LayoutDashboard, exact: true },
   { href: "/admin/orders", label: "Orders", icon: ShoppingCart },
+  { href: "/admin/fulfillment", label: "Fulfillment", icon: Layers },
   { href: "/admin/users", label: "Users", icon: Users },
+  { href: "/admin/inventory", label: "Inventory", icon: Package },
+  { href: "/admin/analytics", label: "Analytics", icon: BarChart2 },
+  { href: "/admin/campaigns", label: "Campaigns", icon: Megaphone },
   { href: "/admin/promo-codes", label: "Promo Codes", icon: Tag },
   { href: "/admin/student-verifications", label: "Student IDs", icon: GraduationCap },
+  { href: "/admin/settings", label: "Settings", icon: Settings },
 ];
 
 interface AdminSidebarProps {

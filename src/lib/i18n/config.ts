@@ -1,4 +1,4 @@
-export const locales = ["en", "ar", "fr", "de", "es", "ru", "zh"] as const;
+export const locales = ["en", "ar"] as const;
 
 export const defaultLocale = "en" as const;
 
@@ -15,11 +15,6 @@ export type LocaleInfo = {
 export const localeInfo: Record<Locale, LocaleInfo> = {
   en: { code: "en", label: "English", dir: "ltr" },
   ar: { code: "ar", label: "العربية", dir: "rtl" },
-  fr: { code: "fr", label: "Français", dir: "ltr" },
-  de: { code: "de", label: "Deutsch", dir: "ltr" },
-  es: { code: "es", label: "Español", dir: "ltr" },
-  ru: { code: "ru", label: "Русский", dir: "ltr" },
-  zh: { code: "zh", label: "中文", dir: "ltr" },
 };
 
 export function isLocale(locale: any): locale is Locale {

@@ -3,20 +3,10 @@ import type { OrderStatus } from "@prisma/client";
 // Static imports for all dictionaries (avoids dynamic import issues in edge/serverless)
 import en from "@dictionary/en.json";
 import ar from "@dictionary/ar.json";
-import fr from "@dictionary/fr.json";
-import de from "@dictionary/de.json";
-import es from "@dictionary/es.json";
-import ru from "@dictionary/ru.json";
-import zh from "@dictionary/zh.json";
 
 const dictionaries: Record<string, Record<string, unknown>> = {
   en,
   ar,
-  fr,
-  de,
-  es,
-  ru,
-  zh,
 };
 
 export type OrderStatusEmailTranslations = {

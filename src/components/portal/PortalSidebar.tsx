@@ -8,7 +8,6 @@ import {
   ShoppingBag,
   ShoppingCart,
   FileText,
-  FolderOpen,
   User,
   LogOut,
   ChevronRight,
@@ -27,7 +26,6 @@ const navItems: { href: string; labelKey: string; icon: React.ElementType; badge
   { href: "/portal/cart", labelKey: "cart", icon: ShoppingCart, badgeType: "cart" },
   { href: "/portal/orders", labelKey: "orders", icon: ShoppingBag, badgeType: "orders" },
   { href: "/portal/quotes", labelKey: "quotes", icon: FileText, badgeType: "quotes" },
-  { href: "/portal/files", labelKey: "files", icon: FolderOpen, badgeType: "files" },
   { href: "/portal/profile", labelKey: "profile", icon: User },
 ];
 
@@ -89,18 +87,22 @@ export function PortalSidebar({ expanded, onToggle, isRTL }: PortalSidebarProps)
       {/* Header spacer — aligns with the fixed floating header */}
       <div className="h-24 flex-shrink-0" />
 
-      {/* Toggle button — above nav links */}
+      {/* Floating toggle chip — on the sidebar edge */}
       <button
         onClick={onToggle}
         aria-label={expanded ? "Collapse sidebar" : "Expand sidebar"}
         className={[
-          "flex items-center w-full py-3 border-y border-[#181818]",
-          "text-[#505050] hover:text-[#EFEFEF] hover:bg-[#131313]",
-          "transition-all duration-150 flex-shrink-0",
-          expanded ? "px-4 justify-start" : "justify-center",
+          "absolute top-[120px] z-50",
+          "w-5 h-5 rounded-full",
+          "bg-[#181818] border border-[#2A2A2A]",
+          "flex items-center justify-center",
+          "text-[#505050] hover:text-[#EFEFEF] hover:border-[#404040] hover:bg-[#1E1E1E]",
+          "transition-all duration-200",
+          "shadow-sm shadow-black/20",
+          isRTL ? "-start-[10px]" : "-end-[10px]",
         ].join(" ")}
       >
-        <ToggleIcon className="w-4 h-4" />
+        <ToggleIcon className="w-2.5 h-2.5" />
       </button>
 
       {/* Navigation */}

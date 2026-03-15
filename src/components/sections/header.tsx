@@ -89,6 +89,7 @@ export const Header: React.FC = () => {
   }, [isMenuOpen]);
 
   const navLinks = [
+    { href: "/collections", label: navT("collections") },
     { href: "/services", label: navT("services") },
     { href: "/faq", label: navT("faq") },
     { href: "/about", label: navT("about") },
@@ -131,6 +132,13 @@ export const Header: React.FC = () => {
 
           {/* Right Section */}
           <div className="flex items-center gap-2">
+            {/* Shop Collections — visible on md+ */}
+            <LocaleLink
+              href="/collections"
+              className="hidden md:flex px-2.5 py-1 lg:px-3 lg:py-1.5 text-xs font-medium rounded-[4px] bg-[#151515] border border-[#2A2A2A] text-[#909090] hover:text-[#EFEFEF] hover:border-[#404040] transition-all duration-150 tracking-[0.02em] whitespace-nowrap"
+            >
+              {headerT("shopCollections")}
+            </LocaleLink>
             {/* Get a Quote — always visible on all screen sizes */}
             <LocaleLink
               href="/quote"

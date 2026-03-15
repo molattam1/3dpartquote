@@ -80,17 +80,24 @@ export const authOptions: NextAuthOptions = {
         if ("hasPassword" in user) {
           token.hasPassword = user.hasPassword;
         }
+        // Fetch role on initial sign-in
+        const dbUser = await prisma.user.findUnique({
+          where: { id: user.id },
+          select: { role: true },
+        });
+        if (dbUser) token.role = dbUser.role;
       }
 
       // For OAuth users, fetch from database on first sign-in
       if (account && account.provider !== "credentials") {
         const dbUser = await prisma.user.findUnique({
           where: { id: token.id as string },
-          select: { emailVerified: true, password: true },
+          select: { emailVerified: true, password: true, role: true },
         });
         if (dbUser) {
           token.emailVerified = dbUser.emailVerified;
           token.hasPassword = !!dbUser.password;
+          token.role = dbUser.role;
         }
       }
 
@@ -99,6 +106,7 @@ export const authOptions: NextAuthOptions = {
     async session({ session, token }) {
       if (token && session.user) {
         session.user.id = token.id as string;
+        if (token.role) session.user.role = token.role as string;
       }
       return session;
     },

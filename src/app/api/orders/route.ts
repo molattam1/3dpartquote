@@ -32,7 +32,7 @@ const orderItemSchema = z.object({
 
 const createOrderSchema = z.object({
   items: z.array(orderItemSchema).min(1, "At least one item is required"),
-  paymentMethod: z.enum(["CASH", "VODAFONE_CASH", "INSTAPAY", "PAYSKY"]),
+  paymentMethod: z.enum(["CASH", "PAYSKY", "EWALLET", "APPLE_PAY"]),
   deliveryMethod: z.enum(["BOSTA", "EXPRESS"]).optional().default("BOSTA"),
   deliveryFee: z.number().min(0).optional().default(0),
   codFee: z.number().min(0).optional().default(0),
@@ -167,7 +167,7 @@ export async function POST(request: NextRequest) {
         totalAmount,
         currency: "EGP",
         paymentMethod,
-        paymentStatus: (paymentMethod === "PAYSKY" || (paymentRef && (paymentMethod === "VODAFONE_CASH" || paymentMethod === "INSTAPAY"))) ? "PAID" : "PENDING",
+        paymentStatus: (paymentMethod === "PAYSKY" || paymentMethod === "EWALLET" || paymentMethod === "APPLE_PAY") ? "PAID" : "PENDING",
         paymentRef: paymentRef || null,
         deliveryMethod,
         deliveryFee,
@@ -214,8 +214,7 @@ export async function POST(request: NextRequest) {
     }
 
     // Send confirmation/invoice email to customer (non-blocking)
-    // VODAFONE_CASH and INSTAPAY also go through PaySky when paymentRef is present
-    const isPayskyPayment = paymentMethod === "PAYSKY" || (!!paymentRef && (paymentMethod === "VODAFONE_CASH" || paymentMethod === "INSTAPAY"));
+    const isPayskyPayment = paymentMethod === "PAYSKY" || paymentMethod === "EWALLET" || paymentMethod === "APPLE_PAY";
     const emailPromise = isPayskyPayment
       ? sendCardInvoice(order.user.email, {
           customerName: order.user.name || "Customer",

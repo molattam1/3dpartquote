@@ -145,7 +145,6 @@ export default async function AdminDashboardPage() {
     PAYSKY: "bg-blue-400",
     EWALLET: "bg-purple-400",
     APPLE_PAY: "bg-[#909090]",
-    VODAFONE_CASH: "bg-red-400",
   };
   const paymentMap = Object.fromEntries(ordersByPayment.map((p) => [p.paymentMethod, p._count._all]));
   const totalPaymentOrders = Math.max(Object.values(paymentMap).reduce((a, b) => a + b, 0), 1);

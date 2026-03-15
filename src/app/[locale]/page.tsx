@@ -22,6 +22,9 @@ const FAQSection = dynamic(() =>
 const CTASection = dynamic(() =>
   import("@/components/home/CTASection").then((m) => m.CTASection),
 );
+const PathsSection = dynamic(() =>
+  import("@/components/home/PathsSection").then((m) => m.PathsSection),
+);
 const StatsSection = dynamic(() =>
   import("@/components/home/StatsSection").then((m) => m.StatsSection),
 );
@@ -255,24 +258,37 @@ export default async function Home({ params }: PageProps) {
     ],
   };
 
+  const pathsData = {
+    quoteEyebrow: t("paths.quote.eyebrow"),
+    quoteTitle: t("paths.quote.title"),
+    quoteDescription: t("paths.quote.description"),
+    quoteCta: t("paths.quote.cta"),
+    collectionsEyebrow: t("paths.collections.eyebrow"),
+    collectionsTitle: t("paths.collections.title"),
+    collectionsDescription: t("paths.collections.description"),
+    collectionsCta: t("paths.collections.cta"),
+  };
+
   const ctaData = {
     title: t("cta.title"),
     description: t("cta.description"),
     buttonText: t("cta.button"),
     trustNote: t("cta.trustNote"),
+    shopButtonText: t("cta.shopButton"),
   };
 
   return (
     <div className="relative overflow-hidden bg-gradient-to-br from-[#0B0F14] via-[#0E1422] to-black">
       <FaqJsonLd faqs={faqData.faqs} />
       <HeroSection {...heroData} />
+      <PathsSection {...pathsData} />
       <HowItWorksSection {...howItWorksData} />
       <FeaturesSection {...featuresData} />
       <MaterialsSection {...materialsData} />
       {/* <StatsSection {...statsData} /> */}
       {/* <TestimonialsSection {...testimonialsData} /> */}
       <FAQSection {...faqData} />
-      <CTASection {...ctaData} />
+      <CTASection {...ctaData} shopButtonText={ctaData.shopButtonText} />
     </div>
   );
 }

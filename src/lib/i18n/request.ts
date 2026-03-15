@@ -6,16 +6,6 @@ const dictionaries: Record<Locale, () => Promise<any>> = {
     import("../../../dictionary/en.json").then((module) => module.default),
   ar: () =>
     import("../../../dictionary/ar.json").then((module) => module.default),
-  fr: () =>
-    import("../../../dictionary/fr.json").then((module) => module.default),
-  de: () =>
-    import("../../../dictionary/de.json").then((module) => module.default),
-  es: () =>
-    import("../../../dictionary/es.json").then((module) => module.default),
-  ru: () =>
-    import("../../../dictionary/ru.json").then((module) => module.default),
-  zh: () =>
-    import("../../../dictionary/zh.json").then((module) => module.default),
 };
 
 export default getRequestConfig(async ({ requestLocale }) => {

@@ -9,7 +9,8 @@
       "materials": "Materials",
       "howItWorks": "How It Works",
       "about": "About",
-      "contact": "Contact"
+      "contact": "Contact",
+      "collections": "Collections"
     },
     "footer": {
       "quickLinks": "Quick Links",
@@ -26,7 +27,9 @@
       "email": "support@thecybernav.com",
       "rights": "© 2026 thecybernav. Made in Egypt.",
       "cardPayment": "Card Payment",
-      "applePay": "Apple Pay"
+      "applePay": "Apple Pay",
+      "whatsapp": "WhatsApp",
+      "shopCollections": "Shop Collections"
     },
     "actions": {
       "submit": "Continue",
@@ -40,7 +43,8 @@
       "user": "Account",
       "language": "Language",
       "cart": "Cart",
-      "getQuote": "Get a Quote"
+      "getQuote": "Get a Quote",
+      "shopCollections": "Shop"
     }
   },
   "home": {
@@ -50,7 +54,7 @@
       "description": "Drop your 3D model and see a real price in seconds. No back-and-forth. No guessing. Just your part, printed and delivered across Egypt.",
       "cta": {
         "primary": "Get Your Quote",
-        "secondary": "How It Works"
+        "secondary": "Browse Collection"
       },
       "dropzone": {
         "label": "Drop your 3D file here",
@@ -242,7 +246,22 @@
       "title": "Your Price is 10 Seconds Away",
       "description": "Upload your file and see a real, fixed price right now. No emails. No waiting.",
       "button": "Get My Quote",
-      "trustNote": "No account needed · No minimums · Fixed price"
+      "trustNote": "No account needed · No minimums · Fixed price",
+      "shopButton": "Shop Collections"
+    },
+    "paths": {
+      "quote": {
+        "eyebrow": "Custom Printing",
+        "title": "Have your own design?",
+        "description": "Upload your STL, OBJ, or any 3D file. Get a fixed price instantly — no emails, no waiting.",
+        "cta": "Get a Quote"
+      },
+      "collections": {
+        "eyebrow": "Ready to Ship",
+        "title": "Need something ready to order?",
+        "description": "Browse our curated catalog of ready-made, pre-priced models. Pick, customize, and order in minutes — no design skills needed.",
+        "cta": "Shop the Catalog"
+      }
     }
   },
   "about": {
@@ -514,18 +533,19 @@
       "qualityDetail": "0.12mm layer · 40% infill · With supports"
     },
     "volume": {
-      "title": "Model is too large to print as one piece",
+      "title": "Model exceeds our build volume",
       "yourModelLabel": "Your model",
       "printBedLabel": "Max print size",
-      "weCanHelp": "No problem — here is what we can do:",
-      "option1Title": "Resize It",
-      "option1Desc": "Our team can scale or adjust your model to fit",
-      "option2Title": "Print in Parts",
-      "option2Desc": "We split, print, and assemble it for you",
-      "option3Title": "Scale Down",
-      "option3Desc": "Shrink the model while keeping proportions",
+      "supportNote": "Our team can manually review your model and find the best approach — reach out and we will take it from here.",
+      "option1Title": "Manual Tweaks",
+      "option1Desc": "A human on our team adjusts your model to fit the build plate",
+      "option2Title": "Cut & Assemble",
+      "option2Desc": "We split the model into sections, print each, and assemble them",
+      "option3Title": "Shrink to Fit",
+      "option3Desc": "Scale the model down proportionally to fit in one print",
       "contactBtn": "Contact Us",
-      "exceedsShort": "Too large — contact us",
+      "whatsappBtn": "WhatsApp Us",
+      "exceedsShort": "Too large — let us help",
       "contactShort": "Get Help"
     },
     "multiFile": {
@@ -717,7 +737,9 @@
       "quotes": "Quotes",
       "files": "My Files",
       "profile": "Profile",
-      "signOut": "Sign Out"
+      "signOut": "Sign Out",
+      "backToPortal": "Back to Portal",
+      "collections": "Collections"
     },
     "common": {
       "loading": "Loading...",
@@ -1617,6 +1639,39 @@
       "description": "Upload your 3D model and get an instant quote based on what you have just learned.",
       "button": "Get a Quote",
       "materialsGuide": "View Materials Guide"
+    }
+  },
+  "collections": {
+    "title": "Ready-Made Models",
+    "subtitle": "Browse our collection of 3D printed models — pick one and order right away",
+    "addToCart": "Add to Cart",
+    "added": "Added",
+    "customize": "Customize",
+    "customizeHint": "Adjust material, color, and print settings",
+    "material": "Material",
+    "color": "Color",
+    "infill": "Infill",
+    "layerHeight": "Layer Height",
+    "noModels": "No models available yet",
+    "noModelsDesc": "Check back soon — we are adding new designs regularly",
+    "uploadInstead": "Upload Your Own",
+    "categories": {
+      "all": "All",
+      "functional": "Functional",
+      "decorative": "Decorative",
+      "gadgets": "Gadgets",
+      "mechanical": "Mechanical",
+      "accessories": "Accessories"
+    },
+    "functional": "Customizable",
+    "ordered": "Ordered as shown",
+    "eyebrow": "Ready-Made Catalog",
+    "heroTitle": "Print-Ready. Priced. Delivered.",
+    "heroSubtitle": "Skip the design phase. Every model is ready to order with a fixed price — choose your material, customize if needed, and checkout in minutes.",
+    "trust": {
+      "instant": "Instant checkout",
+      "quality": "Fixed pricing",
+      "noDesign": "No design needed"
     }
   },
   "seo": {

@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { FadeIn } from "@/components/animations/FadeIn";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ShoppingBag } from "lucide-react";
 import { trackCTAClick } from "@/lib/analytics";
 
 interface CTASectionProps {
@@ -11,6 +11,7 @@ interface CTASectionProps {
   description: string;
   buttonText: string;
   trustNote: string;
+  shopButtonText?: string;
 }
 
 export function CTASection({
@@ -18,6 +19,7 @@ export function CTASection({
   description,
   buttonText,
   trustNote,
+  shopButtonText,
 }: CTASectionProps) {
   return (
     <section className="relative py-32 overflow-hidden">
@@ -43,15 +45,27 @@ export function CTASection({
               {description}
             </p>
 
-            <Button
-              href="/quote"
-              variant="primary"
-              size="lg"
-              onClick={() => trackCTAClick("get_quote", "bottom_cta")}
-            >
-              {buttonText}
-              <ArrowRight className="w-5 h-5 ms-2 transition-transform duration-150 group-hover:translate-x-1" />
-            </Button>
+            <div className="flex flex-col sm:flex-row gap-3 justify-center">
+              <Button
+                href="/quote"
+                variant="primary"
+                size="lg"
+                onClick={() => trackCTAClick("get_quote", "bottom_cta")}
+              >
+                {buttonText}
+                <ArrowRight className="w-5 h-5 ms-2 transition-transform duration-150 group-hover:translate-x-1" />
+              </Button>
+
+              <Button
+                href="/collections"
+                variant="secondary"
+                size="lg"
+                onClick={() => trackCTAClick("browse_collections", "bottom_cta")}
+              >
+                <ShoppingBag className="w-4 h-4 me-2" />
+                {shopButtonText ?? "Shop Collections"}
+              </Button>
+            </div>
 
             <p className="mt-5 text-sm text-[#4A4A4A]">{trustNote}</p>
           </motion.div>

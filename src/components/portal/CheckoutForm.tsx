@@ -138,6 +138,7 @@ export function CheckoutForm({ userProfile, hasSavedAddress, autoDiscount, freeD
   const tCities = useTranslations("cities");
   const { items, totalPrice, clearCart } = useCart();
 
+  const [isApplePayAvailable, setIsApplePayAvailable] = React.useState(false);
   const [isSubmitting, setIsSubmitting] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
   const [fieldErrors, setFieldErrors] = React.useState<Record<string, string>>({});
@@ -148,6 +149,10 @@ export function CheckoutForm({ userProfile, hasSavedAddress, autoDiscount, freeD
   const [promoLoading, setPromoLoading] = React.useState(false);
   const [deliveryMethod, setDeliveryMethod] = React.useState<DeliveryMethod>("BOSTA");
   const [useSavedAddress, setUseSavedAddress] = React.useState(hasSavedAddress);
+
+  React.useEffect(() => {
+    setIsApplePayAvailable("ApplePaySession" in window);
+  }, []);
   const initialPhone = splitPhone(userProfile.phone || "");
   const [phoneCode, setPhoneCode] = React.useState(initialPhone.code);
   const [phoneNumber, setPhoneNumber] = React.useState(initialPhone.number);
@@ -244,13 +249,15 @@ export function CheckoutForm({ userProfile, hasSavedAddress, autoDiscount, freeD
       icon: Wallet,
       available: true,
     },
-    {
-      id: "APPLE_PAY" as const,
-      name: t("paymentMethods.APPLE_PAY"),
-      description: t("paymentMethods.APPLE_PAY_DESC"),
-      icon: ApplePayIcon,
-      available: true,
-    },
+    ...(isApplePayAvailable
+      ? [{
+          id: "APPLE_PAY" as const,
+          name: t("paymentMethods.APPLE_PAY"),
+          description: t("paymentMethods.APPLE_PAY_DESC"),
+          icon: ApplePayIcon,
+          available: true,
+        }]
+      : []),
   ];
 
   const FREE_DELIVERY_THRESHOLD = freeDeliveryThreshold;

@@ -39,6 +39,9 @@ model User {
   studentVerifiedAt DateTime?
   studentIdKey      String?   // S3 key for uploaded student ID image
 
+  // Role-based access
+  role UserRole @default(USER)
+
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
@@ -310,9 +313,9 @@ enum QuoteStatus {
 
 enum PaymentMethod {
   CASH
-  VODAFONE_CASH
-  INSTAPAY
   PAYSKY
+  EWALLET
+  APPLE_PAY
 }
 
 enum DeliveryMethod {
@@ -330,6 +333,13 @@ enum PaymentStatus {
 enum DiscountType {
   PERCENTAGE
   FIXED
+}
+
+enum UserRole {
+  USER
+  SALES
+  MANAGER
+  MASTER_ADMIN
 }
 
 // ==========================================
@@ -353,6 +363,41 @@ model EmailCampaign {
   segment        String   // "all" | "ordered" | "students"
   recipientCount Int
   sentAt         DateTime @default(now())
+}
+
+// ==========================================
+// Catalog (ready-made models)
+// ==========================================
+
+model CatalogModel {
+  id              String   @id @default(cuid())
+  slug            String?  @unique // URL-friendly identifier
+  name            String
+  description     String?  // Short description (card/listing)
+  longDescription String?  // Full rich description (product page)
+  category        String   // "functional" | "decorative" | "gadgets" | "mechanical" | "accessories"
+  imageUrl        String?  // Primary product image URL
+  additionalImages Json?   // String[] of extra image URLs
+  basePrice       Float    // Price in EGP
+  material        String   @default("PLA+")
+  color           String   @default("White")
+  infill          Int      @default(20)
+  layerHeight     Float    @default(0.2)
+  estimatedTime   String?  // e.g. "2h 30m"
+  weightG         Float?   // estimated weight in grams
+  dimensionL      Float?   // length in mm
+  dimensionW      Float?   // width in mm
+  dimensionH      Float?   // height in mm
+  tags            Json?    // String[] searchable tags
+  features        Json?    // String[] highlight bullet points
+  availableMaterials Json? // String[] selectable materials when customizable
+  availableColors    Json? // String[] selectable colors when customizable
+  inStock         Boolean  @default(true)
+  isCustomizable  Boolean  @default(false) // true only for functional parts
+  isActive        Boolean  @default(true)
+  sortOrder       Int      @default(0)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
 }
 
 // ==========================================

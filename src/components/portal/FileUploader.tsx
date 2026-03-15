@@ -14,8 +14,6 @@ interface UploadResult {
 }
 
 interface FileUploaderProps {
-  /** POST endpoint that accepts multipart/form-data with field "files" */
-  uploadUrl: string;
   /** Called after a successful upload with the server's file list + original File objects */
   onSuccess?: (uploaded: UploadResult[], files: File[]) => void;
   accept?: string;
@@ -26,7 +24,6 @@ interface FileUploaderProps {
 const DEFAULT_ACCEPT = ".stl,.obj,.3mf,.step,.stp,.iges,.igs,.fbx,.glb,.gcode,.gc,.g";
 
 export function FileUploader({
-  uploadUrl,
   onSuccess,
   accept = DEFAULT_ACCEPT,
   maxSize = 50,
@@ -75,11 +72,9 @@ export function FileUploader({
   };
   const removeFile = (i: number) => setSelectedFiles((prev) => prev.filter((_, j) => j !== i));
 
-  const uploadViaXHR = (files: File[], attempt: number): Promise<UploadResult[]> =>
+  /** Upload a single file directly to S3 via a presigned PUT URL (XHR for progress). */
+  const putToS3 = (file: File, presignedUrl: string): Promise<void> =>
     new Promise((resolve, reject) => {
-      const formData = new FormData();
-      files.forEach((f) => formData.append("files", f));
-
       const xhr = new XMLHttpRequest();
       xhrRef.current = xhr;
 
@@ -91,51 +86,77 @@ export function FileUploader({
 
       xhr.addEventListener("load", () => {
         xhrRef.current = null;
-        let body: { files?: UploadResult[]; message?: string } = {};
-        try { body = JSON.parse(xhr.responseText); } catch { /* ok */ }
-
-        if (xhr.status >= 200 && xhr.status < 300) {
-          resolve(body.files ?? []);
-          return;
-        }
-
-        // Retry once on server error (5xx) or network timeout
-        if (xhr.status >= 500 && attempt < 2) {
-          setIsRetrying(true);
-          setUploadProgress(0);
-          setTimeout(() => {
-            setIsRetrying(false);
-            uploadViaXHR(files, attempt + 1).then(resolve).catch(reject);
-          }, 2500);
-          return;
-        }
-
-        reject(new Error(body.message || t("errorUploadFailed")));
+        // S3 presigned PUT returns 200 on success
+        xhr.status >= 200 && xhr.status < 300 ? resolve() : reject(new Error(t("errorUploadFailed")));
       });
 
-      xhr.addEventListener("error", () => {
-        xhrRef.current = null;
+      xhr.addEventListener("error", () => { xhrRef.current = null; reject(new Error(t("errorUploadFailed"))); });
+      xhr.addEventListener("timeout", () => { xhrRef.current = null; reject(new Error("Upload timed out. Please check your connection and try again.")); });
+
+      xhr.timeout = 10 * 60 * 1000;
+      xhr.open("PUT", presignedUrl);
+      // S3 requires Content-Type to match the one used when generating the presigned URL
+      const ext = "." + (file.name.split(".").pop()?.toLowerCase() ?? "");
+      const mimeMap: Record<string, string> = {
+        ".stl":"model/stl",".obj":"model/obj",".3mf":"model/3mf",
+        ".step":"application/STEP",".stp":"application/STEP",
+        ".iges":"model/iges",".igs":"model/iges",".glb":"model/gltf-binary",
+        ".fbx":"application/octet-stream",".gcode":"text/x-gcode",".gc":"text/x-gcode",".g":"text/x-gcode",
+      };
+      xhr.setRequestHeader("Content-Type", mimeMap[ext] ?? "application/octet-stream");
+      xhr.send(file);
+    });
+
+  const uploadViaPresignedUrl = async (files: File[], attempt: number): Promise<UploadResult[]> => {
+    const results: UploadResult[] = [];
+
+    for (let i = 0; i < files.length; i++) {
+      const file = files[i];
+      // Weight each file equally in overall progress
+      const baseProgress = Math.round((i / files.length) * 100);
+
+      // 1. Get presigned URL from server (tiny request, no body size issue)
+      const urlRes = await fetch(
+        `/api/files/upload-url?filename=${encodeURIComponent(file.name)}&size=${file.size}`,
+      );
+      if (!urlRes.ok) {
+        const err = await urlRes.json().catch(() => ({})) as { message?: string };
+        throw new Error(err.message || t("errorUploadFailed"));
+      }
+      const { uploadUrl: presignedUrl, key } = await urlRes.json() as { uploadUrl: string; key: string };
+
+      // 2. PUT file directly to S3 — bypasses nginx/proxy completely
+      setUploadProgress(baseProgress);
+      try {
+        await putToS3(file, presignedUrl);
+      } catch (err) {
         if (attempt < 2) {
           setIsRetrying(true);
           setUploadProgress(0);
-          setTimeout(() => {
-            setIsRetrying(false);
-            uploadViaXHR(files, attempt + 1).then(resolve).catch(reject);
-          }, 2500);
-        } else {
-          reject(new Error(t("errorUploadFailed")));
+          await new Promise((r) => setTimeout(r, 2500));
+          setIsRetrying(false);
+          return uploadViaPresignedUrl(files, attempt + 1);
         }
-      });
+        throw err;
+      }
 
-      xhr.addEventListener("timeout", () => {
-        xhrRef.current = null;
-        reject(new Error("Upload timed out. Please check your connection and try again."));
+      // 3. Register the uploaded file in the DB (creates a library record)
+      const regRes = await fetch("/api/files/register", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ key, originalName: file.name, size: file.size }),
       });
+      if (regRes.ok) {
+        const registered = await regRes.json() as UploadResult;
+        results.push(registered);
+      }
+      // Even if register fails (e.g. unauthenticated), the file is in S3 —
+      // don't abort the whole batch.
+    }
 
-      xhr.timeout = 10 * 60 * 1000; // 10 minutes — generous for large 3D files
-      xhr.open("POST", uploadUrl);
-      xhr.send(formData);
-    });
+    setUploadProgress(100);
+    return results;
+  };
 
   const handleUpload = async () => {
     if (selectedFiles.length === 0) return;
@@ -144,7 +165,7 @@ export function FileUploader({
     setUploadProgress(0);
 
     try {
-      const uploaded = await uploadViaXHR(selectedFiles, 1);
+      const uploaded = await uploadViaPresignedUrl(selectedFiles, 1);
       onSuccess?.(uploaded, selectedFiles);
       setSelectedFiles([]);
       setUploadProgress(0);

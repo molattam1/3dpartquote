@@ -573,38 +573,62 @@ export default function QuotePage() {
     ));
 
     try {
-      let fileToAnalyze: File | Blob;
+      const formData = new FormData();
 
       if (file) {
-        fileToAnalyze = file;
-        if (session?.user) {
-          setStage(10, t("progress.uploading"));
-          const fd = new FormData();
-          fd.append("files", file);
-          fetch("/api/files/upload", { method: "POST", body: fd })
-            .then((r) => { if (r.ok) fetchUserFiles(); })
-            .catch((e) => console.error("Background upload failed:", e));
-          setStage(20, t("progress.uploading"));
+        // Upload file directly to S3 via presigned PUT — bypasses nginx/proxy
+        // body-size limits entirely. The analyze endpoint then fetches it from S3.
+        setStage(5, t("progress.uploading"));
+
+        const urlRes = await fetch(
+          `/api/files/upload-url?filename=${encodeURIComponent(file.name)}&size=${file.size}`,
+        );
+        if (!urlRes.ok) {
+          const e = await urlRes.json().catch(() => ({})) as { message?: string };
+          throw new Error(e.message || t("errors.analysisFailed"));
         }
+        const { uploadUrl, key } = await urlRes.json() as { uploadUrl: string; key: string };
+
+        // PUT directly to S3 (no Next.js / nginx in the way)
+        setStage(10, t("progress.uploading"));
+        const s3Res = await fetch(uploadUrl, {
+          method: "PUT",
+          body: file,
+          headers: { "Content-Type": file.type || "application/octet-stream" },
+        });
+        if (!s3Res.ok) throw new Error(t("errors.analysisFailed"));
+
+        setStage(25, t("progress.uploading"));
+
+        // Register in library as a background task (authenticated only)
+        if (session?.user) {
+          fetch("/api/files/register", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ key, originalName: file.name, size: file.size }),
+          }).then((r) => { if (r.ok) fetchUserFiles(); }).catch(console.error);
+        }
+
+        // Pass the S3 key to the analyze endpoint — not the file bytes
+        formData.append("s3_key", key);
+        formData.append("file_name", fileName);
+
       } else if (fileId) {
         setStage(20, t("progress.fetching"));
         const dl = await fetch(`/api/files/${fileId}/stream`);
         if (!dl.ok) throw new Error(t("errors.fetchFailed"));
-        fileToAnalyze = await dl.blob();
+        const blob = await dl.blob();
+        formData.append("stl_file", blob, fileName);
       } else {
         throw new Error(t("errors.noFile"));
       }
 
-      setStage(40, t("progress.analyzing"));
-
-      const formData = new FormData();
-      formData.append("stl_file", fileToAnalyze, fileName);
       formData.append("material_type", settings.material);
       formData.append("infill_density", settings.infill.toString());
       formData.append("layer_height", settings.layerHeight.toString());
       formData.append("enable_supports", settings.supports.toString());
 
-      setStage(60, t("progress.analyzing"));
+      setStage(40, t("progress.analyzing"));
 
       const response = await fetch("/api/quote/analyze", { method: "POST", body: formData });
 
@@ -614,7 +638,8 @@ export default function QuotePage() {
       if (rlRemaining !== null) setRateLimitInfo({ remaining: parseInt(rlRemaining, 10), resetIn: 60 });
 
       if (!response.ok) {
-        const err = await response.json();
+        // Guard against nginx/proxy returning HTML error pages
+        const err = await response.json().catch(() => ({} as Record<string, string>));
         if (err.error === "rate_limit_exceeded") {
           const sec = Math.ceil((err.resetIn || 60000) / 1000);
           setRateLimitCountdown(sec);

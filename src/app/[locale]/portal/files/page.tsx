@@ -119,10 +119,7 @@ export default function FilesPage() {
           <CardTitle>{t("upload")}</CardTitle>
         </CardHeader>
         <CardContent>
-          <FileUploader
-            uploadUrl="/api/files/upload"
-            onSuccess={handleUploadSuccess}
-          />
+          <FileUploader onSuccess={handleUploadSuccess} />
         </CardContent>
       </Card>
 

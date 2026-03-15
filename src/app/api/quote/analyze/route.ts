@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
+import { getFromS3 } from "@/lib/s3";
 
 // Allow up to 5 minutes for large file analysis + upload through Next.js
 export const maxDuration = 300;
@@ -122,6 +123,33 @@ export async function POST(request: NextRequest) {
     // Forward the request to the analysis backend
     const backendUrl =
       process.env.ANALYSIS_BACKEND_URL || "http://localhost:8000";
+
+    // If the client uploaded the file directly to S3 (presigned URL), fetch it
+    // internally and rebuild the FormData. This path is used for large files to
+    // bypass any nginx/proxy body-size limits between the browser and Next.js.
+    const s3Key = formData.get("s3_key") as string | null;
+    if (s3Key) {
+      const fileName = (formData.get("file_name") as string) || "model.stl";
+      let fileBytes: Buffer;
+      try {
+        fileBytes = await getFromS3(s3Key);
+      } catch (s3Err) {
+        console.error("Failed to fetch uploaded file from S3:", s3Err);
+        return NextResponse.json(
+          { success: false, error: "storage_error", message: "Could not retrieve the uploaded file. Please try again." },
+          { status: 500 },
+        );
+      }
+      // Replace the incoming formData with one that contains the actual file bytes
+      const rebuilt = new FormData();
+      rebuilt.append("stl_file", new Blob([fileBytes.buffer as ArrayBuffer]), fileName);
+      rebuilt.append("material_type", (formData.get("material_type") as string) || "PLA");
+      rebuilt.append("infill_density", (formData.get("infill_density") as string) || "20");
+      rebuilt.append("layer_height", (formData.get("layer_height") as string) || "0.2");
+      rebuilt.append("enable_supports", (formData.get("enable_supports") as string) || "true");
+      // Replace so the rest of the route handler sends the rebuilt form
+      formData = rebuilt;
+    }
 
     // Abort the backend fetch after 4 minutes to avoid hanging indefinitely
     const abort = new AbortController();

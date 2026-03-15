@@ -6,6 +6,25 @@ import {
 } from "@aws-sdk/client-s3";
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
 
+export const MIME_TYPES: Record<string, string> = {
+  ".stl": "model/stl",
+  ".obj": "model/obj",
+  ".3mf": "model/3mf",
+  ".step": "application/STEP",
+  ".stp": "application/STEP",
+  ".iges": "model/iges",
+  ".igs": "model/iges",
+  ".fbx": "application/octet-stream",
+  ".glb": "model/gltf-binary",
+  ".gcode": "text/x-gcode",
+  ".gc": "text/x-gcode",
+  ".g": "text/x-gcode",
+};
+
+export function getMimeType(extension: string): string {
+  return MIME_TYPES[extension.toLowerCase()] ?? "application/octet-stream";
+}
+
 const s3Client = new S3Client({
   region: process.env.AWS_REGION!,
   credentials: {
@@ -60,6 +79,20 @@ export async function deleteFromS3(key: string): Promise<void> {
   });
 
   await s3Client.send(command);
+}
+
+/** Presigned PUT URL — lets the browser upload directly to S3, bypassing Next.js */
+export async function getPresignedUploadUrl(
+  key: string,
+  contentType: string,
+  expiresIn: number = 600 // 10 minutes
+): Promise<string> {
+  const command = new PutObjectCommand({
+    Bucket: BUCKET_NAME,
+    Key: key,
+    ContentType: contentType,
+  });
+  return getSignedUrl(s3Client, command, { expiresIn });
 }
 
 export async function getSignedDownloadUrl(

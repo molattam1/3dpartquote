@@ -45,35 +45,21 @@ export default function FilesPage() {
     fetchFiles();
   }, [fetchFiles]);
 
-  const handleUpload = async (uploadedFiles: File[]) => {
-    const formData = new FormData();
-    uploadedFiles.forEach((file) => {
-      formData.append("files", file);
-    });
-
-    const response = await fetch("/api/files/upload", {
-      method: "POST",
-      body: formData,
-    });
-
-    if (!response.ok) {
-      throw new Error("Upload failed");
-    }
-
-    // Track file upload events
-    uploadedFiles.forEach((file) => {
-      const format = file.name.split(".").pop()?.toLowerCase() || "unknown";
-      trackFileUpload({
-        file_name: file.name,
-        file_size_mb: file.size / (1024 * 1024),
-        file_format: format,
-        upload_source: "files_page",
+  const handleUploadSuccess = React.useCallback(
+    (_uploaded: unknown[], uploadedFiles: File[]) => {
+      uploadedFiles.forEach((file) => {
+        const format = file.name.split(".").pop()?.toLowerCase() || "unknown";
+        trackFileUpload({
+          file_name: file.name,
+          file_size_mb: file.size / (1024 * 1024),
+          file_format: format,
+          upload_source: "files_page",
+        });
       });
-    });
-
-    // Refresh file list
-    await fetchFiles();
-  };
+      fetchFiles();
+    },
+    [fetchFiles],
+  );
 
   const handleDelete = async (id: string) => {
     if (!confirm(t("confirmDelete"))) return;
@@ -133,7 +119,10 @@ export default function FilesPage() {
           <CardTitle>{t("upload")}</CardTitle>
         </CardHeader>
         <CardContent>
-          <FileUploader onUpload={handleUpload} />
+          <FileUploader
+            uploadUrl="/api/files/upload"
+            onSuccess={handleUploadSuccess}
+          />
         </CardContent>
       </Card>
 

@@ -5,11 +5,16 @@ import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { uploadToS3 } from "@/lib/s3";
 
+// Allow large 3D model files — raise the limit in next.config.ts via
+// experimental.serverBodySizeLimit. This export extends the per-route
+// execution window on Vercel / edge runtimes.
+export const maxDuration = 120; // seconds
+
 const ALLOWED_EXTENSIONS = [
   ".stl", ".obj", ".3mf", ".step", ".stp",
   ".iges", ".igs", ".fbx", ".glb", ".gcode", ".gc", ".g",
 ];
-const MAX_FILE_SIZE = 50 * 1024 * 1024; // 50MB
+const MAX_FILE_SIZE = 50 * 1024 * 1024; // 50 MB
 
 function getFileExtension(filename: string): string {
   const lastDot = filename.lastIndexOf(".");
@@ -42,7 +47,16 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ message: "Unauthorized" }, { status: 401 });
     }
 
-    const formData = await request.formData();
+    let formData: FormData;
+    try {
+      formData = await request.formData();
+    } catch {
+      return NextResponse.json(
+        { message: "Failed to parse upload — the file may be too large or the request was interrupted." },
+        { status: 400 },
+      );
+    }
+
     const files = formData.getAll("files");
 
     if (!files || files.length === 0) {
@@ -63,7 +77,6 @@ export async function POST(request: NextRequest) {
 
       const extension = getFileExtension(file.name);
 
-      // Validate extension
       if (!ALLOWED_EXTENSIONS.includes(extension)) {
         errors.push({
           name: file.name,
@@ -72,27 +85,28 @@ export async function POST(request: NextRequest) {
         continue;
       }
 
-      // Validate size
       if (file.size > MAX_FILE_SIZE) {
         errors.push({
           name: file.name,
-          error: `File too large. Maximum size: ${MAX_FILE_SIZE / 1024 / 1024}MB`,
+          error: `File too large. Maximum size is ${MAX_FILE_SIZE / 1024 / 1024} MB`,
         });
         continue;
       }
 
-      // Generate unique filename and S3 key
       const uniqueId = randomUUID();
       const storageName = `${uniqueId}${extension}`;
       const s3Key = `uploads/${session.user.id}/${storageName}`;
       const mimeType = getMimeType(extension);
 
-      // Upload to S3
-      const bytes = await file.arrayBuffer();
-      const buffer = Buffer.from(bytes);
-      await uploadToS3(s3Key, buffer, mimeType);
+      try {
+        // Stream directly to S3 — avoids loading the entire file into memory
+        await uploadToS3(s3Key, file.stream(), mimeType);
+      } catch (s3Err) {
+        console.error(`S3 upload failed for ${file.name}:`, s3Err);
+        errors.push({ name: file.name, error: "Storage upload failed. Please try again." });
+        continue;
+      }
 
-      // Create database record
       const dbFile = await prisma.file.create({
         data: {
           userId: session.user.id,
@@ -113,13 +127,13 @@ export async function POST(request: NextRequest) {
 
       uploadedFiles.push({
         ...dbFile,
-        size: Number(dbFile.size), // Convert BigInt to number for JSON serialization
+        size: Number(dbFile.size),
       });
     }
 
     if (uploadedFiles.length === 0 && errors.length > 0) {
       return NextResponse.json(
-        { message: "All files failed to upload", errors },
+        { message: errors.length === 1 ? errors[0].error : "All files failed to upload", errors },
         { status: 400 },
       );
     }
@@ -132,7 +146,7 @@ export async function POST(request: NextRequest) {
   } catch (error) {
     console.error("File upload error:", error);
     return NextResponse.json(
-      { message: "Failed to upload files" },
+      { message: "Upload failed due to a server error. Please try again." },
       { status: 500 },
     );
   }

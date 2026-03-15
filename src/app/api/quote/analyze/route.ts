@@ -2,6 +2,9 @@ import { NextRequest, NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 
+// Allow up to 5 minutes for large file analysis + upload through Next.js
+export const maxDuration = 300;
+
 // In-memory rate limiter for authenticated users
 // Format: { [userId]: { count: number, windowStart: number } }
 const userRateLimits = new Map<
@@ -102,29 +105,51 @@ export async function POST(request: NextRequest) {
     }
 
     // Parse the form data from the request
-    const formData = await request.formData();
+    let formData: FormData;
+    try {
+      formData = await request.formData();
+    } catch {
+      return NextResponse.json(
+        {
+          success: false,
+          error: "parse_error",
+          message: "Failed to read uploaded file — it may be too large or the upload was interrupted.",
+        },
+        { status: 400 },
+      );
+    }
 
     // Forward the request to the analysis backend
     const backendUrl =
       process.env.ANALYSIS_BACKEND_URL || "http://localhost:8000";
+
+    // Abort the backend fetch after 4 minutes to avoid hanging indefinitely
+    const abort = new AbortController();
+    const abortTimer = setTimeout(() => abort.abort(), 4 * 60 * 1000);
 
     let response: Response;
     try {
       response = await fetch(`${backendUrl.replace(/\/$/, "")}/analyze`, {
         method: "POST",
         body: formData,
+        signal: abort.signal,
       });
     } catch (fetchError) {
+      clearTimeout(abortTimer);
+      const isTimeout = fetchError instanceof Error && fetchError.name === "AbortError";
       console.error("Failed to connect to analysis backend:", fetchError);
       return NextResponse.json(
         {
           success: false,
-          error: "backend_unavailable",
-          message:
-            "Analysis service is temporarily unavailable. Please try again later.",
+          error: isTimeout ? "analysis_timeout" : "backend_unavailable",
+          message: isTimeout
+            ? "Analysis timed out — the file may be too complex. Please try again."
+            : "Analysis service is temporarily unavailable. Please try again later.",
         },
         { status: 503 },
       );
+    } finally {
+      clearTimeout(abortTimer);
     }
 
     if (!response.ok) {

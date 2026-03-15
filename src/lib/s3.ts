@@ -18,13 +18,14 @@ const BUCKET_NAME = process.env.AWS_S3_BUCKET!;
 
 export async function uploadToS3(
   key: string,
-  body: Buffer,
+  body: Buffer | ReadableStream | Blob,
   contentType: string
 ): Promise<void> {
   const command = new PutObjectCommand({
     Bucket: BUCKET_NAME,
     Key: key,
-    Body: body,
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    Body: body as any,
     ContentType: contentType,
   });
 

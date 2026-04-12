@@ -7,7 +7,6 @@ import {
   LayoutDashboard,
   ShoppingBag,
   ShoppingCart,
-  FileText,
   User,
   LogOut,
   ChevronRight,
@@ -19,13 +18,12 @@ import { trackLogout } from "@/lib/analytics";
 import { motion } from "framer-motion";
 import { useState, useEffect } from "react";
 
-type BadgeType = "cart" | "orders" | "quotes" | "files" | undefined;
+type BadgeType = "cart" | "orders" | undefined;
 
 const navItems: { href: string; labelKey: string; icon: React.ElementType; badgeType?: BadgeType }[] = [
   { href: "/portal/dashboard", labelKey: "dashboard", icon: LayoutDashboard },
   { href: "/portal/cart", labelKey: "cart", icon: ShoppingCart, badgeType: "cart" },
   { href: "/portal/orders", labelKey: "orders", icon: ShoppingBag, badgeType: "orders" },
-  { href: "/portal/quotes", labelKey: "quotes", icon: FileText, badgeType: "quotes" },
   { href: "/portal/profile", labelKey: "profile", icon: User },
 ];
 
@@ -60,8 +58,6 @@ export function PortalSidebar({ expanded, onToggle, isRTL }: PortalSidebarProps)
   const getBadgeCount = (badgeType: BadgeType): number => {
     if (badgeType === "cart") return totalItems;
     if (badgeType === "orders") return counts.orders;
-    if (badgeType === "quotes") return counts.quotes;
-    if (badgeType === "files") return counts.files;
     return 0;
   };
 

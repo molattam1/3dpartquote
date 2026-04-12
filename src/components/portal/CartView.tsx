@@ -3,7 +3,7 @@
 import * as React from "react";
 import { useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
-import { Trash2, Minus, Plus, ShoppingBag, ArrowRight } from "lucide-react";
+import { Trash2, Minus, Plus, ShoppingBag, ArrowRight, Package } from "lucide-react";
 import { useCart } from "@/components/providers/CartProvider";
 import { LocaleLink } from "@/components/ui/LocaleLink";
 import { trackViewCart, trackBeginCheckout } from "@/lib/analytics";
@@ -27,8 +27,8 @@ export function CartView() {
     if (items.length > 0) {
       trackViewCart(
         items.map((item) => ({
-          item_id: item.fileId || item.id,
-          item_name: item.fileName,
+          item_id: item.catalogModelId || item.id,
+          item_name: item.productName,
           price: item.unitPrice,
           quantity: item.quantity,
         })),
@@ -47,20 +47,12 @@ export function CartView() {
         <p className="text-[#909090] mb-8 max-w-sm mx-auto">
           {t("emptyDescription")}
         </p>
-        <div className="flex flex-col sm:flex-row gap-3 justify-center">
-          <LocaleLink
-            href="/portal/quotes"
-            className="px-5 py-2.5 rounded-[4px] bg-[#151515] border border-[#2A2A2A] text-[#909090] hover:text-[#EFEFEF] hover:border-[#404040] transition-all text-sm font-medium"
-          >
-            {t("browseQuotes")}
-          </LocaleLink>
-          <LocaleLink
-            href="/quote"
-            className="px-5 py-2.5 rounded-[4px] bg-[#EFEFEF] text-[#080808] hover:bg-[#E0E0E0] transition-all text-sm font-medium"
-          >
-            {t("newQuote")}
-          </LocaleLink>
-        </div>
+        <LocaleLink
+          href="/collections"
+          className="px-6 py-3 rounded-[4px] bg-[#EFEFEF] text-[#080808] hover:bg-[#E0E0E0] transition-all text-sm font-medium"
+        >
+          {t("shopNow")}
+        </LocaleLink>
       </div>
     );
   }
@@ -68,8 +60,8 @@ export function CartView() {
   const handleCheckout = () => {
     trackBeginCheckout(
       items.map((item) => ({
-        item_id: item.fileId || item.id,
-        item_name: item.fileName,
+        item_id: item.catalogModelId || item.id,
+        item_name: item.productName,
         price: item.unitPrice,
         quantity: item.quantity,
       })),
@@ -104,30 +96,31 @@ export function CartView() {
             exit={{ opacity: 0, y: -8 }}
             className="p-4 rounded-[6px] bg-[#0E0E0E] border border-[#1E1E1E]"
           >
-            <div className="flex items-start justify-between gap-4 mb-3">
-              <div className="min-w-0">
-                <h3 className="text-sm font-medium text-[#EFEFEF] break-all leading-tight">
-                  {item.fileName}
-                </h3>
-                <div className="flex flex-wrap gap-1.5 mt-2">
-                  <span className="text-[10px] px-1.5 py-0.5 rounded-[3px] bg-[#151515] border border-[#2A2A2A] text-[#606060]">
-                    {item.material}
-                  </span>
-                  <span className="text-[10px] px-1.5 py-0.5 rounded-[3px] bg-[#151515] border border-[#2A2A2A] text-[#606060]">
-                    {item.color}
-                  </span>
-                  {item.infill && (
-                    <span className="text-[10px] px-1.5 py-0.5 rounded-[3px] bg-[#151515] border border-[#2A2A2A] text-[#606060]">
-                      {item.infill}% {t("infill")}
-                    </span>
-                  )}
-                  {item.layerHeight && (
-                    <span className="text-[10px] px-1.5 py-0.5 rounded-[3px] bg-[#151515] border border-[#2A2A2A] text-[#606060]">
-                      {item.layerHeight}mm
-                    </span>
-                  )}
-                </div>
+            <div className="flex items-start gap-3 mb-3">
+              {/* Product image thumbnail */}
+              <div className="shrink-0 w-14 h-14 rounded-[4px] bg-[#0A0A0A] border border-[#1E1E1E] overflow-hidden flex items-center justify-center">
+                {item.imageUrl ? (
+                  <img
+                    src={item.imageUrl}
+                    alt={item.productName}
+                    className="w-full h-full object-cover"
+                  />
+                ) : (
+                  <Package className="w-6 h-6 text-[#2A2A2A]" />
+                )}
               </div>
+
+              <div className="flex-1 min-w-0">
+                <h3 className="text-sm font-medium text-[#EFEFEF] leading-tight">
+                  {item.productName}
+                </h3>
+                {item.variantLabel && (
+                  <span className="mt-1 inline-block text-[10px] px-1.5 py-0.5 rounded-[3px] bg-[#151515] border border-[#2A2A2A] text-[#606060]">
+                    {item.variantLabel}
+                  </span>
+                )}
+              </div>
+
               <button
                 onClick={() => removeItem(item.id)}
                 className="p-1.5 text-[#2A2A2A] hover:text-[#CC4444] transition-colors shrink-0"

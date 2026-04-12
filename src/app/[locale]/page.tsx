@@ -5,33 +5,29 @@ import { HeroSection } from "@/components/home/HeroSection";
 import { FaqJsonLd } from "@/components/seo/JsonLd";
 import { buildMetadata } from "@/lib/seo";
 
+const FeaturedProductsSection = dynamic(() =>
+  import("@/components/home/FeaturedProductsSection").then(
+    (m) => m.FeaturedProductsSection
+  )
+);
 const HowItWorksSection = dynamic(() =>
   import("@/components/home/HowItWorksSection").then(
-    (m) => m.HowItWorksSection,
-  ),
+    (m) => m.HowItWorksSection
+  )
 );
 const FeaturesSection = dynamic(() =>
-  import("@/components/home/FeaturesSection").then((m) => m.FeaturesSection),
-);
-const MaterialsSection = dynamic(() =>
-  import("@/components/home/MaterialsSection").then((m) => m.MaterialsSection),
-);
-const FAQSection = dynamic(() =>
-  import("@/components/home/FAQSection").then((m) => m.FAQSection),
-);
-const CTASection = dynamic(() =>
-  import("@/components/home/CTASection").then((m) => m.CTASection),
-);
-const PathsSection = dynamic(() =>
-  import("@/components/home/PathsSection").then((m) => m.PathsSection),
-);
-const StatsSection = dynamic(() =>
-  import("@/components/home/StatsSection").then((m) => m.StatsSection),
+  import("@/components/home/FeaturesSection").then((m) => m.FeaturesSection)
 );
 const TestimonialsSection = dynamic(() =>
   import("@/components/home/TestimonialsSection").then(
-    (m) => m.TestimonialsSection,
-  ),
+    (m) => m.TestimonialsSection
+  )
+);
+const FAQSection = dynamic(() =>
+  import("@/components/home/FAQSection").then((m) => m.FAQSection)
+);
+const CTASection = dynamic(() =>
+  import("@/components/home/CTASection").then((m) => m.CTASection)
 );
 
 type PageProps = {
@@ -57,7 +53,6 @@ export default async function Home({ params }: PageProps) {
 
   const t = await getTranslations("home");
 
-  // Get translations for all sections
   const heroData = {
     title: t("hero.title"),
     subtitle: t("hero.subtitle"),
@@ -65,11 +60,6 @@ export default async function Home({ params }: PageProps) {
     ctaPrimary: t("hero.cta.primary"),
     ctaSecondary: t("hero.cta.secondary"),
     badge: t("hero.badge"),
-    startingFrom: t("hero.startingFrom"),
-    dropzoneLabel: t("hero.dropzone.label"),
-    dropzoneBrowse: t("hero.dropzone.browse"),
-    dropzoneFormats: t("hero.dropzone.formats"),
-    dropzoneDragging: t("hero.dropzone.dragging"),
   };
 
   const howItWorksData = {
@@ -87,6 +77,10 @@ export default async function Home({ params }: PageProps) {
       {
         title: t("howItWorks.steps.2.title"),
         description: t("howItWorks.steps.2.description"),
+      },
+      {
+        title: t("howItWorks.steps.3.title"),
+        description: t("howItWorks.steps.3.description"),
       },
     ],
   };
@@ -110,90 +104,6 @@ export default async function Home({ params }: PageProps) {
       {
         title: t("features.items.3.title"),
         description: t("features.items.3.description"),
-      },
-      {
-        title: t("features.items.4.title"),
-        description: t("features.items.4.description"),
-      },
-      {
-        title: t("features.items.5.title"),
-        description: t("features.items.5.description"),
-      },
-    ],
-  };
-
-  const materialsData = {
-    title: t("materials.title"),
-    subtitle: t("materials.subtitle"),
-    materials: [
-      {
-        name: t("materials.items.0.name"),
-        description: t("materials.items.0.description"),
-        properties: [
-          t("materials.items.0.properties.0"),
-          t("materials.items.0.properties.1"),
-          t("materials.items.0.properties.2"),
-        ],
-        color: "#EFEFEF",
-        bestFor: t("materials.items.0.bestFor"),
-      },
-      {
-        name: t("materials.items.1.name"),
-        description: t("materials.items.1.description"),
-        properties: [
-          t("materials.items.1.properties.0"),
-          t("materials.items.1.properties.1"),
-          t("materials.items.1.properties.2"),
-        ],
-        color: "#909090",
-        bestFor: t("materials.items.1.bestFor"),
-      },
-      {
-        name: t("materials.items.2.name"),
-        description: t("materials.items.2.description"),
-        properties: [
-          t("materials.items.2.properties.0"),
-          t("materials.items.2.properties.1"),
-          t("materials.items.2.properties.2"),
-        ],
-        color: "#4A4A4A",
-        bestFor: t("materials.items.2.bestFor"),
-      },
-      {
-        name: t("materials.items.3.name"),
-        description: t("materials.items.3.description"),
-        properties: [
-          t("materials.items.3.properties.0"),
-          t("materials.items.3.properties.1"),
-          t("materials.items.3.properties.2"),
-        ],
-        color: "#2A2A2A",
-        bestFor: t("materials.items.3.bestFor"),
-      },
-    ],
-  };
-
-  const statsData = {
-    stats: [
-      {
-        value: 1000,
-        suffix: "+",
-        label: t("stats.items.0.label"),
-      },
-      {
-        value: 500,
-        suffix: "+",
-        label: t("stats.items.1.label"),
-      },
-      {
-        value: 99,
-        suffix: "%",
-        label: t("stats.items.2.label"),
-      },
-      {
-        value: 24,
-        suffix: "h",
-        label: t("stats.items.3.label"),
       },
     ],
   };
@@ -247,26 +157,7 @@ export default async function Home({ params }: PageProps) {
         question: t("faq.items.4.question"),
         answer: t("faq.items.4.answer"),
       },
-      {
-        question: t("faq.items.5.question"),
-        answer: t("faq.items.5.answer"),
-      },
-      {
-        question: t("faq.items.6.question"),
-        answer: t("faq.items.6.answer"),
-      },
     ],
-  };
-
-  const pathsData = {
-    quoteEyebrow: t("paths.quote.eyebrow"),
-    quoteTitle: t("paths.quote.title"),
-    quoteDescription: t("paths.quote.description"),
-    quoteCta: t("paths.quote.cta"),
-    collectionsEyebrow: t("paths.collections.eyebrow"),
-    collectionsTitle: t("paths.collections.title"),
-    collectionsDescription: t("paths.collections.description"),
-    collectionsCta: t("paths.collections.cta"),
   };
 
   const ctaData = {
@@ -281,12 +172,10 @@ export default async function Home({ params }: PageProps) {
     <div className="relative overflow-hidden bg-gradient-to-br from-[#0B0F14] via-[#0E1422] to-black">
       <FaqJsonLd faqs={faqData.faqs} />
       <HeroSection {...heroData} />
-      <PathsSection {...pathsData} />
+      <FeaturedProductsSection />
       <HowItWorksSection {...howItWorksData} />
       <FeaturesSection {...featuresData} />
-      <MaterialsSection {...materialsData} />
-      {/* <StatsSection {...statsData} /> */}
-      {/* <TestimonialsSection {...testimonialsData} /> */}
+      <TestimonialsSection {...testimonialsData} />
       <FAQSection {...faqData} />
       <CTASection {...ctaData} shopButtonText={ctaData.shopButtonText} />
     </div>

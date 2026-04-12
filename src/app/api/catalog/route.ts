@@ -3,11 +3,19 @@ import { prisma } from "@/lib/prisma";
 
 export const dynamic = "force-dynamic";
 
-export async function GET() {
+export async function GET(request: Request) {
   try {
-    const models = await prisma.catalogModel.findMany({
-      where: { isActive: true },
-      orderBy: [{ sortOrder: "asc" }, { createdAt: "desc" }],
+    const { searchParams } = new URL(request.url);
+    const category = searchParams.get("category");
+    const featured = searchParams.get("featured");
+
+    const products = await prisma.catalogModel.findMany({
+      where: {
+        isActive: true,
+        ...(category ? { category } : {}),
+        ...(featured === "true" ? { isFeatured: true } : {}),
+      },
+      orderBy: [{ isFeatured: "desc" }, { sortOrder: "asc" }, { createdAt: "desc" }],
       select: {
         id: true,
         slug: true,
@@ -16,20 +24,18 @@ export async function GET() {
         category: true,
         imageUrl: true,
         basePrice: true,
-        material: true,
-        color: true,
-        infill: true,
-        layerHeight: true,
-        estimatedTime: true,
-        weightG: true,
+        hasVariants: true,
+        availableVariants: true,
         inStock: true,
-        isCustomizable: true,
+        isActive: true,
+        isFeatured: true,
         tags: true,
+        sortOrder: true,
       },
     });
-    return NextResponse.json(models);
+    return NextResponse.json(products);
   } catch (err) {
     console.error("[catalog public GET]", err);
-    return NextResponse.json({ error: "Failed to fetch catalog" }, { status: 500 });
+    return NextResponse.json({ error: "Failed to fetch products" }, { status: 500 });
   }
 }

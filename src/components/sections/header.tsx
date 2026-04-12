@@ -90,7 +90,7 @@ export const Header: React.FC = () => {
 
   const navLinks = [
     { href: "/collections", label: navT("collections") },
-    { href: "/services", label: navT("services") },
+    { href: "/how-it-works", label: navT("howItWorks") },
     { href: "/faq", label: navT("faq") },
     { href: "/about", label: navT("about") },
     { href: "/contact", label: navT("contact") },
@@ -132,19 +132,12 @@ export const Header: React.FC = () => {
 
           {/* Right Section */}
           <div className="flex items-center gap-2">
-            {/* Shop Collections — visible on md+ */}
+            {/* Shop Now CTA — always visible */}
             <LocaleLink
               href="/collections"
-              className="hidden md:flex px-2.5 py-1 lg:px-3 lg:py-1.5 text-xs font-medium rounded-[4px] bg-[#151515] border border-[#2A2A2A] text-[#909090] hover:text-[#EFEFEF] hover:border-[#404040] transition-all duration-150 tracking-[0.02em] whitespace-nowrap"
+              className="px-2.5 py-1 lg:px-3 lg:py-1.5 text-xs font-medium rounded-[4px] bg-[#EFEFEF] text-[#080808] border border-[#EFEFEF] hover:bg-white transition-all duration-150 tracking-[0.02em] whitespace-nowrap"
             >
-              {headerT("shopCollections")}
-            </LocaleLink>
-            {/* Get a Quote — always visible on all screen sizes */}
-            <LocaleLink
-              href="/quote"
-              className="px-2.5 py-1 lg:px-3 lg:py-1.5 text-xs font-medium rounded-[4px] bg-[#EFEFEF] text-[#080808] border border-[#EFEFEF] hover:bg-[#E8E8E8] hover:border-[#E8E8E8] transition-all duration-150 tracking-[0.02em] whitespace-nowrap"
-            >
-              {headerT("getQuote")}
+              {headerT("shopNow")}
             </LocaleLink>
 
             {/* Cart Icon */}

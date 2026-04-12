@@ -9,10 +9,10 @@ import {
 import {
   Zap,
   Shield,
-  Clock,
+  Truck,
   BadgeCheck,
-  Layers,
   Headphones,
+  RotateCcw,
 } from "lucide-react";
 
 interface Feature {
@@ -26,7 +26,7 @@ interface FeaturesSectionProps {
   features: Feature[];
 }
 
-const icons = [Zap, Shield, Clock, BadgeCheck, Layers, Headphones];
+const icons = [Truck, Shield, Zap, BadgeCheck, Headphones, RotateCcw];
 
 export function FeaturesSection({ title, subtitle, features }: FeaturesSectionProps) {
   return (

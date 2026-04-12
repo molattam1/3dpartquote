@@ -6,7 +6,7 @@ import {
   FadeInStagger,
   FadeInStaggerItem,
 } from "@/components/animations/FadeIn";
-import { Upload, Settings, Printer } from "lucide-react";
+import { Search, ShoppingCart, CreditCard, Package } from "lucide-react";
 
 interface Step {
   title: string;
@@ -19,7 +19,7 @@ interface HowItWorksSectionProps {
   steps: Step[];
 }
 
-const icons = [Upload, Settings, Printer];
+const icons = [Search, ShoppingCart, CreditCard, Package];
 
 export function HowItWorksSection({ title, subtitle, steps }: HowItWorksSectionProps) {
   return (

@@ -336,14 +336,11 @@ export function CheckoutForm({ userProfile, hasSavedAddress, autoDiscount, freeD
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         items: items.map((item) => ({
-          fileId: item.fileId,
-          fileName: item.fileName,
-          material: item.material,
-          color: item.color,
+          catalogModelId: item.catalogModelId,
+          productName: item.productName,
+          variantLabel: item.variantLabel,
           quantity: item.quantity,
           unitPrice: item.unitPrice,
-          infill: item.infill,
-          layerHeight: item.layerHeight,
         })),
         paymentMethod,
         deliveryMethod,

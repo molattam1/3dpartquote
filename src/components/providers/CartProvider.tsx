@@ -5,14 +5,12 @@ import { trackAddToCart, trackRemoveFromCart } from "@/lib/analytics";
 
 export interface CartItem {
   id: string;
-  fileId?: string;
-  fileName: string;
-  material: string;
-  color: string;
+  catalogModelId?: string;
+  productName: string;
+  variantLabel?: string; // e.g. "Red / L"
+  imageUrl?: string;
   quantity: number;
   unitPrice: number;
-  infill?: number;
-  layerHeight?: number;
 }
 
 interface CartContextType {
@@ -27,7 +25,7 @@ interface CartContextType {
 
 const CartContext = React.createContext<CartContextType | undefined>(undefined);
 
-const CART_STORAGE_KEY = "printquote_cart";
+const CART_STORAGE_KEY = "thecybernav_cart";
 
 export function CartProvider({ children }: { children: React.ReactNode }) {
   const [items, setItems] = React.useState<CartItem[]>([]);
@@ -61,17 +59,31 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   }, [items, isHydrated]);
 
   const addItem = React.useCallback((item: Omit<CartItem, "id">) => {
-    const id = crypto.randomUUID?.() ?? Math.random().toString(36).slice(2) + Date.now().toString(36);
-    setItems((prev) => [...prev, { ...item, id }]);
+    const id =
+      crypto.randomUUID?.() ??
+      Math.random().toString(36).slice(2) + Date.now().toString(36);
+    setItems((prev) => {
+      // If same product + variant already in cart, increment quantity
+      const existing = prev.find(
+        (i) =>
+          i.catalogModelId === item.catalogModelId &&
+          i.variantLabel === item.variantLabel
+      );
+      if (existing) {
+        return prev.map((i) =>
+          i.id === existing.id ? { ...i, quantity: i.quantity + item.quantity } : i
+        );
+      }
+      return [...prev, { ...item, id }];
+    });
 
-    // Track add to cart event
     trackAddToCart({
-      item_id: item.fileId || id,
-      item_name: item.fileName,
+      item_id: item.catalogModelId || "manual",
+      item_name: item.productName,
       price: item.unitPrice,
       quantity: item.quantity,
-      item_category: "3D Print",
-      item_variant: `${item.material} - ${item.color}`,
+      item_category: "Product",
+      item_variant: item.variantLabel,
     });
   }, []);
 
@@ -79,10 +91,9 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     setItems((prev) => {
       const itemToRemove = prev.find((item) => item.id === id);
       if (itemToRemove) {
-        // Track remove from cart event
         trackRemoveFromCart({
-          item_id: itemToRemove.fileId || itemToRemove.id,
-          item_name: itemToRemove.fileName,
+          item_id: itemToRemove.catalogModelId || itemToRemove.id,
+          item_name: itemToRemove.productName,
           price: itemToRemove.unitPrice,
           quantity: itemToRemove.quantity,
         });

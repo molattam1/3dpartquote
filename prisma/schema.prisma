@@ -1,5 +1,5 @@
 // Prisma schema for TheCyberNav application
-// NextAuth models + Business models
+// NextAuth models + E-Commerce models
 
 generator client {
   provider = "prisma-client"
@@ -50,9 +50,7 @@ model User {
   sessions Session[]
 
   // Business relations
-  orders        Order[]
-  quotes        Quote[]
-  files         File[]
+  orders          Order[]
   promoCodeUsages PromoCodeUsage[]
 
   // Preferred payment method for quick checkout
@@ -116,7 +114,7 @@ model EmailVerificationCode {
 }
 
 // ==========================================
-// Business Models
+// E-Commerce Models
 // ==========================================
 
 model Order {
@@ -131,7 +129,7 @@ model Order {
   // Payment fields
   paymentMethod PaymentMethod @default(CASH)
   paymentStatus PaymentStatus @default(PENDING)
-  paymentRef    String? // Reference number for Vodafone Cash or InstaPay transaction
+  paymentRef    String? // Reference number for online payment transaction
 
   // Delivery method
   deliveryMethod DeliveryMethod @default(BOSTA)
@@ -153,11 +151,8 @@ model Order {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  user  User        @relation(fields: [userId], references: [id], onDelete: Cascade)
-  items OrderItem[]
-
-  // Reverse relation for quote conversion tracking
-  sourceQuote    Quote?          @relation("QuoteToOrder")
+  user           User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  items          OrderItem[]
   promoCodeUsage PromoCodeUsage?
 
   @@index([userId])
@@ -166,98 +161,26 @@ model Order {
 }
 
 model OrderItem {
-  id         String  @id @default(cuid())
-  orderId    String
-  fileId     String?
-  fileName   String
-  material   String
-  color      String
-  quantity   Int     @default(1)
-  unitPrice  Float
-  totalPrice Float
-
-  // 3D printing specifications
-  infill      Int?   @default(20)
-  layerHeight Float? @default(0.2)
+  id             String  @id @default(cuid())
+  orderId        String
+  catalogModelId String? // FK to CatalogModel (null for custom/manual items)
+  productName    String  // Snapshot of product name at order time
+  variantLabel   String? // e.g. "Red / L" — snapshot of selected variant
+  quantity       Int     @default(1)
+  unitPrice      Float
+  totalPrice     Float
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  order Order @relation(fields: [orderId], references: [id], onDelete: Cascade)
-  file  File? @relation(fields: [fileId], references: [id], onDelete: SetNull)
+  order        Order         @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  catalogModel CatalogModel? @relation(fields: [catalogModelId], references: [id], onDelete: SetNull)
 
   @@index([orderId])
-  @@index([fileId])
+  @@index([catalogModelId])
 }
 
-model Quote {
-  id          String      @id @default(cuid())
-  quoteNumber String      @unique
-  userId      String
-  status      QuoteStatus @default(DRAFT)
-  totalAmount Float
-  currency    String      @default("EGP")
-  validUntil  DateTime
-  notes       String?
 
-  // Track conversion to order
-  convertedToOrderId String? @unique
-  convertedAt        DateTime?
-
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-
-  user           User        @relation(fields: [userId], references: [id], onDelete: Cascade)
-  items          QuoteItem[]
-  convertedOrder Order?      @relation("QuoteToOrder", fields: [convertedToOrderId], references: [id], onDelete: SetNull)
-
-  @@index([userId])
-  @@index([status])
-}
-
-model QuoteItem {
-  id         String  @id @default(cuid())
-  quoteId    String
-  fileId     String?
-  fileName   String
-  material   String
-  color      String
-  quantity   Int     @default(1)
-  unitPrice  Float
-  totalPrice Float
-
-  // 3D printing specifications
-  infill      Int?   @default(20)
-  layerHeight Float? @default(0.2)
-
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-
-  quote Quote @relation(fields: [quoteId], references: [id], onDelete: Cascade)
-  file  File? @relation(fields: [fileId], references: [id], onDelete: SetNull)
-
-  @@index([quoteId])
-  @@index([fileId])
-}
-
-model File {
-  id           String @id @default(cuid())
-  userId       String
-  originalName String
-  storagePath  String // S3 key path
-  mimeType     String
-  size         BigInt // Size in bytes
-  format       String // STL, OBJ, 3MF, STEP, STP
-
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-
-  user       User        @relation(fields: [userId], references: [id], onDelete: Cascade)
-  orderItems OrderItem[]
-  quoteItems QuoteItem[]
-
-  @@index([userId])
-}
 
 model PromoCode {
   id             String           @id @default(cuid())
@@ -295,20 +218,9 @@ enum OrderStatus {
   PENDING
   CONFIRMED
   PROCESSING
-  PRINTING
-  QUALITY_CHECK
   SHIPPED
   DELIVERED
   CANCELLED
-}
-
-enum QuoteStatus {
-  DRAFT
-  SENT
-  ACCEPTED
-  REJECTED
-  EXPIRED
-  CONVERTED // Converted to order
 }
 
 enum PaymentMethod {
@@ -375,46 +287,23 @@ model CatalogModel {
   name            String
   description     String?  // Short description (card/listing)
   longDescription String?  // Full rich description (product page)
-  category        String   // "functional" | "decorative" | "gadgets" | "mechanical" | "accessories"
+  category        String   // e.g. "accessories" | "decor" | "gadgets" | "functional" | "gifts"
   imageUrl        String?  // Primary product image URL
   additionalImages Json?   // String[] of extra image URLs
   basePrice       Float    // Price in EGP
-  material        String   @default("PLA+")
-  color           String   @default("White")
-  infill          Int      @default(20)
-  layerHeight     Float    @default(0.2)
-  estimatedTime   String?  // e.g. "2h 30m"
-  weightG         Float?   // estimated weight in grams
-  dimensionL      Float?   // length in mm
-  dimensionW      Float?   // width in mm
-  dimensionH      Float?   // height in mm
   tags            Json?    // String[] searchable tags
   features        Json?    // String[] highlight bullet points
-  availableMaterials Json? // String[] selectable materials when customizable
-  availableColors    Json? // String[] selectable colors when customizable
+  availableVariants Json?  // String[] selectable variant options (e.g. colors, sizes)
   inStock         Boolean  @default(true)
-  isCustomizable  Boolean  @default(false) // true only for functional parts
+  hasVariants     Boolean  @default(false) // true if product has selectable options
   isActive        Boolean  @default(true)
+  isFeatured      Boolean  @default(false) // Show on home page
   sortOrder       Int      @default(0)
   createdAt       DateTime @default(now())
   updatedAt       DateTime @updatedAt
+
+  // Relations
+  orderItems      OrderItem[]
 }
 
-// ==========================================
-// Inventory
-// ==========================================
 
-model FilamentSpool {
-  id                 String   @id @default(cuid())
-  material           String   // e.g. PLA+, ABS, PETG, PETG-CF
-  color              String
-  brand              String?
-  totalWeightG       Int      // Original spool weight in grams (typically 1000)
-  remainingWeightG   Int      // Current remaining weight in grams
-  lowStockThresholdG Int      @default(150)
-  costPerKg          Float?   // Purchase cost per kg (for internal tracking)
-  notes              String?
-  isActive           Boolean  @default(true)
-  createdAt          DateTime @default(now())
-  updatedAt          DateTime @updatedAt
-}

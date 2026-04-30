@@ -9,13 +9,11 @@ import {
   Linkedin,
   Mail,
   MapPin,
-  Sparkles,
   CreditCard,
   Smartphone,
   Wallet,
   Banknote,
   ArrowUpRight,
-  ShoppingBag,
 } from "lucide-react";
 import {
   FadeIn,
@@ -30,13 +28,13 @@ const FooterLink: React.FC<{ href: string; children: React.ReactNode }> = ({
   return (
     <LocaleLink
       href={href}
-      className="group flex items-center gap-2 text-[#4A4A4A] hover:text-[#EFEFEF] transition-all duration-150 py-1.5 text-sm tracking-wide font-light"
+      className="group inline-flex items-center gap-2 text-[#6A6A6A] hover:text-[#F4F4F4] transition-colors duration-200 py-1.5 text-sm tracking-tight"
     >
       <span className="relative">
         {children}
-        <span className="absolute -bottom-0.5 start-0 w-0 h-px bg-[#EFEFEF] transition-all duration-200 group-hover:w-full" />
+        <span className="absolute -bottom-0.5 start-0 w-0 h-px bg-[#F4F4F4] transition-all duration-300 group-hover:w-full" />
       </span>
-      <ArrowUpRight className="w-3 h-3 opacity-0 -translate-y-1 translate-x-1 group-hover:opacity-100 group-hover:translate-y-0 group-hover:translate-x-0 transition-all duration-150" />
+      <ArrowUpRight className="w-3 h-3 opacity-0 -translate-x-1 group-hover:opacity-60 group-hover:translate-x-0 transition-all duration-200" />
     </LocaleLink>
   );
 };
@@ -54,9 +52,9 @@ const SocialLink: React.FC<{
       rel="noopener noreferrer"
       whileHover={{ y: -2 }}
       whileTap={{ scale: 0.95 }}
-      className="group relative flex h-10 w-10 items-center justify-center rounded-[4px] bg-[#0E0E0E] border border-[#1E1E1E] transition-all duration-150 hover:border-[#404040] hover:bg-[#151515]"
+      className="group relative flex h-10 w-10 items-center justify-center rounded-full border border-white/[0.08] bg-white/[0.02] transition-all duration-200 hover:border-white/30 hover:bg-white/[0.05]"
     >
-      <Icon className="h-4 w-4 text-[#4A4A4A] transition-colors duration-150 group-hover:text-[#EFEFEF]" />
+      <Icon className="h-[15px] w-[15px] text-[#6A6A6A] transition-colors duration-200 group-hover:text-[#F4F4F4]" />
     </motion.a>
   );
 };
@@ -68,10 +66,10 @@ const PaymentBadge: React.FC<{ icon: React.ElementType; label: string }> = ({
   return (
     <motion.div
       whileHover={{ y: -1 }}
-      className="group flex items-center gap-2 px-3 py-2 rounded-[4px] bg-[#0E0E0E] border border-[#1E1E1E] hover:border-[#2A2A2A] transition-all duration-150"
+      className="group flex items-center gap-2 px-3 py-2 rounded-full border border-white/[0.06] bg-white/[0.015] hover:border-white/[0.18] hover:bg-white/[0.04] transition-all duration-200"
     >
-      <Icon className="w-4 h-4 text-[#4A4A4A] group-hover:text-[#909090] transition-colors duration-150" />
-      <span className="text-xs tracking-wide text-[#4A4A4A] group-hover:text-[#909090] transition-colors duration-150">
+      <Icon className="w-3.5 h-3.5 text-[#5A5A5A] group-hover:text-[#9A9A9A] transition-colors duration-200" />
+      <span className="text-[11px] tracking-wide text-[#6A6A6A] group-hover:text-[#A0A0A0] transition-colors duration-200">
         {label}
       </span>
     </motion.div>
@@ -95,7 +93,7 @@ export const Footer: React.FC = () => {
       href: "https://wa.me/201044511449",
       icon: ({ className }: { className?: string }) => (
         <svg className={className} viewBox="0 0 24 24" fill="currentColor">
-          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
         </svg>
       ),
     },
@@ -161,164 +159,170 @@ export const Footer: React.FC = () => {
   ];
 
   return (
-    <footer className="relative mt-0 overflow-hidden bg-[#030303]">
+    <footer className="relative overflow-hidden bg-[#030303] text-[#EFEFEF]">
       {/* Top hairline */}
-      <div className="absolute top-0 start-0 end-0 h-px bg-[#161616]" />
+      <div className="absolute inset-x-0 top-0 h-px bg-white/[0.06]" />
 
-      {/* Background grid */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden">
+      {/* Dot grid background like hero */}
+      <div className="absolute inset-0 pointer-events-none">
         <div
-          className="absolute inset-0 opacity-[0.02]"
+          className="absolute inset-0 opacity-[0.18]"
           style={{
-            backgroundImage: `
-              linear-gradient(rgba(255,255,255,0.06) 1px, transparent 1px),
-              linear-gradient(90deg, rgba(255,255,255,0.06) 1px, transparent 1px)
-            `,
-            backgroundSize: "60px 60px",
+            backgroundImage:
+              "radial-gradient(rgba(255,255,255,0.4) 1px, transparent 1px)",
+            backgroundSize: "32px 32px",
+            maskImage:
+              "radial-gradient(ellipse 70% 50% at 50% 0%, #000 30%, transparent 80%)",
+            WebkitMaskImage:
+              "radial-gradient(ellipse 70% 50% at 50% 0%, #000 30%, transparent 80%)",
           }}
         />
+        {/* Soft halo */}
+        <div className="absolute inset-x-0 -top-32 mx-auto h-[28rem] w-[28rem] rounded-full bg-white/[0.025] blur-[120px]" />
       </div>
 
-      <div className="relative max-w-7xl mx-auto px-6 pt-20 pb-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8">
-          {/* Brand Column */}
-          <FadeIn className="lg:col-span-1">
-            <div className="space-y-6">
+      <div className="relative max-w-[1400px] mx-auto px-6 sm:px-10 pt-24 sm:pt-32 pb-12">
+        {/* Editorial top row */}
+        <FadeIn>
+          <div className="flex items-center gap-3 mb-10">
+            <span className="relative flex h-1.5 w-1.5">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-white/60 opacity-75" />
+              <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-white" />
+            </span>
+            <span className="eyebrow">{footerT("location")}</span>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-10 items-end pb-16 sm:pb-20 border-b border-white/[0.06]">
+            <div className="md:col-span-8">
+              <h2 className="font-display font-extrabold text-[#F4F4F4] leading-[0.92] tracking-[-0.045em] text-[clamp(2.25rem,8vw,6rem)]">
+                <span className="font-editorial text-[#9A9A9A]">the</span>
+                cybernav
+                <span className="text-[#5A5A5A]">.</span>
+              </h2>
+              <p className="mt-6 max-w-md text-[#9A9A9A] text-[15px] leading-relaxed">
+                {footerT("description")}
+              </p>
+            </div>
+
+            <div className="md:col-span-4 md:col-start-9 flex flex-col gap-2.5 md:items-end">
               <LocaleLink
-                href="/"
-                className="group inline-flex items-center gap-3"
+                href="/products"
+                className="group inline-flex items-center gap-2 ps-5 pe-1.5 py-1.5 rounded-full bg-[#F4F4F4] text-[#080808] text-sm font-semibold tracking-tight hover:bg-white transition-colors duration-200"
               >
-                <span className="text-lg tracking-[-0.03em] text-[#EFEFEF]">
-                  the<span className="font-bold">cyber</span>nav
+                <span>{footerT("shopProducts")}</span>
+                <span className="grid place-items-center w-7 h-7 rounded-full bg-[#080808] text-[#F4F4F4] transition-transform duration-300 group-hover:rotate-45">
+                  <ArrowUpRight className="w-3.5 h-3.5" strokeWidth={2.2} />
                 </span>
               </LocaleLink>
 
-              <p className="text-[#4A4A4A] text-sm leading-relaxed max-w-xs">
-                {footerT("description")}
-              </p>
+              <LocaleLink
+                href="/contact"
+                className="group inline-flex items-center gap-2 px-5 py-2 rounded-full border border-white/[0.1] text-[#D4D4D4] text-sm tracking-tight hover:text-white hover:border-white/30 transition-all duration-200"
+              >
+                <span>{footerT("getInTouch")}</span>
+                <ArrowUpRight
+                  className="w-3.5 h-3.5 opacity-60 group-hover:opacity-100 transition-opacity"
+                  strokeWidth={1.6}
+                />
+              </LocaleLink>
+            </div>
+          </div>
+        </FadeIn>
 
-              <div className="space-y-3">
-                <motion.a
-                  href={`mailto:${footerT("email")}`}
-                  whileHover={{ x: 4 }}
-                  className="flex items-center gap-3 text-sm text-[#4A4A4A] hover:text-[#EFEFEF] transition-colors duration-150 group"
-                >
-                  <div className="w-8 h-8 rounded-[4px] bg-[#0E0E0E] border border-[#1E1E1E] flex items-center justify-center group-hover:border-[#404040] transition-colors duration-150">
-                    <Mail className="w-4 h-4" />
-                  </div>
-                  <span>{footerT("email")}</span>
-                </motion.a>
+        {/* Columns */}
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-8 pt-16 sm:pt-20">
+          {/* Contact Column */}
+          <FadeIn className="md:col-span-4">
+            <p className="eyebrow mb-6">Contact</p>
 
-                <motion.a
-                  href="https://wa.me/201044511449"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  whileHover={{ x: 4 }}
-                  className="flex items-center gap-3 text-sm text-[#4A4A4A] hover:text-[#EFEFEF] transition-colors duration-150 group"
-                >
-                  <div className="w-8 h-8 rounded-[4px] bg-[#0E0E0E] border border-[#1E1E1E] flex items-center justify-center group-hover:border-[#404040] transition-colors duration-150">
-                    <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
-                      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
-                    </svg>
-                  </div>
-                  <span>{footerT("whatsapp")}</span>
-                </motion.a>
+            <div className="space-y-2.5">
+              <motion.a
+                href={`mailto:${footerT("email")}`}
+                whileHover={{ x: 3 }}
+                className="flex items-center gap-3 text-sm text-[#9A9A9A] hover:text-[#F4F4F4] transition-colors duration-200 group"
+              >
+                <div className="w-9 h-9 rounded-full border border-white/[0.08] bg-white/[0.02] flex items-center justify-center group-hover:border-white/30 transition-colors duration-200">
+                  <Mail className="w-3.5 h-3.5" strokeWidth={1.6} />
+                </div>
+                <span className="tracking-tight">{footerT("email")}</span>
+              </motion.a>
 
-                <motion.div
-                  whileHover={{ x: 4 }}
-                  className="flex items-center gap-3 text-sm text-[#4A4A4A]"
-                >
-                  <div className="w-8 h-8 rounded-[4px] bg-[#0E0E0E] border border-[#1E1E1E] flex items-center justify-center">
-                    <MapPin className="w-4 h-4" />
-                  </div>
-                  <span>{footerT("location")}</span>
-                </motion.div>
+              <motion.a
+                href="https://wa.me/201044511449"
+                target="_blank"
+                rel="noopener noreferrer"
+                whileHover={{ x: 3 }}
+                className="flex items-center gap-3 text-sm text-[#9A9A9A] hover:text-[#F4F4F4] transition-colors duration-200 group"
+              >
+                <div className="w-9 h-9 rounded-full border border-white/[0.08] bg-white/[0.02] flex items-center justify-center group-hover:border-white/30 transition-colors duration-200">
+                  <svg
+                    className="w-3.5 h-3.5"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                  >
+                    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+                  </svg>
+                </div>
+                <span className="tracking-tight">{footerT("whatsapp")}</span>
+              </motion.a>
+
+              <div className="flex items-center gap-3 text-sm text-[#9A9A9A]">
+                <div className="w-9 h-9 rounded-full border border-white/[0.08] bg-white/[0.02] flex items-center justify-center">
+                  <MapPin className="w-3.5 h-3.5" strokeWidth={1.6} />
+                </div>
+                <span className="tracking-tight">{footerT("location")}</span>
               </div>
             </div>
           </FadeIn>
 
           {/* Quick Links */}
-          <FadeIn delay={0.1}>
-            <div className="space-y-6">
-              <h3 className="text-xs font-medium uppercase tracking-[0.08em] text-[#909090]">
-                {footerT("quickLinks")}
-              </h3>
-              <nav className="flex flex-col gap-1">
-                {footerLinks.map((link) => (
-                  <FooterLink key={link.href} href={link.href}>
-                    {link.label}
-                  </FooterLink>
-                ))}
-              </nav>
-            </div>
+          <FadeIn delay={0.08} className="md:col-span-3">
+            <p className="eyebrow mb-6">{footerT("quickLinks")}</p>
+            <nav className="flex flex-col gap-1">
+              {footerLinks.map((link) => (
+                <FooterLink key={link.href} href={link.href}>
+                  {link.label}
+                </FooterLink>
+              ))}
+            </nav>
           </FadeIn>
 
           {/* Payment Methods */}
-          <FadeIn delay={0.2}>
-            <div className="space-y-6">
-              <h3 className="text-xs font-medium uppercase tracking-[0.08em] text-[#909090]">
-                {footerT("paymentMethods")}
-              </h3>
-              <FadeInStagger
-                className="grid grid-cols-2 gap-2"
-                staggerDelay={0.05}
-              >
-                {paymentMethods.map((method) => (
-                  <FadeInStaggerItem key={method.label}>
-                    <PaymentBadge icon={method.icon} label={method.label} />
-                  </FadeInStaggerItem>
-                ))}
-              </FadeInStagger>
-            </div>
-          </FadeIn>
+          <FadeIn delay={0.16} className="md:col-span-5">
+            <p className="eyebrow mb-6">{footerT("paymentMethods")}</p>
+            <FadeInStagger
+              className="flex flex-wrap gap-2"
+              staggerDelay={0.04}
+            >
+              {paymentMethods.map((method) => (
+                <FadeInStaggerItem key={method.label}>
+                  <PaymentBadge icon={method.icon} label={method.label} />
+                </FadeInStaggerItem>
+              ))}
+            </FadeInStagger>
 
-          {/* Social Links */}
-          <FadeIn delay={0.3}>
-            <div className="space-y-6">
-              <h3 className="text-xs font-medium uppercase tracking-[0.08em] text-[#909090]">
-                {footerT("followUs")}
-              </h3>
-              <div className="flex gap-3">
-                {socialLinks.map(({ href, label, icon }) => (
-                  <SocialLink
-                    key={label}
-                    href={href}
-                    label={label}
-                    icon={icon}
-                  />
-                ))}
-              </div>
-
-              <div className="pt-4 flex flex-col gap-2">
-                <LocaleLink
-                  href="/products"
-                  className="group inline-flex items-center gap-2 px-5 py-3 rounded-[4px] bg-[#EFEFEF] text-[#080808] text-sm font-medium tracking-[0.02em] hover:bg-[#E8E8E8] transition-all duration-150"
-                >
-                  <ShoppingBag className="w-4 h-4" />
-                  <span>{footerT("shopProducts")}</span>
-                  <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                </LocaleLink>
-                <LocaleLink
-                  href="/contact"
-                  className="group inline-flex items-center gap-2 px-5 py-3 rounded-[4px] bg-[#0E0E0E] border border-[#2A2A2A] text-[#909090] text-sm font-medium tracking-[0.02em] hover:text-[#EFEFEF] hover:border-[#404040] transition-all duration-150"
-                >
-                  <Sparkles className="w-4 h-4" />
-                  <span>{footerT("getInTouch")}</span>
-                  <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                </LocaleLink>
-              </div>
+            <p className="eyebrow mt-10 mb-5">{footerT("followUs")}</p>
+            <div className="flex flex-wrap gap-2.5">
+              {socialLinks.map(({ href, label, icon }) => (
+                <SocialLink
+                  key={label}
+                  href={href}
+                  label={label}
+                  icon={icon}
+                />
+              ))}
             </div>
           </FadeIn>
         </div>
 
         {/* Bottom bar */}
-        <FadeIn delay={0.4}>
-          <div className="mt-16 pt-8 border-t border-[#161616]">
-            <div className="flex flex-col md:flex-row justify-between items-center gap-6">
-              <p className="text-sm text-[#272727] font-light">
+        <FadeIn delay={0.24}>
+          <div className="mt-20 pt-8 border-t border-white/[0.06]">
+            <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+              <p className="text-[12px] text-[#3A3A3A] tracking-wide num-tabular">
                 {footerT("rights")}
               </p>
-              <div className="flex items-center gap-8">
+              <div className="flex items-center gap-6">
                 <FooterLink href="/privacy">
                   {footerT("privacyPolicy")}
                 </FooterLink>
@@ -329,9 +333,6 @@ export const Footer: React.FC = () => {
             </div>
           </div>
         </FadeIn>
-
-        {/* Bottom hairline */}
-        <div className="absolute bottom-0 start-1/2 -translate-x-1/2 w-1/2 h-px bg-[#161616]" />
       </div>
     </footer>
   );

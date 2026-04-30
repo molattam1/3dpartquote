@@ -2,12 +2,8 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import {
-  FadeIn,
-  FadeInStagger,
-  FadeInStaggerItem,
-} from "@/components/animations/FadeIn";
-import { Plus, Minus } from "lucide-react";
+import { Plus } from "lucide-react";
+import { RevealText } from "@/components/animations/RevealText";
 
 interface FAQ {
   question: string;
@@ -15,89 +11,100 @@ interface FAQ {
 }
 
 interface FAQSectionProps {
+  eyebrow: string;
   title: string;
-  subtitle: string;
+  titleAccent: string;
+  description: string;
   faqs: FAQ[];
 }
 
-function FAQItem({
-  faq,
-  isOpen,
-  onToggle,
-}: {
-  faq: FAQ;
-  isOpen: boolean;
-  onToggle: () => void;
-}) {
-  return (
-    <motion.div
-      className={`border rounded-[4px] overflow-hidden transition-colors duration-150 ${
-        isOpen ? "border-[#2A2A2A] bg-[#0E0E0E]" : "border-[#1E1E1E] bg-[#0E0E0E] hover:border-[#2A2A2A]"
-      }`}
-      initial={false}
-    >
-      <button
-        onClick={onToggle}
-        className="w-full flex items-center justify-between p-6 text-start gap-4"
-      >
-        <span className="text-[#EFEFEF] font-medium pe-4">{faq.question}</span>
-        <motion.div
-          animate={{ rotate: isOpen ? 45 : 0 }}
-          transition={{ duration: 0.15, ease: [0.2, 0, 0, 1] }}
-          className="flex-shrink-0 w-7 h-7 rounded-[3px] bg-[#151515] border border-[#2A2A2A] flex items-center justify-center"
-        >
-          <Plus className="w-3.5 h-3.5 text-[#909090]" />
-        </motion.div>
-      </button>
-
-      <AnimatePresence initial={false}>
-        {isOpen && (
-          <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.2, ease: [0.2, 0, 0, 1] }}
-          >
-            <div className="px-6 pb-6 text-[#909090] leading-relaxed border-t border-[#1E1E1E] pt-4">
-              {faq.answer}
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </motion.div>
-  );
-}
-
-export function FAQSection({ title, subtitle, faqs }: FAQSectionProps) {
+export function FAQSection({
+  eyebrow,
+  title,
+  titleAccent,
+  description,
+  faqs,
+}: FAQSectionProps) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section className="relative py-32 overflow-hidden">
-      <div className="absolute inset-0 bg-[#080808]" />
-
-      <div className="relative z-10 max-w-3xl mx-auto px-6">
-        <div className="text-center mb-16">
-          <FadeIn delay={0.1}>
-            <h2 className="text-4xl sm:text-5xl font-bold text-[#EFEFEF] mb-4 tracking-[-0.03em]">
-              {title}
+    <section className="relative py-24 sm:py-32 bg-[#050505]">
+      <div className="max-w-[1400px] mx-auto px-6 sm:px-10">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 mb-16">
+          <div className="md:col-span-5 md:sticky md:top-32 self-start">
+            <p className="eyebrow mb-5">{eyebrow}</p>
+            <h2 className="font-display font-extrabold text-[#EFEFEF] leading-[0.95] tracking-[-0.04em] text-[clamp(2.25rem,5.5vw,4.5rem)] mb-6">
+              <RevealText>
+                <span>{title} </span>
+                <span className="font-editorial text-[#BFBFBF]">
+                  {titleAccent}
+                </span>
+              </RevealText>
             </h2>
-          </FadeIn>
-          <FadeIn delay={0.2}>
-            <p className="text-lg text-[#909090]">{subtitle}</p>
-          </FadeIn>
-        </div>
+            <p className="text-[#9A9A9A] leading-relaxed max-w-md">
+              {description}
+            </p>
+          </div>
 
-        <FadeInStagger className="space-y-2" staggerDelay={0.06}>
-          {faqs.map((faq, index) => (
-            <FadeInStaggerItem key={index}>
-              <FAQItem
-                faq={faq}
-                isOpen={openIndex === index}
-                onToggle={() => setOpenIndex(openIndex === index ? null : index)}
-              />
-            </FadeInStaggerItem>
-          ))}
-        </FadeInStagger>
+          <div className="md:col-span-7 md:col-start-6">
+            {faqs.map((faq, index) => (
+              <motion.div
+                key={index}
+                initial={{ opacity: 0, y: 14 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-10%" }}
+                transition={{
+                  duration: 0.7,
+                  delay: index * 0.05,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                className="group border-t border-white/[0.08] last:border-b last:border-white/[0.08]"
+              >
+                <button
+                  onClick={() =>
+                    setOpenIndex(openIndex === index ? null : index)
+                  }
+                  className="w-full flex items-center justify-between gap-6 py-6 text-start"
+                >
+                  <span className="flex items-baseline gap-5 min-w-0 flex-1">
+                    <span className="font-mono num-tabular text-[#5A5A5A] text-xs tracking-wider shrink-0">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <span
+                      className={`font-display font-medium text-base sm:text-lg leading-tight tracking-[-0.01em] transition-colors ${
+                        openIndex === index ? "text-white" : "text-[#D4D4D4] group-hover:text-white"
+                      }`}
+                    >
+                      {faq.question}
+                    </span>
+                  </span>
+                  <motion.span
+                    animate={{ rotate: openIndex === index ? 45 : 0 }}
+                    transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                    className="grid place-items-center w-8 h-8 rounded-full border border-white/15 text-white/70 shrink-0"
+                  >
+                    <Plus className="w-3.5 h-3.5" />
+                  </motion.span>
+                </button>
+                <AnimatePresence initial={false}>
+                  {openIndex === index && (
+                    <motion.div
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: "auto", opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                      className="overflow-hidden"
+                    >
+                      <div className="ms-12 pb-6 pe-8 text-[#9A9A9A] leading-relaxed">
+                        {faq.answer}
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </motion.div>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );

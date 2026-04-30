@@ -1,34 +1,26 @@
 "use client";
 
-import { useState } from "react";
-import { motion } from "framer-motion";
+import { useRef, useState } from "react";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { useTranslations } from "next-intl";
 import { useGoogleReCaptcha } from "react-google-recaptcha-v3";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import {
-  FadeIn,
-  FadeInStagger,
-  FadeInStaggerItem,
-} from "@/components/animations/FadeIn";
-import {
-  GridPattern,
-  ParticleField,
-} from "@/components/animations/FloatingElements";
-import {
-  ArrowRight,
-  Sparkles,
-  Mail,
-  Phone,
-  Clock,
-  Send,
-  CheckCircle,
-  Eye,
-} from "lucide-react";
+import { ArrowUpRight, CheckCircle, Send } from "lucide-react";
+import { LocaleLink } from "@/components/ui/LocaleLink";
+import { RevealText } from "@/components/animations/RevealText";
+import { CursorSpotlight } from "@/components/animations/CursorSpotlight";
+import { MagneticButton } from "@/components/animations/MagneticButton";
 
 export function ContactPageContent() {
   const t = useTranslations("contact");
   const { executeRecaptcha } = useGoogleReCaptcha();
+  const heroRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ["start start", "end start"],
+  });
+  const titleY = useTransform(scrollYProgress, [0, 1], [0, -100]);
+  const titleOpacity = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
+  const bgY = useTransform(scrollYProgress, [0, 1], [0, 200]);
 
   const [formData, setFormData] = useState({
     name: "",
@@ -36,16 +28,21 @@ export function ContactPageContent() {
     phone: "",
     subject: "",
     message: "",
-    website: "", // honeypot — must stay empty for real users
+    website: "",
   });
-  const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
+  const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">(
+    "idle"
+  );
   const [error, setError] = useState("");
-  const [validationErrors, setValidationErrors] = useState<Record<string, string>>({});
+  const [validationErrors, setValidationErrors] = useState<Record<string, string>>(
+    {}
+  );
 
   function validate() {
     const errors: Record<string, string> = {};
     if (formData.name.length < 2) errors.name = t("form.validationName");
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) errors.email = t("form.validationEmail");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email))
+      errors.email = t("form.validationEmail");
     if (formData.subject.length < 3) errors.subject = t("form.validationSubject");
     if (formData.message.length < 10) errors.message = t("form.validationMessage");
     return errors;
@@ -86,7 +83,14 @@ export function ContactPageContent() {
       }
 
       setStatus("success");
-      setFormData({ name: "", email: "", phone: "", subject: "", message: "", website: "" });
+      setFormData({
+        name: "",
+        email: "",
+        phone: "",
+        subject: "",
+        message: "",
+        website: "",
+      });
     } catch {
       setStatus("error");
       setError(t("form.error"));
@@ -95,321 +99,418 @@ export function ContactPageContent() {
 
   const infoCards = [
     {
-      icon: Mail,
       label: t("info.emailLabel"),
       value: t("info.email"),
       href: `mailto:${t("info.email")}`,
     },
     {
-      icon: Phone,
       label: t("info.phoneLabel"),
       value: t("info.phone"),
       href: `tel:${t("info.phone")}`,
     },
     {
-      icon: Clock,
       label: t("info.hoursLabel"),
       value: t("info.hours"),
     },
   ];
 
   return (
-    <div className="relative overflow-hidden bg-[#030303]">
-      {/* Hero Section */}
-      <section className="relative min-h-[60vh] flex items-center justify-center overflow-hidden">
-        <GridPattern />
-        <ParticleField />
+    <div className="relative bg-[#050505] text-[#EFEFEF]">
+      {/* ── Hero ── */}
+      <section
+        ref={heroRef}
+        className="relative min-h-[80svh] overflow-hidden bg-[#050505]"
+      >
+        <CursorSpotlight size={640} color="rgba(255,255,255,0.05)" intensity={1} />
 
-        <div className="relative z-10 max-w-5xl mx-auto px-6 text-center pt-32 pb-20">
+        <motion.div
+          style={{ y: bgY }}
+          className="absolute inset-0 pointer-events-none"
+        >
+          <div
+            className="absolute inset-0 opacity-[0.18]"
+            style={{
+              backgroundImage:
+                "radial-gradient(rgba(255,255,255,0.5) 1px, transparent 1px)",
+              backgroundSize: "32px 32px",
+              maskImage:
+                "radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 80%)",
+              WebkitMaskImage:
+                "radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 80%)",
+            }}
+          />
+          <div className="absolute inset-x-0 top-0 h-[50vh] bg-gradient-to-b from-white/[0.03] to-transparent" />
+          <div className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-b from-transparent to-[#050505]" />
+        </motion.div>
+
+        <div className="pointer-events-none absolute inset-x-6 sm:inset-x-10 top-24 bottom-10 border border-white/[0.04] rounded-sm" />
+
+        <div className="relative z-10 max-w-[1400px] mx-auto px-6 sm:px-10 pt-32 sm:pt-40 pb-16 min-h-[80svh] flex flex-col">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#0E0E0E] border border-[#2A2A2A] text-[#909090] text-sm mb-8"
+            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+            className="flex items-center justify-between mb-10 sm:mb-16"
           >
-            <Sparkles className="w-4 h-4" />
-            <span>{t("badge")}</span>
+            <div className="flex items-center gap-3">
+              <span className="relative flex h-1.5 w-1.5">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-white/60 opacity-75" />
+                <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-white" />
+              </span>
+              <span className="eyebrow">{t("badge")}</span>
+            </div>
+            <span className="hidden sm:inline eyebrow num-tabular">
+              REPLY · &lt; 24H
+            </span>
           </motion.div>
 
           <motion.h1
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.3 }}
-            className="text-5xl sm:text-6xl md:text-7xl font-bold leading-[1.1] tracking-tight mb-6 text-[#EFEFEF]"
+            style={{ y: titleY, opacity: titleOpacity }}
+            className="flex-1 flex flex-col justify-center font-display font-extrabold text-[#F4F4F4] leading-[0.92] tracking-[-0.045em]"
           >
-            {t("hero.title")}
+            <RevealText duration={1.1} delay={0.05} className="text-[clamp(3rem,11vw,9.5rem)]">
+              {t("hero.title")}
+            </RevealText>
           </motion.h1>
 
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.5 }}
-            className="max-w-3xl mx-auto text-lg text-[#909090] leading-relaxed"
+            transition={{ duration: 0.7, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
+            className="mt-12 sm:mt-16"
           >
-            {t("hero.subtitle")}
-          </motion.p>
+            <p className="text-base sm:text-lg leading-relaxed text-[#9A9A9A] max-w-xl">
+              {t("hero.subtitle")}
+            </p>
+          </motion.div>
         </div>
       </section>
 
-      {/* Contact Info + Form Section */}
-      <section className="relative py-24 overflow-hidden">
-        <div className="absolute inset-0 bg-[#080808]" />
+      {/* ── Info + Form ── */}
+      <section className="relative py-24 sm:py-32 bg-[#050505] border-t border-white/[0.06]">
+        <div className="max-w-[1400px] mx-auto px-6 sm:px-10">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-14">
+            {/* Info column */}
+            <div className="md:col-span-5 md:sticky md:top-32 self-start">
+              <p className="eyebrow mb-5">Direct Lines</p>
+              <h2 className="font-display font-extrabold text-[#EFEFEF] leading-[0.95] tracking-[-0.04em] text-[clamp(2rem,4.5vw,3.5rem)] mb-10">
+                <RevealText>
+                  <span>Reach </span>
+                  <span className="font-editorial text-[#BFBFBF]">us.</span>
+                </RevealText>
+              </h2>
 
-        <div className="relative z-10 max-w-6xl mx-auto px-6">
-          <div className="grid lg:grid-cols-5 gap-8">
-            {/* Info Cards - Left Column */}
-            <div className="lg:col-span-2">
-              <FadeInStagger className="flex flex-col gap-6" staggerDelay={0.1}>
-                {infoCards.map((card, index) => {
-                  const Icon = card.icon;
-                  const cardContent = (
-                    <motion.div
-                      className="group relative p-6 rounded-[6px] bg-[#0E0E0E] border border-[#1E1E1E] transition-all duration-500 hover:border-[#404040]"
-                      whileHover={{ scale: 1.02 }}
-                    >
-                      <div className="relative flex items-start gap-4">
-                        <div className="w-12 h-12 rounded-[4px] bg-[#151515] flex items-center justify-center shrink-0 transition-all duration-300">
-                          <Icon className="w-6 h-6 text-[#909090]" />
-                        </div>
-                        <div>
-                          <p className="text-sm text-[#4A4A4A] mb-1">{card.label}</p>
-                          <p className="text-[#EFEFEF] font-medium">{card.value}</p>
-                        </div>
-                      </div>
-                    </motion.div>
+              <ul className="space-y-1">
+                {infoCards.map((card, i) => {
+                  const content = (
+                    <div className="grid grid-cols-12 gap-4 items-baseline border-t border-white/[0.08] py-6 group hover:border-white/30 transition-colors duration-500">
+                      <span className="col-span-12 sm:col-span-2 font-mono num-tabular text-[#5A5A5A] text-xs tracking-wider">
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
+                      <p className="col-span-12 sm:col-span-3 eyebrow">
+                        {card.label}
+                      </p>
+                      <p className="col-span-12 sm:col-span-7 text-[#EFEFEF] text-base font-medium tracking-tight group-hover:text-white transition-colors">
+                        {card.value}
+                      </p>
+                    </div>
                   );
 
                   return (
-                    <FadeInStaggerItem key={index}>
+                    <motion.li
+                      key={i}
+                      initial={{ opacity: 0, y: 16 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true, margin: "-10%" }}
+                      transition={{
+                        duration: 0.7,
+                        delay: i * 0.05,
+                        ease: [0.22, 1, 0.36, 1],
+                      }}
+                    >
                       {card.href ? (
                         <a href={card.href} className="block">
-                          {cardContent}
+                          {content}
                         </a>
                       ) : (
-                        cardContent
+                        content
                       )}
-                    </FadeInStaggerItem>
+                    </motion.li>
                   );
                 })}
-              </FadeInStagger>
+                <li className="border-t border-white/[0.08]" />
+              </ul>
             </div>
 
-            {/* Contact Form - Right Column */}
-            <div className="lg:col-span-3">
-              <FadeIn delay={0.2}>
-                <div className="relative p-8 rounded-[6px] bg-[#0E0E0E] border border-[#1E1E1E]">
-                  <div className="relative">
-                    <h2 className="text-2xl font-bold text-[#EFEFEF] mb-2">
-                      {t("form.title")}
-                    </h2>
-                    <p className="text-[#909090] mb-8">
-                      {t("form.subtitle")}
+            {/* Form column */}
+            <div className="md:col-span-7 md:col-start-7">
+              <motion.div
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-10%" }}
+                transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+                className="relative p-8 sm:p-10 rounded-[6px] border border-white/[0.08] bg-gradient-to-b from-white/[0.025] to-transparent"
+              >
+                <p className="eyebrow mb-4">{t("form.title")}</p>
+                <h3 className="font-display font-medium text-[#EFEFEF] leading-[1.1] tracking-[-0.02em] text-2xl sm:text-3xl mb-10">
+                  {t("form.subtitle")}
+                </h3>
+
+                {status === "success" ? (
+                  <motion.div
+                    initial={{ opacity: 0, scale: 0.95 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    className="flex flex-col items-center justify-center py-16 text-center"
+                  >
+                    <div className="grid place-items-center w-14 h-14 rounded-full border border-white/15 mb-5">
+                      <CheckCircle className="w-6 h-6 text-white" />
+                    </div>
+                    <h4 className="font-display font-semibold text-[#EFEFEF] text-xl tracking-tight mb-2">
+                      {t("form.success")}
+                    </h4>
+                    <p className="text-[#9A9A9A] max-w-sm">
+                      {t("form.successDescription")}
                     </p>
+                    <button
+                      onClick={() => setStatus("idle")}
+                      className="mt-8 eyebrow !text-[#7A7A7A] hover:!text-white transition-colors"
+                    >
+                      {t("form.send")} →
+                    </button>
+                  </motion.div>
+                ) : (
+                  <form onSubmit={handleSubmit} className="space-y-7">
+                    {/* Honeypot */}
+                    <div
+                      aria-hidden="true"
+                      style={{
+                        position: "absolute",
+                        width: "1px",
+                        height: "1px",
+                        margin: "-1px",
+                        overflow: "hidden",
+                        clip: "rect(0,0,0,0)",
+                        whiteSpace: "nowrap",
+                      }}
+                    >
+                      <label htmlFor="website">Website</label>
+                      <input
+                        id="website"
+                        name="website"
+                        type="text"
+                        value={formData.website}
+                        onChange={(e) =>
+                          setFormData({ ...formData, website: e.target.value })
+                        }
+                        tabIndex={-1}
+                        autoComplete="off"
+                      />
+                    </div>
 
-                    {status === "success" ? (
-                      <motion.div
-                        initial={{ opacity: 0, scale: 0.9 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        className="flex flex-col items-center justify-center py-12 text-center"
-                      >
-                        <div className="w-16 h-16 rounded-full bg-[#0E0E0E] border border-[#404040] flex items-center justify-center mb-4">
-                          <CheckCircle className="w-8 h-8 text-[#EFEFEF]" />
-                        </div>
-                        <h3 className="text-xl font-semibold text-[#EFEFEF] mb-2">
-                          {t("form.success")}
-                        </h3>
-                        <p className="text-[#909090]">
-                          {t("form.successDescription")}
+                    <div className="grid sm:grid-cols-2 gap-7">
+                      <FieldInput
+                        label={t("form.name")}
+                        index="01"
+                        placeholder={t("form.namePlaceholder")}
+                        value={formData.name}
+                        onChange={(v) =>
+                          setFormData({ ...formData, name: v })
+                        }
+                        error={validationErrors.name}
+                      />
+                      <FieldInput
+                        label={t("form.email")}
+                        index="02"
+                        type="email"
+                        placeholder={t("form.emailPlaceholder")}
+                        value={formData.email}
+                        onChange={(v) =>
+                          setFormData({ ...formData, email: v })
+                        }
+                        error={validationErrors.email}
+                      />
+                    </div>
+
+                    <div className="grid sm:grid-cols-2 gap-7">
+                      <FieldInput
+                        label={t("form.phone")}
+                        index="03"
+                        type="tel"
+                        placeholder={t("form.phonePlaceholder")}
+                        value={formData.phone}
+                        onChange={(v) =>
+                          setFormData({ ...formData, phone: v })
+                        }
+                      />
+                      <FieldInput
+                        label={t("form.subject")}
+                        index="04"
+                        placeholder={t("form.subjectPlaceholder")}
+                        value={formData.subject}
+                        onChange={(v) =>
+                          setFormData({ ...formData, subject: v })
+                        }
+                        error={validationErrors.subject}
+                      />
+                    </div>
+
+                    <div>
+                      <div className="flex items-baseline gap-3 mb-2">
+                        <span className="font-mono num-tabular text-[#5A5A5A] text-xs tracking-wider">
+                          05
+                        </span>
+                        <label className="eyebrow">{t("form.message")}</label>
+                      </div>
+                      <textarea
+                        placeholder={t("form.messagePlaceholder")}
+                        value={formData.message}
+                        onChange={(e) =>
+                          setFormData({ ...formData, message: e.target.value })
+                        }
+                        rows={5}
+                        className={`w-full px-0 py-3 bg-transparent border-0 border-b border-white/[0.12] text-[#EFEFEF] placeholder-[#4A4A4A] focus:outline-none focus:border-white/40 transition-colors duration-300 resize-none ${
+                          validationErrors.message ? "border-[#CC4444]" : ""
+                        }`}
+                      />
+                      {validationErrors.message && (
+                        <p className="mt-2 text-xs text-[#CC4444]">
+                          {validationErrors.message}
                         </p>
-                        <button
-                          onClick={() => setStatus("idle")}
-                          className="mt-6 text-[#909090] hover:text-[#EFEFEF] transition-colors text-sm"
-                        >
-                          {t("form.send")}
-                        </button>
-                      </motion.div>
-                    ) : (
-                      <form onSubmit={handleSubmit} className="space-y-5">
-                        {/* Honeypot — hidden from real users, invisible to screen readers */}
-                        <div
-                          aria-hidden="true"
-                          style={{
-                            position: "absolute",
-                            width: "1px",
-                            height: "1px",
-                            margin: "-1px",
-                            overflow: "hidden",
-                            clip: "rect(0,0,0,0)",
-                            whiteSpace: "nowrap",
-                          }}
-                        >
-                          <label htmlFor="website">Website</label>
-                          <input
-                            id="website"
-                            name="website"
-                            type="text"
-                            value={formData.website}
-                            onChange={(e) =>
-                              setFormData({ ...formData, website: e.target.value })
-                            }
-                            tabIndex={-1}
-                            autoComplete="off"
-                          />
-                        </div>
+                      )}
+                    </div>
 
-                        <div className="grid sm:grid-cols-2 gap-5">
-                          <Input
-                            label={t("form.name")}
-                            placeholder={t("form.namePlaceholder")}
-                            value={formData.name}
-                            onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                            error={validationErrors.name}
-                          />
-                          <Input
-                            label={t("form.email")}
-                            type="email"
-                            placeholder={t("form.emailPlaceholder")}
-                            value={formData.email}
-                            onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                            error={validationErrors.email}
-                          />
-                        </div>
-
-                        <div className="grid sm:grid-cols-2 gap-5">
-                          <Input
-                            label={t("form.phone")}
-                            type="tel"
-                            placeholder={t("form.phonePlaceholder")}
-                            value={formData.phone}
-                            onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                          />
-                          <Input
-                            label={t("form.subject")}
-                            placeholder={t("form.subjectPlaceholder")}
-                            value={formData.subject}
-                            onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                            error={validationErrors.subject}
-                          />
-                        </div>
-
-                        <div className="w-full">
-                          <label className="block text-sm font-medium text-[#909090] mb-1.5">
-                            {t("form.message")}
-                          </label>
-                          <textarea
-                            placeholder={t("form.messagePlaceholder")}
-                            value={formData.message}
-                            onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                            rows={5}
-                            className={`
-                              w-full px-4 py-2.5 rounded-[4px]
-                              bg-[#0E0E0E]
-                              border border-[#2A2A2A]
-                              text-[#EFEFEF] placeholder-[#4A4A4A]
-                              focus:outline-none focus:border-[#404040]
-                              transition-all duration-200 resize-none
-                              ${validationErrors.message ? "border-[#2A1515] focus:border-[#CC4444]" : ""}
-                            `}
-                          />
-                          {validationErrors.message && (
-                            <p className="mt-1.5 text-sm text-[#CC4444]">{validationErrors.message}</p>
-                          )}
-                        </div>
-
-                        {error && (
-                          <p className="text-sm text-[#CC4444]">{error}</p>
-                        )}
-
-                        <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
-                          <button
-                            type="submit"
-                            disabled={status === "loading"}
-                            className="w-full flex items-center justify-center gap-2 px-6 py-3 rounded-[4px] bg-[#EFEFEF] text-[#080808] font-semibold transition-all duration-300 hover:bg-[#909090] disabled:opacity-50 disabled:cursor-not-allowed"
-                          >
-                            {status === "loading" ? (
-                              <>
-                                <div className="w-5 h-5 border-2 border-[#2A2A2A] border-t-[#EFEFEF] rounded-full animate-spin" />
-                                {t("form.sending")}
-                              </>
-                            ) : (
-                              <>
-                                <Send className="w-5 h-5" />
-                                {t("form.send")}
-                              </>
-                            )}
-                          </button>
-                        </motion.div>
-                      </form>
+                    {error && (
+                      <p className="text-sm text-[#CC4444]">{error}</p>
                     )}
-                  </div>
-                </div>
-              </FadeIn>
+
+                    <div className="pt-4 flex justify-end">
+                      <MagneticButton as="div" className="inline-flex" strength={0.25}>
+                        <button
+                          type="submit"
+                          disabled={status === "loading"}
+                          className="group inline-flex items-center gap-3 px-7 py-4 rounded-full bg-[#F4F4F4] text-[#080808] text-sm font-semibold tracking-tight hover:bg-white transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                        >
+                          {status === "loading" ? (
+                            <>
+                              <span className="w-3.5 h-3.5 border-2 border-[#080808]/30 border-t-[#080808] rounded-full animate-spin" />
+                              {t("form.sending")}
+                            </>
+                          ) : (
+                            <>
+                              {t("form.send")}
+                              <span className="grid place-items-center w-7 h-7 rounded-full bg-[#080808] text-[#F4F4F4] transition-transform duration-300 group-hover:rotate-45">
+                                <Send className="w-3.5 h-3.5" />
+                              </span>
+                            </>
+                          )}
+                        </button>
+                      </MagneticButton>
+                    </div>
+                  </form>
+                )}
+              </motion.div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="relative py-32 overflow-hidden">
-        <div className="absolute inset-0 bg-[#030303]" />
+      {/* ── CTA ── */}
+      <section className="relative py-32 sm:py-40 overflow-hidden bg-[#030303]">
+        <CursorSpotlight size={780} color="rgba(255,255,255,0.07)" intensity={1} />
+        <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 mx-auto h-[40rem] w-[40rem] rounded-full bg-white/[0.04] blur-[120px] pointer-events-none" />
 
-        <div className="relative z-10 max-w-4xl mx-auto px-6">
-          <FadeIn>
-            <div className="relative rounded-[6px] overflow-hidden border border-[#2A2A2A] bg-[#0E0E0E]">
-              <div className="relative p-12 md:p-16 text-center">
-                <motion.div
-                  className="absolute top-8 right-8 text-[#2A2A2A]"
-                  animate={{ rotate: 360 }}
-                  transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-                >
-                  <Sparkles className="w-8 h-8" />
-                </motion.div>
-                <motion.div
-                  className="absolute bottom-8 left-8 text-[#2A2A2A]"
-                  animate={{ rotate: -360 }}
-                  transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-                >
-                  <Sparkles className="w-6 h-6" />
-                </motion.div>
+        <div className="relative max-w-[1400px] mx-auto px-6 sm:px-10 text-center">
+          <motion.h2
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-10%" }}
+            transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+            className="font-display font-extrabold text-[#F4F4F4] leading-[0.92] tracking-[-0.045em] text-[clamp(3rem,10vw,8rem)]"
+          >
+            {t("cta.title")}
+          </motion.h2>
 
-                <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#EFEFEF] mb-6">
-                  {t("cta.title")}
-                </h2>
+          <motion.p
+            initial={{ opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-15%" }}
+            transition={{ duration: 0.7, delay: 0.3 }}
+            className="mt-10 max-w-xl mx-auto text-[#9A9A9A] text-base sm:text-lg leading-relaxed"
+          >
+            {t("cta.description")}
+          </motion.p>
 
-                <p className="text-lg text-[#909090] mb-10 max-w-2xl mx-auto leading-relaxed">
-                  {t("cta.description")}
-                </p>
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-15%" }}
+            transition={{ duration: 0.7, delay: 0.45 }}
+            className="mt-12 flex flex-col sm:flex-row gap-3 justify-center"
+          >
+            <MagneticButton as="div" className="inline-flex" strength={0.3}>
+              <LocaleLink
+                href="/products"
+                className="group inline-flex items-center gap-3 px-7 py-4 rounded-full bg-[#F4F4F4] text-[#080808] text-sm font-semibold tracking-tight hover:bg-white transition-colors"
+              >
+                {t("cta.primary")}
+                <span className="grid place-items-center w-7 h-7 rounded-full bg-[#080808] text-[#F4F4F4] transition-transform duration-300 group-hover:rotate-45">
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </span>
+              </LocaleLink>
+            </MagneticButton>
 
-                <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                  <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.98 }}>
-                    <Button
-                      href="/products"
-                      variant="primary"
-                      size="lg"
-                      className="group relative bg-[#EFEFEF] text-[#080808] font-semibold transition-all duration-300 hover:bg-[#909090]"
-                    >
-                      {t("cta.primary")}
-                      <ArrowRight className="w-5 h-5 ms-2 transition-transform group-hover:translate-x-1" />
-                    </Button>
-                  </motion.div>
-
-                  <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.98 }}>
-                    <Button
-                      href="/services"
-                      variant="secondary"
-                      size="lg"
-                      className="border border-[#2A2A2A] bg-[#0E0E0E] text-[#909090] transition-all duration-300 hover:bg-[#151515] hover:border-[#404040]"
-                    >
-                      <Eye className="w-5 h-5 me-2" />
-                      {t("cta.secondary")}
-                    </Button>
-                  </motion.div>
-                </div>
-              </div>
-            </div>
-          </FadeIn>
+            <LocaleLink
+              href="/about"
+              className="inline-flex items-center gap-2 px-6 py-4 rounded-full border border-white/15 text-[#D4D4D4] hover:text-white hover:border-white/40 text-sm transition-colors"
+            >
+              {t("cta.secondary")}
+            </LocaleLink>
+          </motion.div>
         </div>
       </section>
+    </div>
+  );
+}
+
+interface FieldInputProps {
+  label: string;
+  index: string;
+  placeholder?: string;
+  value: string;
+  type?: string;
+  onChange: (value: string) => void;
+  error?: string;
+}
+
+function FieldInput({
+  label,
+  index,
+  placeholder,
+  value,
+  type = "text",
+  onChange,
+  error,
+}: FieldInputProps) {
+  return (
+    <div>
+      <div className="flex items-baseline gap-3 mb-2">
+        <span className="font-mono num-tabular text-[#5A5A5A] text-xs tracking-wider">
+          {index}
+        </span>
+        <label className="eyebrow">{label}</label>
+      </div>
+      <input
+        type={type}
+        placeholder={placeholder}
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        className={`w-full px-0 py-3 bg-transparent border-0 border-b text-[#EFEFEF] placeholder-[#4A4A4A] focus:outline-none transition-colors duration-300 ${
+          error
+            ? "border-[#CC4444] focus:border-[#CC4444]"
+            : "border-white/[0.12] focus:border-white/40"
+        }`}
+      />
+      {error && <p className="mt-2 text-xs text-[#CC4444]">{error}</p>}
     </div>
   );
 }

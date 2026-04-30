@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { CartView } from "@/components/portal/CartView";
+import { PortalSectionHero } from "@/components/portal/PortalSectionHero";
 
 export const metadata = {
   title: "Cart",
@@ -10,14 +11,13 @@ export default async function CartPage() {
   const t = await getTranslations("portal.cart");
 
   return (
-    <div className="space-y-6">
-      {/* Page Title */}
-      <div>
-        <h1 className="text-2xl font-bold text-white">{t("title")}</h1>
-        <p className="text-[#909090]">{t("subtitle")}</p>
-      </div>
-
-      {/* Cart View */}
+    <div className="space-y-8 sm:space-y-12 pb-12">
+      <PortalSectionHero
+        eyebrow="01 / Review"
+        title={t("title")}
+        description={t("subtitle")}
+        meta="STEP 01 OF 02"
+      />
       <CartView />
     </div>
   );

@@ -4,6 +4,7 @@ import { prisma } from "@/lib/prisma";
 import { getTranslations } from "next-intl/server";
 import Script from "next/script";
 import { CheckoutForm } from "@/components/portal/CheckoutForm";
+import { PortalSectionHero } from "@/components/portal/PortalSectionHero";
 import { getAppSettings } from "@/lib/app-settings";
 
 export const metadata = {
@@ -56,31 +57,31 @@ export default async function CheckoutPage() {
         src="https://cube.paysky.io:6006/js/LightBox.js?v=1.1"
         strategy="afterInteractive"
       />
-    <div className="space-y-6">
-      {/* Page Title */}
-      <div>
-        <h1 className="text-2xl font-bold text-white">{t("title")}</h1>
-        <p className="text-[#909090]">{t("subtitle")}</p>
-      </div>
+      <div className="space-y-8 sm:space-y-12 pb-12">
+        <PortalSectionHero
+          eyebrow="02 / Confirm"
+          title={t("title")}
+          description={t("subtitle")}
+          meta="STEP 02 OF 02"
+        />
 
-      {/* Checkout Form */}
-      <CheckoutForm
-        userProfile={{
-          name: user?.name || null,
-          phone: user?.phone || null,
-          addressCity: user?.addressCity || null,
-          addressArea: user?.addressArea || null,
-          addressStreet: user?.addressStreet || null,
-          addressBuilding: user?.addressBuilding || null,
-          addressFloor: user?.addressFloor || null,
-          addressApartment: user?.addressApartment || null,
-        }}
-        hasSavedAddress={hasSavedAddress}
-        autoDiscount={autoDiscount}
-        freeDeliveryThreshold={settings.free_delivery_threshold}
-        codFeeAmount={settings.cod_fee}
-      />
-    </div>
+        <CheckoutForm
+          userProfile={{
+            name: user?.name || null,
+            phone: user?.phone || null,
+            addressCity: user?.addressCity || null,
+            addressArea: user?.addressArea || null,
+            addressStreet: user?.addressStreet || null,
+            addressBuilding: user?.addressBuilding || null,
+            addressFloor: user?.addressFloor || null,
+            addressApartment: user?.addressApartment || null,
+          }}
+          hasSavedAddress={hasSavedAddress}
+          autoDiscount={autoDiscount}
+          freeDeliveryThreshold={settings.free_delivery_threshold}
+          codFeeAmount={settings.cod_fee}
+        />
+      </div>
     </>
   );
 }

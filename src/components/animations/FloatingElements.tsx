@@ -95,16 +95,19 @@ export function ParticleField() {
   >([]);
 
   useEffect(() => {
-    setParticles(
-      Array.from({ length: 20 }, (_, i) => ({
-        id: i,
-        x: Math.random() * 100,
-        y: Math.random() * 100,
-        size: Math.random() * 2 + 1,
-        duration: Math.random() * 4 + 5,
-        delay: Math.random() * 3,
-      }))
-    );
+    const raf = requestAnimationFrame(() => {
+      setParticles(
+        Array.from({ length: 20 }, (_, i) => ({
+          id: i,
+          x: Math.random() * 100,
+          y: Math.random() * 100,
+          size: Math.random() * 2 + 1,
+          duration: Math.random() * 4 + 5,
+          delay: Math.random() * 3,
+        }))
+      );
+    });
+    return () => cancelAnimationFrame(raf);
   }, []);
 
   return (

@@ -8,13 +8,21 @@ import {
   Check,
   Package,
   Search,
-  SlidersHorizontal,
   X,
+  ArrowUpRight,
   ChevronDown,
+  SlidersHorizontal,
 } from "lucide-react";
 import { useCart } from "@/components/providers/CartProvider";
 import { LocaleLink } from "@/components/ui/LocaleLink";
-import { FadeIn, FadeInStagger, FadeInStaggerItem } from "@/components/animations/FadeIn";
+import { RevealText } from "@/components/animations/RevealText";
+import { CursorSpotlight } from "@/components/animations/CursorSpotlight";
+import { Marquee } from "@/components/animations/Marquee";
+
+interface ProductColor {
+  label: string;
+  imageUrl?: string;
+}
 
 interface Product {
   id: string;
@@ -24,11 +32,11 @@ interface Product {
   category: string;
   imageUrl: string | null;
   basePrice: number;
-  hasVariants: boolean;
-  availableVariants: string[] | null;
   inStock: boolean;
-  tags: string[] | null;
   isFeatured: boolean;
+  tags: string[] | null;
+  colors?: ProductColor[] | null;
+  sizes?: string[] | null;
 }
 
 type SortOption = "featured" | "price-asc" | "price-desc" | "newest";
@@ -45,7 +53,7 @@ export default function ProductsPage() {
   const [sortBy, setSortBy] = React.useState<SortOption>("featured");
   const [showSort, setShowSort] = React.useState(false);
   const [addedIds, setAddedIds] = React.useState<Set<string>>(new Set());
-  const [selectedVariants, setSelectedVariants] = React.useState<Record<string, string>>({});
+  const [selectedColor, setSelectedColor] = React.useState<Record<string, string>>({});
 
   React.useEffect(() => {
     fetch("/api/catalog")
@@ -58,7 +66,7 @@ export default function ProductsPage() {
   }, []);
 
   const categories = React.useMemo(() => {
-    const cats = new Set(products.map((p) => p.category));
+    const cats = new Set(products.map((p) => p.category).filter(Boolean));
     return ["all", ...Array.from(cats)];
   }, [products]);
 
@@ -86,11 +94,13 @@ export default function ProductsPage() {
       case "price-desc":
         list = [...list].sort((a, b) => b.basePrice - a.basePrice);
         break;
-      case "newest":
-        break;
       case "featured":
+        list = [...list].sort(
+          (a, b) => (b.isFeatured ? 1 : 0) - (a.isFeatured ? 1 : 0)
+        );
+        break;
+      case "newest":
       default:
-        list = [...list].sort((a, b) => (b.isFeatured ? 1 : 0) - (a.isFeatured ? 1 : 0));
         break;
     }
 
@@ -98,331 +108,567 @@ export default function ProductsPage() {
   }, [products, activeCategory, searchQuery, sortBy]);
 
   const formatPrice = (amount: number) =>
-    new Intl.NumberFormat(locale, { style: "currency", currency: "EGP" }).format(amount);
+    new Intl.NumberFormat(locale, {
+      style: "currency",
+      currency: "EGP",
+      maximumFractionDigits: 0,
+    }).format(amount);
 
   const handleAddToCart = (p: Product) => {
-    const variant = selectedVariants[p.id];
+    const colorLabel = selectedColor[p.id];
     addItem({
       catalogModelId: p.id,
       productName: p.name,
-      variantLabel: variant,
+      variantLabel: colorLabel || undefined,
       imageUrl: p.imageUrl ?? undefined,
       quantity: 1,
       unitPrice: p.basePrice,
     });
     setAddedIds((prev) => new Set(prev).add(p.id));
-    setTimeout(
-      () =>
-        setAddedIds((prev) => {
-          const n = new Set(prev);
-          n.delete(p.id);
-          return n;
-        }),
-      2500
-    );
+    setTimeout(() => {
+      setAddedIds((prev) => {
+        const n = new Set(prev);
+        n.delete(p.id);
+        return n;
+      });
+    }, 2200);
   };
 
   const sortLabels: Record<SortOption, string> = {
     featured: t("sort.featured", { defaultValue: "Featured" }),
-    "price-asc": t("sort.priceAsc", { defaultValue: "Price: Low to High" }),
-    "price-desc": t("sort.priceDesc", { defaultValue: "Price: High to Low" }),
+    "price-asc": t("sort.priceAsc", { defaultValue: "Price: Low → High" }),
+    "price-desc": t("sort.priceDesc", { defaultValue: "Price: High → Low" }),
     newest: t("sort.newest", { defaultValue: "Newest" }),
   };
 
   return (
-    <div className="min-h-screen pb-20">
-      {/* Hero */}
-      <div className="relative overflow-hidden bg-[#080808] border-b border-[#1E1E1E]">
+    <div className="relative min-h-screen bg-[#050505] text-[#EFEFEF]">
+      {/* === Editorial Header === */}
+      <section className="relative overflow-hidden border-b border-white/[0.06]">
+        <CursorSpotlight size={520} color="rgba(255,255,255,0.05)" intensity={1} />
         <div
-          className="absolute inset-0 pointer-events-none opacity-[0.025]"
+          className="absolute inset-0 opacity-[0.18] pointer-events-none"
           style={{
-            backgroundImage: `linear-gradient(rgba(255,255,255,0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.08) 1px, transparent 1px)`,
-            backgroundSize: "48px 48px",
+            backgroundImage:
+              "radial-gradient(rgba(255,255,255,0.5) 1px, transparent 1px)",
+            backgroundSize: "32px 32px",
+            maskImage:
+              "radial-gradient(ellipse 80% 60% at 50% 30%, #000 30%, transparent 80%)",
+            WebkitMaskImage:
+              "radial-gradient(ellipse 80% 60% at 50% 30%, #000 30%, transparent 80%)",
           }}
         />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,transparent_40%,#080808_80%)] pointer-events-none" />
 
-        <div className="relative max-w-6xl mx-auto px-6 pt-40 pb-16">
-          <FadeIn>
-            <div className="flex flex-col items-center text-center">
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-[4px] bg-[#0E0E0E] border border-[#2A2A2A] text-[#606060] text-[11px] font-medium uppercase tracking-[0.1em] mb-6">
-                <Package className="w-3 h-3" />
-                {t("eyebrow")}
-              </div>
-
-              <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold text-[#EFEFEF] tracking-[-0.03em] leading-[1.05] mb-5 max-w-3xl">
-                {t("heroTitle")}
-              </h1>
-
-              <p className="text-lg text-[#606060] max-w-xl leading-relaxed">
-                {t("heroSubtitle")}
-              </p>
+        <div className="relative max-w-[1400px] mx-auto px-6 sm:px-10 pt-32 sm:pt-40 pb-16 sm:pb-20">
+          <motion.div
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            className="flex items-center justify-between mb-12"
+          >
+            <div className="flex items-center gap-3">
+              <span className="relative flex h-1.5 w-1.5">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-white/60 opacity-75" />
+                <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-white" />
+              </span>
+              <span className="eyebrow">
+                {t("eyebrow", { defaultValue: "All Products" })}
+              </span>
             </div>
-          </FadeIn>
-        </div>
-      </div>
+            {!loading && (
+              <span className="eyebrow num-tabular">
+                {String(filtered.length).padStart(2, "0")} /{" "}
+                {String(products.length).padStart(2, "0")}
+              </span>
+            )}
+          </motion.div>
 
-      <div className="max-w-6xl mx-auto px-6 pt-10">
-        {/* Search + Sort toolbar */}
-        <FadeIn>
-          <div className="flex flex-col sm:flex-row gap-3 mb-8">
-            <div className="relative flex-1">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#4A4A4A]" />
-              <input
-                type="text"
+          <h1 className="font-display font-extrabold text-[#F4F4F4] leading-[0.92] tracking-[-0.045em] text-[clamp(2.75rem,9vw,7.5rem)]">
+            <RevealText delay={0.05}>
+              {t("heroTitle", { defaultValue: "The" })}
+            </RevealText>{" "}
+            <RevealText delay={0.18}>
+              <span className="font-editorial text-[#BFBFBF]">
+                {t("heroTitleAccent", { defaultValue: "collection" })}
+              </span>
+            </RevealText>
+          </h1>
+
+          <div className="mt-12 grid grid-cols-1 md:grid-cols-12 gap-8 items-end">
+            <p className="md:col-span-5 text-[#9A9A9A] leading-relaxed text-base sm:text-lg max-w-md">
+              {t("heroSubtitle", {
+                defaultValue:
+                  "A curated catalog of ready-made products. Fixed prices. Fast delivery.",
+              })}
+            </p>
+
+            <div className="md:col-span-6 md:col-start-7 flex flex-col sm:flex-row sm:items-center gap-3 sm:justify-end">
+              <SearchInput
                 value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder={t("searchPlaceholder", { defaultValue: "Search products..." })}
-                className="w-full pl-9 pr-9 py-2.5 rounded-[4px] bg-[#0E0E0E] border border-[#1E1E1E] text-[#EFEFEF] placeholder-[#4A4A4A] text-sm focus:outline-none focus:border-[#2A2A2A] transition-colors"
+                onChange={setSearchQuery}
+                placeholder={t("searchPlaceholder", {
+                  defaultValue: "Search products…",
+                })}
               />
-              {searchQuery && (
-                <button
-                  onClick={() => setSearchQuery("")}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[#4A4A4A] hover:text-[#909090]"
-                >
-                  <X className="w-3.5 h-3.5" />
-                </button>
-              )}
-            </div>
 
-            <div className="relative">
-              <button
-                onClick={() => setShowSort((v) => !v)}
-                className="flex items-center gap-2 px-4 py-2.5 rounded-[4px] bg-[#0E0E0E] border border-[#1E1E1E] text-[#909090] hover:text-[#EFEFEF] hover:border-[#2A2A2A] text-sm transition-colors"
-              >
-                <SlidersHorizontal className="w-4 h-4" />
-                {sortLabels[sortBy]}
-                <ChevronDown className={`w-3.5 h-3.5 transition-transform ${showSort ? "rotate-180" : ""}`} />
-              </button>
-              <AnimatePresence>
-                {showSort && (
-                  <motion.div
-                    initial={{ opacity: 0, y: -8, scale: 0.97 }}
-                    animate={{ opacity: 1, y: 0, scale: 1 }}
-                    exit={{ opacity: 0, y: -8, scale: 0.97 }}
-                    transition={{ duration: 0.15 }}
-                    className="absolute right-0 top-full mt-1 w-44 py-1 rounded-[4px] bg-[#101010] border border-[#2A2A2A] z-20 shadow-xl"
-                  >
-                    {(Object.keys(sortLabels) as SortOption[]).map((key) => (
-                      <button
-                        key={key}
-                        onClick={() => {
-                          setSortBy(key);
-                          setShowSort(false);
-                        }}
-                        className={`w-full text-left px-4 py-2 text-sm transition-colors ${
-                          sortBy === key
-                            ? "text-[#EFEFEF] bg-[#1E1E1E]"
-                            : "text-[#606060] hover:text-[#EFEFEF] hover:bg-[#151515]"
-                        }`}
-                      >
-                        {sortLabels[key]}
-                      </button>
-                    ))}
-                  </motion.div>
-                )}
-              </AnimatePresence>
+              <SortDropdown
+                sortBy={sortBy}
+                setSortBy={setSortBy}
+                showSort={showSort}
+                setShowSort={setShowSort}
+                labels={sortLabels}
+              />
             </div>
           </div>
-        </FadeIn>
+        </div>
 
-        {/* Category pills */}
-        {categories.length > 2 && (
-          <FadeIn delay={0.05}>
-            <div className="flex flex-wrap gap-2 mb-8">
-              {categories.map((cat) => (
+        {/* Marquee category strip — pulls from real categories */}
+        {!loading && categories.length > 2 && (
+          <div className="border-t border-white/[0.06] bg-[#050505]">
+            <Marquee speed={70} className="py-3" pauseOnHover>
+              <div className="flex items-center gap-8 pe-8 text-[#7A7A7A]">
+                {[...categories.filter((c) => c !== "all"), ...categories.filter((c) => c !== "all")].map(
+                  (c, i) => (
+                    <span key={i} className="flex items-center gap-8 eyebrow">
+                      <span>
+                        {t(`categories.${c}`, { defaultValue: c })}
+                      </span>
+                      <span aria-hidden className="text-[#2A2A2A]">
+                        ◆
+                      </span>
+                    </span>
+                  )
+                )}
+              </div>
+            </Marquee>
+          </div>
+        )}
+      </section>
+
+      {/* === Sticky filter rail === */}
+      {!loading && categories.length > 2 && (
+        <div className="sticky top-0 z-30 border-b border-white/[0.06] bg-[#050505]/85 backdrop-blur-md">
+          <div className="max-w-[1400px] mx-auto px-6 sm:px-10 py-4 flex items-center gap-3 overflow-x-auto no-scrollbar">
+            <span className="eyebrow shrink-0 me-2">
+              {t("filterBy", { defaultValue: "Filter" })}
+            </span>
+            {categories.map((cat) => {
+              const active = activeCategory === cat;
+              return (
                 <button
                   key={cat}
                   onClick={() => setActiveCategory(cat)}
-                  className={[
-                    "px-4 py-1.5 rounded-full text-sm font-medium transition-all",
-                    activeCategory === cat
-                      ? "bg-[#EFEFEF] text-[#080808]"
-                      : "bg-[#0E0E0E] border border-[#1E1E1E] text-[#909090] hover:text-[#EFEFEF] hover:border-[#2A2A2A]",
-                  ].join(" ")}
+                  className={`shrink-0 px-4 py-2 rounded-full text-xs font-medium tracking-wide transition-all duration-200 ${
+                    active
+                      ? "bg-white text-[#080808]"
+                      : "bg-transparent text-[#9A9A9A] border border-white/15 hover:text-white hover:border-white/40"
+                  }`}
                 >
                   {t(`categories.${cat}`, { defaultValue: cat })}
                 </button>
-              ))}
-            </div>
-          </FadeIn>
-        )}
-
-        {/* Results count */}
-        {!loading && (
-          <FadeIn delay={0.08}>
-            <p className="text-xs text-[#4A4A4A] mb-6">
-              {filtered.length} {t("results", { defaultValue: "products" })}
-            </p>
-          </FadeIn>
-        )}
-
-        {/* Grid */}
-        {loading ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
-            {[1, 2, 3, 4, 5, 6, 7, 8].map((i) => (
-              <div
-                key={i}
-                className="rounded-[8px] bg-[#0E0E0E] border border-[#1E1E1E] overflow-hidden animate-pulse"
-              >
-                <div className="aspect-square bg-[#0A0A0A]" />
-                <div className="p-4 space-y-2">
-                  <div className="h-4 bg-[#1E1E1E] rounded w-3/4" />
-                  <div className="h-3 bg-[#1E1E1E] rounded w-1/2" />
-                  <div className="h-8 bg-[#1A1A1A] rounded mt-3" />
-                </div>
-              </div>
-            ))}
-          </div>
-        ) : filtered.length === 0 ? (
-          <div className="text-center py-24">
-            <Package className="w-14 h-14 mx-auto mb-4 text-[#1E1E1E]" />
-            <p className="text-lg text-[#909090]">
-              {searchQuery ? t("noSearchResults", { defaultValue: "No products match your search." }) : t("noModels")}
-            </p>
-            <p className="text-sm text-[#4A4A4A] mt-1">{t("noModelsDesc")}</p>
-            {searchQuery && (
-              <button
-                onClick={() => setSearchQuery("")}
-                className="mt-6 px-5 py-2.5 rounded-[4px] bg-[#1E1E1E] border border-[#2A2A2A] text-[#909090] hover:text-[#EFEFEF] text-sm transition-colors"
-              >
-                {t("clearSearch", { defaultValue: "Clear search" })}
-              </button>
-            )}
-          </div>
-        ) : (
-          <FadeInStagger
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"
-            staggerDelay={0.05}
-          >
-            {filtered.map((p) => {
-              const added = addedIds.has(p.id);
-              const productHref = `/products/${p.slug || p.id}`;
-              const variants = p.availableVariants || [];
-              const selectedVariant = selectedVariants[p.id];
-
-              return (
-                <FadeInStaggerItem key={p.id}>
-                  <div className="group flex flex-col rounded-[8px] bg-[#0E0E0E] border border-[#1E1E1E] overflow-hidden hover:border-[#2A2A2A] transition-all h-full">
-                    {/* Image */}
-                    <LocaleLink href={productHref} className="block relative">
-                      <div className="aspect-square bg-[#0A0A0A] overflow-hidden">
-                        {p.imageUrl ? (
-                          <img
-                            src={p.imageUrl}
-                            alt={p.name}
-                            className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500"
-                          />
-                        ) : (
-                          <div className="w-full h-full flex items-center justify-center">
-                            <Package className="w-16 h-16 text-[#1A1A1A]" />
-                          </div>
-                        )}
-                      </div>
-
-                      {/* Badges */}
-                      <div className="absolute top-2.5 start-2.5 flex flex-col gap-1.5">
-                        {p.isFeatured && (
-                          <span className="px-2 py-0.5 rounded-[3px] bg-[#EFEFEF] text-[#080808] text-[10px] font-semibold uppercase tracking-wide">
-                            {t("featured", { defaultValue: "Featured" })}
-                          </span>
-                        )}
-                        {!p.inStock && (
-                          <span className="px-2 py-0.5 rounded-[3px] bg-[#1A0A0A] border border-[#3A1A1A] text-[#CC4444] text-[10px] font-medium">
-                            {t("outOfStock", { defaultValue: "Out of Stock" })}
-                          </span>
-                        )}
-                      </div>
-                    </LocaleLink>
-
-                    {/* Content */}
-                    <div className="flex flex-col flex-1 p-4 gap-3">
-                      <div className="flex-1">
-                        <LocaleLink href={productHref}>
-                          <h3 className="text-sm font-semibold text-[#EFEFEF] leading-snug hover:text-white transition-colors line-clamp-2">
-                            {p.name}
-                          </h3>
-                        </LocaleLink>
-                        {p.description && (
-                          <p className="text-xs text-[#4A4A4A] mt-1 line-clamp-2 leading-relaxed">
-                            {p.description}
-                          </p>
-                        )}
-                      </div>
-
-                      {/* Variant picker */}
-                      {p.hasVariants && variants.length > 0 && (
-                        <div className="flex flex-wrap gap-1">
-                          {variants.slice(0, 8).map((v) => (
-                            <button
-                              key={v}
-                              onClick={() =>
-                                setSelectedVariants((prev) => ({
-                                  ...prev,
-                                  [p.id]: prev[p.id] === v ? "" : v,
-                                }))
-                              }
-                              className={[
-                                "px-2 py-0.5 rounded-[3px] text-[10px] border transition-all",
-                                selectedVariant === v
-                                  ? "bg-[#EFEFEF] text-[#080808] border-[#EFEFEF]"
-                                  : "bg-[#0A0A0A] text-[#606060] border-[#2A2A2A] hover:border-[#404040] hover:text-[#909090]",
-                              ].join(" ")}
-                            >
-                              {v}
-                            </button>
-                          ))}
-                          {variants.length > 8 && (
-                            <span className="px-2 py-0.5 text-[10px] text-[#4A4A4A]">
-                              +{variants.length - 8}
-                            </span>
-                          )}
-                        </div>
-                      )}
-
-                      {/* Price + Add to Cart */}
-                      <div className="flex items-center justify-between gap-3">
-                        <p className="text-base font-bold text-[#EFEFEF] tabular-nums shrink-0">
-                          {formatPrice(p.basePrice)}
-                        </p>
-
-                        <motion.button
-                          whileHover={{ scale: p.inStock ? 1.02 : 1 }}
-                          whileTap={{ scale: p.inStock ? 0.97 : 1 }}
-                          onClick={() => handleAddToCart(p)}
-                          disabled={added || !p.inStock}
-                          className={[
-                            "flex-1 py-2 rounded-[4px] text-xs font-semibold transition-all flex items-center justify-center gap-1.5",
-                            !p.inStock
-                              ? "bg-[#151515] border border-[#2A2A2A] text-[#3A3A3A] cursor-not-allowed"
-                              : added
-                              ? "bg-[#0A1A0A] border border-[#1A3A1A] text-[#66BB66]"
-                              : "bg-[#EFEFEF] text-[#080808] hover:bg-white",
-                          ].join(" ")}
-                        >
-                          {!p.inStock ? (
-                            t("outOfStock", { defaultValue: "Out of Stock" })
-                          ) : added ? (
-                            <>
-                              <Check className="w-3.5 h-3.5" />
-                              {t("added")}
-                            </>
-                          ) : (
-                            <>
-                              <ShoppingCart className="w-3.5 h-3.5" />
-                              {t("addToCart")}
-                            </>
-                          )}
-                        </motion.button>
-                      </div>
-                    </div>
-                  </div>
-                </FadeInStaggerItem>
               );
             })}
-          </FadeInStagger>
+          </div>
+        </div>
+      )}
+
+      {/* === Grid === */}
+      <section className="max-w-[1400px] mx-auto px-6 sm:px-10 pt-12 pb-32">
+        {loading ? (
+          <SkeletonGrid />
+        ) : filtered.length === 0 ? (
+          <EmptyState
+            hasSearch={!!searchQuery}
+            onClear={() => {
+              setSearchQuery("");
+              setActiveCategory("all");
+            }}
+            t={t}
+          />
+        ) : (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 md:gap-4">
+            {filtered.map((p, i) => (
+              <ProductCard
+                key={p.id}
+                product={p}
+                index={i}
+                added={addedIds.has(p.id)}
+                selectedColor={selectedColor[p.id]}
+                onSelectColor={(label) =>
+                  setSelectedColor((prev) => ({
+                    ...prev,
+                    [p.id]: prev[p.id] === label ? "" : label,
+                  }))
+                }
+                onAddToCart={() => handleAddToCart(p)}
+                t={t}
+                formatPrice={formatPrice}
+              />
+            ))}
+          </div>
         )}
-      </div>
+      </section>
     </div>
   );
+}
+
+/* ─── Search input ───────────────────────────────────────────── */
+function SearchInput({
+  value,
+  onChange,
+  placeholder,
+}: {
+  value: string;
+  onChange: (v: string) => void;
+  placeholder: string;
+}) {
+  return (
+    <div className="relative w-full sm:w-72">
+      <Search className="pointer-events-none absolute start-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[#5A5A5A]" />
+      <input
+        type="text"
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        placeholder={placeholder}
+        className="w-full ps-11 pe-10 py-3.5 rounded-full bg-white/[0.04] border border-white/10 text-[#EFEFEF] placeholder-[#5A5A5A] text-sm focus:outline-none focus:border-white/30 focus:bg-white/[0.06] transition-all"
+      />
+      {value && (
+        <button
+          onClick={() => onChange("")}
+          className="absolute end-3 top-1/2 -translate-y-1/2 grid place-items-center w-6 h-6 rounded-full text-[#5A5A5A] hover:text-white hover:bg-white/10 transition-colors"
+          aria-label="Clear search"
+        >
+          <X className="w-3.5 h-3.5" />
+        </button>
+      )}
+    </div>
+  );
+}
+
+/* ─── Sort dropdown ───────────────────────────────────────────── */
+function SortDropdown({
+  sortBy,
+  setSortBy,
+  showSort,
+  setShowSort,
+  labels,
+}: {
+  sortBy: SortOption;
+  setSortBy: (s: SortOption) => void;
+  showSort: boolean;
+  setShowSort: (v: boolean) => void;
+  labels: Record<SortOption, string>;
+}) {
+  return (
+    <div className="relative">
+      <button
+        onClick={() => setShowSort(!showSort)}
+        className="inline-flex items-center gap-2.5 px-5 py-3.5 rounded-full bg-white/[0.04] border border-white/10 text-[#D4D4D4] hover:text-white hover:border-white/30 hover:bg-white/[0.06] text-sm transition-all whitespace-nowrap"
+      >
+        <SlidersHorizontal className="w-3.5 h-3.5" />
+        {labels[sortBy]}
+        <ChevronDown
+          className={`w-3.5 h-3.5 transition-transform duration-200 ${
+            showSort ? "rotate-180" : ""
+          }`}
+        />
+      </button>
+      <AnimatePresence>
+        {showSort && (
+          <motion.div
+            initial={{ opacity: 0, y: -6, scale: 0.97 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -6, scale: 0.97 }}
+            transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+            className="absolute end-0 top-full mt-2 w-56 p-1.5 rounded-xl bg-[#0E0E0E] border border-white/15 z-40 shadow-2xl"
+          >
+            {(Object.keys(labels) as SortOption[]).map((key) => (
+              <button
+                key={key}
+                onClick={() => {
+                  setSortBy(key);
+                  setShowSort(false);
+                }}
+                className={`w-full flex items-center justify-between text-start px-4 py-2.5 rounded-lg text-sm transition-colors ${
+                  sortBy === key
+                    ? "text-white bg-white/[0.08]"
+                    : "text-[#9A9A9A] hover:text-white hover:bg-white/[0.04]"
+                }`}
+              >
+                {labels[key]}
+                {sortBy === key && <Check className="w-3.5 h-3.5" />}
+              </button>
+            ))}
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}
+
+/* ─── Product card ───────────────────────────────────────────── */
+function ProductCard({
+  product,
+  index,
+  added,
+  selectedColor,
+  onSelectColor,
+  onAddToCart,
+  t,
+  formatPrice,
+}: {
+  product: Product;
+  index: number;
+  added: boolean;
+  selectedColor?: string;
+  onSelectColor: (label: string) => void;
+  onAddToCart: () => void;
+  t: (key: string, opts?: { defaultValue?: string }) => string;
+  formatPrice: (n: number) => string;
+}) {
+  const productHref = `/products/${product.slug || product.id}`;
+  const colors = product.colors ?? [];
+  const sizes = product.sizes ?? [];
+
+  return (
+    <motion.article
+      initial={{ opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-5%" }}
+      transition={{
+        duration: 0.7,
+        delay: Math.min(index * 0.04, 0.4),
+        ease: [0.22, 1, 0.36, 1],
+      }}
+      className="group relative flex flex-col rounded-[6px] bg-[#0A0A0A] border border-white/[0.06] hover:border-white/20 transition-colors duration-500 overflow-hidden"
+    >
+      {/* Image */}
+      <LocaleLink href={productHref} className="relative block aspect-square overflow-hidden">
+        {product.imageUrl ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={product.imageUrl}
+            alt={product.name}
+            loading="lazy"
+            className="absolute inset-0 w-full h-full object-cover transition-transform duration-[1100ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.06]"
+          />
+        ) : (
+          <div className="absolute inset-0 grid place-items-center bg-[#0A0A0A]">
+            <Package className="w-14 h-14 text-white/10" />
+          </div>
+        )}
+
+        {/* gradient veil */}
+        <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-60 group-hover:opacity-90 transition-opacity duration-500" />
+
+        {/* Top badges */}
+        <div className="absolute top-3 start-3 flex flex-col gap-1.5">
+          {product.isFeatured && (
+            <span className="px-2 py-0.5 rounded-full bg-white/95 text-[#080808] text-[10px] font-semibold uppercase tracking-wide">
+              ★ {t("featured", { defaultValue: "Featured" })}
+            </span>
+          )}
+          {!product.inStock && (
+            <span className="px-2 py-0.5 rounded-full bg-black/70 text-white/70 text-[10px] font-medium border border-white/10">
+              {t("outOfStock", { defaultValue: "Out of Stock" })}
+            </span>
+          )}
+        </div>
+
+        {/* Floating link arrow */}
+        <span className="absolute top-3 end-3 grid place-items-center w-8 h-8 rounded-full bg-white/10 backdrop-blur-md text-white/95 border border-white/15 opacity-0 -translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-500">
+          <ArrowUpRight className="w-3.5 h-3.5" />
+        </span>
+      </LocaleLink>
+
+      {/* Content */}
+      <div className="flex flex-col flex-1 p-5 gap-3.5">
+        <div className="flex items-baseline justify-between gap-3">
+          <p className="eyebrow">{product.category}</p>
+          <p className="num-tabular text-[#EFEFEF] text-base font-semibold tracking-tight shrink-0">
+            {formatPrice(product.basePrice)}
+          </p>
+        </div>
+
+        <LocaleLink href={productHref}>
+          <h3 className="font-display font-bold text-[#EFEFEF] leading-tight tracking-[-0.01em] text-base sm:text-lg line-clamp-2 group-hover:text-white transition-colors">
+            {product.name}
+          </h3>
+        </LocaleLink>
+
+        {product.description && (
+          <p className="text-[13px] text-[#7A7A7A] line-clamp-2 leading-relaxed">
+            {product.description}
+          </p>
+        )}
+
+        {/* Colors */}
+        {colors.length > 0 && (
+          <div className="flex items-center gap-1.5 mt-1">
+            {colors.slice(0, 6).map((c) => {
+              const active = selectedColor === c.label;
+              return (
+                <button
+                  key={c.label}
+                  type="button"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onSelectColor(c.label);
+                  }}
+                  title={c.label}
+                  className={`relative w-5 h-5 rounded-full border transition-all ${
+                    active
+                      ? "border-white scale-110"
+                      : "border-white/20 hover:border-white/50"
+                  }`}
+                  style={{
+                    backgroundColor: c.imageUrl ? "transparent" : guessColor(c.label),
+                    backgroundImage: c.imageUrl ? `url(${c.imageUrl})` : undefined,
+                    backgroundSize: "cover",
+                    backgroundPosition: "center",
+                  }}
+                >
+                  {active && (
+                    <span className="absolute inset-0 ring-2 ring-white/40 rounded-full" />
+                  )}
+                </button>
+              );
+            })}
+            {colors.length > 6 && (
+              <span className="text-[10px] text-[#5A5A5A] num-tabular ms-1">
+                +{colors.length - 6}
+              </span>
+            )}
+          </div>
+        )}
+
+        {/* Sizes */}
+        {sizes.length > 0 && (
+          <div className="flex flex-wrap gap-1 mt-0.5">
+            {sizes.slice(0, 5).map((s) => (
+              <span
+                key={s}
+                className="px-1.5 py-0.5 rounded-[3px] text-[10px] uppercase tracking-wider text-[#7A7A7A] border border-white/10 bg-white/[0.03]"
+              >
+                {s}
+              </span>
+            ))}
+          </div>
+        )}
+
+        {/* Add-to-cart */}
+        <div className="mt-auto pt-2">
+          <button
+            onClick={onAddToCart}
+            disabled={added || !product.inStock}
+            className={`w-full inline-flex items-center justify-center gap-2 py-3 rounded-full text-xs font-semibold tracking-wide transition-all duration-300 ${
+              !product.inStock
+                ? "bg-white/[0.03] text-white/30 cursor-not-allowed border border-white/10"
+                : added
+                  ? "bg-white text-[#080808]"
+                  : "bg-white/[0.06] text-white border border-white/15 hover:bg-white hover:text-[#080808] hover:border-white"
+            }`}
+          >
+            {!product.inStock ? (
+              t("outOfStock", { defaultValue: "Out of Stock" })
+            ) : added ? (
+              <>
+                <Check className="w-3.5 h-3.5" />
+                {t("added", { defaultValue: "Added" })}
+              </>
+            ) : (
+              <>
+                <ShoppingCart className="w-3.5 h-3.5" />
+                {t("addToCart", { defaultValue: "Add to Cart" })}
+              </>
+            )}
+          </button>
+        </div>
+      </div>
+    </motion.article>
+  );
+}
+
+/* ─── Skeleton grid ───────────────────────────────────────────── */
+function SkeletonGrid() {
+  return (
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 md:gap-4">
+      {Array.from({ length: 8 }).map((_, i) => (
+        <div
+          key={i}
+          className="rounded-[6px] bg-[#0A0A0A] border border-white/[0.06] overflow-hidden"
+        >
+          <div className="aspect-square skeleton-shimmer" />
+          <div className="p-5 space-y-3">
+            <div className="h-3 w-1/3 rounded skeleton-shimmer" />
+            <div className="h-4 w-3/4 rounded skeleton-shimmer" />
+            <div className="h-3 w-1/2 rounded skeleton-shimmer" />
+            <div className="h-9 rounded-full skeleton-shimmer mt-2" />
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/* ─── Empty state ───────────────────────────────────────────── */
+function EmptyState({
+  hasSearch,
+  onClear,
+  t,
+}: {
+  hasSearch: boolean;
+  onClear: () => void;
+  t: (key: string, opts?: { defaultValue?: string }) => string;
+}) {
+  return (
+    <div className="flex flex-col items-center justify-center text-center py-32">
+      <div className="relative w-24 h-24 mb-8">
+        <div className="absolute inset-0 rounded-full border border-white/10" />
+        <div className="absolute inset-3 rounded-full border border-white/[0.06]" />
+        <Package className="absolute inset-0 m-auto w-9 h-9 text-white/30" />
+      </div>
+      <h3 className="font-display font-semibold text-2xl text-white tracking-tight">
+        {hasSearch
+          ? t("noSearchResults", {
+              defaultValue: "No products match your search",
+            })
+          : t("noModels", { defaultValue: "No products yet" })}
+      </h3>
+      <p className="mt-2 text-[#8A8A8A] max-w-md leading-relaxed">
+        {t("noModelsDesc", {
+          defaultValue: "We're adding new products regularly. Check back soon.",
+        })}
+      </p>
+      {hasSearch && (
+        <button
+          onClick={onClear}
+          className="mt-8 inline-flex items-center gap-2 px-6 py-3 rounded-full border border-white/15 text-[#D4D4D4] hover:text-white hover:border-white/40 text-sm transition-colors"
+        >
+          {t("clearSearch", { defaultValue: "Clear filters" })}
+        </button>
+      )}
+    </div>
+  );
+}
+
+/* ─── Color helpers ───────────────────────────────────────── */
+function guessColor(label: string): string {
+  const map: Record<string, string> = {
+    black: "#0a0a0a",
+    white: "#f4f4f4",
+    grey: "#8a8a8a",
+    gray: "#8a8a8a",
+    silver: "#c0c0c0",
+    red: "#c4332b",
+    blue: "#2c5fbf",
+    green: "#3a8a3a",
+    yellow: "#d8b021",
+    orange: "#d6712b",
+    purple: "#7a3aa6",
+    pink: "#d96aa3",
+    gold: "#c9a957",
+  };
+  const key = label.toLowerCase().trim();
+  return map[key] ?? "#3a3a3a";
 }

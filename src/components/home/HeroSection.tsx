@@ -1,131 +1,189 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { Button } from "@/components/ui/button";
-import {
-  GlowOrb,
-  GridPattern,
-  ParticleField,
-  FloatingCube,
-  FloatingSphere,
-} from "@/components/animations/FloatingElements";
-import { ArrowRight, Sparkles, ShieldCheck, Truck, Tag } from "lucide-react";
+import { motion, useScroll, useTransform } from "framer-motion";
+import { useRef } from "react";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { LocaleLink } from "@/components/ui/LocaleLink";
+import { MagneticButton } from "@/components/animations/MagneticButton";
+import { RevealText } from "@/components/animations/RevealText";
+import { CursorSpotlight } from "@/components/animations/CursorSpotlight";
 import { trackCTAClick } from "@/lib/analytics";
 
 interface HeroSectionProps {
-  title: string;
-  subtitle: string;
+  badge: string;
+  titleLeading: string;
+  titleAccent: string;
+  titleTrailing: string;
   description: string;
   ctaPrimary: string;
   ctaSecondary: string;
-  badge: string;
+  metaLine: string;
+  scrollHint: string;
 }
 
 export function HeroSection({
-  title,
-  subtitle,
+  badge,
+  titleLeading,
+  titleAccent,
+  titleTrailing,
   description,
   ctaPrimary,
   ctaSecondary,
-  badge,
+  metaLine,
+  scrollHint,
 }: HeroSectionProps) {
-  const trustPills = [
-    { icon: Truck, label: "Fast Nationwide Delivery" },
-    { icon: ShieldCheck, label: "Secure Payments" },
-    { icon: Tag, label: "Great Prices" },
-  ];
+  const sectionRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start start", "end start"],
+  });
+
+  const titleY = useTransform(scrollYProgress, [0, 1], [0, -120]);
+  const titleOpacity = useTransform(scrollYProgress, [0, 0.6], [1, 0]);
+  const bgY = useTransform(scrollYProgress, [0, 1], [0, 200]);
 
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
-      <GridPattern />
-      <ParticleField />
-      <GlowOrb className="top-1/4 start-1/4" delay={0} />
-      <GlowOrb className="bottom-1/4 end-1/4" delay={2} />
+    <section
+      ref={sectionRef}
+      className="relative min-h-[100svh] overflow-hidden bg-[#050505]"
+    >
+      <CursorSpotlight size={640} color="rgba(255,255,255,0.05)" intensity={1} />
 
-      <FloatingCube className="top-1/4 start-[15%] hidden md:block" delay={0} />
-      <FloatingCube className="bottom-1/3 end-[10%] hidden md:block" delay={1} />
-      <FloatingSphere className="top-1/3 end-[20%] hidden md:block" delay={0.5} size={32} />
-      <FloatingSphere className="bottom-1/4 start-[20%] hidden md:block" delay={1.5} size={20} />
+      {/* Layered background */}
+      <motion.div
+        style={{ y: bgY }}
+        className="absolute inset-0 pointer-events-none"
+      >
+        {/* Dot grid */}
+        <div
+          className="absolute inset-0 opacity-[0.18]"
+          style={{
+            backgroundImage:
+              "radial-gradient(rgba(255,255,255,0.5) 1px, transparent 1px)",
+            backgroundSize: "32px 32px",
+            maskImage:
+              "radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 80%)",
+            WebkitMaskImage:
+              "radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 80%)",
+          }}
+        />
+        {/* Soft top vignette */}
+        <div className="absolute inset-x-0 top-0 h-[60vh] bg-gradient-to-b from-white/[0.03] to-transparent" />
+        {/* Bottom fade into next section */}
+        <div className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-b from-transparent to-[#050505]" />
+      </motion.div>
 
-      {/* Radial vignette */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_0%,#080808_70%)]" />
+      {/* Hairline frame */}
+      <div className="pointer-events-none absolute inset-x-6 sm:inset-x-10 top-24 bottom-10 border border-white/[0.04] rounded-sm" />
 
-      <div className="relative z-10 max-w-5xl mx-auto px-6 text-center pt-32 pb-24">
-
-        {/* Title */}
-        <motion.h1
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease: [0.2, 0, 0, 1] }}
-          className="text-5xl sm:text-6xl md:text-7xl font-bold leading-[1.03] tracking-[-0.04em] mb-6 text-[#EFEFEF]"
-        >
-          {title}
-        </motion.h1>
-
-        {/* Subtitle */}
-        <motion.p
-          initial={{ opacity: 0, y: 8 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.05, ease: [0.2, 0, 0, 1] }}
-          className="text-xl sm:text-2xl text-[#909090] mb-6"
-        >
-          {subtitle}
-        </motion.p>
-
-        {/* Description */}
-        <motion.p
-          initial={{ opacity: 0, y: 8 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.1, ease: [0.2, 0, 0, 1] }}
-          className="max-w-2xl mx-auto text-lg text-[#606060] mb-10 leading-relaxed"
-        >
-          {description}
-        </motion.p>
-
-        {/* CTAs */}
+      {/* Content */}
+      <div className="relative z-10 max-w-[1400px] mx-auto px-6 sm:px-10 pt-32 sm:pt-40 pb-20 min-h-[100svh] flex flex-col">
+        {/* Badge row */}
         <motion.div
-          initial={{ opacity: 0, y: 8 }}
+          initial={{ opacity: 0, y: -8 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.15, ease: [0.2, 0, 0, 1] }}
-          className="flex flex-col sm:flex-row gap-4 justify-center"
+          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+          className="flex items-center justify-between mb-10 sm:mb-16"
         >
-          <Button
-            href="/products"
-            variant="primary"
-            size="lg"
-            className="group"
-            onClick={() => trackCTAClick("shop_now", "hero")}
-          >
-            {ctaPrimary}
-            <ArrowRight className="w-4 h-4 ms-2 transition-transform duration-150 group-hover:translate-x-1" />
-          </Button>
-
-          <Button
-            href="/about"
-            variant="secondary"
-            size="lg"
-            onClick={() => trackCTAClick("learn_more", "hero")}
-          >
-            {ctaSecondary}
-          </Button>
+          <div className="flex items-center gap-3">
+            <span className="relative flex h-1.5 w-1.5">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-white/60 opacity-75" />
+              <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-white" />
+            </span>
+            <span className="eyebrow">{badge}</span>
+          </div>
+          <span className="hidden sm:inline eyebrow num-tabular">
+            {metaLine}
+          </span>
         </motion.div>
 
-        {/* Trust pills */}
-        <motion.div
-          initial={{ opacity: 0, y: 6 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.3, ease: [0.2, 0, 0, 1] }}
-          className="mt-10 flex flex-wrap gap-3 justify-center"
+        {/* Editorial title */}
+        <motion.h1
+          style={{ y: titleY, opacity: titleOpacity }}
+          className="flex-1 flex flex-col justify-center font-display font-extrabold text-[#F4F4F4] leading-[0.92] tracking-[-0.045em]"
         >
-          {trustPills.map(({ icon: Icon, label }) => (
-            <div
-              key={label}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-[4px] bg-[#0E0E0E]/80 border border-[#1E1E1E] text-[#606060] text-xs"
+          <RevealText
+            duration={1.1}
+            delay={0.05}
+            className="text-[clamp(3rem,11vw,9.5rem)]"
+          >
+            {titleLeading}
+          </RevealText>
+          <RevealText
+            duration={1.1}
+            delay={0.18}
+            className="text-[clamp(3rem,11vw,9.5rem)] font-editorial text-[#D8D8D8]"
+          >
+            {titleAccent}
+          </RevealText>
+          <RevealText
+            duration={1.1}
+            delay={0.3}
+            className="text-[clamp(3rem,11vw,9.5rem)]"
+          >
+            {titleTrailing}
+          </RevealText>
+        </motion.h1>
+
+        {/* Bottom row: description + CTAs */}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
+          className="mt-12 sm:mt-20 grid grid-cols-1 md:grid-cols-12 gap-8 items-end"
+        >
+          <div className="md:col-span-5 md:col-start-1">
+            <p className="text-base sm:text-lg leading-relaxed text-[#9A9A9A] max-w-md">
+              {description}
+            </p>
+          </div>
+
+          <div className="md:col-span-6 md:col-start-7 flex flex-col sm:flex-row sm:items-center gap-3 sm:justify-end">
+            <MagneticButton
+              as="div"
+              className="inline-flex"
+              strength={0.25}
             >
-              <Icon className="w-3.5 h-3.5" />
-              {label}
-            </div>
-          ))}
+              <LocaleLink
+                href="/products"
+                onClick={() => trackCTAClick("shop_now", "hero")}
+                className="group inline-flex items-center gap-3 px-6 py-3.5 rounded-full bg-[#F4F4F4] text-[#080808] text-sm font-semibold tracking-tight hover:bg-white transition-colors"
+              >
+                {ctaPrimary}
+                <span className="grid place-items-center w-6 h-6 rounded-full bg-[#080808] text-[#F4F4F4] transition-transform duration-300 group-hover:rotate-45">
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </span>
+              </LocaleLink>
+            </MagneticButton>
+
+            <LocaleLink
+              href="/about"
+              onClick={() => trackCTAClick("learn_more", "hero")}
+              className="inline-flex items-center gap-2 px-5 py-3.5 text-sm text-[#A0A0A0] hover:text-white transition-colors group"
+            >
+              <span className="relative">
+                {ctaSecondary}
+                <span className="absolute -bottom-0.5 left-0 right-0 h-px bg-current scale-x-0 origin-start group-hover:scale-x-100 transition-transform duration-300" />
+              </span>
+            </LocaleLink>
+          </div>
+        </motion.div>
+
+        {/* Scroll hint */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 1.2, duration: 0.8 }}
+          className="absolute bottom-8 start-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-[#4A4A4A]"
+        >
+          <span className="eyebrow">{scrollHint}</span>
+          <motion.span
+            animate={{ y: [0, 6, 0] }}
+            transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
+            className="text-[#606060]"
+          >
+            <ArrowDown className="w-3.5 h-3.5" />
+          </motion.span>
         </motion.div>
       </div>
     </section>

@@ -1,75 +1,140 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { Button } from "@/components/ui/button";
-import { FadeIn } from "@/components/animations/FadeIn";
-import { ArrowRight, ShoppingBag } from "lucide-react";
+import { motion, useScroll, useTransform } from "framer-motion";
+import { useRef } from "react";
+import { ArrowUpRight } from "lucide-react";
+import { LocaleLink } from "@/components/ui/LocaleLink";
+import { MagneticButton } from "@/components/animations/MagneticButton";
+import { CursorSpotlight } from "@/components/animations/CursorSpotlight";
 import { trackCTAClick } from "@/lib/analytics";
 
 interface CTASectionProps {
-  title: string;
+  eyebrow: string;
+  titleLine1: string;
+  titleLine2: string;
+  titleAccent: string;
   description: string;
   buttonText: string;
+  shopButtonText: string;
   trustNote: string;
-  shopButtonText?: string;
 }
 
 export function CTASection({
-  title,
+  eyebrow,
+  titleLine1,
+  titleLine2,
+  titleAccent,
   description,
   buttonText,
-  trustNote,
   shopButtonText,
+  trustNote,
 }: CTASectionProps) {
+  const ref = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start end", "end start"],
+  });
+  const scale = useTransform(scrollYProgress, [0, 0.5, 1], [0.92, 1, 1.02]);
+  const lift = useTransform(scrollYProgress, [0, 1], [40, -40]);
+
   return (
-    <section className="relative py-32 overflow-hidden">
-      <div className="absolute inset-0 bg-[#030303]" />
+    <section
+      ref={ref}
+      className="relative py-32 sm:py-40 overflow-hidden bg-[#030303]"
+    >
+      <CursorSpotlight size={780} color="rgba(255,255,255,0.07)" intensity={1} />
 
-      <div className="relative z-10 max-w-4xl mx-auto px-6">
-        <FadeIn>
-          <motion.div
-            className="relative p-12 md:p-16 text-center rounded-[6px] bg-[#0E0E0E] border border-[#1E1E1E] transition-all duration-200"
-            whileHover={{ borderColor: "#2A2A2A" }}
+      {/* Halo */}
+      <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 mx-auto h-[40rem] w-[40rem] rounded-full bg-white/[0.04] blur-[120px] pointer-events-none" />
+
+      <div className="relative max-w-[1400px] mx-auto px-6 sm:px-10 text-center">
+        <motion.p
+          initial={{ opacity: 0, y: 8 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="eyebrow"
+        >
+          {eyebrow}
+        </motion.p>
+
+        <motion.h2
+          style={{ scale, y: lift }}
+          className="mt-8 font-display font-extrabold text-[#F4F4F4] leading-[0.92] tracking-[-0.045em] text-[clamp(3rem,12vw,10rem)]"
+        >
+          <span className="block overflow-hidden">
+            <motion.span
+              initial={{ y: "110%" }}
+              animate={{ y: "0%" }}
+              transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
+              className="block"
+            >
+              {titleLine1}
+            </motion.span>
+          </span>
+          <span className="block overflow-hidden">
+            <motion.span
+              initial={{ y: "110%" }}
+              animate={{ y: "0%" }}
+              transition={{ duration: 1, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+              className="block"
+            >
+              {titleLine2}{" "}
+              <span className="font-editorial text-[#BFBFBF]">
+                {titleAccent}
+              </span>
+            </motion.span>
+          </span>
+        </motion.h2>
+
+        <motion.p
+          initial={{ opacity: 0, y: 12 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-15%" }}
+          transition={{ duration: 0.7, delay: 0.3 }}
+          className="mt-10 max-w-xl mx-auto text-[#9A9A9A] text-base sm:text-lg leading-relaxed"
+        >
+          {description}
+        </motion.p>
+
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-15%" }}
+          transition={{ duration: 0.7, delay: 0.45 }}
+          className="mt-12 flex flex-col sm:flex-row gap-3 justify-center"
+        >
+          <MagneticButton as="div" className="inline-flex" strength={0.3}>
+            <LocaleLink
+              href="/products"
+              onClick={() => trackCTAClick("browse_products", "bottom_cta")}
+              className="group inline-flex items-center gap-3 px-7 py-4 rounded-full bg-[#F4F4F4] text-[#080808] text-sm font-semibold tracking-tight hover:bg-white transition-colors"
+            >
+              {buttonText}
+              <span className="grid place-items-center w-7 h-7 rounded-full bg-[#080808] text-[#F4F4F4] transition-transform duration-300 group-hover:rotate-45">
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </span>
+            </LocaleLink>
+          </MagneticButton>
+
+          <LocaleLink
+            href="/contact"
+            onClick={() => trackCTAClick("get_in_touch", "bottom_cta")}
+            className="inline-flex items-center gap-2 px-6 py-4 rounded-full border border-white/15 text-[#D4D4D4] hover:text-white hover:border-white/40 text-sm transition-colors"
           >
-            {/* Corner accents */}
-            <div className="absolute top-0 start-0 w-8 h-8 border-t border-s border-[#2A2A2A] rounded-ss-[6px]" />
-            <div className="absolute top-0 end-0 w-8 h-8 border-t border-e border-[#2A2A2A] rounded-se-[6px]" />
-            <div className="absolute bottom-0 start-0 w-8 h-8 border-b border-s border-[#2A2A2A] rounded-es-[6px]" />
-            <div className="absolute bottom-0 end-0 w-8 h-8 border-b border-e border-[#2A2A2A] rounded-ee-[6px]" />
+            {shopButtonText}
+          </LocaleLink>
+        </motion.div>
 
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#EFEFEF] mb-6 tracking-[-0.03em]">
-              {title}
-            </h2>
-
-            <p className="text-lg text-[#909090] mb-10 max-w-2xl mx-auto leading-relaxed">
-              {description}
-            </p>
-
-            <div className="flex flex-col sm:flex-row gap-3 justify-center">
-              <Button
-                href="/products"
-                variant="primary"
-                size="lg"
-                onClick={() => trackCTAClick("browse_products", "bottom_cta")}
-              >
-                <ShoppingBag className="w-5 h-5 me-2" />
-                {buttonText}
-              </Button>
-
-              <Button
-                href="/contact"
-                variant="secondary"
-                size="lg"
-                onClick={() => trackCTAClick("get_in_touch", "bottom_cta")}
-              >
-                {shopButtonText ?? "Get in Touch"}
-                <ArrowRight className="w-4 h-4 ms-2 transition-transform duration-150 group-hover:translate-x-1" />
-              </Button>
-            </div>
-
-            <p className="mt-5 text-sm text-[#4A4A4A]">{trustNote}</p>
-          </motion.div>
-        </FadeIn>
+        <motion.p
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6, delay: 0.6 }}
+          className="mt-6 eyebrow !text-[#5A5A5A]"
+        >
+          {trustNote}
+        </motion.p>
       </div>
     </section>
   );

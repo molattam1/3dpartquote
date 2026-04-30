@@ -43,89 +43,139 @@
   },
   "home": {
     "hero": {
-      "title": "Quality Products. Delivered.",
-      "subtitle": "Browse. Order. Receive.",
-      "description": "Ready-made products — professional quality, fixed prices, fast delivery anywhere in Egypt. Pick a product and order in minutes.",
+      "badge": "Cairo · Egypt's 3D Print Atelier",
+      "titleLeading": "Quality made",
+      "titleAccent": "tangible,",
+      "titleTrailing": "delivered.",
+      "description": "Engineered, hand-finished, ready-to-ship 3D-printed products — fixed prices, fast nationwide delivery. Browse the catalog and order in minutes.",
       "cta": {
-        "primary": "Shop Products",
-        "secondary": "Learn More"
+        "primary": "Shop the catalog",
+        "secondary": "Our story"
       },
-      "badge": "Egypt's Online Store"
+      "metaLine": "EST. 2024 / EGY",
+      "scrollHint": "Scroll"
     },
-    "features": {
-      "title": "Built to Deliver",
-      "subtitle": "Why customers across Egypt choose us.",
+    "marquee": [
+      "Functional",
+      "Decorative",
+      "Gadgets",
+      "Mechanical",
+      "Accessories",
+      "Made in Egypt"
+    ],
+    "featured": {
+      "eyebrow": "Featured / Bestsellers",
+      "title": "The collection we",
+      "titleAccent": "love most.",
+      "description": "Hand-picked products — built on professional equipment and finished by hand. The pieces our customers come back for.",
+      "viewAll": "View entire catalog",
+      "addToCart": "Add to cart",
+      "added": "Added",
+      "outOfStock": "Out of stock"
+    },
+    "stats": {
+      "eyebrow": "By the numbers",
       "items": [
         {
-          "title": "Instant Pricing",
-          "description": "See the real price before you commit. No emails. No quotes that take days. No hidden fees."
+          "label": "Products in catalog"
         },
         {
-          "title": "Precise Results",
-          "description": "Every product is crafted on professional equipment, checked for quality and consistency."
+          "label": "Avg dispatch time"
         },
         {
-          "title": "Fast Turnaround",
-          "description": "Most orders are prepared and shipped within 24–48 hours of confirmation."
+          "label": "Cities delivered"
+        },
+        {
+          "label": "Customer satisfaction"
+        }
+      ]
+    },
+    "process": {
+      "eyebrow": "How it works",
+      "title": "Four steps,",
+      "titleAccent": "no friction.",
+      "description": "From browsing to your hands. The fastest way to order industrial-grade 3D printed products in Egypt.",
+      "steps": [
+        {
+          "title": "Browse the catalog",
+          "description": "Explore curated, ready-made products with fixed prices and clear specs. No back-and-forth quotes, no waiting."
+        },
+        {
+          "title": "Pick your options",
+          "description": "Choose color and size, then add to cart. Every option is in stock and built to a consistent standard."
+        },
+        {
+          "title": "Checkout in minutes",
+          "description": "Pay with card, e-wallet (InstaPay, Vodafone Cash) or cash on delivery. Whatever works for you, works for us."
+        },
+        {
+          "title": "Receive nationwide",
+          "description": "Most orders ship within 24–48 hours and arrive across all 27 governorates of Egypt within days."
         }
       ]
     },
     "testimonials": {
-      "title": "Loved by Professionals",
-      "subtitle": "See why engineers and designers across Egypt keep coming back.",
+      "eyebrow": "Word of mouth",
+      "title": "Trusted by makers",
+      "titleAccent": "across Egypt.",
       "items": [
         {
           "name": "Ahmed Hassan",
-          "role": "Mechanical Engineer",
-          "content": "Fast and reliable service. The parts came out perfectly — exactly what we needed for assembly testing.",
+          "role": "Mechanical Engineer · Cairo",
+          "content": "The finish is what surprised me — these aren't hobby-grade prints. The parts dropped straight into our assembly with the right tolerances on the first try.",
           "rating": 5
         },
         {
           "name": "Sara Mohamed",
           "role": "Industrial Designer",
-          "content": "Finding a service in Egypt that truly cares about finish quality is rare. The products look incredible.",
+          "content": "Reliable quality, every order. They've become my default for any 3D-printed product I need fast.",
           "rating": 5
         },
         {
           "name": "Youssef Ibrahim",
           "role": "Tech Startup Founder",
-          "content": "Fast, reliable, and professional. We went from design to a physical product in under 48 hours.",
+          "content": "Order placed Monday morning. In hand by Tuesday afternoon. That's the bar now.",
           "rating": 5
         }
       ]
     },
     "faq": {
-      "title": "Good Questions",
-      "subtitle": "Everything you want to know, answered simply.",
+      "eyebrow": "Frequently asked",
+      "title": "Questions,",
+      "titleAccent": "answered.",
+      "description": "Everything you want to know, answered simply. If something's missing, we're a message away.",
       "items": [
         {
           "question": "What products do you sell?",
-          "answer": "We sell a curated catalog of ready-made products with fixed prices. Browse, pick your options, and order — no custom requests needed."
+          "answer": "A curated catalog of ready-made 3D-printed products — functional, decorative, mechanical, and gadget categories. Fixed prices, no custom requests."
         },
         {
-          "question": "How long does it take?",
-          "answer": "Most orders ship within 24–48 hours. We move fast without cutting corners."
+          "question": "How long until I get my order?",
+          "answer": "Most orders are prepared and shipped within 24–48 hours of confirmation, and arrive across Egypt within a few business days."
         },
         {
           "question": "How do I pay?",
-          "answer": "We accept online card payments (Visa, Mastercard, Apple Pay), all major Egyptian e-wallets (InstaPay, Vodafone Cash, and more), and Cash on Delivery — whatever is easiest for you."
+          "answer": "Card payments (Visa, Mastercard, Apple Pay), all major Egyptian e-wallets (InstaPay, Vodafone Cash, and more), and cash on delivery — whichever is easiest."
         },
         {
           "question": "Is there a minimum order?",
-          "answer": "None at all. Order one item or a hundred — the process and pricing are the same."
+          "answer": "None. Order one item or a hundred — the process and pricing are the same per unit."
         },
         {
-          "question": "How do I pay?",
-          "answer": "We accept online card payments (Visa, Mastercard, Apple Pay), all major Egyptian e-wallets (InstaPay, Vodafone Cash, and more), and Cash on Delivery — whatever is easiest for you."
+          "question": "Do you offer custom 3D printing?",
+          "answer": "Today the focus is the catalog of ready-made products. For larger custom or volume requests, get in touch and we'll see if we can help."
         }
       ]
     },
     "cta": {
-      "title": "Ready to Order?",
-      "description": "Browse our catalog of ready-made products. Fixed prices, fast delivery anywhere in Egypt.",
-      "button": "Browse Products",
-      "trustNote": "No minimums · Fixed prices · Fast delivery",
-      "shopButton": "Get in Touch"
+      "eyebrow": "Final stop",
+      "titleLine1": "Order now,",
+      "titleLine2": "delivered",
+      "titleAccent": "fast.",
+      "description": "Browse the catalog, pick a product, and have it in your hands in days. Fixed prices, no minimums, free over EGP 1,500.",
+      "button": "Browse the catalog",
+      "shopButton": "Get in touch",
+      "trustNote": "No minimums · Fixed prices · Fast delivery"
     }
   },
   "about": {
@@ -833,8 +883,8 @@
       "accessories": "Accessories"
     },
     "eyebrow": "Product Catalog",
-    "heroTitle": "Crafted. Priced. Delivered.",
-    "heroSubtitle": "Every product is ready to order with a fixed price — choose your options, add to cart, and checkout in minutes.",
+    "heroTitle": "The",
+    "heroSubtitle": "A curated catalog of ready-made 3D-printed products. Fixed prices. Fast nationwide delivery.",
     "sort": {
       "featured": "Featured",
       "priceAsc": "Price: Low to High",
@@ -851,7 +901,9 @@
     "noSearchResults": "No products match your search.",
     "clearSearch": "Clear search",
     "featured": "Featured",
-    "outOfStock": "Out of Stock"
+    "outOfStock": "Out of Stock",
+    "heroTitleAccent": "collection.",
+    "filterBy": "Filter"
   },
   "seo": {
     "home": {

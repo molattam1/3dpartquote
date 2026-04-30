@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import dynamic from "next/dynamic";
 import { HeroSection } from "@/components/home/HeroSection";
+import { MarqueeStrip } from "@/components/home/MarqueeStrip";
 import { FaqJsonLd } from "@/components/seo/JsonLd";
 import { buildMetadata } from "@/lib/seo";
 
@@ -10,9 +11,11 @@ const FeaturedProductsSection = dynamic(() =>
     (m) => m.FeaturedProductsSection
   )
 );
-
-const FeaturesSection = dynamic(() =>
-  import("@/components/home/FeaturesSection").then((m) => m.FeaturesSection)
+const StatsSection = dynamic(() =>
+  import("@/components/home/StatsSection").then((m) => m.StatsSection)
+);
+const ProcessSection = dynamic(() =>
+  import("@/components/home/ProcessSection").then((m) => m.ProcessSection)
 );
 const TestimonialsSection = dynamic(() =>
   import("@/components/home/TestimonialsSection").then(
@@ -50,36 +53,80 @@ export default async function Home({ params }: PageProps) {
   const t = await getTranslations("home");
 
   const heroData = {
-    title: t("hero.title"),
-    subtitle: t("hero.subtitle"),
+    badge: t("hero.badge"),
+    titleLeading: t("hero.titleLeading"),
+    titleAccent: t("hero.titleAccent"),
+    titleTrailing: t("hero.titleTrailing"),
     description: t("hero.description"),
     ctaPrimary: t("hero.cta.primary"),
     ctaSecondary: t("hero.cta.secondary"),
-    badge: t("hero.badge"),
+    metaLine: t("hero.metaLine"),
+    scrollHint: t("hero.scrollHint"),
   };
 
-  const featuresData = {
-    title: t("features.title"),
-    subtitle: t("features.subtitle"),
-    features: [
+  const marqueeItems = [
+    t("marquee.0"),
+    t("marquee.1"),
+    t("marquee.2"),
+    t("marquee.3"),
+    t("marquee.4"),
+    t("marquee.5"),
+  ];
+
+  const featuredData = {
+    eyebrow: t("featured.eyebrow"),
+    title: t("featured.title"),
+    titleAccent: t("featured.titleAccent"),
+    description: t("featured.description"),
+    viewAllLabel: t("featured.viewAll"),
+    addToCartLabel: t("featured.addToCart"),
+    addedLabel: t("featured.added"),
+    outOfStockLabel: t("featured.outOfStock"),
+  };
+
+  const statsData = {
+    eyebrow: t("stats.eyebrow"),
+    stats: [
+      { value: 100, suffix: "+", label: t("stats.items.0.label") },
+      { value: 48, suffix: "h", label: t("stats.items.1.label") },
+      { value: 27, suffix: "/", label: t("stats.items.2.label") },
+      { value: 99, suffix: "%", label: t("stats.items.3.label") },
+    ],
+  };
+
+  const processData = {
+    eyebrow: t("process.eyebrow"),
+    title: t("process.title"),
+    titleAccent: t("process.titleAccent"),
+    description: t("process.description"),
+    steps: [
       {
-        title: t("features.items.0.title"),
-        description: t("features.items.0.description"),
+        number: "01",
+        title: t("process.steps.0.title"),
+        description: t("process.steps.0.description"),
       },
       {
-        title: t("features.items.1.title"),
-        description: t("features.items.1.description"),
+        number: "02",
+        title: t("process.steps.1.title"),
+        description: t("process.steps.1.description"),
       },
       {
-        title: t("features.items.2.title"),
-        description: t("features.items.2.description"),
-      }
+        number: "03",
+        title: t("process.steps.2.title"),
+        description: t("process.steps.2.description"),
+      },
+      {
+        number: "04",
+        title: t("process.steps.3.title"),
+        description: t("process.steps.3.description"),
+      },
     ],
   };
 
   const testimonialsData = {
+    eyebrow: t("testimonials.eyebrow"),
     title: t("testimonials.title"),
-    subtitle: t("testimonials.subtitle"),
+    titleAccent: t("testimonials.titleAccent"),
     testimonials: [
       {
         name: t("testimonials.items.0.name"),
@@ -103,49 +150,41 @@ export default async function Home({ params }: PageProps) {
   };
 
   const faqData = {
+    eyebrow: t("faq.eyebrow"),
     title: t("faq.title"),
-    subtitle: t("faq.subtitle"),
+    titleAccent: t("faq.titleAccent"),
+    description: t("faq.description"),
     faqs: [
-      {
-        question: t("faq.items.0.question"),
-        answer: t("faq.items.0.answer"),
-      },
-      {
-        question: t("faq.items.1.question"),
-        answer: t("faq.items.1.answer"),
-      },
-      {
-        question: t("faq.items.2.question"),
-        answer: t("faq.items.2.answer"),
-      },
-      {
-        question: t("faq.items.3.question"),
-        answer: t("faq.items.3.answer"),
-      },
-      {
-        question: t("faq.items.4.question"),
-        answer: t("faq.items.4.answer"),
-      },
+      { question: t("faq.items.0.question"), answer: t("faq.items.0.answer") },
+      { question: t("faq.items.1.question"), answer: t("faq.items.1.answer") },
+      { question: t("faq.items.2.question"), answer: t("faq.items.2.answer") },
+      { question: t("faq.items.3.question"), answer: t("faq.items.3.answer") },
+      { question: t("faq.items.4.question"), answer: t("faq.items.4.answer") },
     ],
   };
 
   const ctaData = {
-    title: t("cta.title"),
+    eyebrow: t("cta.eyebrow"),
+    titleLine1: t("cta.titleLine1"),
+    titleLine2: t("cta.titleLine2"),
+    titleAccent: t("cta.titleAccent"),
     description: t("cta.description"),
     buttonText: t("cta.button"),
-    trustNote: t("cta.trustNote"),
     shopButtonText: t("cta.shopButton"),
+    trustNote: t("cta.trustNote"),
   };
 
   return (
-    <div className="relative overflow-hidden bg-gradient-to-br from-[#0B0F14] via-[#0E1422] to-black">
+    <div className="relative bg-[#050505] text-[#EFEFEF]">
       <FaqJsonLd faqs={faqData.faqs} />
       <HeroSection {...heroData} />
-      <FeaturedProductsSection />
-      <FeaturesSection {...featuresData} />
+      <MarqueeStrip items={marqueeItems} />
+      <FeaturedProductsSection {...featuredData} />
+      <StatsSection {...statsData} />
+      <ProcessSection {...processData} />
       <TestimonialsSection {...testimonialsData} />
       <FAQSection {...faqData} />
-      <CTASection {...ctaData} shopButtonText={ctaData.shopButtonText} />
+      <CTASection {...ctaData} />
     </div>
   );
 }

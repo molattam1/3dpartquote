@@ -89,8 +89,7 @@ export const Header: React.FC = () => {
   }, [isMenuOpen]);
 
   const navLinks = [
-    { href: "/collections", label: navT("collections") },
-    { href: "/how-it-works", label: navT("howItWorks") },
+    { href: "/products", label: navT("products") },
     { href: "/faq", label: navT("faq") },
     { href: "/about", label: navT("about") },
     { href: "/contact", label: navT("contact") },
@@ -134,7 +133,7 @@ export const Header: React.FC = () => {
           <div className="flex items-center gap-2">
             {/* Shop Now CTA — always visible */}
             <LocaleLink
-              href="/collections"
+              href="/products"
               className="px-2.5 py-1 lg:px-3 lg:py-1.5 text-xs font-medium rounded-[4px] bg-[#EFEFEF] text-[#080808] border border-[#EFEFEF] hover:bg-white transition-all duration-150 tracking-[0.02em] whitespace-nowrap"
             >
               {headerT("shopNow")}
@@ -161,7 +160,7 @@ export const Header: React.FC = () => {
             {/* Avatar (desktop only) or Sign In (desktop only) */}
             {isAuthenticated ? (
               <LocaleLink
-                href="/portal/dashboard"
+                href="/portal/profile"
                 className="hidden lg:flex items-center justify-center w-9 h-9 rounded-[4px] bg-[#151515] border border-[#2A2A2A] overflow-hidden transition-all duration-150 hover:border-[#404040]"
               >
                 {session?.user?.image ? (

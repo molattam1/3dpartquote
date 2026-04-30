@@ -8,7 +8,6 @@ import {
   ShoppingCart,
   Users,
   Tag,
-  GraduationCap,
   LogOut,
   ChevronRight,
   ChevronLeft,
@@ -34,7 +33,6 @@ const navItems = [
   { href: "/admin/analytics", label: "Analytics", icon: BarChart2 },
   { href: "/admin/campaigns", label: "Campaigns", icon: Megaphone },
   { href: "/admin/promo-codes", label: "Promo Codes", icon: Tag },
-  { href: "/admin/student-verifications", label: "Student IDs", icon: GraduationCap },
   { href: "/admin/team", label: "Team", icon: ShieldCheck },
   { href: "/admin/settings", label: "Settings", icon: Settings },
 ];

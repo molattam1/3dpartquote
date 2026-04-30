@@ -83,12 +83,7 @@ export const Footer: React.FC = () => {
   const footerT = useTranslations("common.footer");
 
   const footerLinks = [
-    { href: "/quote", label: navT("quote") },
-    { href: "/collections", label: navT("collections") },
-    { href: "/services", label: navT("services") },
-    { href: "/materials", label: navT("materials") },
-    { href: "/how-it-works", label: navT("howItWorks") },
-    { href: "/blog", label: navT("blog") },
+    { href: "/products", label: navT("products") },
     { href: "/faq", label: navT("faq") },
     { href: "/about", label: navT("about") },
     { href: "/contact", label: navT("contact") },
@@ -296,19 +291,19 @@ export const Footer: React.FC = () => {
 
               <div className="pt-4 flex flex-col gap-2">
                 <LocaleLink
-                  href="/quote"
+                  href="/products"
                   className="group inline-flex items-center gap-2 px-5 py-3 rounded-[4px] bg-[#EFEFEF] text-[#080808] text-sm font-medium tracking-[0.02em] hover:bg-[#E8E8E8] transition-all duration-150"
                 >
-                  <Sparkles className="w-4 h-4" />
-                  <span>{footerT("instantQuote")}</span>
+                  <ShoppingBag className="w-4 h-4" />
+                  <span>{footerT("shopProducts")}</span>
                   <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </LocaleLink>
                 <LocaleLink
-                  href="/collections"
+                  href="/contact"
                   className="group inline-flex items-center gap-2 px-5 py-3 rounded-[4px] bg-[#0E0E0E] border border-[#2A2A2A] text-[#909090] text-sm font-medium tracking-[0.02em] hover:text-[#EFEFEF] hover:border-[#404040] transition-all duration-150"
                 >
-                  <ShoppingBag className="w-4 h-4" />
-                  <span>{footerT("shopCollections")}</span>
+                  <Sparkles className="w-4 h-4" />
+                  <span>{footerT("getInTouch")}</span>
                   <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </LocaleLink>
               </div>

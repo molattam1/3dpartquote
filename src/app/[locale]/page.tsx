@@ -10,11 +10,7 @@ const FeaturedProductsSection = dynamic(() =>
     (m) => m.FeaturedProductsSection
   )
 );
-const HowItWorksSection = dynamic(() =>
-  import("@/components/home/HowItWorksSection").then(
-    (m) => m.HowItWorksSection
-  )
-);
+
 const FeaturesSection = dynamic(() =>
   import("@/components/home/FeaturesSection").then((m) => m.FeaturesSection)
 );
@@ -62,29 +58,6 @@ export default async function Home({ params }: PageProps) {
     badge: t("hero.badge"),
   };
 
-  const howItWorksData = {
-    title: t("howItWorks.title"),
-    subtitle: t("howItWorks.subtitle"),
-    steps: [
-      {
-        title: t("howItWorks.steps.0.title"),
-        description: t("howItWorks.steps.0.description"),
-      },
-      {
-        title: t("howItWorks.steps.1.title"),
-        description: t("howItWorks.steps.1.description"),
-      },
-      {
-        title: t("howItWorks.steps.2.title"),
-        description: t("howItWorks.steps.2.description"),
-      },
-      {
-        title: t("howItWorks.steps.3.title"),
-        description: t("howItWorks.steps.3.description"),
-      },
-    ],
-  };
-
   const featuresData = {
     title: t("features.title"),
     subtitle: t("features.subtitle"),
@@ -100,11 +73,7 @@ export default async function Home({ params }: PageProps) {
       {
         title: t("features.items.2.title"),
         description: t("features.items.2.description"),
-      },
-      {
-        title: t("features.items.3.title"),
-        description: t("features.items.3.description"),
-      },
+      }
     ],
   };
 
@@ -173,7 +142,6 @@ export default async function Home({ params }: PageProps) {
       <FaqJsonLd faqs={faqData.faqs} />
       <HeroSection {...heroData} />
       <FeaturedProductsSection />
-      <HowItWorksSection {...howItWorksData} />
       <FeaturesSection {...featuresData} />
       <TestimonialsSection {...testimonialsData} />
       <FAQSection {...faqData} />

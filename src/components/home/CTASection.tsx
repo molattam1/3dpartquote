@@ -47,23 +47,23 @@ export function CTASection({
 
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
               <Button
-                href="/quote"
+                href="/products"
                 variant="primary"
                 size="lg"
-                onClick={() => trackCTAClick("get_quote", "bottom_cta")}
+                onClick={() => trackCTAClick("browse_products", "bottom_cta")}
               >
+                <ShoppingBag className="w-5 h-5 me-2" />
                 {buttonText}
-                <ArrowRight className="w-5 h-5 ms-2 transition-transform duration-150 group-hover:translate-x-1" />
               </Button>
 
               <Button
-                href="/collections"
+                href="/contact"
                 variant="secondary"
                 size="lg"
-                onClick={() => trackCTAClick("browse_collections", "bottom_cta")}
+                onClick={() => trackCTAClick("get_in_touch", "bottom_cta")}
               >
-                <ShoppingBag className="w-4 h-4 me-2" />
-                {shopButtonText ?? "Shop Collections"}
+                {shopButtonText ?? "Get in Touch"}
+                <ArrowRight className="w-4 h-4 ms-2 transition-transform duration-150 group-hover:translate-x-1" />
               </Button>
             </div>
 

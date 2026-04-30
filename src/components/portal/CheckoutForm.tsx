@@ -832,9 +832,7 @@ export function CheckoutForm({ userProfile, hasSavedAddress, autoDiscount, freeD
                 <div className="flex items-center gap-2 mb-4 px-3 py-2.5 rounded-[4px] bg-[#0A1A0A] border border-[#1A3A1A] text-sm text-[#66BB66]">
                   <Tag className="w-4 h-4 shrink-0" />
                   <span>
-                    {autoDiscount.type === "STUDENT"
-                      ? t("autoDiscountStudent", { percent: autoDiscount.percent })
-                      : t("autoDiscountFirst", { percent: autoDiscount.percent })}
+                    {t("autoDiscountFirst", { percent: autoDiscount.percent })}
                   </span>
                 </div>
               )}
@@ -847,7 +845,7 @@ export function CheckoutForm({ userProfile, hasSavedAddress, autoDiscount, freeD
                     className="flex justify-between text-sm"
                   >
                     <span className="text-[#909090]">
-                      {item.fileName} x {item.quantity}
+                      {item.productName}{item.variantLabel ? ` · ${item.variantLabel}` : ""} x {item.quantity}
                     </span>
                     <span className="text-[#EFEFEF]">
                       {formatPrice(item.unitPrice * item.quantity)}
@@ -932,9 +930,7 @@ export function CheckoutForm({ userProfile, hasSavedAddress, autoDiscount, freeD
                     <span>
                       {promoIsEffective
                         ? t("promoDiscount", { code: appliedPromo!.code })
-                        : autoDiscount?.type === "STUDENT"
-                          ? t("studentDiscount")
-                          : t("firstTimeDiscount")}
+                        : t("firstTimeDiscount")}
                     </span>
                     <span>-{formatPrice(discountAmount)}</span>
                   </div>

@@ -151,10 +151,7 @@ export async function sendCardInvoice(
     paymentRef: string;
     items: Array<{
       name: string;
-      material: string;
-      color: string;
-      infill: number;
-      layerHeight: number;
+      variantLabel?: string;
       quantity: number;
       unitPrice: number;
       totalPrice: number;
@@ -181,12 +178,9 @@ export async function sendAdminOrderNotification(data: {
   paymentMethod: string;
   items: Array<{
     name: string;
-    material: string;
-    color: string;
+    variantLabel?: string;
     quantity: number;
     price: number;
-    infill?: number;
-    layerHeight?: number;
   }>;
   totalAmount: number;
   currency: string;

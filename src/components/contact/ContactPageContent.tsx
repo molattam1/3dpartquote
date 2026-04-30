@@ -383,7 +383,7 @@ export function ContactPageContent() {
                 <div className="flex flex-col sm:flex-row gap-4 justify-center">
                   <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.98 }}>
                     <Button
-                      href="/quote"
+                      href="/products"
                       variant="primary"
                       size="lg"
                       className="group relative bg-[#EFEFEF] text-[#080808] font-semibold transition-all duration-300 hover:bg-[#909090]"

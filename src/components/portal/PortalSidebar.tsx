@@ -4,7 +4,6 @@ import { usePathname } from "next/navigation";
 import { LocaleLink } from "@/components/ui/LocaleLink";
 import { signOut } from "next-auth/react";
 import {
-  LayoutDashboard,
   ShoppingBag,
   ShoppingCart,
   User,
@@ -21,10 +20,9 @@ import { useState, useEffect } from "react";
 type BadgeType = "cart" | "orders" | undefined;
 
 const navItems: { href: string; labelKey: string; icon: React.ElementType; badgeType?: BadgeType }[] = [
-  { href: "/portal/dashboard", labelKey: "dashboard", icon: LayoutDashboard },
-  { href: "/portal/cart", labelKey: "cart", icon: ShoppingCart, badgeType: "cart" },
-  { href: "/portal/orders", labelKey: "orders", icon: ShoppingBag, badgeType: "orders" },
   { href: "/portal/profile", labelKey: "profile", icon: User },
+  { href: "/portal/orders", labelKey: "orders", icon: ShoppingBag, badgeType: "orders" },
+  { href: "/portal/cart", labelKey: "cart", icon: ShoppingCart, badgeType: "cart" }
 ];
 
 interface PortalSidebarProps {

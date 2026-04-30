@@ -33,8 +33,8 @@ interface Product {
 
 type SortOption = "featured" | "price-asc" | "price-desc" | "newest";
 
-export default function CollectionsPage() {
-  const t = useTranslations("collections");
+export default function ProductsPage() {
+  const t = useTranslations("products");
   const locale = useLocale();
   const { addItem } = useCart();
 
@@ -65,12 +65,10 @@ export default function CollectionsPage() {
   const filtered = React.useMemo(() => {
     let list = products;
 
-    // Category filter
     if (activeCategory !== "all") {
       list = list.filter((p) => p.category === activeCategory);
     }
 
-    // Search filter
     if (searchQuery.trim()) {
       const q = searchQuery.toLowerCase();
       list = list.filter(
@@ -81,7 +79,6 @@ export default function CollectionsPage() {
       );
     }
 
-    // Sort
     switch (sortBy) {
       case "price-asc":
         list = [...list].sort((a, b) => a.basePrice - b.basePrice);
@@ -90,7 +87,6 @@ export default function CollectionsPage() {
         list = [...list].sort((a, b) => b.basePrice - a.basePrice);
         break;
       case "newest":
-        // Keep API order (already sorted by createdAt desc in API)
         break;
       case "featured":
       default:
@@ -127,10 +123,10 @@ export default function CollectionsPage() {
   };
 
   const sortLabels: Record<SortOption, string> = {
-    featured: t("sort.featured"),
-    "price-asc": t("sort.priceAsc"),
-    "price-desc": t("sort.priceDesc"),
-    newest: t("sort.newest"),
+    featured: t("sort.featured", { defaultValue: "Featured" }),
+    "price-asc": t("sort.priceAsc", { defaultValue: "Price: Low to High" }),
+    "price-desc": t("sort.priceDesc", { defaultValue: "Price: High to Low" }),
+    newest: t("sort.newest", { defaultValue: "Newest" }),
   };
 
   return (
@@ -170,14 +166,13 @@ export default function CollectionsPage() {
         {/* Search + Sort toolbar */}
         <FadeIn>
           <div className="flex flex-col sm:flex-row gap-3 mb-8">
-            {/* Search */}
             <div className="relative flex-1">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#4A4A4A]" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder={t("searchPlaceholder")}
+                placeholder={t("searchPlaceholder", { defaultValue: "Search products..." })}
                 className="w-full pl-9 pr-9 py-2.5 rounded-[4px] bg-[#0E0E0E] border border-[#1E1E1E] text-[#EFEFEF] placeholder-[#4A4A4A] text-sm focus:outline-none focus:border-[#2A2A2A] transition-colors"
               />
               {searchQuery && (
@@ -190,7 +185,6 @@ export default function CollectionsPage() {
               )}
             </div>
 
-            {/* Sort dropdown */}
             <div className="relative">
               <button
                 onClick={() => setShowSort((v) => !v)}
@@ -303,7 +297,7 @@ export default function CollectionsPage() {
           >
             {filtered.map((p) => {
               const added = addedIds.has(p.id);
-              const productHref = `/collections/${p.slug || p.id}`;
+              const productHref = `/products/${p.slug || p.id}`;
               const variants = p.availableVariants || [];
               const selectedVariant = selectedVariants[p.id];
 

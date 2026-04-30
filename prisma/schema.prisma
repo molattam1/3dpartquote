@@ -293,9 +293,9 @@ model CatalogModel {
   basePrice       Float    // Price in EGP
   tags            Json?    // String[] searchable tags
   features        Json?    // String[] highlight bullet points
-  availableVariants Json?  // String[] selectable variant options (e.g. colors, sizes)
+  colors          Json?    // {label: string, imageUrl?: string}[] selectable color options
+  sizes           Json?    // string[] selectable size options
   inStock         Boolean  @default(true)
-  hasVariants     Boolean  @default(false) // true if product has selectable options
   isActive        Boolean  @default(true)
   isFeatured      Boolean  @default(false) // Show on home page
   sortOrder       Int      @default(0)

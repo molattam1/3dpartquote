@@ -5,6 +5,11 @@ import { prisma } from "@/lib/prisma";
 
 export const dynamic = "force-dynamic";
 
+const colorSchema = z.object({
+  label: z.string().min(1),
+  imageUrl: z.string().url().optional().or(z.literal("")),
+});
+
 const updateSchema = z.object({
   name: z.string().min(1).optional(),
   slug: z.string().nullish(),
@@ -14,22 +19,13 @@ const updateSchema = z.object({
   imageUrl: z.string().url().nullish().or(z.literal("")),
   additionalImages: z.array(z.string()).nullish(),
   basePrice: z.number().positive().optional(),
-  material: z.string().min(1).optional(),
-  color: z.string().min(1).optional(),
-  infill: z.number().int().min(0).max(100).optional(),
-  layerHeight: z.number().min(0.04).max(0.4).optional(),
-  estimatedTime: z.string().nullish(),
-  weightG: z.number().positive().nullish(),
-  dimensionL: z.number().positive().nullish(),
-  dimensionW: z.number().positive().nullish(),
-  dimensionH: z.number().positive().nullish(),
   tags: z.array(z.string()).nullish(),
   features: z.array(z.string()).nullish(),
-  availableMaterials: z.array(z.string()).nullish(),
-  availableColors: z.array(z.string()).nullish(),
+  colors: z.array(colorSchema).nullish(),
+  sizes: z.array(z.string()).nullish(),
   inStock: z.boolean().optional(),
-  isCustomizable: z.boolean().optional(),
   isActive: z.boolean().optional(),
+  isFeatured: z.boolean().optional(),
   sortOrder: z.number().int().optional(),
 });
 

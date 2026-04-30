@@ -14,6 +14,11 @@ import {
   ChevronUp,
 } from "lucide-react";
 
+interface ColorOption {
+  label: string;
+  imageUrl?: string;
+}
+
 interface CatalogModel {
   id: string;
   slug: string | null;
@@ -24,22 +29,13 @@ interface CatalogModel {
   imageUrl: string | null;
   additionalImages: string[] | null;
   basePrice: number;
-  material: string;
-  color: string;
-  infill: number;
-  layerHeight: number;
-  estimatedTime: string | null;
-  weightG: number | null;
-  dimensionL: number | null;
-  dimensionW: number | null;
-  dimensionH: number | null;
   tags: string[] | null;
   features: string[] | null;
-  availableMaterials: string[] | null;
-  availableColors: string[] | null;
+  colors: ColorOption[] | null;
+  sizes: string[] | null;
   inStock: boolean;
-  isCustomizable: boolean;
   isActive: boolean;
+  isFeatured: boolean;
   sortOrder: number;
 }
 
@@ -62,21 +58,13 @@ const emptyForm = {
   imageUrl: "",
   additionalImages: [] as string[],
   basePrice: 0,
-  material: "PLA+",
-  color: "White",
-  infill: 20,
-  layerHeight: 0.2,
-  estimatedTime: "",
-  weightG: 0,
-  dimensionL: 0,
-  dimensionW: 0,
-  dimensionH: 0,
   tags: [] as string[],
   features: [] as string[],
-  availableMaterials: [] as string[],
-  availableColors: [] as string[],
+  colors: [] as ColorOption[],
+  sizes: [] as string[],
   inStock: true,
-  isCustomizable: false,
+  isActive: true,
+  isFeatured: false,
   sortOrder: 0,
 };
 
@@ -207,6 +195,86 @@ const MultiLineInput: React.FC<{
   );
 };
 
+// ---- Colors input — each entry has a label + optional image URL ----
+const ColorsInput: React.FC<{
+  value: ColorOption[];
+  onChange: (v: ColorOption[]) => void;
+}> = ({ value, onChange }) => {
+  const [label, setLabel] = React.useState("");
+  const [imageUrl, setImageUrl] = React.useState("");
+
+  const add = () => {
+    const trimmed = label.trim();
+    if (!trimmed) return;
+    onChange([...value, { label: trimmed, imageUrl: imageUrl.trim() || undefined }]);
+    setLabel("");
+    setImageUrl("");
+  };
+
+  const remove = (i: number) => onChange(value.filter((_, idx) => idx !== i));
+
+  return (
+    <div>
+      <label className="block text-sm text-[#909090] mb-1">Colors</label>
+      <p className="text-[11px] text-[#4A4A4A] mb-3">
+        Add selectable color options. Optionally attach an image URL per color — clicking that color will swap the product image.
+      </p>
+      <div className="space-y-2 mb-3">
+        <div className="grid grid-cols-2 gap-2">
+          <input
+            value={label}
+            onChange={(e) => setLabel(e.target.value)}
+            onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); add(); } }}
+            placeholder="Color name (e.g. Red)"
+            className="px-3 py-2 rounded-[4px] bg-[#151515] border border-[#2A2A2A] text-[#EFEFEF] text-sm focus:outline-none focus:border-[#404040]"
+          />
+          <input
+            value={imageUrl}
+            onChange={(e) => setImageUrl(e.target.value)}
+            placeholder="Image URL (optional)"
+            className="px-3 py-2 rounded-[4px] bg-[#151515] border border-[#2A2A2A] text-[#EFEFEF] text-sm focus:outline-none focus:border-[#404040]"
+          />
+        </div>
+        <button
+          type="button"
+          onClick={add}
+          disabled={!label.trim()}
+          className="flex items-center gap-1.5 px-3 py-1.5 rounded-[4px] bg-[#1E1E1E] border border-[#2A2A2A] text-[#909090] hover:text-[#EFEFEF] text-sm transition-colors disabled:opacity-40"
+        >
+          <Plus className="w-3.5 h-3.5" />
+          Add Color
+        </button>
+      </div>
+      {value.length > 0 && (
+        <div className="space-y-1.5">
+          {value.map((c, i) => (
+            <div key={i} className="flex items-center gap-3 p-2 rounded-[3px] bg-[#0A0A0A] border border-[#1E1E1E]">
+              {c.imageUrl ? (
+                <img src={c.imageUrl} alt={c.label} className="w-8 h-8 rounded-[3px] object-cover bg-[#151515] shrink-0" />
+              ) : (
+                <div className="w-8 h-8 rounded-[3px] bg-[#151515] border border-[#2A2A2A] shrink-0" />
+              )}
+              <div className="flex-1 min-w-0">
+                <p className="text-sm text-[#EFEFEF]">{c.label}</p>
+                {c.imageUrl && (
+                  <p className="text-[10px] text-[#4A4A4A] truncate">{c.imageUrl}</p>
+                )}
+              </div>
+              <button
+                type="button"
+                onClick={() => remove(i)}
+                className="text-[#4A4A4A] hover:text-[#CC4444] transition-colors shrink-0"
+              >
+                <X className="w-3.5 h-3.5" />
+              </button>
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+};
+
 // ---- Toggle ----
 const Toggle: React.FC<{ checked: boolean; onChange: (v: boolean) => void; label: string; desc?: string }> = ({
   checked, onChange, label, desc,
@@ -289,21 +357,13 @@ export default function AdminCatalogPage() {
       imageUrl: m.imageUrl || "",
       additionalImages: m.additionalImages || [],
       basePrice: m.basePrice,
-      material: m.material,
-      color: m.color,
-      infill: m.infill,
-      layerHeight: m.layerHeight,
-      estimatedTime: m.estimatedTime || "",
-      weightG: m.weightG || 0,
-      dimensionL: m.dimensionL || 0,
-      dimensionW: m.dimensionW || 0,
-      dimensionH: m.dimensionH || 0,
       tags: m.tags || [],
       features: m.features || [],
-      availableMaterials: m.availableMaterials || [],
-      availableColors: m.availableColors || [],
+      colors: m.colors || [],
+      sizes: m.sizes || [],
       inStock: m.inStock,
-      isCustomizable: m.isCustomizable,
+      isActive: m.isActive,
+      isFeatured: m.isFeatured,
       sortOrder: m.sortOrder,
     });
     setError("");
@@ -321,15 +381,10 @@ export default function AdminCatalogPage() {
         longDescription: form.longDescription || null,
         imageUrl: form.imageUrl || null,
         additionalImages: form.additionalImages.length > 0 ? form.additionalImages : null,
-        estimatedTime: form.estimatedTime || null,
-        weightG: form.weightG || null,
-        dimensionL: form.dimensionL || null,
-        dimensionW: form.dimensionW || null,
-        dimensionH: form.dimensionH || null,
         tags: form.tags.length > 0 ? form.tags : null,
         features: form.features.length > 0 ? form.features : null,
-        availableMaterials: form.availableMaterials.length > 0 ? form.availableMaterials : null,
-        availableColors: form.availableColors.length > 0 ? form.availableColors : null,
+        colors: form.colors.length > 0 ? form.colors : null,
+        sizes: form.sizes.length > 0 ? form.sizes : null,
       };
 
       const url = editingId ? `/api/admin/catalog/${editingId}` : "/api/admin/catalog";
@@ -374,7 +429,7 @@ export default function AdminCatalogPage() {
         <div>
           <h1 className="text-2xl font-bold text-[#EFEFEF]">Catalog Models</h1>
           <p className="text-[#909090] text-sm">
-            Manage ready-made models available in the collections page
+            Manage ready-made products available in the products page
           </p>
         </div>
         <button
@@ -382,7 +437,7 @@ export default function AdminCatalogPage() {
           className="flex items-center gap-2 px-4 py-2.5 rounded-[4px] bg-[#EFEFEF] text-[#080808] text-sm font-medium hover:bg-[#E0E0E0] transition-colors"
         >
           <Plus className="w-4 h-4" />
-          Add Model
+          Add Product
         </button>
       </div>
 
@@ -392,7 +447,7 @@ export default function AdminCatalogPage() {
           <div className="w-full max-w-2xl bg-[#0E0E0E] border border-[#1E1E1E] rounded-[6px] my-8">
             <div className="flex items-center justify-between p-4 border-b border-[#1E1E1E] sticky top-0 bg-[#0E0E0E] z-10">
               <h2 className="text-lg font-semibold text-[#EFEFEF]">
-                {editingId ? "Edit Model" : "Add Model"}
+                {editingId ? "Edit Product" : "Add Product"}
               </h2>
               <button onClick={() => setShowForm(false)} className="text-[#4A4A4A] hover:text-[#EFEFEF]">
                 <X className="w-5 h-5" />
@@ -419,7 +474,7 @@ export default function AdminCatalogPage() {
                 <div>
                   <label className="block text-sm text-[#909090] mb-1">
                     URL Slug
-                    <span className="text-[#4A4A4A] font-normal ms-1">— e.g. phone-stand (used in /collections/phone-stand)</span>
+                    <span className="text-[#4A4A4A] font-normal ms-1">— e.g. phone-stand (used in /products/phone-stand)</span>
                   </label>
                   <input
                     value={form.slug}
@@ -496,88 +551,21 @@ export default function AdminCatalogPage() {
                 />
               </Section>
 
-              {/* Print Specs */}
-              <Section title="Print Specifications">
-                <div className="grid grid-cols-2 gap-4">
-                  <div>
-                    <label className="block text-sm text-[#909090] mb-1">Material</label>
-                    <input
-                      value={form.material}
-                      onChange={(e) => set("material", e.target.value)}
-                      className="w-full px-3 py-2 rounded-[4px] bg-[#151515] border border-[#2A2A2A] text-[#EFEFEF] text-sm focus:outline-none focus:border-[#404040]"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-sm text-[#909090] mb-1">Color</label>
-                    <input
-                      value={form.color}
-                      onChange={(e) => set("color", e.target.value)}
-                      className="w-full px-3 py-2 rounded-[4px] bg-[#151515] border border-[#2A2A2A] text-[#EFEFEF] text-sm focus:outline-none focus:border-[#404040]"
-                    />
-                  </div>
-                </div>
-                <div className="grid grid-cols-2 gap-4">
-                  <div>
-                    <label className="block text-sm text-[#909090] mb-1">Infill %</label>
-                    <input
-                      type="number"
-                      value={form.infill}
-                      onChange={(e) => set("infill", Number(e.target.value))}
-                      min={0} max={100}
-                      className="w-full px-3 py-2 rounded-[4px] bg-[#151515] border border-[#2A2A2A] text-[#EFEFEF] text-sm focus:outline-none focus:border-[#404040]"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-sm text-[#909090] mb-1">Layer Height (mm)</label>
-                    <input
-                      type="number"
-                      value={form.layerHeight}
-                      onChange={(e) => set("layerHeight", Number(e.target.value))}
-                      step={0.04} min={0.04} max={0.4}
-                      className="w-full px-3 py-2 rounded-[4px] bg-[#151515] border border-[#2A2A2A] text-[#EFEFEF] text-sm focus:outline-none focus:border-[#404040]"
-                    />
-                  </div>
-                </div>
-                <div className="grid grid-cols-2 gap-4">
-                  <div>
-                    <label className="block text-sm text-[#909090] mb-1">Est. Print Time</label>
-                    <input
-                      value={form.estimatedTime}
-                      onChange={(e) => set("estimatedTime", e.target.value)}
-                      placeholder="e.g. 2h 30m"
-                      className="w-full px-3 py-2 rounded-[4px] bg-[#151515] border border-[#2A2A2A] text-[#EFEFEF] text-sm focus:outline-none focus:border-[#404040]"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-sm text-[#909090] mb-1">Weight (g)</label>
-                    <input
-                      type="number"
-                      value={form.weightG || ""}
-                      onChange={(e) => set("weightG", Number(e.target.value))}
-                      className="w-full px-3 py-2 rounded-[4px] bg-[#151515] border border-[#2A2A2A] text-[#EFEFEF] text-sm focus:outline-none focus:border-[#404040]"
-                    />
-                  </div>
-                </div>
-                <div>
-                  <label className="block text-sm text-[#909090] mb-1">Dimensions (mm)</label>
-                  <div className="grid grid-cols-3 gap-2">
-                    {(["dimensionL", "dimensionW", "dimensionH"] as const).map((dim, i) => (
-                      <div key={dim}>
-                        <label className="block text-[10px] text-[#4A4A4A] mb-1">{["Length", "Width", "Height"][i]}</label>
-                        <input
-                          type="number"
-                          value={form[dim] || ""}
-                          onChange={(e) => set(dim, Number(e.target.value))}
-                          placeholder="0"
-                          className="w-full px-3 py-2 rounded-[4px] bg-[#151515] border border-[#2A2A2A] text-[#EFEFEF] text-sm focus:outline-none focus:border-[#404040]"
-                        />
-                      </div>
-                    ))}
-                  </div>
-                </div>
+              {/* Variants */}
+              <Section title="Variants">
+                <ColorsInput
+                  value={form.colors}
+                  onChange={(v) => set("colors", v)}
+                />
+                <ListInput
+                  label="Sizes"
+                  hint="Selectable size options (e.g. S, M, L, XL or 10cm, 15cm)"
+                  value={form.sizes}
+                  onChange={(v) => set("sizes", v)}
+                />
               </Section>
 
-              {/* Metadata */}
+              {/* Tags & Features */}
               <Section title="Tags & Features" defaultOpen={false}>
                 <ListInput
                   label="Tags"
@@ -590,34 +578,8 @@ export default function AdminCatalogPage() {
                   hint="Bullet points shown on the product detail page"
                   value={form.features}
                   onChange={(v) => set("features", v)}
-                  placeholder="e.g. Strong and durable PLA+ construction"
+                  placeholder="e.g. Durable and lightweight construction"
                 />
-              </Section>
-
-              {/* Customization */}
-              <Section title="Customization Options" defaultOpen={false}>
-                <Toggle
-                  checked={form.isCustomizable}
-                  onChange={(v) => set("isCustomizable", v)}
-                  label="Allow Customization"
-                  desc="Customers can choose material, color, and settings (for functional parts)"
-                />
-                {form.isCustomizable && (
-                  <>
-                    <ListInput
-                      label="Available Materials"
-                      hint="Leave empty to show all defaults (PLA+, ABS, PETG, PETG-CF, TPU)"
-                      value={form.availableMaterials}
-                      onChange={(v) => set("availableMaterials", v)}
-                    />
-                    <ListInput
-                      label="Available Colors"
-                      hint="Leave empty to show all defaults"
-                      value={form.availableColors}
-                      onChange={(v) => set("availableColors", v)}
-                    />
-                  </>
-                )}
               </Section>
 
               {/* Visibility */}
@@ -626,7 +588,13 @@ export default function AdminCatalogPage() {
                   checked={form.inStock}
                   onChange={(v) => set("inStock", v)}
                   label="In Stock"
-                  desc="Show or hide the in-stock badge; out-of-stock items disable the cart button"
+                  desc="Out-of-stock items disable the add to cart button"
+                />
+                <Toggle
+                  checked={form.isFeatured}
+                  onChange={(v) => set("isFeatured", v)}
+                  label="Featured"
+                  desc="Show this product on the homepage featured section"
                 />
                 <div>
                   <label className="block text-sm text-[#909090] mb-1">Sort Order</label>
@@ -652,7 +620,7 @@ export default function AdminCatalogPage() {
                 disabled={saving || !form.name || !form.basePrice}
                 className="px-4 py-2 rounded-[4px] bg-[#EFEFEF] text-[#080808] text-sm font-medium hover:bg-[#E0E0E0] disabled:opacity-50 transition-colors"
               >
-                {saving ? "Saving..." : editingId ? "Save Changes" : "Add Model"}
+                {saving ? "Saving..." : editingId ? "Save Changes" : "Add Product"}
               </button>
             </div>
           </div>
@@ -665,8 +633,8 @@ export default function AdminCatalogPage() {
       ) : models.length === 0 ? (
         <div className="text-center py-16">
           <Package className="w-12 h-12 mx-auto mb-3 text-[#272727]" />
-          <p className="text-[#909090]">No catalog models yet</p>
-          <p className="text-sm text-[#4A4A4A] mt-1">Add your first model to get started</p>
+          <p className="text-[#909090]">No products yet</p>
+          <p className="text-sm text-[#4A4A4A] mt-1">Add your first product to get started</p>
         </div>
       ) : (
         <div className="space-y-2">
@@ -706,9 +674,19 @@ export default function AdminCatalogPage() {
                   <span className="text-[10px] px-1.5 py-0.5 rounded-[3px] bg-[#1E1E1E] text-[#606060] border border-[#2A2A2A] shrink-0">
                     {CATEGORY_LABELS[m.category] || m.category}
                   </span>
-                  {m.isCustomizable && (
+                  {m.isFeatured && (
+                    <span className="text-[10px] px-1.5 py-0.5 rounded-[3px] bg-[#0A0A1A] text-[#818cf8] border border-[#1A1A3A] shrink-0">
+                      Featured
+                    </span>
+                  )}
+                  {m.colors && m.colors.length > 0 && (
                     <span className="text-[10px] px-1.5 py-0.5 rounded-[3px] bg-[#0A1A0A] text-[#4ade80] border border-[#1A3A1A] shrink-0">
-                      Customizable
+                      {m.colors.length} color{m.colors.length !== 1 ? "s" : ""}
+                    </span>
+                  )}
+                  {m.sizes && m.sizes.length > 0 && (
+                    <span className="text-[10px] px-1.5 py-0.5 rounded-[3px] bg-[#1A0A1A] text-[#c084fc] border border-[#3A1A3A] shrink-0">
+                      {m.sizes.length} size{m.sizes.length !== 1 ? "s" : ""}
                     </span>
                   )}
                   {!m.inStock && (
@@ -718,9 +696,7 @@ export default function AdminCatalogPage() {
                   )}
                 </div>
                 <p className="text-xs text-[#4A4A4A] mt-0.5 truncate">
-                  {m.material} · {m.color} · {m.infill}% infill · {m.layerHeight}mm
-                  {m.weightG ? ` · ${m.weightG}g` : ""}
-                  {m.estimatedTime ? ` · ${m.estimatedTime}` : ""}
+                  {m.description || "No description"}
                 </p>
               </div>
 

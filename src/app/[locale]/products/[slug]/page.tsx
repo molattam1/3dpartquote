@@ -8,10 +8,6 @@ import {
   ShoppingCart,
   Check,
   Package,
-  Clock,
-  Weight,
-  Ruler,
-  Layers,
   ArrowLeft,
   ChevronLeft,
   ChevronRight,
@@ -24,6 +20,11 @@ import { useCart } from "@/components/providers/CartProvider";
 import { LocaleLink } from "@/components/ui/LocaleLink";
 import { FadeIn } from "@/components/animations/FadeIn";
 
+interface ColorOption {
+  label: string;
+  imageUrl?: string;
+}
+
 interface CatalogModel {
   id: string;
   slug: string | null;
@@ -34,25 +35,12 @@ interface CatalogModel {
   imageUrl: string | null;
   additionalImages: string[] | null;
   basePrice: number;
-  material: string;
-  color: string;
-  infill: number;
-  layerHeight: number;
-  estimatedTime: string | null;
-  weightG: number | null;
-  dimensionL: number | null;
-  dimensionW: number | null;
-  dimensionH: number | null;
   tags: string[] | null;
   features: string[] | null;
-  availableMaterials: string[] | null;
-  availableColors: string[] | null;
+  colors: ColorOption[] | null;
+  sizes: string[] | null;
   inStock: boolean;
-  isCustomizable: boolean;
 }
-
-const FALLBACK_MATERIALS = ["PLA+", "ABS", "PETG", "PETG-CF", "TPU"];
-const FALLBACK_COLORS = ["White", "Black", "Gray", "Red", "Blue", "Green", "Yellow", "Orange"];
 
 const CATEGORY_LABELS: Record<string, string> = {
   functional: "Functional",
@@ -62,7 +50,7 @@ const CATEGORY_LABELS: Record<string, string> = {
   accessories: "Accessories",
 };
 
-export default function CollectionProductPage() {
+export default function ProductPage() {
   const params = useParams();
   const slug = params.slug as string;
   const locale = useLocale();
@@ -73,8 +61,8 @@ export default function CollectionProductPage() {
   const [notFound, setNotFound] = React.useState(false);
   const [activeImage, setActiveImage] = React.useState(0);
   const [quantity, setQuantity] = React.useState(1);
-  const [selectedMaterial, setSelectedMaterial] = React.useState("");
-  const [selectedColor, setSelectedColor] = React.useState("");
+  const [selectedColor, setSelectedColor] = React.useState<ColorOption | null>(null);
+  const [selectedSize, setSelectedSize] = React.useState<string | null>(null);
   const [added, setAdded] = React.useState(false);
 
   React.useEffect(() => {
@@ -86,14 +74,15 @@ export default function CollectionProductPage() {
       .then((data) => {
         if (data) {
           setModel(data);
-          setSelectedMaterial(data.material);
-          setSelectedColor(data.color);
+          if (data.colors?.length) setSelectedColor(data.colors[0]);
+          if (data.sizes?.length) setSelectedSize(data.sizes[0]);
         }
       })
       .catch(() => setNotFound(true))
       .finally(() => setLoading(false));
   }, [slug]);
 
+  // Build image list — when a color with imageUrl is selected, show it first
   const allImages = React.useMemo(() => {
     if (!model) return [];
     const imgs: string[] = [];
@@ -102,12 +91,21 @@ export default function CollectionProductPage() {
     return imgs;
   }, [model]);
 
-  const materials = model?.availableMaterials?.length
-    ? model.availableMaterials
-    : FALLBACK_MATERIALS;
-  const colors = model?.availableColors?.length
-    ? model.availableColors
-    : FALLBACK_COLORS;
+  // When user picks a color with an image, jump to that image
+  const handleSelectColor = (color: ColorOption) => {
+    setSelectedColor(color);
+    if (color.imageUrl) {
+      const idx = allImages.indexOf(color.imageUrl);
+      if (idx !== -1) setActiveImage(idx);
+    }
+  };
+
+  const variantLabel = React.useMemo(() => {
+    const parts: string[] = [];
+    if (selectedColor) parts.push(selectedColor.label);
+    if (selectedSize) parts.push(selectedSize);
+    return parts.join(" / ") || undefined;
+  }, [selectedColor, selectedSize]);
 
   const formatPrice = (amount: number) =>
     new Intl.NumberFormat(locale, { style: "currency", currency: "EGP" }).format(amount);
@@ -115,13 +113,12 @@ export default function CollectionProductPage() {
   const handleAddToCart = () => {
     if (!model) return;
     addItem({
-      fileName: model.name,
-      material: selectedMaterial,
-      color: selectedColor,
+      catalogModelId: model.id,
+      productName: model.name,
+      variantLabel,
+      imageUrl: selectedColor?.imageUrl || model.imageUrl || undefined,
       quantity,
       unitPrice: model.basePrice,
-      infill: model.infill,
-      layerHeight: model.layerHeight,
     });
     setAdded(true);
     setTimeout(() => setAdded(false), 2500);
@@ -141,11 +138,11 @@ export default function CollectionProductPage() {
         <Package className="w-16 h-16 text-[#272727]" />
         <p className="text-[#909090] text-lg">Product not found</p>
         <LocaleLink
-          href="/collections"
+          href="/products"
           className="flex items-center gap-2 px-4 py-2 rounded-[4px] border border-[#2A2A2A] text-[#909090] hover:text-[#EFEFEF] hover:border-[#404040] transition-all text-sm"
         >
           <ArrowLeft className="w-4 h-4" />
-          Back to Collections
+          Back to Products
         </LocaleLink>
       </div>
     );
@@ -157,9 +154,9 @@ export default function CollectionProductPage() {
       <div className="max-w-6xl mx-auto px-6 pt-28 pb-4">
         <FadeIn>
           <div className="flex items-center gap-2 text-xs text-[#4A4A4A]">
-            <LocaleLink href="/collections" className="hover:text-[#909090] transition-colors flex items-center gap-1">
+            <LocaleLink href="/products" className="hover:text-[#909090] transition-colors flex items-center gap-1">
               <ArrowLeft className="w-3 h-3" />
-              Collections
+              Products
             </LocaleLink>
             <span>/</span>
             <span className="text-[#606060]">{model.name}</span>
@@ -287,49 +284,63 @@ export default function CollectionProductPage() {
 
               <div className="h-px bg-[#1E1E1E]" />
 
-              {/* Material selector */}
-              {model.isCustomizable && (
-                <div className="space-y-4">
-                  <div>
-                    <label className="block text-sm font-medium text-[#EFEFEF] mb-2">
-                      Material <span className="text-[#4A4A4A] font-normal">— {selectedMaterial}</span>
-                    </label>
-                    <div className="flex flex-wrap gap-2">
-                      {materials.map((mat) => (
-                        <button
-                          key={mat}
-                          onClick={() => setSelectedMaterial(mat)}
-                          className={`px-3 py-1.5 rounded-[4px] text-sm border transition-all ${
-                            selectedMaterial === mat
-                              ? "bg-[#EFEFEF] text-[#080808] border-[#EFEFEF]"
-                              : "bg-[#0E0E0E] text-[#909090] border-[#2A2A2A] hover:border-[#404040] hover:text-[#EFEFEF]"
-                          }`}
-                        >
-                          {mat}
-                        </button>
-                      ))}
-                    </div>
+              {/* Color Picker */}
+              {model.colors && model.colors.length > 0 && (
+                <div>
+                  <label className="block text-sm font-medium text-[#EFEFEF] mb-2">
+                    Color
+                    {selectedColor && (
+                      <span className="text-[#4A4A4A] font-normal ms-2">— {selectedColor.label}</span>
+                    )}
+                  </label>
+                  <div className="flex flex-wrap gap-2">
+                    {model.colors.map((color) => (
+                      <button
+                        key={color.label}
+                        onClick={() => handleSelectColor(color)}
+                        className={`relative flex items-center gap-2 px-3 py-1.5 rounded-[4px] text-sm border transition-all ${
+                          selectedColor?.label === color.label
+                            ? "bg-[#EFEFEF] text-[#080808] border-[#EFEFEF]"
+                            : "bg-[#0E0E0E] text-[#909090] border-[#2A2A2A] hover:border-[#404040] hover:text-[#EFEFEF]"
+                        }`}
+                      >
+                        {color.imageUrl && (
+                          <img
+                            src={color.imageUrl}
+                            alt={color.label}
+                            className="w-4 h-4 rounded-full object-cover border border-[#2A2A2A]"
+                          />
+                        )}
+                        {color.label}
+                      </button>
+                    ))}
                   </div>
+                </div>
+              )}
 
-                  <div>
-                    <label className="block text-sm font-medium text-[#EFEFEF] mb-2">
-                      Color <span className="text-[#4A4A4A] font-normal">— {selectedColor}</span>
-                    </label>
-                    <div className="flex flex-wrap gap-2">
-                      {colors.map((col) => (
-                        <button
-                          key={col}
-                          onClick={() => setSelectedColor(col)}
-                          className={`px-3 py-1.5 rounded-[4px] text-sm border transition-all ${
-                            selectedColor === col
-                              ? "bg-[#EFEFEF] text-[#080808] border-[#EFEFEF]"
-                              : "bg-[#0E0E0E] text-[#909090] border-[#2A2A2A] hover:border-[#404040] hover:text-[#EFEFEF]"
-                          }`}
-                        >
-                          {col}
-                        </button>
-                      ))}
-                    </div>
+              {/* Size Picker */}
+              {model.sizes && model.sizes.length > 0 && (
+                <div>
+                  <label className="block text-sm font-medium text-[#EFEFEF] mb-2">
+                    Size
+                    {selectedSize && (
+                      <span className="text-[#4A4A4A] font-normal ms-2">— {selectedSize}</span>
+                    )}
+                  </label>
+                  <div className="flex flex-wrap gap-2">
+                    {model.sizes.map((size) => (
+                      <button
+                        key={size}
+                        onClick={() => setSelectedSize(size)}
+                        className={`px-3 py-1.5 rounded-[4px] text-sm border transition-all ${
+                          selectedSize === size
+                            ? "bg-[#EFEFEF] text-[#080808] border-[#EFEFEF]"
+                            : "bg-[#0E0E0E] text-[#909090] border-[#2A2A2A] hover:border-[#404040] hover:text-[#EFEFEF]"
+                        }`}
+                      >
+                        {size}
+                      </button>
+                    ))}
                   </div>
                 </div>
               )}
@@ -397,51 +408,6 @@ export default function CollectionProductPage() {
                   ))}
                 </div>
               )}
-
-              {/* Specs */}
-              <div className="grid grid-cols-2 gap-2">
-                {model.estimatedTime && (
-                  <div className="flex items-center gap-2.5 p-3 rounded-[4px] bg-[#0E0E0E] border border-[#1E1E1E]">
-                    <Clock className="w-4 h-4 text-[#4A4A4A] shrink-0" />
-                    <div>
-                      <p className="text-[10px] text-[#4A4A4A] uppercase tracking-[0.06em]">Print time</p>
-                      <p className="text-sm text-[#EFEFEF] font-medium">{model.estimatedTime}</p>
-                    </div>
-                  </div>
-                )}
-                {model.weightG && (
-                  <div className="flex items-center gap-2.5 p-3 rounded-[4px] bg-[#0E0E0E] border border-[#1E1E1E]">
-                    <Weight className="w-4 h-4 text-[#4A4A4A] shrink-0" />
-                    <div>
-                      <p className="text-[10px] text-[#4A4A4A] uppercase tracking-[0.06em]">Weight</p>
-                      <p className="text-sm text-[#EFEFEF] font-medium">{model.weightG}g</p>
-                    </div>
-                  </div>
-                )}
-                {(model.dimensionL || model.dimensionW || model.dimensionH) && (
-                  <div className="flex items-center gap-2.5 p-3 rounded-[4px] bg-[#0E0E0E] border border-[#1E1E1E]">
-                    <Ruler className="w-4 h-4 text-[#4A4A4A] shrink-0" />
-                    <div>
-                      <p className="text-[10px] text-[#4A4A4A] uppercase tracking-[0.06em]">Dimensions</p>
-                      <p className="text-sm text-[#EFEFEF] font-medium">
-                        {[model.dimensionL, model.dimensionW, model.dimensionH]
-                          .filter(Boolean)
-                          .map((d) => `${d}mm`)
-                          .join(" × ")}
-                      </p>
-                    </div>
-                  </div>
-                )}
-                <div className="flex items-center gap-2.5 p-3 rounded-[4px] bg-[#0E0E0E] border border-[#1E1E1E]">
-                  <Layers className="w-4 h-4 text-[#4A4A4A] shrink-0" />
-                  <div>
-                    <p className="text-[10px] text-[#4A4A4A] uppercase tracking-[0.06em]">Settings</p>
-                    <p className="text-sm text-[#EFEFEF] font-medium">
-                      {model.infill}% · {model.layerHeight}mm layers
-                    </p>
-                  </div>
-                </div>
-              </div>
             </div>
           </FadeIn>
         </div>
@@ -458,11 +424,11 @@ export default function CollectionProductPage() {
           </FadeIn>
         )}
 
-        {/* Back to collections */}
+        {/* Back to products */}
         <FadeIn delay={0.3}>
           <div className="mt-16 pt-8 border-t border-[#1E1E1E]">
             <LocaleLink
-              href="/collections"
+              href="/products"
               className="inline-flex items-center gap-2 text-sm text-[#4A4A4A] hover:text-[#909090] transition-colors"
             >
               <ArrowLeft className="w-4 h-4" />

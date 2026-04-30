@@ -48,7 +48,7 @@ export function CartView() {
           {t("emptyDescription")}
         </p>
         <LocaleLink
-          href="/collections"
+          href="/products"
           className="px-6 py-3 rounded-[4px] bg-[#EFEFEF] text-[#080808] hover:bg-[#E0E0E0] transition-all text-sm font-medium"
         >
           {t("shopNow")}

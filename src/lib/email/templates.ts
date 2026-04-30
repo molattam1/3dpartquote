@@ -10,34 +10,35 @@ function escapeHtml(str: string): string {
 }
 
 const baseStyles = `
-  body { font-family: Arial, Helvetica, sans-serif; line-height: 1.6; color: #EFEFEF; background: #080808; margin: 0; padding: 0; }
-  .container { max-width: 600px; margin: 0 auto; padding: 20px; }
-  .header { background: #030303; padding: 30px; text-align: center; border-radius: 8px 8px 0 0; border: 1px solid #1E1E1E; border-bottom: none; }
-  .header h1 { color: #EFEFEF; margin: 0; font-size: 22px; font-weight: 700; letter-spacing: 0.05em; }
-  .content { background: #0E0E0E; padding: 30px; border: 1px solid #1E1E1E; }
-  .footer { background: #030303; padding: 20px; text-align: center; font-size: 12px; color: #4A4A4A; border-radius: 0 0 8px 8px; border: 1px solid #1E1E1E; border-top: none; }
-  h2 { color: #EFEFEF; font-size: 20px; margin: 0 0 16px 0; }
-  h3 { color: #EFEFEF; font-size: 16px; margin: 24px 0 12px 0; }
-  p { color: #909090; margin: 0 0 12px 0; }
-  strong { color: #EFEFEF; }
-  a { color: #EFEFEF; }
-  ul, ol { color: #909090; padding-left: 20px; margin: 0 0 16px 0; line-height: 1.8; }
-  li { margin-bottom: 4px; }
-  .button { display: inline-block; background: #EFEFEF; color: #080808 !important; padding: 12px 28px; text-decoration: none; border-radius: 4px; font-weight: 700; font-size: 14px; letter-spacing: 0.03em; margin: 16px 0; }
-  table { width: 100%; border-collapse: collapse; margin: 16px 0; }
-  th { background: #151515; font-weight: 600; color: #EFEFEF; padding: 10px 12px; text-align: left; border-bottom: 1px solid #2A2A2A; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; }
-  td { padding: 10px 12px; text-align: left; border-bottom: 1px solid #1E1E1E; color: #909090; font-size: 14px; }
-  .status { display: inline-block; padding: 3px 10px; border-radius: 3px; font-size: 13px; font-weight: 600; background: #151515; color: #EFEFEF; border: 1px solid #2A2A2A; text-transform: uppercase; letter-spacing: 0.04em; }
-  .info-box { background: #151515; border: 1px solid #1E1E1E; padding: 16px; border-radius: 4px; margin-bottom: 20px; }
-  .label-caps { font-size: 11px; font-weight: 700; text-transform: uppercase; color: #4A4A4A; letter-spacing: 0.06em; margin: 0 0 6px 0; }
-  .divider { border: none; border-top: 1px solid #1E1E1E; margin: 24px 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; color: #ededed; background-color: #09090b; margin: 0; padding: 0; -webkit-font-smoothing: antialiased; }
+  .wrapper { padding: 40px 20px; width: 100%; box-sizing: border-box; }
+  .container { max-width: 560px; margin: 0 auto; background-color: #121212; border: 1px solid #27272a; border-radius: 12px; overflow: hidden; }
+  .header { padding: 32px 32px 24px; text-align: center; }
+  .header h1 { margin: 0; font-size: 20px; font-weight: 700; letter-spacing: -0.5px; color: #ffffff; }
+  .content { padding: 0 32px 32px; }
+  .footer { padding: 24px 32px; text-align: center; border-top: 1px solid #27272a; background-color: #0d0d0f; }
+  .footer p { color: #71717a; font-size: 13px; margin: 0 0 6px 0; }
+  .footer a { color: #a1a1aa; text-decoration: underline; }
+  h2 { font-size: 20px; font-weight: 600; margin: 0 0 16px; color: #ffffff; letter-spacing: -0.3px; }
+  h3 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; color: #71717a; margin: 24px 0 12px; font-weight: 600; }
+  p { color: #a1a1aa; font-size: 15px; margin: 0 0 16px; }
+  strong { color: #ededed; font-weight: 600; }
+  a { color: #ededed; }
+  .button { display: inline-block; background-color: #ededed; color: #09090b !important; padding: 12px 24px; border-radius: 6px; font-weight: 600; font-size: 14px; text-decoration: none; text-align: center; margin: 8px 0 16px; transition: opacity 0.2s; }
+  .info-box { background-color: #18181b; border: 1px solid #27272a; border-radius: 8px; padding: 20px; margin-bottom: 24px; }
+  .code-block { background-color: #09090b; border: 1px solid #27272a; border-radius: 8px; padding: 24px; text-align: center; font-size: 32px; font-weight: 700; letter-spacing: 12px; color: #ffffff; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; margin: 24px 0; }
+  table { width: 100%; border-collapse: collapse; margin-bottom: 24px; font-size: 14px; }
+  th { color: #71717a; font-weight: 500; text-align: left; padding: 12px 8px; border-bottom: 1px solid #27272a; }
+  td { color: #d4d4d8; padding: 12px 8px; border-bottom: 1px solid #27272a; }
+  .status { display: inline-block; padding: 4px 10px; border-radius: 6px; font-size: 12px; font-weight: 600; background-color: #27272a; color: #ededed; border: 1px solid #3f3f46; }
+  .label-caps { font-size: 11px; font-weight: 600; text-transform: uppercase; color: #71717a; letter-spacing: 0.06em; margin: 0 0 4px 0; }
 `;
 
 function wrapTemplate(content: string, footerText?: string): string {
   const footer = footerText
-    ? `<p style="margin:0;">${footerText}</p>`
-    : `<p style="margin:0 0 6px 0;">&copy; ${new Date().getFullYear()} thecybernav. All rights reserved.</p>
-      <p style="margin:0;">If you have questions, reply to this email or contact support.</p>`;
+    ? `<p>${footerText}</p>`
+    : `<p>&copy; ${new Date().getFullYear()} thecybernav. All rights reserved.</p>
+       <p>This is an automated message, please do not reply directly to this email.</p>`;
 
   return `
 <!DOCTYPE html>
@@ -48,15 +49,17 @@ function wrapTemplate(content: string, footerText?: string): string {
   <style>${baseStyles}</style>
 </head>
 <body>
-  <div class="container">
-    <div class="header">
-      <h1>thecybernav</h1>
-    </div>
-    <div class="content">
-      ${content}
-    </div>
-    <div class="footer">
-      ${footer}
+  <div class="wrapper">
+    <div class="container">
+      <div class="header">
+        <h1>thecybernav</h1>
+      </div>
+      <div class="content">
+        ${content}
+      </div>
+      <div class="footer">
+        ${footer}
+      </div>
     </div>
   </div>
 </body>
@@ -77,51 +80,43 @@ export function orderConfirmationEmail(data: {
       (item) => `
     <tr>
       <td>${escapeHtml(item.name)}</td>
-      <td>${item.quantity}</td>
-      <td>${item.price.toLocaleString()} ${data.currency}</td>
+      <td style="text-align: center;">${item.quantity}</td>
+      <td style="text-align: right;">${item.price.toLocaleString()} ${data.currency}</td>
     </tr>
-  `,
+  `
     )
     .join("");
 
   return wrapTemplate(`
     <h2>Order Received</h2>
     <p>Hi ${escapeHtml(data.customerName)},</p>
-    <p>Thank you for your order! We've received it and it's now <strong>awaiting confirmation</strong>. Our team will review your order and you'll receive an update once it's confirmed.</p>
+    <p>We've successfully received your order. Our team will review the details and send you an update once it is confirmed.</p>
 
     <div class="info-box">
-      <p style="margin:0 0 4px 0;"><strong>Order Number:</strong> ${escapeHtml(data.orderNumber)}</p>
-      <p style="margin:0;"><strong>Status:</strong> <span class="status">Pending Confirmation</span></p>
+      <p class="label-caps">Order Number</p>
+      <p style="margin:0 0 12px 0; font-family: monospace; font-size: 16px; color: #fff;">${escapeHtml(data.orderNumber)}</p>
+      <p class="label-caps">Status</p>
+      <p style="margin:0;"><span class="status">Pending Confirmation</span></p>
     </div>
-
-    <h3>What happens next?</h3>
-    <ol>
-      <li>We review and confirm your order</li>
-      <li>Your items are prepared and printed</li>
-      <li>Quality check before shipping</li>
-      <li>Shipped to your address with tracking</li>
-    </ol>
 
     <table>
       <thead>
         <tr>
           <th>Item</th>
-          <th>Qty</th>
-          <th>Price</th>
+          <th style="text-align: center;">Qty</th>
+          <th style="text-align: right;">Price</th>
         </tr>
       </thead>
       <tbody>
         ${itemsHtml}
         <tr>
-          <td colspan="2"><strong>Total</strong></td>
-          <td><strong>${data.totalAmount.toLocaleString()} ${data.currency}</strong></td>
+          <td colspan="2" style="border-bottom: none; padding-top: 16px;"><strong>Total</strong></td>
+          <td style="text-align: right; border-bottom: none; padding-top: 16px;"><strong>${data.totalAmount.toLocaleString()} ${data.currency}</strong></td>
         </tr>
       </tbody>
     </table>
 
-    <a href="${process.env.NEXT_PUBLIC_APP_URL}/portal/orders" class="button">Track Your Order</a>
-
-    <p style="font-size: 13px; margin-top: 8px;">You can track your order status anytime from your dashboard. We'll also email you when the status changes.</p>
+    <a href="${process.env.NEXT_PUBLIC_APP_URL}/portal/orders" class="button">View Order</a>
   `);
 }
 
@@ -148,9 +143,10 @@ export function orderStatusUpdateEmail(data: {
   const { translations: t } = data;
   const trackingHtml = data.trackingNumber
     ? `
-    <div class="info-box" style="margin-top:16px;">
-      <p style="margin:0 0 8px 0;"><strong>${t.trackingLabel}</strong> <span style="font-family:monospace;color:#EFEFEF;">${escapeHtml(data.trackingNumber)}</span></p>
-      ${data.trackingUrl ? `<a href="${encodeURI(data.trackingUrl)}" class="button" style="margin:0;">${t.trackShipment}</a>` : ""}
+    <div class="info-box">
+      <p class="label-caps">${t.trackingLabel}</p>
+      <p style="margin:0 0 12px 0; font-family: monospace; font-size: 16px; color: #fff;">${escapeHtml(data.trackingNumber)}</p>
+      ${data.trackingUrl ? `<a href="${encodeURI(data.trackingUrl)}" class="button" style="margin: 0;">${t.trackShipment}</a>` : ""}
     </div>
   `
     : "";
@@ -162,15 +158,16 @@ export function orderStatusUpdateEmail(data: {
     <p>${t.message.replace("{orderNumber}", `<strong>${escapeHtml(data.orderNumber)}</strong>`)}</p>
 
     <div class="info-box">
-      <p style="margin:0 0 8px 0;"><strong>${t.statusLabel}</strong> <span class="status">${data.statusDisplayName}</span></p>
-      <p style="margin:0;">${data.statusMessage}</p>
+      <p class="label-caps">${t.statusLabel}</p>
+      <p style="margin:0 0 8px 0;"><span class="status">${data.statusDisplayName}</span></p>
+      <p style="margin:0; font-size: 14px;">${data.statusMessage}</p>
     </div>
 
     ${trackingHtml}
 
     <a href="${process.env.NEXT_PUBLIC_APP_URL}/portal/orders" class="button">${t.viewOrder}</a>
   `,
-    t.footer.replace("{year}", new Date().getFullYear().toString()),
+    t.footer.replace("{year}", new Date().getFullYear().toString())
   );
 }
 
@@ -188,100 +185,90 @@ export function quoteReadyEmail(data: {
       (item) => `
     <tr>
       <td>${escapeHtml(item.name)}</td>
-      <td>${item.quantity}</td>
-      <td>${item.price.toLocaleString()} ${data.currency}</td>
+      <td style="text-align: center;">${item.quantity}</td>
+      <td style="text-align: right;">${item.price.toLocaleString()} ${data.currency}</td>
     </tr>
-  `,
+  `
     )
     .join("");
 
   return wrapTemplate(`
     <h2>Your Quote is Ready</h2>
     <p>Hi ${escapeHtml(data.customerName)},</p>
-    <p>We've prepared a quote for your 3D printing project.</p>
+    <p>Your 3D printing project quote has been generated and is ready for your review.</p>
 
     <div class="info-box">
-      <p style="margin:0 0 4px 0;"><strong>Quote Number:</strong> ${escapeHtml(data.quoteNumber)}</p>
-      <p style="margin:0;"><strong>Valid Until:</strong> ${escapeHtml(data.validUntil)}</p>
+      <table style="margin: 0; border: none;">
+        <tr>
+          <td style="border: none; padding: 0 0 8px 0;"><p class="label-caps">Quote Number</p><strong style="font-family: monospace;">${escapeHtml(data.quoteNumber)}</strong></td>
+          <td style="border: none; padding: 0 0 8px 0; text-align: right;"><p class="label-caps">Valid Until</p><strong>${escapeHtml(data.validUntil)}</strong></td>
+        </tr>
+      </table>
     </div>
 
     <table>
       <thead>
         <tr>
           <th>Item</th>
-          <th>Qty</th>
-          <th>Price</th>
+          <th style="text-align: center;">Qty</th>
+          <th style="text-align: right;">Price</th>
         </tr>
       </thead>
       <tbody>
         ${itemsHtml}
         <tr>
-          <td colspan="2"><strong>Total</strong></td>
-          <td><strong>${data.totalAmount.toLocaleString()} ${data.currency}</strong></td>
+          <td colspan="2" style="border-bottom: none; padding-top: 16px;"><strong>Total</strong></td>
+          <td style="text-align: right; border-bottom: none; padding-top: 16px;"><strong>${data.totalAmount.toLocaleString()} ${data.currency}</strong></td>
         </tr>
       </tbody>
     </table>
 
-    <a href="${process.env.NEXT_PUBLIC_APP_URL}/portal/quotes" class="button">View Quote</a>
-
-    <p style="font-size: 13px; margin-top: 8px;">This quote is valid until ${escapeHtml(data.validUntil)}. Accept it before it expires.</p>
+    <a href="${process.env.NEXT_PUBLIC_APP_URL}/portal/quotes" class="button">Review & Accept Quote</a>
   `);
 }
 
-// Welcome Email
+// Welcome Email - Hyper-focused
 export function welcomeEmail(data: { customerName: string }): string {
   return wrapTemplate(`
     <h2>Welcome to thecybernav</h2>
     <p>Hi ${escapeHtml(data.customerName)},</p>
-    <p>Thank you for creating an account with us. We're excited to help bring your 3D designs to life!</p>
-
-    <h3>What you can do:</h3>
-    <ul>
-      <li>Upload STL files and get instant quotes</li>
-      <li>Choose from various materials and colors</li>
-      <li>Track your orders in real-time</li>
-      <li>Access your order history anytime</li>
-    </ul>
+    <p>Your account has been successfully created. You can now log in to manage your files, request quotes, and track your orders.</p>
 
     <a href="${process.env.NEXT_PUBLIC_APP_URL}/portal" class="button">Go to Dashboard</a>
-
-    <p style="margin-top:8px;">If you have any questions, feel free to reach out to our support team.</p>
   `);
 }
 
-// Password Reset
+// Password Reset - Hyper-focused
 export function passwordResetEmail(data: {
   customerName: string;
   resetLink: string;
 }): string {
   return wrapTemplate(`
-    <h2>Reset Your Password</h2>
+    <h2>Reset Password</h2>
     <p>Hi ${escapeHtml(data.customerName)},</p>
-    <p>We received a request to reset your password. Click the button below to create a new password:</p>
+    <p>We received a request to reset the password associated with your account. Click the button below to proceed.</p>
 
     <a href="${data.resetLink}" class="button">Reset Password</a>
 
-    <p style="font-size: 13px; margin-top: 8px;">This link will expire in 1 hour. If you didn't request this, you can safely ignore this email.</p>
+    <p style="font-size: 13px; margin-top: 16px;">If you didn't request this, you can safely ignore this email. This link expires in 1 hour.</p>
   `);
 }
 
-// Email Verification Code
+// Email Verification Code - Hyper-focused
 export function verificationCodeEmail(data: {
   customerName: string;
   code: string;
 }): string {
   return wrapTemplate(`
-    <h2>Verify Your Email</h2>
+    <h2>Verify your email</h2>
     <p>Hi ${escapeHtml(data.customerName)},</p>
-    <p>Thank you for signing up! Please enter the following verification code to complete your registration:</p>
+    <p>Use the secure code below to verify your identity and complete your registration.</p>
 
-    <div style="text-align: center; margin: 32px 0;">
-      <div style="display: inline-block; background: #151515; border: 1px solid #2A2A2A; padding: 20px 40px; border-radius: 4px; font-size: 32px; letter-spacing: 10px; font-weight: 700; font-family: monospace; color: #EFEFEF;">
-        ${escapeHtml(data.code)}
-      </div>
+    <div class="code-block">
+      ${escapeHtml(data.code)}
     </div>
 
-    <p style="font-size: 13px;">This code will expire in 10 minutes. If you didn't create an account with thecybernav, you can safely ignore this email.</p>
+    <p style="font-size: 13px;">This code expires in 10 minutes. Do not share this code with anyone.</p>
   `);
 }
 
@@ -294,28 +281,28 @@ export function contactFormEmail(data: {
   message: string;
 }): string {
   return wrapTemplate(`
-    <h2>New Contact Form Message</h2>
+    <h2>New Support Inquiry</h2>
 
     <div class="info-box">
       <p class="label-caps">Subject</p>
-      <p style="margin:0;font-size:16px;"><strong>${escapeHtml(data.subject)}</strong></p>
+      <p style="margin:0; font-size:16px; color:#fff;"><strong>${escapeHtml(data.subject)}</strong></p>
     </div>
 
     <h3>Sender Details</h3>
-    <table style="margin-bottom: 20px;">
+    <table style="margin-bottom: 24px;">
       <tr>
-        <td style="width: 100px; color: #EFEFEF; font-weight: 600;">Name</td>
-        <td>${escapeHtml(data.name)}</td>
+        <td style="width: 100px; color: #71717a;">Name</td>
+        <td><strong>${escapeHtml(data.name)}</strong></td>
       </tr>
       <tr>
-        <td style="color: #EFEFEF; font-weight: 600;">Email</td>
+        <td style="color: #71717a;">Email</td>
         <td><a href="mailto:${encodeURI(data.email)}">${escapeHtml(data.email)}</a></td>
       </tr>
       ${
         data.phone
           ? `
       <tr>
-        <td style="color: #EFEFEF; font-weight: 600;">Phone</td>
+        <td style="color: #71717a;">Phone</td>
         <td><a href="tel:${escapeHtml(data.phone)}">${escapeHtml(data.phone)}</a></td>
       </tr>
       `
@@ -324,11 +311,9 @@ export function contactFormEmail(data: {
     </table>
 
     <h3>Message</h3>
-    <div style="background: #151515; border: 1px solid #1E1E1E; padding: 16px; border-radius: 4px; white-space: pre-wrap; color: #909090; font-size: 14px; line-height: 1.7;">
+    <div class="info-box" style="white-space: pre-wrap; font-size: 14px; line-height: 1.7; color: #d4d4d8;">
       ${escapeHtml(data.message)}
     </div>
-
-    <p style="font-size: 13px; margin-top: 20px;">This message was sent via the thecybernav contact form. Reply directly to <a href="mailto:${encodeURI(data.email)}">${escapeHtml(data.email)}</a> to respond.</p>
   `);
 }
 
@@ -343,10 +328,7 @@ export function cardInvoiceEmail(data: {
   paymentRef: string;
   items: Array<{
     name: string;
-    material: string;
-    color: string;
-    infill: number;
-    layerHeight: number;
+    variantLabel?: string;
     quantity: number;
     unitPrice: number;
     totalPrice: number;
@@ -360,67 +342,61 @@ export function cardInvoiceEmail(data: {
     .map(
       (item) => `
     <tr>
-      <td>${escapeHtml(item.name)}</td>
-      <td>${escapeHtml(item.material)} — ${escapeHtml(item.color)}</td>
-      <td style="font-size:13px;">${item.infill}% / ${item.layerHeight}mm</td>
-      <td style="text-align:center;">${item.quantity}</td>
-      <td style="text-align:right;">${item.unitPrice.toLocaleString()} ${data.currency}</td>
-      <td style="text-align:right;font-weight:600;color:#EFEFEF;">${item.totalPrice.toLocaleString()} ${data.currency}</td>
+      <td>
+        <strong style="display:block; margin-bottom:4px; color:#fff;">${escapeHtml(item.name)}</strong>
+        ${item.variantLabel ? `<span style="font-size:12px; color:#71717a;">${escapeHtml(item.variantLabel)}</span>` : ""}
+      </td>
+      <td style="text-align:center; vertical-align:top; padding-top:14px;">${item.quantity}</td>
+      <td style="text-align:right; vertical-align:top; padding-top:14px; color:#fff; font-weight:600;">${item.totalPrice.toLocaleString()} ${data.currency}</td>
     </tr>
-  `,
+  `
     )
     .join("");
 
   return wrapTemplate(`
-    <!-- Invoice header — table-based for email compatibility -->
-    <table style="margin:0 0 24px 0;border:none;">
+    <table style="margin:0 0 24px 0; border:none;">
       <tr>
-        <td style="border:none;padding:0;vertical-align:top;">
-          <h2 style="margin:0 0 4px 0;">Invoice / Receipt</h2>
-          <p style="margin:0 0 2px 0;font-size:14px;">Order #${escapeHtml(data.orderNumber)}</p>
-          <p style="margin:0;font-size:14px;">${escapeHtml(data.orderDate)}</p>
+        <td style="border:none; padding:0; vertical-align:top;">
+          <h2 style="margin:0 0 4px 0;">Receipt</h2>
+          <p style="margin:0; font-size:14px; color:#71717a;">${escapeHtml(data.orderDate)}</p>
         </td>
-        <td style="border:none;padding:0;vertical-align:top;text-align:right;">
-          <span style="display:inline-block;background:#EFEFEF;color:#080808;border:none;padding:8px 16px;border-radius:3px;font-weight:700;font-size:13px;letter-spacing:0.05em;">&#10003; PAID</span>
+        <td style="border:none; padding:0; vertical-align:top; text-align:right;">
+          <span class="status" style="background:#166534; color:#4ade80; border-color:#14532d;">Paid</span>
         </td>
       </tr>
     </table>
 
-    <!-- Bill To / Ship To — table-based -->
-    <table style="margin:0 0 24px 0;border:none;">
-      <tr>
-        <td style="border:none;padding:0 12px 0 0;vertical-align:top;width:50%;">
-          <div class="info-box">
-            <p class="label-caps">Bill To</p>
-            <p style="margin:0 0 4px 0;font-size:14px;"><strong>${escapeHtml(data.customerName)}</strong></p>
-            <p style="margin:0 0 2px 0;font-size:13px;">${escapeHtml(data.customerEmail)}</p>
-            <p style="margin:0;font-size:13px;">${escapeHtml(data.customerPhone)}</p>
-          </div>
-        </td>
-        <td style="border:none;padding:0 0 0 12px;vertical-align:top;width:50%;">
-          <div class="info-box">
-            <p class="label-caps">Ship To</p>
-            <p style="margin:0;font-size:13px;">${escapeHtml(data.shippingAddress)}</p>
-          </div>
-        </td>
-      </tr>
-    </table>
-
-    <!-- Payment details -->
-    <div class="info-box" style="border-color:#2A2A2A;margin-bottom:24px;">
-      <p class="label-caps" style="margin-bottom:6px;">Payment Confirmed — Card Payment (PaySky)</p>
-      <p style="margin:0;font-size:13px;">Transaction Reference: <strong style="font-family:monospace;color:#EFEFEF;">${escapeHtml(data.paymentRef)}</strong></p>
+    <div class="info-box" style="padding: 0; background: transparent; border: none; margin-bottom: 24px;">
+      <table style="margin: 0; border: none;">
+        <tr>
+          <td style="border: none; padding: 0 16px 0 0; width: 50%; vertical-align: top;">
+            <div class="info-box" style="margin: 0; height: 100%;">
+              <p class="label-caps">Billed To</p>
+              <p style="margin:0 0 4px 0; color:#fff;"><strong>${escapeHtml(data.customerName)}</strong></p>
+              <p style="margin:0 0 2px 0; font-size:13px;">${escapeHtml(data.customerEmail)}</p>
+              <p style="margin:0; font-size:13px;">${escapeHtml(data.customerPhone)}</p>
+            </div>
+          </td>
+          <td style="border: none; padding: 0 0 0 16px; width: 50%; vertical-align: top;">
+             <div class="info-box" style="margin: 0; height: 100%;">
+              <p class="label-caps">Shipped To</p>
+              <p style="margin:0; font-size:13px; line-height: 1.5;">${escapeHtml(data.shippingAddress)}</p>
+            </div>
+          </td>
+        </tr>
+      </table>
     </div>
 
-    <!-- Items table -->
+    <div class="info-box">
+      <p class="label-caps">Payment Reference (PaySky)</p>
+      <p style="margin:0; font-family: monospace; font-size: 15px; color:#fff;">${escapeHtml(data.paymentRef)}</p>
+    </div>
+
     <table>
       <thead>
         <tr>
-          <th>File</th>
-          <th>Material / Color</th>
-          <th>Settings</th>
+          <th>Item Description</th>
           <th style="text-align:center;">Qty</th>
-          <th style="text-align:right;">Unit Price</th>
           <th style="text-align:right;">Total</th>
         </tr>
       </thead>
@@ -429,29 +405,24 @@ export function cardInvoiceEmail(data: {
       </tbody>
     </table>
 
-    <!-- Totals -->
-    <table style="margin-top:0;width:280px;margin-left:auto;border:none;">
+    <table style="margin-top:0; width:100%; border:none;">
       <tr>
-        <td style="border:none;padding:8px 12px;">Subtotal</td>
-        <td style="border:none;padding:8px 12px;text-align:right;color:#EFEFEF;">${data.subtotal.toLocaleString()} ${data.currency}</td>
+        <td style="border:none; padding:8px 0; text-align:right; color:#a1a1aa; width:70%;">Subtotal</td>
+        <td style="border:none; padding:8px 0 8px 16px; text-align:right; color:#ededed;">${data.subtotal.toLocaleString()} ${data.currency}</td>
       </tr>
       <tr>
-        <td style="border:none;padding:8px 12px;">Delivery</td>
-        <td style="border:none;padding:8px 12px;text-align:right;color:#EFEFEF;">${data.deliveryFee > 0 ? `${data.deliveryFee.toLocaleString()} ${data.currency}` : "Coordinated directly"}</td>
+        <td style="border:none; padding:8px 0; text-align:right; color:#a1a1aa;">Delivery</td>
+        <td style="border:none; padding:8px 0 8px 16px; text-align:right; color:#ededed;">${data.deliveryFee > 0 ? `${data.deliveryFee.toLocaleString()} ${data.currency}` : "TBD"}</td>
       </tr>
       <tr>
-        <td style="border-top:1px solid #2A2A2A;padding:12px;font-weight:700;font-size:15px;color:#EFEFEF;">Total Paid</td>
-        <td style="border-top:1px solid #2A2A2A;padding:12px;text-align:right;font-weight:700;font-size:15px;color:#EFEFEF;">${data.totalAmount.toLocaleString()} ${data.currency}</td>
+        <td style="border-top:1px solid #27272a; padding:16px 0 0 0; text-align:right; font-weight:600; color:#fff; font-size: 16px;">Total Paid</td>
+        <td style="border-top:1px solid #27272a; padding:16px 0 0 16px; text-align:right; font-weight:600; color:#fff; font-size: 16px;">${data.totalAmount.toLocaleString()} ${data.currency}</td>
       </tr>
     </table>
 
-    <a href="${process.env.NEXT_PUBLIC_APP_URL}/portal/orders" class="button">View Order Status</a>
-
-    <p style="font-size:13px;margin-top:8px;">
-      Your payment has been confirmed. Our team will review and begin production shortly.
-      You'll receive a status update by email at each stage.
-      Keep this email as your payment receipt.
-    </p>
+    <div style="text-align: center; margin-top: 32px;">
+      <a href="${process.env.NEXT_PUBLIC_APP_URL}/portal/orders" class="button">View Order Status</a>
+    </div>
   `);
 }
 
@@ -465,12 +436,9 @@ export function adminNewOrderEmail(data: {
   paymentMethod: string;
   items: Array<{
     name: string;
-    material: string;
-    color: string;
+    variantLabel?: string;
     quantity: number;
     price: number;
-    infill?: number;
-    layerHeight?: number;
   }>;
   totalAmount: number;
   currency: string;
@@ -481,13 +449,14 @@ export function adminNewOrderEmail(data: {
     .map(
       (item) => `
     <tr>
-      <td>${escapeHtml(item.name)}</td>
-      <td>${escapeHtml(item.material)} / ${escapeHtml(item.color)}</td>
-      <td>${item.infill ?? 20}% / ${item.layerHeight ?? 0.2}mm</td>
-      <td>${item.quantity}</td>
-      <td style="color:#EFEFEF;font-weight:600;">${item.price.toLocaleString()} ${data.currency}</td>
+      <td>
+        <strong style="color:#fff; display:block;">${escapeHtml(item.name)}</strong>
+        ${item.variantLabel ? `<span style="font-size: 12px; color: #71717a;">${escapeHtml(item.variantLabel)}</span>` : ""}
+      </td>
+      <td style="text-align: center; vertical-align: top; padding-top: 14px;">${item.quantity}</td>
+      <td style="text-align: right; vertical-align: top; padding-top: 14px; color:#fff; font-weight:600;">${item.price.toLocaleString()} ${data.currency}</td>
     </tr>
-  `,
+  `
     )
     .join("");
 
@@ -495,50 +464,48 @@ export function adminNewOrderEmail(data: {
     <h2>New Order Received</h2>
 
     <div class="info-box">
-      <p style="margin:0 0 4px 0;font-size:16px;"><strong>Order ${escapeHtml(data.orderNumber)}</strong></p>
-      <p style="margin:0;font-size:13px;">Placed on ${escapeHtml(data.createdAt)}</p>
+      <table style="margin: 0; border: none;">
+        <tr>
+          <td style="border: none; padding: 0 0 8px 0;"><p class="label-caps">Order Number</p><strong style="font-family: monospace; font-size: 16px;">${escapeHtml(data.orderNumber)}</strong></td>
+          <td style="border: none; padding: 0 0 8px 0; text-align: right;"><p class="label-caps">Placed On</p><strong>${escapeHtml(data.createdAt)}</strong></td>
+        </tr>
+      </table>
     </div>
 
-    <h3>Customer Details</h3>
-    <table style="margin-bottom: 20px;">
+    <h3>Customer Info</h3>
+    <table style="margin-bottom: 24px;">
       <tr>
-        <td style="width: 100px; color: #EFEFEF; font-weight: 600;">Name</td>
-        <td>${escapeHtml(data.customerName)}</td>
+        <td style="width: 100px; color: #71717a;">Name</td>
+        <td><strong style="color: #fff;">${escapeHtml(data.customerName)}</strong></td>
       </tr>
       <tr>
-        <td style="color: #EFEFEF; font-weight: 600;">Email</td>
-        <td><a href="mailto:${encodeURI(data.customerEmail)}">${escapeHtml(data.customerEmail)}</a></td>
+        <td style="color: #71717a;">Contact</td>
+        <td><a href="mailto:${encodeURI(data.customerEmail)}">${escapeHtml(data.customerEmail)}</a><br><a href="tel:${escapeHtml(data.customerPhone)}">${escapeHtml(data.customerPhone)}</a></td>
       </tr>
       <tr>
-        <td style="color: #EFEFEF; font-weight: 600;">Phone</td>
-        <td><a href="tel:${escapeHtml(data.customerPhone)}">${escapeHtml(data.customerPhone)}</a></td>
-      </tr>
-      <tr>
-        <td style="color: #EFEFEF; font-weight: 600;">Address</td>
+        <td style="color: #71717a;">Address</td>
         <td>${escapeHtml(data.shippingAddress)}</td>
       </tr>
       <tr>
-        <td style="color: #EFEFEF; font-weight: 600;">Payment</td>
+        <td style="color: #71717a;">Payment</td>
         <td><span class="status">${data.paymentMethod.replace("_", " ")}</span></td>
       </tr>
     </table>
 
-    <h3>Order Items</h3>
+    <h3>Items</h3>
     <table>
       <thead>
         <tr>
-          <th>File</th>
-          <th>Material / Color</th>
-          <th>Infill / Layer</th>
-          <th>Qty</th>
-          <th>Price</th>
+          <th>File & Specs</th>
+          <th style="text-align: center;">Qty</th>
+          <th style="text-align: right;">Price</th>
         </tr>
       </thead>
       <tbody>
         ${itemsHtml}
-        <tr style="background:#151515;">
-          <td colspan="4" style="color:#EFEFEF;font-weight:600;">Total</td>
-          <td style="color:#EFEFEF;font-weight:700;font-size:15px;">${data.totalAmount.toLocaleString()} ${data.currency}</td>
+        <tr>
+          <td colspan="2" style="border-top: 1px solid #27272a; padding-top: 16px;"><strong>Total</strong></td>
+          <td style="border-top: 1px solid #27272a; padding-top: 16px; text-align: right; color:#fff; font-weight:700; font-size:16px;">${data.totalAmount.toLocaleString()} ${data.currency}</td>
         </tr>
       </tbody>
     </table>
@@ -546,9 +513,9 @@ export function adminNewOrderEmail(data: {
     ${
       data.notes
         ? `
-    <h3>Customer Notes</h3>
+    <h3>Notes</h3>
     <div class="info-box">
-      <p style="margin:0;">${escapeHtml(data.notes)}</p>
+      <p style="margin:0; font-size: 14px; font-style: italic;">"${escapeHtml(data.notes)}"</p>
     </div>
     `
         : ""

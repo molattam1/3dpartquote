@@ -193,15 +193,13 @@ export default async function OrderDetailPage({
                   <div className="flex items-start justify-between mb-4">
                     <div>
                       <h3 className="text-lg font-medium text-[#EFEFEF]">
-                        {item.fileName}
+                        {item.productName}
                       </h3>
-                      <p className="text-sm text-[#909090]">
-                        {item.material} | {item.color}
-                      </p>
-                      <p className="text-sm text-[#4A4A4A]">
-                        {item.infill}% {t("infill")} | {item.layerHeight}mm{" "}
-                        {t("layer")}
-                      </p>
+                      {item.variantLabel && (
+                        <p className="text-sm text-[#909090]">
+                          {item.variantLabel}
+                        </p>
+                      )}
                     </div>
                     <div className="text-end">
                       <p className="text-lg font-bold text-[#EFEFEF]">

@@ -26,19 +26,19 @@ export default async function AdminAnalyticsPage({ searchParams }: PageProps) {
   to.setHours(23, 59, 59, 999);
 
   const [
-    revenueByMaterialRaw,
+    revenueByProductRaw,
     ordersInRange,
     deliveredOrders,
     allPaidOrders,
     repeatCustomersRaw,
     ordersByDayRaw,
   ] = await Promise.all([
-    // Revenue by material
+    // Revenue by product
     prisma.orderItem.groupBy({
-      by: ["material"],
+      by: ["productName"],
       where: { order: { paymentStatus: "PAID", createdAt: { gte: from, lte: to } } },
       _sum: { totalPrice: true },
-      _count: { _all: true },
+      _count: { id: true },
       orderBy: { _sum: { totalPrice: "desc" } },
     }),
 
@@ -76,13 +76,13 @@ export default async function AdminAnalyticsPage({ searchParams }: PageProps) {
     }),
   ]);
 
-  // Revenue by material
-  const revenueByMaterial = revenueByMaterialRaw.map((r) => ({
-    material: r.material,
+  // Revenue by product
+  const revenueByProduct = revenueByProductRaw.map((r) => ({
+    product: r.productName,
     revenue: r._sum.totalPrice ?? 0,
-    count: r._count._all,
+    count: r._count.id,
   }));
-  const maxMaterialRevenue = Math.max(...revenueByMaterial.map((r) => r.revenue), 1);
+  const maxProductRevenue = Math.max(...revenueByProduct.map((r) => r.revenue), 1);
 
   // Revenue by city
   const cityMap: Record<string, number> = {};
@@ -231,23 +231,23 @@ export default async function AdminAnalyticsPage({ searchParams }: PageProps) {
       )}
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        {/* Revenue by material */}
+        {/* Revenue by product */}
         <Card>
           <CardHeader>
-            <CardTitle className="text-sm font-semibold">Revenue by Material</CardTitle>
+            <CardTitle className="text-sm font-semibold">Revenue by Product</CardTitle>
           </CardHeader>
           <CardContent className="space-y-3">
-            {revenueByMaterial.length === 0 ? (
+            {revenueByProduct.length === 0 ? (
               <p className="text-[#4A4A4A] text-sm text-center py-6">No data for this period</p>
             ) : (
-              revenueByMaterial.map((r) => (
-                <div key={r.material} className="space-y-0.5">
+              revenueByProduct.slice(0, 10).map((r) => (
+                <div key={r.product} className="space-y-0.5">
                   <div className="flex items-center justify-between text-xs">
-                    <span className="text-[#909090] font-medium">{r.material}</span>
+                    <span className="text-[#909090] font-medium truncate max-w-[60%]">{r.product}</span>
                     <span className="text-[#EFEFEF] font-mono">{r.revenue.toFixed(0)} EGP · {r.count} items</span>
                   </div>
                   <div className="h-1.5 bg-[#1A1A1A] rounded-full overflow-hidden">
-                    <div className="h-full bg-[#EFEFEF] rounded-full" style={{ width: `${(r.revenue / maxMaterialRevenue) * 100}%` }} />
+                    <div className="h-full bg-[#EFEFEF] rounded-full" style={{ width: `${(r.revenue / maxProductRevenue) * 100}%` }} />
                   </div>
                 </div>
               ))

@@ -34,7 +34,6 @@ export default async function CheckoutPage() {
         addressBuilding: true,
         addressFloor: true,
         addressApartment: true,
-        isStudent: true,
       },
     }),
     prisma.order.count({
@@ -46,11 +45,9 @@ export default async function CheckoutPage() {
     user?.addressCity || user?.addressStreet
   );
 
-  const autoDiscount = user?.isStudent
-    ? { type: "STUDENT" as const, percent: settings.student_discount_percent }
-    : nonCancelledCount === 0
-      ? { type: "FIRST_TIME" as const, percent: settings.first_time_discount_percent }
-      : null;
+  const autoDiscount = nonCancelledCount === 0
+    ? { type: "FIRST_TIME" as const, percent: settings.first_time_discount_percent }
+    : null;
 
   return (
     <>

@@ -51,16 +51,6 @@ export function HeroSection({
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_0%,#080808_70%)]" />
 
       <div className="relative z-10 max-w-5xl mx-auto px-6 text-center pt-32 pb-24">
-        {/* Badge */}
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45, ease: [0.2, 0, 0, 1] }}
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-[4px] bg-[#0E0E0E] border border-[#2A2A2A] text-[#909090] text-sm mb-8 tracking-[0.06em] uppercase"
-        >
-          <Sparkles className="w-3.5 h-3.5" />
-          <span>{badge}</span>
-        </motion.div>
 
         {/* Title */}
         <motion.h1
@@ -100,7 +90,7 @@ export function HeroSection({
           className="flex flex-col sm:flex-row gap-4 justify-center"
         >
           <Button
-            href="/collections"
+            href="/products"
             variant="primary"
             size="lg"
             className="group"

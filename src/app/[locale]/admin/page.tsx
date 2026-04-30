@@ -14,8 +14,6 @@ import {
 } from "@/components/ui/table";
 import {
   AlertTriangle,
-  TrendingUp,
-  TrendingDown,
   ArrowRight,
 } from "lucide-react";
 
@@ -41,7 +39,6 @@ export default async function AdminDashboardPage() {
   const startOfThisMonth = new Date(now.getFullYear(), now.getMonth(), 1);
   const startOfLastMonth = new Date(now.getFullYear(), now.getMonth() - 1, 1);
   const endOfLastMonth = new Date(now.getFullYear(), now.getMonth(), 1);
-  const sevenDaysAgo = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);
   const thirtyDaysAgo = new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000);
 
   const [
@@ -56,8 +53,6 @@ export default async function AdminDashboardPage() {
     newUsersLastMonth,
     ordersByStatus,
     ordersByPayment,
-    totalQuotes,
-    convertedQuotes,
     topCustomersRaw,
     recentOrders,
     last30DaysOrders,
@@ -74,8 +69,6 @@ export default async function AdminDashboardPage() {
     prisma.user.count({ where: { createdAt: { gte: startOfLastMonth, lt: endOfLastMonth } } }),
     prisma.order.groupBy({ by: ["status"], _count: { _all: true } }),
     prisma.order.groupBy({ by: ["paymentMethod"], _count: { _all: true } }),
-    prisma.quote.count(),
-    prisma.quote.count({ where: { status: "CONVERTED" } }),
     prisma.order.groupBy({
       by: ["userId"],
       where: { paymentStatus: "PAID" },
@@ -95,15 +88,7 @@ export default async function AdminDashboardPage() {
     prisma.user.count({ where: { studentIdKey: { not: null }, isStudent: false } }),
   ]);
 
-  // Inventory low-stock count — wrapped separately so a stale Prisma client never crashes the dashboard
-  let inventoryLowStock = 0;
-  try {
-    inventoryLowStock = await prisma.filamentSpool.count({
-      where: { isActive: true, remainingWeightG: { lte: 150 } },
-    });
-  } catch {
-    // Table not yet available (client restart needed) — safe to ignore
-  }
+  const inventoryLowStock = 0;
 
   // Enrich top customers with user data
   const topCustomerIds = topCustomersRaw.map((c) => c.userId);
@@ -122,7 +107,6 @@ export default async function AdminDashboardPage() {
   const lastMonthRevenue = revenueLastMonth._sum.totalAmount ?? 0;
   const allTimeRevenue = totalRevenue._sum.totalAmount ?? 0;
   const avgOrderValue = totalOrders > 0 ? allTimeRevenue / totalOrders : 0;
-  const conversionRate = totalQuotes > 0 ? ((convertedQuotes / totalQuotes) * 100).toFixed(1) : "0";
 
   // Order status totals for breakdown
   const statusOrder = ["PENDING", "CONFIRMED", "PROCESSING", "PRINTING", "QUALITY_CHECK", "SHIPPED", "DELIVERED", "CANCELLED"];
@@ -213,13 +197,6 @@ export default async function AdminDashboardPage() {
           change={`${pct(newUsersThisMonth, newUsersLastMonth)} vs last month`}
           changeType={pctType(newUsersThisMonth, newUsersLastMonth)}
           icon="users"
-        />
-        <StatsCard
-          title="Quote Conversion"
-          value={`${conversionRate}%`}
-          change={`${convertedQuotes} of ${totalQuotes} quotes`}
-          changeType="neutral"
-          icon="trending-up"
         />
       </div>
 

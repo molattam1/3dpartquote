@@ -75,7 +75,7 @@ export function FeaturedProductsSection() {
             </h2>
           </div>
           <LocaleLink
-            href="/collections"
+            href="/products"
             className="hidden sm:flex items-center gap-1.5 text-sm text-[#606060] hover:text-[#EFEFEF] transition-colors group"
           >
             View all
@@ -106,7 +106,7 @@ export function FeaturedProductsSection() {
         >
           {products.map((p) => {
             const added = addedIds.has(p.id);
-            const productHref = `/collections/${p.slug || p.id}`;
+            const productHref = `/products/${p.slug || p.id}`;
 
             return (
               <FadeInStaggerItem key={p.id}>
@@ -184,7 +184,7 @@ export function FeaturedProductsSection() {
       <FadeIn delay={0.3}>
         <div className="mt-10 text-center sm:hidden">
           <LocaleLink
-            href="/collections"
+            href="/products"
             className="inline-flex items-center gap-2 px-6 py-3 rounded-[4px] border border-[#2A2A2A] text-[#909090] hover:text-[#EFEFEF] hover:border-[#404040] text-sm font-medium transition-all"
           >
             View all products

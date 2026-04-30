@@ -13,23 +13,14 @@ export async function GET() {
 
     const userId = session.user.id;
 
-    const [quotesCount, filesCount, ordersCount] = await Promise.all([
-      prisma.quote.count({
-        where: {
-          userId,
-          status: { in: ["DRAFT", "SENT", "ACCEPTED"] },
-        },
-      }),
-      prisma.file.count({ where: { userId } }),
-      prisma.order.count({
-        where: {
-          userId,
-          status: { in: ["PENDING", "CONFIRMED", "SHIPPED"] },
-        },
-      }),
-    ]);
+    const ordersCount = await prisma.order.count({
+      where: {
+        userId,
+        status: { in: ["PENDING", "CONFIRMED", "SHIPPED"] },
+      },
+    });
 
-    return NextResponse.json({ counts: { quotes: quotesCount, files: filesCount, orders: ordersCount } });
+    return NextResponse.json({ counts: { quotes: 0, files: 0, orders: ordersCount } });
   } catch {
     return NextResponse.json({ counts: { quotes: 0, files: 0, orders: 0 } });
   }

@@ -1,6 +1,5 @@
 import { MetadataRoute } from "next";
 import { locales } from "@/lib/i18n/config";
-import { getAllPosts } from "@/lib/blog";
 
 const APP_URL = process.env.NEXT_PUBLIC_APP_URL || "https://thecybernav.com";
 
@@ -12,15 +11,11 @@ const APP_URL = process.env.NEXT_PUBLIC_APP_URL || "https://thecybernav.com";
 const staticRoutes = [
   // Core pages — highest priority for AI and search
   { path: "", priority: 1.0, changeFrequency: "weekly" as const },
-  { path: "/quote", priority: 1.0, changeFrequency: "monthly" as const },
-  { path: "/services", priority: 0.9, changeFrequency: "monthly" as const },
+  { path: "/products", priority: 1.0, changeFrequency: "weekly" as const },
   { path: "/about", priority: 0.8, changeFrequency: "monthly" as const },
   { path: "/contact", priority: 0.7, changeFrequency: "monthly" as const },
   // Content pages — high GEO/SEO value
   { path: "/faq", priority: 0.8, changeFrequency: "monthly" as const },
-  { path: "/materials", priority: 0.8, changeFrequency: "monthly" as const },
-  { path: "/how-it-works", priority: 0.7, changeFrequency: "monthly" as const },
-  { path: "/blog", priority: 0.7, changeFrequency: "weekly" as const },
   // Auth
   { path: "/signin", priority: 0.5, changeFrequency: "monthly" as const },
   { path: "/signup", priority: 0.6, changeFrequency: "monthly" as const },
@@ -32,17 +27,9 @@ const staticRoutes = [
 export default function sitemap(): MetadataRoute.Sitemap {
   const entries: MetadataRoute.Sitemap = [];
 
-  // Blog post routes — dynamically generated from the blog library
-  const blogPosts = getAllPosts().map((post) => ({
-    path: `/blog/${post.slug}`,
-    priority: 0.7 as const,
-    changeFrequency: "monthly" as const,
-    lastModified: new Date(post.date),
-  }));
 
   const allRoutes = [
     ...staticRoutes.map((r) => ({ ...r, lastModified: new Date() })),
-    ...blogPosts,
   ];
 
   for (const route of allRoutes) {

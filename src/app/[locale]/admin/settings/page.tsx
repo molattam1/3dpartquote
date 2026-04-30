@@ -6,30 +6,12 @@ import { LocaleLink } from "@/components/ui/LocaleLink";
 import { ArrowLeft, Save } from "lucide-react";
 
 interface Settings {
-  student_discount_percent: number;
   first_time_discount_percent: number;
   free_delivery_threshold: number;
-  starting_price_egp: number;
   cod_fee: number;
 }
 
 const FIELDS: { key: keyof Settings; label: string; description: string; suffix: string; min: number; max?: number; step?: number }[] = [
-  {
-    key: "starting_price_egp",
-    label: "Starting Price (EGP)",
-    description: "Minimum base price floor for any print job",
-    suffix: "EGP",
-    min: 0,
-    step: 5,
-  },
-  {
-    key: "student_discount_percent",
-    label: "Student Discount",
-    description: "Discount applied to verified student accounts",
-    suffix: "%",
-    min: 0,
-    max: 100,
-  },
   {
     key: "first_time_discount_percent",
     label: "First-Time Order Discount",
@@ -178,8 +160,6 @@ export default function AdminSettingsPage() {
           <CardTitle className="text-sm font-semibold">How settings work</CardTitle>
         </CardHeader>
         <CardContent className="space-y-2 text-xs text-[#4A4A4A]">
-          <p><span className="text-[#909090]">Starting Price</span> — the minimum price floor applied to any print job before material/time costs.</p>
-          <p><span className="text-[#909090]">Student Discount</span> — applied automatically when a customer's student ID is verified.</p>
           <p><span className="text-[#909090]">First-Time Discount</span> — applied to a customer's very first paid order.</p>
           <p><span className="text-[#909090]">Free Delivery Threshold</span> — orders at or above this total get free delivery automatically.</p>
           <p><span className="text-[#909090]">COD Fee</span> — added to the order total when customer selects Cash on Delivery.</p>

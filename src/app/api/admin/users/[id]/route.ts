@@ -18,7 +18,7 @@ export async function GET(_req: NextRequest, { params }: { params: Promise<{ id:
         take: 20,
         include: { _count: { select: { items: true } } },
       },
-      _count: { select: { orders: true, quotes: true, files: true } },
+      _count: { select: { orders: true } },
     },
   });
 

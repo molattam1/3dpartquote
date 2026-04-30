@@ -10,7 +10,7 @@ export async function GET(request: NextRequest) {
 
   try {
     const { searchParams } = new URL(request.url);
-    const statusParam = searchParams.get("statuses") ?? "CONFIRMED,PROCESSING,PRINTING,QUALITY_CHECK";
+    const statusParam = searchParams.get("statuses") ?? "CONFIRMED,PROCESSING";
     const statuses = statusParam.split(",").filter(Boolean) as string[];
 
     const orders = await prisma.order.findMany({
@@ -19,12 +19,9 @@ export async function GET(request: NextRequest) {
         items: {
           select: {
             id: true,
-            fileName: true,
-            material: true,
-            color: true,
+            productName: true,
+            variantLabel: true,
             quantity: true,
-            infill: true,
-            layerHeight: true,
           },
         },
       },

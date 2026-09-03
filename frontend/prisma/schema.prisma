@@ -1,0 +1,321 @@
+// Prisma schema for TheCyberNav application
+// NextAuth models + E-Commerce models
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ==========================================
+// NextAuth Required Models
+// ==========================================
+
+model User {
+  id            String    @id @default(cuid())
+  name          String?
+  email         String    @unique
+  emailVerified DateTime?
+  password      String? // Hashed password for credentials auth
+  image         String?
+
+  // Extended profile fields
+  phone           String?
+  company         String?
+  address         String? // Legacy single-line address (kept for backward compat)
+  addressCity     String?
+  addressArea     String?
+  addressStreet   String?
+  addressBuilding String?
+  addressFloor    String?
+  addressApartment String?
+  preferredLocale String? @default("en")
+
+  // Student discount
+  isStudent         Boolean   @default(false)
+  studentVerifiedAt DateTime?
+  studentIdKey      String?   // S3 key for uploaded student ID image
+
+  // Role-based access
+  role UserRole @default(USER)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // NextAuth relations
+  accounts Account[]
+  sessions Session[]
+
+  // Business relations
+  orders          Order[]
+  promoCodeUsages PromoCodeUsage[]
+
+  // Preferred payment method for quick checkout
+  preferredPaymentMethod String? @default("CASH")
+
+  // Email verification
+  verificationCode EmailVerificationCode?
+}
+
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String? @db.Text
+  access_token      String? @db.Text
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String? @db.Text
+  session_state     String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model VerificationToken {
+  identifier String
+  token      String
+  expires    DateTime
+
+  @@unique([identifier, token])
+}
+
+model EmailVerificationCode {
+  id        String   @id @default(cuid())
+  userId    String   @unique
+  code      String // Hashed 6-digit code
+  attempts  Int      @default(0)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+// ==========================================
+// E-Commerce Models
+// ==========================================
+
+model Order {
+  id          String      @id @default(cuid())
+  orderNumber String      @unique
+  userId      String
+  status      OrderStatus @default(CONFIRMED)
+  totalAmount Float
+  currency    String      @default("EGP")
+  notes       String?
+
+  // Payment fields
+  paymentMethod PaymentMethod @default(CASH)
+  paymentStatus PaymentStatus @default(PENDING)
+  paymentRef    String? // Reference number for online payment transaction
+
+  // Delivery method
+  deliveryMethod DeliveryMethod @default(BOSTA)
+  deliveryFee    Float          @default(0)
+
+  // Discount fields
+  discountCode   String?
+  discountAmount Float   @default(0)
+  discountType   String? // "PROMO" | "FIRST_TIME" | "STUDENT"
+
+  // Shipping/contact info snapshot at order time
+  shippingName    String?
+  shippingPhone   String?
+  shippingAddress String?
+
+  // Internal admin notes (not visible to customer)
+  adminNotes String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user           User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  items          OrderItem[]
+  promoCodeUsage PromoCodeUsage?
+
+  @@index([userId])
+  @@index([status])
+  @@index([paymentStatus])
+}
+
+model OrderItem {
+  id             String  @id @default(cuid())
+  orderId        String
+  catalogModelId String? // FK to CatalogModel (null for custom/manual items)
+  productName    Json    // { en, ar } snapshot of localized product name at order time
+  variantLabel   Json?   // { en, ar } snapshot of selected variant label
+  quantity       Int     @default(1)
+  unitPrice      Float
+  totalPrice     Float
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  order        Order         @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  catalogModel CatalogModel? @relation(fields: [catalogModelId], references: [id], onDelete: SetNull)
+
+  @@index([orderId])
+  @@index([catalogModelId])
+}
+
+
+
+model PromoCode {
+  id             String           @id @default(cuid())
+  code           String           @unique
+  type           DiscountType
+  value          Float
+  minOrderAmount Float?
+  maxUses        Int?
+  usedCount      Int              @default(0)
+  expiresAt      DateTime?
+  isActive       Boolean          @default(true)
+  createdAt      DateTime         @default(now())
+  updatedAt      DateTime         @updatedAt
+  usages         PromoCodeUsage[]
+}
+
+model PromoCodeUsage {
+  id          String     @id @default(cuid())
+  promoCodeId String
+  userId      String
+  orderId     String?    @unique
+  createdAt   DateTime   @default(now())
+  promoCode   PromoCode  @relation(fields: [promoCodeId], references: [id], onDelete: Cascade)
+  user        User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  order       Order?     @relation(fields: [orderId], references: [id], onDelete: SetNull)
+
+  @@unique([promoCodeId, userId])
+}
+
+// ==========================================
+// Enums
+// ==========================================
+
+enum OrderStatus {
+  CONFIRMED
+  SHIPPED
+  DELIVERED
+}
+
+enum PaymentMethod {
+  CASH
+  PAYSKY
+  EWALLET
+  APPLE_PAY
+}
+
+enum DeliveryMethod {
+  BOSTA
+}
+
+enum PaymentStatus {
+  PENDING
+  PAID
+  FAILED
+  REFUNDED
+}
+
+enum DiscountType {
+  PERCENTAGE
+  FIXED
+}
+
+enum UserRole {
+  USER
+  SALES
+  MANAGER
+  MASTER_ADMIN
+}
+
+// ==========================================
+// Admin Settings (key-value store)
+// ==========================================
+
+model AppSetting {
+  key       String   @id  // e.g. "student_discount_percent"
+  value     String        // JSON-encoded value
+  updatedAt DateTime @updatedAt
+}
+
+// ==========================================
+// Email Campaigns (broadcast announcements)
+// ==========================================
+
+model EmailCampaign {
+  id             String   @id @default(cuid())
+  subject        String
+  body           String
+  segment        String   // "all" | "ordered" | "students"
+  recipientCount Int
+  sentAt         DateTime @default(now())
+}
+
+// ==========================================
+// Email Templates (transactional overrides)
+// ==========================================
+// Lazy-created: a row exists only after an admin saves an override.
+// When no row exists (or `enabled = false`), sends use the code default
+// from `src/lib/email/registry.ts`.
+
+model EmailTemplate {
+  key       String   @id              // matches TemplateKey in registry
+  subject   String                    // Mustache template
+  html      String                    // Mustache template
+  enabled   Boolean  @default(true)
+  updatedBy String?                   // userId of the last editor
+  updatedAt DateTime @updatedAt
+}
+
+// ==========================================
+// Catalog (ready-made models)
+// ==========================================
+
+model CatalogModel {
+  id              String   @id @default(cuid())
+  slug            String?  @unique // URL-friendly identifier
+  name            Json     // { en, ar } localized product name
+  description     Json?    // { en, ar } short description (card/listing)
+  longDescription Json?    // { en, ar } full rich description (product page)
+  category        String   // e.g. "accessories" | "decor" | "gadgets" | "functional" | "gifts"
+  imageUrl        String?  // Primary product image URL
+  additionalImages Json?   // String[] of extra image URLs
+  basePrice       Float    // Price in EGP
+  tags            Json?    // {en, ar}[] searchable tags
+  features        Json?    // {en, ar}[] highlight bullet points
+  colors          Json?    // { label: {en, ar}, imageUrl?: string }[] selectable color options
+  sizes           Json?    // {en, ar}[] selectable size options
+  inStock         Boolean  @default(true)
+  isActive        Boolean  @default(true)
+  isFeatured      Boolean  @default(false) // Show on home page
+  sortOrder       Int      @default(0)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  // Relations
+  orderItems      OrderItem[]
+}
+
+

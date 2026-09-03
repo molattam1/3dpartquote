@@ -1,0 +1,32 @@
+# Dependencies and generated output
+node_modules/
+frontend/.next/
+frontend/generated/
+frontend/test-results/
+frontend/playwright-report/
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+frontend/.env
+frontend/.env.*
+!frontend/.env.example
+backend/.env
+backend/.env.*
+!backend/.env.example
+
+# Editors and operating systems
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Logs and coverage
+*.log
+coverage/
+.coverage

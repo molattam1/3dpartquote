@@ -1,0 +1,7 @@
+numpy
+numpy-stl
+trimesh
+python-multipart
+fastapi
+uvicorn
+gunicorn

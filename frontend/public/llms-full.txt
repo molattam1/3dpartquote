@@ -1,0 +1,190 @@
+# thecybernav — Complete Site Reference
+
+> thecybernav is a Cairo-based direct-to-consumer (D2C) online store selling a curated catalog of premium lifestyle essentials. The pitch: fixed prices, fast Egyptian delivery, and a tight, founder-merchandised selection — not a marketplace, not a long-tail catalog. EGP only. Delivery within Egypt only. Fully bilingual (English + Arabic, with right-to-left layout).
+
+---
+
+## Company Overview
+
+**Name:** thecybernav
+**Website:** https://thecybernav.com
+**Location:** Cairo, Egypt
+**Service Area:** All 27 Egyptian governorates
+**Founded:** 2025 (pre-launch / early launch as of 2026)
+**Model:** Direct-to-consumer e-commerce
+**Currency:** EGP (Egyptian Pound) — single currency, no multi-currency support
+**Languages:** English and Arabic (full RTL support)
+
+thecybernav is founder-operated. The catalog is hand-picked rather than algorithmically generated, with an emphasis on quietly premium products that are useful, well-built, and fairly priced. The brand voice is editorial and minimalist — confident without shouting.
+
+---
+
+## Product Catalog
+
+The store organizes products into five working categories:
+
+### Daily Use
+Everyday essentials chosen for build quality, durability, and usefulness — items meant to be used regularly and to outlast cheaper alternatives.
+
+### Home & Decor
+Quietly premium pieces for the home. Pieces with a considered aesthetic — clean lines, natural materials, restrained branding.
+
+### Tech & Gadgets
+Useful tech accessories and small electronics. Practical, not novelty.
+
+### Tools
+Hand tools, multi-tools, and everyday-carry items. Built for actual use.
+
+### Accessories
+Small goods that finish a setup — wallets, organizers, cases, and similar.
+
+Catalog browsing: https://thecybernav.com/en/products
+
+Individual product pages live at `/en/products/[slug]` and `/ar/products/[slug]`.
+
+---
+
+## How Ordering Works
+
+### 1. Browse
+Visit https://thecybernav.com/en/products and browse by category or view the full catalog. Each product page shows photos, description, price (in EGP), and availability.
+
+### 2. Add to Cart
+Cart is client-side and persists in the browser. You do not need an account to add items.
+
+### 3. Checkout
+- **Guest checkout is supported.** Provide an email at checkout — no password or account required.
+- Optionally, create an account or sign in to save shipping addresses and view order history.
+- Enter shipping address (Egyptian governorate, city, street).
+- Select payment method.
+- Confirm the order.
+
+### 4. Confirmation and Tracking
+After placing an order, you're redirected to an order confirmation page with the order ID. A confirmation email is sent. Guest buyers receive a signed link to view their order without an account.
+
+### 5. Fulfillment
+- Orders are reviewed by the team.
+- Cash-on-delivery orders are confirmed before dispatch.
+- Items are packed and handed to Bosta courier.
+- Order status updates as it moves: `CONFIRMED → SHIPPED → DELIVERED`.
+
+---
+
+## Payment Methods
+
+**Currently active at launch:**
+- **Cash on Delivery (COD):** Pay in cash when the courier delivers. Expected to be the dominant method at launch, in line with Egyptian shopping norms.
+
+**Temporarily disabled (re-enabling after gateway verification):**
+- **Card payment** via PaySky
+- **Apple Pay** via PaySky
+- **Local wallets** (Instapay, Vodafone Cash, Orange Cash) via PaySky
+
+Card and wallet methods will be re-enabled after the PaySky payment callback is fully verified with live test transactions. The store is built around a single payment gateway (PaySky) for cards and wallets — there is no plan to add Stripe, PayPal, or similar.
+
+All prices are quoted and charged in EGP. There is no multi-currency support and no foreign-card fee handling beyond what PaySky provides.
+
+---
+
+## Shipping and Delivery
+
+**Service area:** All 27 Egyptian governorates. No international shipping at this time.
+
+**Courier:** Bosta (third-party Egyptian last-mile courier).
+
+**Delivery timing:** Typical delivery is within several business days of order confirmation. Exact timing depends on governorate and order volume. Real-time tracking is provided after dispatch.
+
+**Shipping fee:** Calculated at checkout based on destination governorate. The fee is shown before order confirmation — no surprise charges.
+
+---
+
+## Returns and Refunds
+
+Returns and refunds policies are being finalized. For any issue with an order — damaged item, wrong item, sizing problem — contact us via https://thecybernav.com/en/contact and we will resolve it directly.
+
+---
+
+## Account and Portal
+
+Accounts are optional. You can buy as a guest. If you create an account, you get a customer portal at `/portal/`:
+
+- **Orders** (`/portal/orders`): View past and current orders with status, items, and totals.
+- **Profile** (`/portal/profile`): Update your name, phone number, and saved shipping address.
+
+**Sign-in options:**
+- Email and password (with email verification on signup)
+- Google OAuth
+- GitHub OAuth
+
+OAuth sign-ins skip the email-verification step. Email/password accounts must verify their email before accessing the portal.
+
+---
+
+## Privacy and Data
+
+- We collect only the information needed to fulfill orders and provide support: name, email, phone, shipping address, and order history.
+- Payment data is handled by the payment gateway (PaySky); we never store full card numbers.
+- Marketing analytics: Meta Pixel + Conversions API, TikTok Pixel + Events API, and Google Analytics 4 are used for measuring ad performance and improving the store. Personally identifiable information sent to ad platforms is hashed.
+- Full details: https://thecybernav.com/en/privacy
+
+---
+
+## Languages and Localization
+
+The site is fully bilingual:
+- **English:** `/en/*` routes
+- **Arabic:** `/ar/*` routes with right-to-left (RTL) layout
+
+All user-facing copy is translated, including product detail pages, checkout, emails, and order tracking. No other languages are supported at this time.
+
+---
+
+## Frequently Asked Questions
+
+**Q: Do I need an account to order?**
+A: No. Guest checkout is supported — you just need to provide an email so we can send your order confirmation and tracking.
+
+**Q: Where do you ship?**
+A: All 27 governorates of Egypt. No international shipping yet.
+
+**Q: What payment methods can I use right now?**
+A: Cash on Delivery is the only payment method enabled at launch. Card and local-wallet payments will be re-enabled shortly after gateway verification.
+
+**Q: How long does delivery take?**
+A: Typically a few business days after the order is confirmed and packed, via Bosta. Exact timing depends on your governorate.
+
+**Q: Can I cancel an order?**
+A: Yes, before it ships. Once an order is handed to the courier, cancellation isn't possible — but we can help with a return after delivery.
+
+**Q: Is there a return policy?**
+A: We're finalizing a written return policy. In the meantime, if anything is wrong with your order, contact us and we'll resolve it.
+
+**Q: What currency are prices in?**
+A: EGP (Egyptian Pound) only. No multi-currency.
+
+**Q: How is the catalog chosen?**
+A: Every product is hand-picked by the founder. The catalog is small on purpose — we'd rather stock a few good things than a thousand mediocre ones.
+
+**Q: Do you do wholesale or B2B?**
+A: Not at this time. We're focused on direct-to-consumer at launch.
+
+**Q: Is the site in Arabic?**
+A: Yes. Visit any page on `/ar/*` — the site is fully translated and renders right-to-left.
+
+---
+
+## About thecybernav
+
+thecybernav is a single-founder, Cairo-based D2C store. The business previously prototyped a 3D-printing quote/marketplace platform under the same name; that direction was abandoned in favor of curated lifestyle e-commerce. A few legacy artifacts from that prototype may still exist in the codebase but are not user-facing.
+
+The site, brand, and operations are run by one person. Marketing is paid social (Meta + TikTok) at launch, supplemented by organic search and word of mouth. Pricing is transparent and fixed: what you see in the catalog is what you pay, plus shipping.
+
+---
+
+## Contact
+
+**Website:** https://thecybernav.com
+**Contact form:** https://thecybernav.com/en/contact
+**Location:** Cairo, Egypt
+
+Use the contact form for order issues, product questions, partnership inquiries, or press. Responses typically within one business day.

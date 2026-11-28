@@ -1,6 +1,6 @@
-# PartQuote
+# 3DPartQuote
 
-**Self-hosted quoting for FDM 3D printing.** Send an STL to get estimated print time, filament usage, and an itemized price.
+**Self-hosted quoting engine for FDM 3D printing.** Send an STL to get estimated print time, filament usage, and an itemized price.
 
 [API reference](docs/api.md) · [Setup and configuration](docs/operations.md) · [Sample models](examples)
 

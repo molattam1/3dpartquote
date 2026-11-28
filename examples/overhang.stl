@@ -1,0 +1,226 @@
+solid overhang
+  facet normal 0 -1 0
+    outer loop
+      vertex 0 0 25
+      vertex -4 0 0
+      vertex 4 0 0
+    endloop
+  endfacet
+  facet normal 0 1 0
+    outer loop
+      vertex 0 16 25
+      vertex 4 16 0
+      vertex -4 16 0
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex -4 0 0
+      vertex -4 16 0
+      vertex 4 16 0
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex -4 0 0
+      vertex 4 16 0
+      vertex 4 0 0
+    endloop
+  endfacet
+  facet normal 0 -1 0
+    outer loop
+      vertex 0 0 25
+      vertex 4 0 0
+      vertex 4 0 22
+    endloop
+  endfacet
+  facet normal 0 1 0
+    outer loop
+      vertex 0 16 25
+      vertex 4 16 22
+      vertex 4 16 0
+    endloop
+  endfacet
+  facet normal 1 0 0
+    outer loop
+      vertex 4 0 0
+      vertex 4 16 0
+      vertex 4 16 22
+    endloop
+  endfacet
+  facet normal 1 0 0
+    outer loop
+      vertex 4 0 0
+      vertex 4 16 22
+      vertex 4 0 22
+    endloop
+  endfacet
+  facet normal 0 -1 0
+    outer loop
+      vertex 0 0 25
+      vertex 4 0 22
+      vertex 24 0 22
+    endloop
+  endfacet
+  facet normal 0 1 0
+    outer loop
+      vertex 0 16 25
+      vertex 24 16 22
+      vertex 4 16 22
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex 4 0 22
+      vertex 4 16 22
+      vertex 24 16 22
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex 4 0 22
+      vertex 24 16 22
+      vertex 24 0 22
+    endloop
+  endfacet
+  facet normal 0 -1 0
+    outer loop
+      vertex 0 0 25
+      vertex 24 0 22
+      vertex 24 0 28
+    endloop
+  endfacet
+  facet normal 0 1 0
+    outer loop
+      vertex 0 16 25
+      vertex 24 16 28
+      vertex 24 16 22
+    endloop
+  endfacet
+  facet normal 1 0 0
+    outer loop
+      vertex 24 0 22
+      vertex 24 16 22
+      vertex 24 16 28
+    endloop
+  endfacet
+  facet normal 1 0 0
+    outer loop
+      vertex 24 0 22
+      vertex 24 16 28
+      vertex 24 0 28
+    endloop
+  endfacet
+  facet normal 0 -1 0
+    outer loop
+      vertex 0 0 25
+      vertex 24 0 28
+      vertex -24 0 28
+    endloop
+  endfacet
+  facet normal 0 1 0
+    outer loop
+      vertex 0 16 25
+      vertex -24 16 28
+      vertex 24 16 28
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 24 0 28
+      vertex 24 16 28
+      vertex -24 16 28
+    endloop
+  endfacet
+  facet normal 0 0 1
+    outer loop
+      vertex 24 0 28
+      vertex -24 16 28
+      vertex -24 0 28
+    endloop
+  endfacet
+  facet normal 0 -1 0
+    outer loop
+      vertex 0 0 25
+      vertex -24 0 28
+      vertex -24 0 22
+    endloop
+  endfacet
+  facet normal 0 1 0
+    outer loop
+      vertex 0 16 25
+      vertex -24 16 22
+      vertex -24 16 28
+    endloop
+  endfacet
+  facet normal -1 0 0
+    outer loop
+      vertex -24 0 28
+      vertex -24 16 28
+      vertex -24 16 22
+    endloop
+  endfacet
+  facet normal -1 0 0
+    outer loop
+      vertex -24 0 28
+      vertex -24 16 22
+      vertex -24 0 22
+    endloop
+  endfacet
+  facet normal 0 -1 0
+    outer loop
+      vertex 0 0 25
+      vertex -24 0 22
+      vertex -4 0 22
+    endloop
+  endfacet
+  facet normal 0 1 0
+    outer loop
+      vertex 0 16 25
+      vertex -4 16 22
+      vertex -24 16 22
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex -24 0 22
+      vertex -24 16 22
+      vertex -4 16 22
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex -24 0 22
+      vertex -4 16 22
+      vertex -4 0 22
+    endloop
+  endfacet
+  facet normal 0 -1 0
+    outer loop
+      vertex 0 0 25
+      vertex -4 0 22
+      vertex -4 0 0
+    endloop
+  endfacet
+  facet normal 0 1 0
+    outer loop
+      vertex 0 16 25
+      vertex -4 16 0
+      vertex -4 16 22
+    endloop
+  endfacet
+  facet normal -1 0 0
+    outer loop
+      vertex -4 0 22
+      vertex -4 16 22
+      vertex -4 16 0
+    endloop
+  endfacet
+  facet normal -1 0 0
+    outer loop
+      vertex -4 0 22
+      vertex -4 16 0
+      vertex -4 0 0
+    endloop
+  endfacet
+endsolid overhang

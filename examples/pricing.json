@@ -1,0 +1,14 @@
+{
+  "currency": "EGP",
+  "material_per_kg": {
+    "PLA": "400.00",
+    "PETG": "675.00",
+    "ABS": "900.00",
+    "ASA": "5000.00"
+  },
+  "material_markup": "1.30",
+  "machine_per_hour": "20.00",
+  "setup_fee": "30.00",
+  "minimum_charge": "80.00",
+  "round_up_increment": "5.00"
+}

@@ -1,0 +1,37 @@
+name: Checks
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - run: python -m pip install '.[dev]'
+      - run: ruff check partquote tests
+      - run: ruff format --check partquote tests
+      - run: python -m pytest -q
+      - name: Build and verify with PrusaSlicer
+        run: |
+          docker build -t partquote .
+          docker run -d --name partquote -p 127.0.0.1:8000:8000 \
+            --cpus=2 --memory=1g --read-only \
+            --tmpfs /tmp:rw,nosuid,nodev,size=256m \
+            --cap-drop=ALL --security-opt=no-new-privileges partquote
+          curl --fail --silent --show-error --retry 20 --retry-all-errors \
+            --retry-delay 1 http://127.0.0.1:8000/health/ready
+          python tests/smoke.py
+      - name: Show service logs
+        if: failure()
+        run: docker logs partquote || true

@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "partquote"
+version = "1.0.0"
+description = "Self-hosted, slicer-backed quotation API for FDM 3D printing"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "anyio>=4.1,<5",
+    "fastapi==0.165.0",
+    "pydantic>=2.9,<3",
+    "python-multipart==0.0.34",
+    "starlette>=1.10,<2",
+    "uvicorn==0.55.0",
+]
+
+[project.optional-dependencies]
+dev = ["httpx2>=2,<3", "pytest>=8,<10", "ruff>=0.12,<1"]
+
+[tool.setuptools.packages.find]
+include = ["partquote*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
